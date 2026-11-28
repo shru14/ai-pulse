@@ -180,6 +180,15 @@ ORDERS = [
 ]
 # stories checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT = {
+    "https://www.engadget.com/2329851/la-school-district-blocks-google-ai-search-features/":
+        "A school district quietly switching off Google's AI Overviews on its devices, described as temporary; no "
+        "date given, not clearly a government action",
+    "https://the-decoder.com/banned-nvidia-blackwell-chips-turn-up-in-a-shanghai-data-center-linked-to-alice-huang-"
+    "bloomberg-reports/":
+        "Bloomberg's report of chips in a Chinese data center; no government action on Nvidia, Megaspeed is not an AI "
+        "company and its blacklisting has no date",
+    "https://www.businesskorea.co.kr/news/articleView.html?idxno=282367":
+        "A regulator's fine over AI ads, only proposed by the examiner, not final: on AI fines and bans",
     "https://techcrunch.com/2026/11/17/sec-reportedly-investigating-nvidia-amid-huang-exit/":
         "SEC civil probe of Nvidia only as the Wall Street Journal reports it; no SEC or Nvidia confirmation",
     "https://techcrunch.com/2026/11/13/export-banned-nvidia-chips-are-behind-chinas-most-powerful-ai-models-uh-oh-"
