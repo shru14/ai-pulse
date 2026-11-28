@@ -381,6 +381,10 @@ LEFT_OUT = {
         "PEAK:AIO makes storage software, not AI",
     "https://dcnnmagazine.com/projects-and-infrastructure/kddi-telehouse-acquire-220m-london-docklands-site/":
         "buying a data centre site, not a company",
+    "https://olhardigital.com.br/2026/11/26/colunistas/seu-direito-digital-quem-responde-se-a-ia-errar-na-sua-compra-de-black-friday/":
+        "no company being bought",
+    "https://techcrunch.com/2026/11/25/want-to-buy-your-kid-an-ai-toy-this-christmas-not-in-new-york/":
+        "no company being bought",
 }
 
 # the newest day every story was read for the list above; the candidates start after it
