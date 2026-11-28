@@ -272,6 +272,8 @@ RELEASES = [
     ("2026-11-20", "Thinking Machines", "Inkling 2 Mini", "Open", "", "Apache-2.0", "", "", False, "",
      "https://the-decoder.com/new-open-model-inkling-2-mini-thinks-in-loops-to-solve-problems-with-fewer-words-and-still-runs-on-a-laptop/",
      "https://huggingface.co/thinkingmachines/Inkling-2-Mini"),
+    ("2026-11-23", "Z.ai", "GLM-5.4", "Closed", "Only in GLM Coding Plan; weights promised later", "", "", "", False, "",
+     "https://www.xataka.com/robotica-e-ia/china-se-hizo-hueco-regalando-sus-modelos-ia-para-competir-openai-anthropic-z-ai-lanza-glm-5-4-primero-pago", ""),
 ]
 # what each release is for, from its story: "General" reads and writes text (images or audio too, for some);
 # the rest do one job. The adoption planner lists a model only for the jobs its kind can do
@@ -307,6 +309,7 @@ KIND = {
     "GPT-6.2 Astra and Sol": "General",
     "Qwen4-Max": "General",
     "Gemini 4 Neon": "General",
+    "GLM-5.4": "General",
 }
 # the lab's first document with safety test results for a release (a system card, a safety report, a launch post that
 # gives results, or a model card or technical report with a safety section that gives them): model -> (its day, its link, a note). A model missing
@@ -314,7 +317,7 @@ KIND = {
 # The daily job looks again for each release still without one until RECHECK days after its launch, and moves
 # SAFETY_CHECKED on; every release was first checked on FIRST_CHECKED
 FIRST_CHECKED = "2026-10-20"
-SAFETY_CHECKED = "2026-11-25"
+SAFETY_CHECKED = "2026-11-28"
 RECHECK = 30
 SAFETY = {
     "GPT-Live": ("2026-07-08", "https://deploymentsafety.openai.com/gpt-live", ""),
@@ -747,10 +750,26 @@ LEFT_OUT = {
     "https://www.liquid.ai/blog/d1-2": "d1.2: one news outlet within 3 days",
     "https://www.marktechpost.com/2026/11/17/liquid-ai-d1-2-omnimodal-decision-models/":
         "d1.2: one news outlet within 3 days",
+    "https://www.marktechpost.com/2026/11/23/zai-glm-5-4-loop-transformer/": "same as GLM-5.4",
+    "https://the-decoder.com/z-ai-follows-openai-into-loop-transformer-territory-with-its-new-750b-flagship-model/":
+        "same as GLM-5.4",
+    "https://huggingface.co/blog/inkling-2-mini-inference-hillclimb": "same as Inkling 2 Mini",
+    "https://sakana.ai/namazu-small/": "Namazu Small: one news outlet within 3 days",
+    "https://www.marktechpost.com/2026/11/26/sakana-ai-namazu-small-30b-nemotron-3-nano/":
+        "Namazu Small: one news outlet within 3 days",
+    "https://huggingface.co/KRAFTON/Raon-1-mini": "Raon-1-mini: one news outlet within 3 days",
+    "https://www.thelec.net/news/articleView.html?idxno=15933": "Raon-1-mini: one news outlet within 3 days",
+    "https://pandaily.com/sand-ai-full-magi-2-video-model-open-weights-planned":
+        "MAGI-2: one news outlet within 3 days",
+    "https://cognition.ai/blog/swe-2-1": "SWE-2.1: no news outlet within 3 days (lab post only)",
+    "https://yourstory.com/2026/11/sarvam-new-model-make-ai-assistants-cheaper-to-run":
+        "Sarvam model: one news outlet within 3 days",
+    "https://yourstory.com/2026/11/nvidia-reinstates-jensen-huang-as-ceo-sarvam-unveils-upgraded-model":
+        "Sarvam model: one news outlet within 3 days",
 }
 # the newest day every story was read for RELEASES and LEFT_OUT; the candidates start after it. The daily job moves
 # it on to the last day it checked, so stories that aren't model releases need no entry
-CHECKED_TO = "2026-11-22"
+CHECKED_TO = "2026-11-25"
 WINDOW = 3  # days a release has to be reported by a second outlet; a story is checked once they are over
 # a headline from another stream that may be a model release: a release word and a model (the word, weights, or a
 # name with a version number: "Grok 4.7", "Kimi K3", "GLM-5.3"), and not hardware, a product plan or a platform
