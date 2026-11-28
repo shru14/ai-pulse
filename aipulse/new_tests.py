@@ -28,7 +28,7 @@ from . import code_links, kind_pages, pages, rss
 
 PATH = "new-tests-for-ai/"
 SINCE = "2026-07-17"
-CHECKED_TO = "2026-11-24"
+CHECKED_TO = "2026-11-28"
 QUESTION = "What are researchers testing AI on, and how far short do the best models fall?"
 # the Research stream's subjects (kind_pages.SUBJECTS), without "Benchmarks and evaluation": every row is one
 SUBJECTS = {k: label for k, (label, _, _) in kind_pages.SUBJECTS.items() if k != "benchmarks"}
@@ -590,6 +590,12 @@ TESTS: dict[str, tuple[str, str, str, str, str, float | None]] = {
         "change being spelled out.",
         "62.9% of tasks passed when every change is spelled out, but only 40.7% when the agent must infer it",
         "Claude Code with Opus 4.6", None),
+    "https://arxiv.org/abs/2611.34347": (
+        "AIRIS", "robotics",
+        "Whether models watching first-person video can read social cues and decide when and how to react, in 8,000 "
+        "questions on 357 clips.",
+        "No top score: of 45 models, general-purpose vision-language models excel at spotting cues and intent, while "
+        "embodied specialists lead on isolated reaction decisions", "", None),
 }
 # papers checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT: dict[str, str] = {
@@ -639,6 +645,13 @@ LEFT_OUT: dict[str, str] = {
         "Live-kBench's abstract names no best model or score, and only a summary of it could be read",
     "https://www.amazon.science/publications/fev-bench-a-realistic-benchmark-for-time-series-forecasting":
         "fev-bench's abstract names no best model or score, and this page gives only a summary of it (an older arXiv paper)",
+    "https://arxiv.org/abs/2611.34457": "ProxyGenBench's abstract names no models and gives no best result, only how proxies affect control",
+    "https://www.amazon.science/publications/when-critics-go-stale-benchmarking-safety-guardrail-degradation-under-environment-drift":
+        "DRIFT's abstract names no models and gives no best result, and only a summary of it could be read",
+    "https://www.amazon.science/publications/when-safety-critics-fail-silently-benchmarking-guardrail-degradation-in-production-tool-ecosystems":
+        "DRIFT (another version of the same paper) names no models and gives no best result, and only a summary of it could be read",
+    "https://www.amazon.science/publications/covnovbench-a-benchmark-for-evaluating-time-series-foundation-models-under-covariate-novelty":
+        "CovNovBench's abstract names no best model or score, and only a summary of it could be read",
 }
 # Tests a later paper beat, by the test's address in TESTS: (the later paper's address, the day arXiv announced it, what
 # it reports in its abstract's own numbers and words, and who got it as the abstract names them). A test counts as beaten
@@ -655,7 +668,7 @@ BEATEN: dict[str, tuple[str, str, str, str]] = {
         "https://arxiv.org/abs/2611.25543", "2026-11-19", "55.9% of the same 213 tasks",
         "the authors' own auditor, a swarm of small explorers with a frontier model reviewing their reports"),
 }
-BEATS_CHECKED_TO = "2026-11-24"
+BEATS_CHECKED_TO = "2026-11-25"
 _ATOM = {"a": "http://www.w3.org/2005/Atom"}
 _MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
