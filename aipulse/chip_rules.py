@@ -137,6 +137,11 @@ ENTITY = (47, 35, 140, "2024-12-05", "https://www.federalregister.gov/documents/
 
 # stories checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT: dict[str, str] = {
+    "https://the-decoder.com/nvidia-halts-server-shipments-to-malaysia-singapore-thailand-and-indonesia-after-"
+    "tighter-us-export-controls/":
+        "same as US, 2026-11-16 (rule drafted on chips/2026-11-18); Nvidia's own server halt is company news",
+    "https://siliconangle.com/2026/11/26/report-sheds-light-on-china-ties-of-some-us-based-nvidia-partners/":
+        "report on Nvidia partners' China ties; the Commerce rule is only background, same as US, 2026-11-16",
     "https://w.media/firebirds-us-5-billion-kazakhstan-ai-factory-gets-green-light-for-45000-nvidia-gpus/":
         "grid: Firebird says it secured a US export licence for 45,000 Nvidia Grace Blackwell GPUs for Kazakhstan; "
         "a company's licence, no agency or day named, no published rule",
