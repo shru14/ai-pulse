@@ -238,7 +238,7 @@ TOPICS: dict[str, dict] = {
               r"|\b(moratori(um|a)|opposition|opponents?|oppos(e|es|ed|ing)|protest\w*|backlash|residents|bans?|banned"
               r"|banning|block(s|ed|ing)?|reject\w*|voters?)\b.{0,80}\bdata cent(er|re)s?\b",
         exclude=r"TechCabal Daily|Fraud Kingpin|\bOrganizer\b|Facebook Pages|PRC-Linked|explosion in data center "
-                r"spending|really running AI|Power Challenge Behind",
+                r"spending|really running AI|Power Challenge Behind|\bbanned\b.{0,30}\bchips?\b",
         net=({"Land & local pushback"},),
         related=("data-centre-power-bills",)),
     "chatgpt-ads": dict(
