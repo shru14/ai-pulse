@@ -22,7 +22,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from . import classify, money
 
-CHECKED_TO = "2026-11-25"  # stories up to this day are checked
+CHECKED_TO = "2026-11-28"  # stories up to this day are checked
 GAP = 30  # days before a company can be featured again
 REASONS = ("Concept", "Revenue", "Business model")  # why it's here
 
@@ -59,6 +59,11 @@ PROFILES: list[tuple[str, str, str, str, str, str, str, str, str]] = [
      "It builds a digital copy of an organisation's operations, an \"agent twin\", to test automation on past data first.",
      "https://www.wamda.com/2026/11/saudi-ai-startup-009-raises-1-4-million-pre-seed-led-outliers-venture-capital",
      "Wamda"),
+    ("2026-11-28", "Embo", "AI models for everyday robots, trained on internet video and in simulation, then on a humanoid robot fleet.",
+     "Built for robots; the story gives no prices.", "$110M raised", "Concept",
+     "It trains one model from scratch with reinforcement learning, after pretraining on video as a world model.",
+     "https://the-decoder.com/robotics-startup-embo-raises-110-million-in-seed-funding-to-build-world-model-ai-for-robots/",
+     "The Decoder"),
 ]
 
 # A company's official website, checked by hand, for the front page's tile and the email's company box
@@ -76,6 +81,10 @@ LEFT_OUT: list[str] = [
     "https://the-decoder.com/nvidia-bets-at-least-500-million-on-inceptions-diffusion-models-to-strengthen-its-open-source-nemotron-lineup/",
     # Not a company's news: Tracxn's totals for India's AI funding
     "https://yourstory.com/2026/11/india-ai-funding-nearly-doubles-jan-sept-2026-tracxn",
+    # Story couldn't be read (403), and its title doesn't say what the company does or how it earns
+    "https://yourstory.com/2026/11/xeboai-bags-10-million-funding-from-emirates-growth-fund",
+    # Big tech's model, not a startup: Ant Group
+    "https://www.marktechpost.com/2026/11/28/ant-group-lingsante-3-1-flash-open-source-medical-ai/",
 ]
 
 _REVENUE = re.compile(r"\b(revenue|ARR|annuali[sz]ed|run[- ]rate|profitab\w*|customers|subscribers|paying users)\b", re.I)
