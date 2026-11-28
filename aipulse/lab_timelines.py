@@ -234,6 +234,16 @@ LEFT_OUT = {
         "A company's IPO, not a model price change",
     "https://techcrunch.com/2026/11/17/google-to-keep-gemini-chats-for-two-months-up-from-72-hours-even-with-history-off/":
         "A consumer app's data retention setting, not a model price, place or pulled change",
+    "https://the-decoder.com/gpt-6-2-astra-users-now-hit-limits-40-faster-after-openai-patched-a-pricing-error/":
+        "Subscription usage limits after a billing bug, not an API price change",
+    "https://www.xataka.com/energia/capital-energy-abandona-su-tercer-centro-datos-aragon-vende-150-mw-a-blackstone-para-su-proyecto-rhodes":
+        "A data centre project withdrawn, not a model pulled",
+    "https://www.xataka.com/seleccion/no-tiene-pantalla-entrenador-ia-45-dias-bateria-descuento-asi-pulsera-espanola-duckdik-sense":
+        "A consumer gadget's discount, not a model price change",
+    "https://dplnews.com/microsoft-lanza-en-espana-una-plataforma-para-formar-a-los-docentes-en-inteligencia-artificial/":
+        "A training platform launch, not an AI model reaching regions",
+    "https://nairametrics.com/2026/11/25/cardoso-says-ai-investment-could-cushion-impact-of-high-energy-prices/":
+        "Energy prices and policy, not a model price change",
 }
 # the newest day every story was read for PRICES, PLACES and LEFT_OUT; the daily job moves it on
 CHECKED_TO = "2026-10-18"
