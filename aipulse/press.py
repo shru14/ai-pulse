@@ -236,11 +236,23 @@ CHECKED: dict[str, dict] = {
              about="Estimates that the electricity US data centers draw, mostly from fossil fuel plants, adds 0.02 to 0.08 "
                    "micrograms of fine particles per cubic metre of air on average, and that the health burden does not "
                    "always fall in the states hosting the data centers."),
+    "https://www.xataka.com/investigacion/llevamos-decadas-tratando-unir-relatividad-fisica-cuantica-investigador-openai-dice-que-ha-conseguido-parcialmente":
+        dict(paper="An algebraic quantization of gravity from the null cone", link="https://arxiv.org/abs/2611.34924",
+             subject="science",
+             about="Proposes a way to quantize vacuum general relativity without a fixed background spacetime, and shows "
+                   "that it gives finite sums over states, a finite number of states for a causal diamond of limited "
+                   "size, and the Bekenstein-Hawking black hole entropy."),
 }
 
 # Stories from SINCE checked and left out, so `python -m aipulse press` doesn't list them again: not about one paper,
 # or about a company page, blog post, poll or report, or the paper couldn't be found or checked.
 LEFT_OUT = {
+    "https://the-decoder.com/new-study-casts-doubt-on-how-ai-companies-test-the-safety-systems-meant-to-keep-their-agents-in-check/",  # a study by the UK AI Security Institute published as a blog post on its own site, no paper title or preprint named
+    "https://the-decoder.com/three-studies-from-meta-and-ami-labs-back-yann-lecuns-bet-on-jepa-world-models-over-large-language-models/",  # more than one paper (three studies), and the story is behind a paywall so none can be checked
+    "https://dcnnmagazine.com/news/products/leviton-testing-finds-paper-packaging-reduces-particles/",  # can't read to check (the page is not found), and by its title a product item, no paper
+    "https://www.xataka.com/espacio/carrera-inteligencia-artificial-no-se-libra-solo-tierra-china-acaba-dar-otro-paso-espacio",  # a company announcement (ADAspace satellite test), no paper
+    "https://www.thelec.net/news/articleView.html?idxno=15960",  # a finance story (Nvidia's paper loss on Naver shares), no research paper
+    "https://pandaily.com/tencent-oridtp-nature-dual-target-therapeutic-peptides",  # can't read to check (the page shows only its headline), so the paper can't be found
     "https://www.siliconrepublic.com/innovation/ai%e2%80%91enabled-scientific-research-threat-stem-field-innovation",  # an opinion column; no paper reported on (one 2024 paper only mentioned in passing)
     "https://the-decoder.com/german-researchers-call-for-computer-science-to-reinvent-itself-as-computer-and-ai-science/",  # a university position paper (TU Darmstadt, PDF on the university site), not on a preprint server or in a journal
     "https://montrealethics.ai/opening-statement-by-maiei-to-the-standing-committee-on-access-to-information-privacy-and-ethics-ethi-on-its-study-of-the-use-of-artificial-intelligence-in-algorithmic-pricing/",  # a statement to a parliamentary committee, no paper
