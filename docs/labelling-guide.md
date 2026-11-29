@@ -20,7 +20,7 @@ It uses only the six existing category codes. No new codes are added.
 Some stories are not about AI at all, for example a sponsored valve product. For these stories:
 
 - Set `not_ai = 1`.
-- Still choose the **closest** of the six codes in `my_category`, so the class numbers stay comparable.
+- Still choose the **closest** of the six codes in `label`, so the class numbers stay comparable.
 - Do not invent a new code.
 
 A story counts as AI if AI, machine learning, AI chips or AI compute is a **main subject**, not just a passing mention.
@@ -55,7 +55,7 @@ Go down the list and stop at the **first** question you can answer "yes" to.
 
 ## Examples from the database
 
-These are real headlines from the 29 Nov 2026 backup (W48). **Current** is the database's category. **Label** is the code this guide gives.
+These are real headlines from the W48 backup (23 Nov 2026). **Current** is the database's category. **Label** is the code this guide gives.
 
 ### `research`
 
