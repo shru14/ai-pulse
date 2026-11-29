@@ -147,6 +147,8 @@ BUILDS: list[tuple[str, ...]] = [
     ("https://w.media/nocera-to-invest-us-22-million-in-a-bitrock-ai-data-center/", "BitRock, with an investment from Nocera", "Canada", "Alberta", "10 MW, could grow to 200 MW", "US$ 22m from Nocera for a 44% stake in BitRock", "announced"),
     ("https://w.media/applied-digital-completes-75-mw-commissioning-at-polaris-forge-2/", "Applied Digital", "US", "Harwood, North Dakota", "First 75 MW of an initial 150 MW building commissioned", "", "open"),
 
+    ("https://w.media/tecto-data-centers-announces-6-mw-recife-facility-under-us-2-billion-expansion-plan/", "Tecto Data Centers", "Brazil", "Recife, Pernambuco", "1 MW at first, room for 6 MW", "", "announced"),
+    ("https://www.thelec.net/news/articleView.html?idxno=15938", "KT Cloud and Keppel", "South Korea", "Ansan, Gyeonggi Province", "110 MW cluster", "", "announced"),
 ]
 
 # Power: a deal or plan to power data centres. (story, who, power from, what it powers, size, status)
@@ -222,6 +224,8 @@ DECISIONS: list[tuple[str, ...]] = [
 
 # Infra stories from after CHECKED_TO checked and left out of all three tables
 LEFT_OUT: set[str] = {
+    "https://dplnews.com/fcc-spacex-lanzar-satelites-centros-datos-espacio/",  # satellites in orbit, not a data centre on the ground; FCC action type not stated
+    "https://the-decoder.com/banned-nvidia-blackwell-chips-turn-up-in-a-shanghai-data-center-linked-to-alice-huang-bloomberg-reports/",  # chip smuggling report, no build, power deal or decision
     "https://dplnews.com/astella-centro-de-datos-curitiba/",  # same as the Astella row
     "https://www.channelnewsasia.com/business/spacex-plans-over-74-billion-investment-in-texas-arizona-ai-campuses-6547056",  # can't read to check
     "https://dcnnmagazine.com/infrastructure/cabling/centriforce-targets-30m-sales-as-data-centre-demand-grows/",  # a supplier's sales target
