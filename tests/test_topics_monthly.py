@@ -279,6 +279,7 @@ def test_topics_every_topic_has_its_cartoon_and_look():
     from pathlib import Path
     from aipulse import topics
     assert set(topics.LOOK) == set(topics.TOPICS)
+    assert not set(topics.MOVED) & set(topics.TOPICS) and set(topics.MOVED.values()) <= set(topics.TOPICS)
     assert all((Path("templates/photos/cartoons") / f"{slug}.svg").exists() for slug in topics.TOPICS)
 
 

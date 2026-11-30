@@ -350,6 +350,8 @@ LOOK = {
     "space-data-centres": (),
     "apple-v-openai": ("US",),
 }
+# Topics folded into another: old slug -> the topic its page now sends readers to
+MOVED = {"riemann-proof": "ai-maths-proofs"}
 # Stories the words miss, checked by hand and approved: slug: {url: why it belongs, in our own words}
 ADDED: dict[str, dict[str, str]] = {
     "ai-ipos": {
@@ -1531,6 +1533,13 @@ def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:
                        "last": {k: ev[-1][k] for k in ("title", "source", "date")} if ev else None})
     blocks.sort(key=lambda b: b["latest"], reverse=True)
     blocks.sort(key=lambda b: (b["done"], -b["score"]))  # in the news most first (newest first on a tie), concluded last
+    for old, new in MOVED.items():  # old topic addresses send readers on (not in the sitemap)
+        (out / path(old)).mkdir(parents=True, exist_ok=True)
+        (out / path(old) / "index.html").write_text(
+            f'<!doctype html><meta charset="utf-8"><title>Moved · Pulse Central</title><link rel="canonical" '
+            f'href="https://projectaipulse.com/{path(new)}"><meta name="robots" content="noindex">'
+            f'<meta http-equiv="refresh" content="0; url=/{path(new)}"><p><a href="/{path(new)}">This page has moved.</a></p>',
+            encoding="utf-8")
     # each topic's newest event, the outlet's own headline, for its card to load in the reader's browser
     (out / "topics" / "latest.json").write_text(json.dumps({b["slug"]: b["last"] for b in blocks if b["last"]},
                                                            separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
