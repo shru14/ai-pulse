@@ -111,7 +111,9 @@ def test_static_build_holds_every_card(tmp_path, monkeypatch):
     for stream in ("industry", "releases", "policy", "research", "infra"):  # and each stream's pages within it
         tracker_pages += [q for q in (tmp_path / "site" / stream).glob("*/index.html")  # not the moved addresses
                           if f"{stream}/{q.parent.name}/" not in MOVED]
-    tracker_pages += list((tmp_path / "site" / "topics").glob("**/index.html"))  # and the topics, a page each
+    from aipulse import topics as topic_list
+    tracker_pages += [p for p in (tmp_path / "site" / "topics").glob("**/index.html")  # and the topics, a page each
+                      if p.parent.name not in topic_list.MOVED]  # (a folded topic's old address only sends readers on)
     tracker_pages += list((tmp_path / "site" / "monthly").glob("**/index.html"))  # and the monthly issues
     tracker_pages += [tmp_path / "site" / "rule-echoes" / "index.html", tmp_path / "site" / "promises" / "index.html",
                      tmp_path / "site" / "harm-to-rule" / "index.html", tmp_path / "site" / "jobs-blamed-on-ai" / "index.html",

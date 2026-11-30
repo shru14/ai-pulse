@@ -134,6 +134,8 @@ def main():
                         "court.CASES as a case or a step, or to court.LEFT_OUT)")
     tp = sub.add_parser("topics", help="stories carrying a topic's tags that its words miss (to check by hand and add to "
                         "topics.ADDED or topics.LEFT_OUT)")
+    tp.add_argument("--unfollowed", action="store_true", help="instead, the stories no topic follows, most-carried "
+                    "first (to spot new storylines for topics.NEW_STORYLINES)")
     pp = sub.add_parser("press", help="stories that may report on a paper, not checked yet for Papers that made the "
                         "news (to check by hand and add to press.CHECKED or press.LEFT_OUT)")
     sh = sub.add_parser("safety", help="stories that may be a new safety document, not checked yet for the AI safety "
@@ -645,6 +647,13 @@ def main():
         from . import topics
         found = site_data(a.data) if a.data else store.cards(store.connect(a.db), limit=10**9)[0]
         since = (date.today() - timedelta(days=a.days)).isoformat() if a.days else ""
+        if a.unfollowed:
+            rest = topics.unfollowed(found, since)
+            print(f"In no topic from {since or 'the start'} ({len(rest)}), most-carried first:")
+            for c in rest[:300]:
+                print(f"  {c['date']} ({1 + len(c.get('also') or [])} outlets) {c['source']}: {c['title']}\n    {c['url']}\n"
+                      f"    {c.get('summary') or c.get('s') or ''}")
+            return
         alike = topics.near(found, since)  # the local story model's finds; {} without the model
         todo = topics.candidates(found, since, alike)
         print(f"{sum(map(len, topics.ADDED.values()))} added, {len(topics.LEFT_OUT)} left out. To check from {since or 'the start'} ({len(todo)}):")
