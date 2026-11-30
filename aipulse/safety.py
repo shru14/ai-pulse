@@ -144,6 +144,43 @@ DOCS: list[dict] = [
                    'insufficient to rule out drastic AI R&D acceleration in the next couple of years. By drastic AI R&D '
                    'acceleration we mean a situation where capabilities improve so quickly that humans are no longer '
                    'able to meaningfully understand, assess, and react to catastrophic risks posed by new AI systems.')),
+    dict(date='2026-11-18', by='Google DeepMind', kind='card',
+         title='Gemini 4 Neon Safety & Security Report',
+         url='https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_safety_report.pdf',
+         original="",
+         models=('Gemini 4 Neon',),
+         risks=('cbrn', 'control', 'cyber', 'harm', 'injection', 'jailbreak', 'misalign', 'persuasion', 'rnd', 'tamper'),
+         abstract=('This report describes the results of safety, security, and alignment testing conducted on Gemini 4 '
+                   'Neon, the latest model in our Gemini 4 series. Gemini 4 Neon builds on the strong baseline of our '
+                   'Gemini 4 safety and security stack. It matches or exceeds Gemini 4 Hydrogen and performs comparably '
+                   'to Gemini 4 Carbon against severe misuse and prompt injection, while improving on model alignment '
+                   'and agentic behavior. Aligned with our Frontier Safety Framework and Google’s AI Principles, we run '
+                   'rigorous safety and security evaluations designed to ensure the model is safe, helpful, and '
+                   'resilient against misuse. For basic model information, see the Gemini 4 Neon Model Card. Unless '
+                   'otherwise noted, evaluations in this report benchmark the Neon model without out-of-model production'
+                   ' safeguards and without search grounding to measure intrinsic model behavior, comparing performance '
+                   'primarily against recently released Gemini models (Gemini 4 Hydrogen and Gemini 4 Carbon). In '
+                   'production deployments, additional safeguards are applied at inference-time to provide multiple '
+                   "layers of protections, as described in Section 2. Key takeaways about Gemini 4 Neon's safety and "
+                   'security performance are below. …')),
+    dict(date='2026-11-12', by='Google DeepMind', kind='card',
+         title='Gemini 4 Hydrogen Safety & Security Report',
+         url='https://storage.googleapis.com/deepmind-media/gemini/gemini_4_hydrogen_safety_report.pdf',
+         original="",
+         models=('Gemini 4 Hydrogen',),
+         risks=('cbrn', 'control', 'cyber', 'harm', 'injection', 'jailbreak', 'misalign', 'persuasion', 'rnd', 'tamper'),
+         abstract=('This report describes the results of safety, security, and alignment testing conducted on Gemini 4 '
+                   'Hydrogen, the next model in our Gemini 4 series. Aligned with our Frontier Safety Framework and '
+                   'Google’s AI Principles, we run rigorous safety and security evaluations designed to ensure the model'
+                   ' is safe, helpful, and resilient against misuse. For basic model information, see the Gemini 4 '
+                   'Hydrogen Model Card. Unless otherwise noted, evaluations in this report benchmark the Hydrogen model'
+                   ' without out-of-model production safeguards and without search grounding to measure intrinsic model '
+                   'behavior, comparing performance primarily against recently released Gemini models (Gemini 4 Carbon '
+                   'and Gemini 3.8 Flash). In production deployments, additional safeguards are applied at inference-'
+                   'time to provide multiple layers of protections, as described in Section 2. Key takeaways about '
+                   'Gemini 4 Hydrogen’s safety and security performance are below. Mitigating Frontier Safety Risks: Our'
+                   ' Frontier Safety Framework comprises a set of protocols that aims to address severe risks that may '
+                   'arise from the high-impact capabilities of frontier models. …')),
     dict(date='2026-11-10', by='Google DeepMind', kind='card',
          title='Gemini 4 Carbon Safety & Security Report',
          url='https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/',
@@ -1695,8 +1732,9 @@ LEFT_OUT: set[str] = {
     'https://www.nist.gov/blogs/caissi-research-blog/accelerating-ai-innovation-through-measurement-science',
     'https://www.nist.gov/blogs/caissi-research-blog/cheating-ai-agent-evaluations',
     'https://www.thelec.net/news/articleView.html?idxno=15338',  # news: Korean Financial Security Institute cloud security assessments, not an AI safety document
-    'https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/',  # product launch; its model card is product information with no safety evaluation
-    'https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/',  # product launch; its model card is product information, and the full Gemini 4 Neon Safety & Security Report is not yet published
+    'https://the-decoder.com/uk-parliament-demands-unredacted-metr-safety-report-after-anthropic-redacts-most-of-the-evidence/',  # news about METR's 5 November report on Anthropic's AI R&D acceleration, already in DOCS
+    'https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/',  # product launch; its Safety & Security Report is in DOCS
+    'https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/',  # product launch; its Safety & Security Report is in DOCS
 }
 
 # a story that may be a safety document: from a publisher the hub reads, or a headline naming one
