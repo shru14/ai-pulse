@@ -28,7 +28,7 @@ from . import code_links, kind_pages, pages, rss
 
 PATH = "new-tests-for-ai/"
 SINCE = "2026-07-17"
-CHECKED_TO = "2026-11-28"
+CHECKED_TO = "2026-11-30"
 QUESTION = "What are researchers testing AI on, and how far short do the best models fall?"
 # the Research stream's subjects (kind_pages.SUBJECTS), without "Benchmarks and evaluation": every row is one
 SUBJECTS = {k: label for k, (label, _, _) in kind_pages.SUBJECTS.items() if k != "benchmarks"}
@@ -596,6 +596,12 @@ TESTS: dict[str, tuple[str, str, str, str, str, float | None]] = {
         "questions on 357 clips.",
         "No top score: of 45 models, general-purpose vision-language models excel at spotting cues and intent, while "
         "embodied specialists lead on isolated reaction decisions", "", None),
+    "https://arxiv.org/abs/2611.35886": (
+        "SudoBench", "safety",
+        "Whether an agent carries out a request when the sender is allowed to make it and refuses when not, in 135 "
+        "paired scenarios.",
+        "No top score: across ten frontier models, joint pass is 5.8% without authorization context and 49% with "
+        "source labels and a capability list", "", None),
 }
 # papers checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT: dict[str, str] = {
@@ -668,7 +674,7 @@ BEATEN: dict[str, tuple[str, str, str, str]] = {
         "https://arxiv.org/abs/2611.25543", "2026-11-19", "55.9% of the same 213 tasks",
         "the authors' own auditor, a swarm of small explorers with a frontier model reviewing their reports"),
 }
-BEATS_CHECKED_TO = "2026-11-25"
+BEATS_CHECKED_TO = "2026-11-27"
 _ATOM = {"a": "http://www.w3.org/2005/Atom"}
 _MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
