@@ -19,6 +19,14 @@ from html import escape
 
 # One meme a key: the template's fields as memes.py keeps them, and "based_on": the headlines it jokes about, word for word.
 WRITTEN: dict[str, dict] = {
+    "day:2026-11-30": {
+        "format": "always",
+        "labels": ["Wait, it's all just power plants?", "Always has been"],
+        "based_on": [
+            "GS Group begins construction of an AI data center complex in Donghae, South Korea",
+            "China Turns to Hydrogen for AI Power, Pledging 8 Billion Yuan to Expand Industry",
+        ],
+    },
     "week:2026-11-23": {
         "format": "gru",
         "labels": [
