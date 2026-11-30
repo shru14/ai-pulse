@@ -312,6 +312,7 @@ LEFT_OUT: set[str] = {
     "https://yourstory.com/2026/11/nexent-capital-launches-1-billion-fund-focused-on-ai-data-centres-investments",  # an investment fund, no single project
     "https://www.techerati.com/press-release/eaton-collaborates-with-nvidia-to-unveil-the-eaton-beam-rubin-dsx-platform-to-address-the-nearly-5-3-trillion-data-centre-buildout-market-from-grid-to-chip/",  # equipment platform press release, judged from its headline
     "https://www.powermag.com/how-to-underwrite-an-orbital-solar-ppa/",  # explainer, judged from its headline
+    "https://techcabal.com/2026/11/30/afridata-lagos-free-zone-1bn-data-centre/",  # can't read to check
 }
 
 # a headline that may be a build (a size or an amount beside a data centre), a power deal, or a decision
