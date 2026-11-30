@@ -259,6 +259,11 @@ TOPICS: dict[str, dict] = {
               r"|\bMeta'?s?\b.{0,40}\bMuse\b(?![ -](Spark|Wonder|Ember|Glimmer|Voice|Image|Code)\b)"
               r"|\bMuse\b(?![ -](Spark|Wonder|Ember|Glimmer|Voice|Image|Code)\b).{0,40}\b(Meta|agents?)\b",
         exclude=r"\bNemotron\b"),
+    "riemann-proof": dict(
+        name="AI and the Riemann hypothesis", kind="Research",
+        what="The claimed proof of the Riemann hypothesis made with an AI model: the claim, the checks on it, and how "
+             "mathematicians and the AI industry reacted.",
+        words=r"\bRiemann\b"),
 }
 
 # Each topic's picture is our own cartoon, templates/photos/cartoons/<slug>.svg (no real people, no logos). LOOK holds
@@ -293,6 +298,7 @@ LOOK = {
     "data-centre-backlash": (),
     "chatgpt-ads": (),
     "always-on-agents": (),
+    "riemann-proof": (),
 }
 # Stories the words miss, checked by hand and approved: slug: {url: why it belongs, in our own words}
 ADDED: dict[str, dict[str, str]] = {
