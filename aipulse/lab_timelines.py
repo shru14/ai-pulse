@@ -234,6 +234,8 @@ LEFT_OUT = {
         "A company's IPO, not a model price change",
     "https://techcrunch.com/2026/11/17/google-to-keep-gemini-chats-for-two-months-up-from-72-hours-even-with-history-off/":
         "A consumer app's data retention setting, not a model price, place or pulled change",
+    "https://olhardigital.com.br/2026/11/30/pro/resumo-do-od-no-aniversario-do-chatgpt-a-festa-da-ia-chega-ao-fim/":
+        "A news roundup about Nvidia's chief and ChatGPT's anniversary, no model price, place or pulled change",
 }
 # the newest day every story was read for PRICES, PLACES and LEFT_OUT; the daily job moves it on
 CHECKED_TO = "2026-10-18"
