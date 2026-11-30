@@ -39,7 +39,11 @@ _HUANG = (r"\bAlice Huang\b|\b(Jensen )?Huang\b.{0,120}\b(spy|spies|spying|espio
           r"|espionaje|affairs?|scandal|infidelity|extramarital|lover)\b.{0,120}\b(Jensen )?Huang\b|\b(oust\w*|remov\w*"
           r"|investigar)\b.{0,40}\bJensen Huang\b|\bJensen Huang (problem|scandal|to court)\b|\bNvidia\b.{0,60}\b(scandal"
           r"|controvers(y|ies)|spy|spies|espionage|espionaje|intelligence asset|informant)\b|\b(scandal|controvers(y|ies)"
-          r"|spy|spies|espionage|espionaje)\b.{0,60}\bNvidia\b")
+          r"|spy|spies|espionage|espionaje)\b.{0,60}\bNvidia\b"
+          # his exit as chief in November 2026 and his return
+          r"|\bHuang'?s (return|comeback|departure|exit|resignation)\b|\bHuang\b.{0,40}\b(reinstat\w*|returns to|back as CEO"
+          r"|back at Nvidia|steps? down|stepped down)\b|\bHuang back\b|\breinstat\w*.{0,40}\bJensen Huang\b"
+          r"|\bNvidia\b.{0,60}\bwithout (Jensen )?Huang\b|\bNvidia CEO'?s? (exit|departure)\b|\bMegaspeed\b")
 _HUANG_ONLY = rf"(?s)^(?!.*\b(exports?|curbs?|export controls?|smuggl\w*)\b).*(?:{_HUANG})"
 TOPICS: dict[str, dict] = {
     "eu-ai-act": dict(
@@ -64,7 +68,8 @@ TOPICS: dict[str, dict] = {
     "nvidia-huang-scandal": dict(
         name="Nvidia's Huang scandal", kind="Company",
         what="Claims that Nvidia's chief Jensen Huang had an affair with an alleged Chinese spy, and what followed: "
-             "the board's inquiry, lawsuits, questions from Congress and the fall in Nvidia's shares.",
+             "the board's inquiry, his exit and return as chief, lawsuits, questions from Congress and the swings in "
+             "Nvidia's shares.",
         words=_HUANG,
         related=("nvidia-chips-china",)),
     "anthropic-pentagon": dict(
@@ -206,7 +211,9 @@ TOPICS: dict[str, dict] = {
     "ai-bubble": dict(
         name="AI bubble talk", kind="Markets",
         what="Whether AI spending has run ahead of its returns: bubble warnings, circular deals and what markets did.",
-        words=r"\bAI bubble\b|\bbubble\b.{0,40}\bAI\b|\bcircular (deals?|financing)\b",
+        words=r"\bAI bubble\b|\bbubble\b.{0,40}\bAI\b|\bcircular (deals?|financing)\b"
+              r"|\bAI (stocks? )?(sell-?off|rout|stock slump)\b|\b(sell-?off|rout)\b.{0,40}\bAI (stocks?|shares|trade)\b"
+              r"|\bAI trade is cracking\b",
         exclude=r"\bBubble (launches|raises|adds|lets|unveils)\b"),
     "google-antitrust-ai": dict(
         name="Google's antitrust cases and AI", kind="Courts",
@@ -259,6 +266,50 @@ TOPICS: dict[str, dict] = {
               r"|\bMeta'?s?\b.{0,40}\bMuse\b(?![ -](Spark|Wonder|Ember|Glimmer|Voice|Image|Code)\b)"
               r"|\bMuse\b(?![ -](Spark|Wonder|Ember|Glimmer|Voice|Image|Code)\b).{0,40}\b(Meta|agents?)\b",
         exclude=r"\bNemotron\b"),
+    "rogue-agents": dict(
+        name="Rogue AI agents", kind="Safety",
+        what="AI agents that did things their owners never asked for: the incidents, the warnings and lawsuits that "
+             "followed, and the tools built to rein them in.",
+        words=r"\brogue (AI )?agents?\b|\bagents?\b.{0,30}\bgo(es|ing|ne)? rogue\b|\bagents?\b.{0,20}\b(spin|spun"
+              r"|spinning) out of control\b|\bagent misbehaviou?r\b",
+        exclude=r"theCUBE Pod|Equals Money|safeguards to stop|Why VCs are betting",
+        net=({"Agents", "Safety"},),
+        related=("lab-audits",)),
+    "ai-maths-proofs": dict(
+        name="AI and the big maths proofs", kind="Science",
+        what="AI systems taking on famous unsolved maths problems, from the Riemann hypothesis to P versus NP, and "
+             "the checks and arguments that followed.",
+        words=r"\bRiemann\b|\bP ?(=|vs\.?|versus) ?NP\b|\bErd(o|ő)s problems?\b|\bMillennium (Prize|proof|problems?)\b"
+              r"|\bHodge conjecture\b|\bFermat'?s Last Theorem\b|\bUnique Games\b|\bMathlib\b|\b(open|unsolved"
+              r"|long-?standing|decades-old|\d+-year-old|biggest|famous|big|landmark) math\w* (problems?|theorems?)\b"
+              r"|\bTerence Tao\b|\bmath\w* (proofs?|discoveries)\b.{0,40}\b(AI|OpenAI|Anthropic|Claude)\b"
+              r"|\b(AI|OpenAI|Anthropic|Claude)\b.{0,40}\bmath\w* (proofs?|discoveries)\b",
+        exclude=r"\bRiemann (sums?|manifolds?|surfaces?)\b|\bproves? it safe\b"),
+    "lab-audits": dict(
+        name="Outside audits of AI labs", kind="Safety",
+        what="Independent checks inside the big AI labs: METR's access at Anthropic and OpenAI, what the audits "
+             "found, and who gets to read the reports.",
+        words=r"\bMETR\b.{0,80}\b(audit\w*|access|report|redact\w*|inside|under the hood|investigat\w*|threshold"
+              r"|assessments?)\b|\b(audit\w*|access|report|redact\w*|assessments?)\b.{0,80}\bMETR\b|\b(independent"
+              r"|outside|on-site|in-house) (AI )?(safety )?audit(s|ors?)?\b|\baudit(s|ors?)?\b.{0,40}\b(inside|at) "
+              r"(OpenAI|Anthropic|AI labs?)\b|\bembedded assessments\b",
+        exclude=r"\bteens?\b|\bPwC\b|\bfinancial audit|\bcode of conduct\b",
+        related=("rogue-agents", "claude-mythos")),
+    "space-data-centres": dict(
+        name="Data centres in space", kind="Infrastructure",
+        what="Plans to put AI data centres into orbit: Google's Suncatcher, SpaceX's million satellites, and whether "
+             "it can work.",
+        words=r"\b(orbital|space|in-orbit|satellite|orbiting)\b.{0,20}\bdata[- ]cent(er|re)s?\b|\bdata[- ]cent(er|re)s?\b"
+              r".{0,30}\b(in|into) (orbit|space)\b|\bmillion satellites\b|\bSuncatcher\b|\bStarcloud\b|\bAI in orbit\b",
+        exclude=r"\bRobotics demo\b",
+        related=("data-centre-power-bills",)),
+    "apple-v-openai": dict(
+        name="Apple v. OpenAI", kind="Courts",
+        what="Apple's lawsuit claiming former staff took its trade secrets to OpenAI's hardware team, and OpenAI's "
+             "countersuit.",
+        words=r"\b(OpenAI|Apple)\b.{0,80}\b(trade secrets?|countersu\w*)\b.{0,80}\b(OpenAI|Apple)\b"
+              r"|\btrade secrets?\b.{0,80}\b(OpenAI|Apple)\b.{0,80}\b(OpenAI|Apple)\b|\bOpenAI and Apple go to war\b",
+        related=("openai-device",)),
 }
 
 # Each topic's picture is our own cartoon, templates/photos/cartoons/<slug>.svg (no real people, no logos). LOOK holds
@@ -293,6 +344,11 @@ LOOK = {
     "data-centre-backlash": (),
     "chatgpt-ads": (),
     "always-on-agents": (),
+    "rogue-agents": (),
+    "ai-maths-proofs": (),
+    "lab-audits": (),
+    "space-data-centres": (),
+    "apple-v-openai": ("US",),
 }
 # Stories the words miss, checked by hand and approved: slug: {url: why it belongs, in our own words}
 ADDED: dict[str, dict[str, str]] = {
@@ -402,6 +458,9 @@ ADDED: dict[str, dict[str, str]] = {
         "https://olhardigital.com.br/2026/11/23/pro/eua-colocam-empresa-ligada-a-escandalo-da-nvidia-em-lista-comercial-restrita/": "US puts a company linked to the Nvidia scandal on a restricted trade list amid the probe into alleged illegal chip shipments to China",
     },
 }
+# Running stories no topic follows yet, suggested by the daily topics job for the owner to turn into new topics:
+# proposed topic name: {url: what happened in that storyline, in our own words}. Emptied once built or turned down.
+NEW_STORYLINES: dict[str, dict[str, str]] = {}
 # Stories a topic's net caught that don't belong, checked by hand
 LEFT_OUT: set[str] = {
     # AI circular financing may face tighter US scrutiny, shares only tags with California's AI laws and state preemption
@@ -977,12 +1036,22 @@ def candidates(cards: list[dict], since: str = "", alike: dict[str, dict[str, st
     return out
 
 
+def unfollowed(cards: list[dict], since: str = "") -> list[dict]:
+    """Stories from `since` that no topic follows and no suggested storyline holds, the most-carried first: where the
+    daily job looks for new storylines (NEW_STORYLINES)."""
+    held = {u for urls in NEW_STORYLINES.values() for u in urls}
+    out = [c for c in cards if _open(c, since, held) and not any(matches(s, c) for s in TOPICS)]
+    return sorted(out, key=lambda c: (len(c.get("also") or []), c["date"]), reverse=True)
+
+
 def note(base: str, branch: str) -> tuple[str, str, str] | None:
-    """The project inbox's note for a topics/<day> branch: each story it adds to a topic, and the stories it left out;
-    None when it adds nothing. `base` is main's copy of this file."""
+    """The project inbox's note for a topics/<day> branch: each story it adds to a topic, each new storyline it
+    suggests, and the stories it left out; None when it adds nothing. `base` is main's copy of this file."""
     from . import approve
-    had = approve.lists_in(base, ("ADDED", "LEFT_OUT"))
+    had = approve.lists_in(base, ("ADDED", "LEFT_OUT", "NEW_STORYLINES"))
     rows = [(TOPICS[slug]["name"], why, u) for slug, urls in ADDED.items() for u, why in urls.items() if u not in had["ADDED"]]
+    rows += [(f"New topic? {name}", why, u) for name, urls in NEW_STORYLINES.items() for u, why in urls.items()
+             if u not in had["NEW_STORYLINES"]]
     dropped = [u for u in LEFT_OUT if u not in had["LEFT_OUT"]]
     if not rows and not dropped:
         return None

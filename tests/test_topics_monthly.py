@@ -261,6 +261,42 @@ def test_topics_rule_fixes():
     assert hit("chatbots-teens", "Character.AI bans under-18s from open-ended chats")
     assert not hit("chatbots-teens", "Character.AI taps a new CEO")
     assert not hit("data-centre-power-bills", "A new class of batteries helps data centers play nicely with the grid")
+    assert hit("nvidia-huang-scandal", "Nvidia tried life without Jensen Huang and it lasted about two weeks")
+    assert hit("nvidia-huang-scandal", "NVIDIA reinstates Jensen Huang as CEO and president, effective immediately")
+    assert hit("ai-bubble", "Wall Street ends sharply lower on AI selloff, S&P 500, Dow in correction")
+    assert not hit("ai-bubble", "Globant goes all-in on AI overhaul to rebuild from 80% sell-off")
+    assert hit("rogue-agents", "OpenAI alerts over 100 organisations after rogue AI agent incidents")
+    assert hit("ai-maths-proofs", "Anthropic researcher claims to have proven Riemann hypothesis using Claude")
+    assert not hit("ai-maths-proofs", "Anthropic's Claude now writes code and proves it safe automatically")
+    assert hit("lab-audits", "Anthropic gives METR inside access to audit its AI models and safety practices")
+    assert not hit("lab-audits", "PwC pioneers AI integration in audit firms through OpenAI collaboration")
+    assert hit("space-data-centres", "FCC authorizes SpaceX to launch 1 million satellites for Space Data Centers")
+    assert hit("apple-v-openai", "OpenAI countersues Apple over trade secret theft and alleged coercion of shared suppliers")
+    assert not hit("apple-v-openai", "Talk it through with Gemini, now on Apple CarPlay")
+
+
+def test_topics_every_topic_has_its_cartoon_and_look():
+    from pathlib import Path
+    from aipulse import topics
+    assert set(topics.LOOK) == set(topics.TOPICS)
+    assert all((Path("templates/photos/cartoons") / f"{slug}.svg").exists() for slug in topics.TOPICS)
+
+
+def test_topics_note_lists_suggested_storylines(monkeypatch):
+    from aipulse import topics
+    base = 'ADDED = {}\nLEFT_OUT = set()\nNEW_STORYLINES = {"Old one": {"https://x.test/had": "x"}}\n'
+    monkeypatch.setattr(topics, "ADDED", {})
+    monkeypatch.setattr(topics, "LEFT_OUT", set())
+    monkeypatch.setattr(topics, "NEW_STORYLINES", {"Old one": {"https://x.test/had": "x"},
+                                                   "Exam cheating with AI": {"https://x.test/s": "A top scorer confesses"}})
+    subject, text, html = topics.note(base, "topics/2026-12-01")
+    assert "1 new story" in subject and "New topic? Exam cheating with AI" in html and "https://x.test/had" not in html
+    card = {"category": "news", "summary": "", "date": "2026-11-20"}
+    cards = [{**card, "url": "https://x.test/s", "title": "Top scorer confesses to cheating with AI"},
+             {**card, "url": "https://x.test/t", "title": "Exam board bans phones after AI cheating case",
+              "also": [{"url": "https://y.test/t"}]},
+             {**card, "url": "https://x.test/r", "title": "OpenAI alerts 100 organisations after rogue AI agent incidents"}]
+    assert [c["url"] for c in topics.unfollowed(cards, "2026-11-01")] == ["https://x.test/t"]
 
 
 def test_topics_note_lists_what_the_branch_adds(monkeypatch):
