@@ -712,26 +712,60 @@ def body(month: str, x: dict) -> str:
     score = surprise(x)
     top = sorted((k for k, *_ in sections if score.get(k, (0, 0))[0] >= STANDS_OUT), key=lambda k: -score[k][0])[:PROMOTED]
     sections.sort(key=lambda t: (0, top.index(t[0])) if t[0] in top else (1, ORDER.index(t[0])))
-    # each section is an exhibit headed by its finding (the first sentence); the findings open the page, each a link
+    # each section is a slide headed by its finding (the first sentence); the findings open the page as tiles
     heads = []
     for k, _, say, _ in sections:  # [headline, the rest]; one that stands out leads with the sentence that says why
         parts = re.split(r"(?<=[.!?])\s+(?=\S)", say)
         lead = score[k][1] if k in top and score[k][1] < len(parts) else 0
         rest = " ".join(parts[:lead] + parts[lead + 1:])
         heads.append([parts[lead]] + ([rest] if rest else []))
-    # ...on a departures board: circled numbers, each exhibit's colour as its "airline", the exhibit as its gate
-    def flap(n):
-        return f'<b class="fl">{n}</b>'
-    found = "".join(f'<tr style="--hue:var(--f-{HUE[k]});--i:{i}"><td class="no">{flap(i)}</td>'
-                    f'<td class="fd"><i class="air"></i>{escape(hd[0])}</td><td class="st">{"Stands out" if k in top else ""}</td>'
-                    f'<td class="gt"><a href="/{path(month)}#{k}" aria-label="Exhibit {i}"><span>EX</span>{flap(i)}</a></td></tr>'
-                    for i, ((k, *_), hd) in enumerate(zip(sections, heads), 1))
-    return (f'<section class="ins-kf"><div class="bd-top"><span class="bd-t">Key findings</span>'
-            f'<span class="bd-c">{escape(monthly.name(month).upper())}</span></div><table class="kf"><thead><tr><th>No.</th>'
-            f'<th>Finding</th><th>Status</th><th>Gate</th></tr></thead><tbody>{found}</tbody></table></section>\n'
-            + "".join(f'<section class="ex" id="{k}" style="--hue:var(--f-{HUE[k]})"><p class="ex-k"><b>Exhibit {i}</b>{t}</p><h2>{escape(hd[0])}</h2>'
-                      + (f'<p class="ins-say">{escape(hd[1])}</p>' if len(hd) > 1 else "") + f'{h}</section>\n'
-                      for i, ((k, t, _, h), hd) in enumerate(zip(sections, heads), 1)))
+    n = len(sections)
+    tabs = "".join(f'<li><a href="#{k}" data-go="{i}">{t}</a></li>' for i, (k, t, *_) in enumerate(sections))
+    tiles = "".join(f'<li><a href="#{k}" data-go="{i}"><b>{i + 1}</b><span class="tt">{escape(t)}</span>'
+                    f'<span class="fd">{escape(hd[0])}</span>{"<span class=so>Stands out</span>" if k in top else ""}</a></li>'
+                    for i, ((k, t, *_), hd) in enumerate(zip(sections, heads)))
+    bar = ('<div class="car-bar"><button type="button" data-step="-1">Previous</button>'
+           f'<span class="car-n">1 of {n}</span><button type="button" data-step="1">Next</button></div>')
+    slides = "".join(f'<section class="ex ins-sl" id="{k}" style="--hue:var(--f-{HUE[k]})" aria-label="Section {i} of {n}: {t}">'
+                     f'<h2 class="ins-st"><b>{i}</b>{t}</h2><p class="ins-lead">{escape(hd[0])}</p>'
+                     + (f'<p class="ins-say">{escape(hd[1])}</p>' if len(hd) > 1 else "") + f'{h}</section>\n'
+                     for i, ((k, t, _, h), hd) in enumerate(zip(sections, heads), 1))
+    return (f'<ol class="contents ins-tabs">{tabs}</ol>\n'
+            f'<section class="sheet ins-kf"><h2>Key findings</h2><ol class="ins-fds">{tiles}</ol></section>\n'
+            f'<section class="sheet ins-car" id="ins-car" aria-roledescription="carousel"><h2>The sections</h2>'
+            f'<div class="car-box">{bar}{slides}{bar}</div></section>\n{CAR_JS}')
+
+
+# the sections as a carousel: one at a time, Previous / Next, the contents and the findings open one; without
+# scripts, and when printed, every section shows
+CAR_JS = r"""<script>
+(() => {
+  const car = document.getElementById("ins-car"), sl = [...car.querySelectorAll(".ins-sl")];
+  const tabs = [...document.querySelectorAll(".ins-tabs a")];
+  let at = 0;
+  const show = (i, go) => {
+    at = (i + sl.length) % sl.length;
+    sl.forEach((s, k) => s.hidden = k !== at);
+    tabs.forEach((t, k) => k === at ? t.setAttribute("aria-current", "true") : t.removeAttribute("aria-current"));
+    car.querySelectorAll(".car-n").forEach(e => e.textContent = (at + 1) + " of " + sl.length);
+    if(go) { up(); history.replaceState(null, "", location.pathname + "#" + sl[at].id); }
+  };
+  const up = () => {  // the carousel's top just under the sticky header
+    const head = document.querySelector("header.top"), b = head && /sticky|fixed/.test(getComputedStyle(head).position) ? head.getBoundingClientRect().bottom : 0;
+    window.scrollTo(0, car.getBoundingClientRect().top + window.scrollY - Math.max(b, 0) - 12);
+  };
+  car.classList.add("on");
+  car.addEventListener("click", e => { const b = e.target.closest("[data-step]"); if(b) show(at + +b.dataset.step, true); });
+  document.addEventListener("click", e => { const a = e.target.closest("a[data-go]"); if(a) { e.preventDefault(); show(+a.dataset.go, true); } });
+  let x0 = null;
+  car.addEventListener("touchstart", e => x0 = e.touches[0].clientX, {passive: true});
+  car.addEventListener("touchend", e => { if(x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if(Math.abs(dx) > 70 && !e.target.closest(".mt,.ins-plot,table")) show(at + (dx < 0 ? 1 : -1), true); }, {passive: true});
+  const h = sl.findIndex(s => "#" + s.id === location.hash);
+  show(h < 0 ? 0 : h, false);
+  if(h >= 0) up();
+})();
+</script>"""
 
 
 def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:
@@ -753,11 +787,13 @@ def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:
         nxt = f'<a href="/{path(issues[i + 1])}">{monthly.name(issues[i + 1])}</a>' if i + 1 < len(issues) else "<span></span>"
         what = (f"What the AI news of {monthly.name(m)} adds up to: how it compares with the months before, what made the "
                 "busiest days, and the companies, themes and places in the news.")
-        html = ('<div class="mi">\n<div class="ins-top">'
-                + pages.band("all", "M4 20h16M4 20V4M8 16v-4M12 16V8M16 16v-6", "photos/cartoons/pages/monthly.svg",
-                             f"{monthly.name(m)} in numbers", f"What did {monthly.name(m)}'s AI news add up to?", escape(what),
-                             '<button class="ins-pdf" type="button" onclick="window.print()">Save as PDF</button>')
-                + f'</div>\n{body(m, x)}'
+        html = ('<div class="mi ins">\n<div class="ins-top"><div class="topic-hero ins-hero">'
+                '<img class="photo" src="/photos/cartoons/pages/monthly.svg" alt="">'
+                '<div class="over"><span class="kind">Pulse Central · The month in numbers</span>'
+                f'<span class="num">No. {monthly.number(m)}</span><h1>{monthly.name(m)} in numbers</h1>'
+                f'<p class="what">{escape(what)}</p></div>'
+                '<button class="ins-pdf" type="button" onclick="window.print()">Save as PDF</button></div></div>\n'
+                f'{body(m, x)}'
                 f'<nav class="issue-nav ins-nav">{prev}<a href="/{monthly.path(m)}">Back to the issue</a>{nxt}</nav>\n</div>')
         ld = {"@context": "https://schema.org", "@type": "WebPage", "name": f"{monthly.name(m)} in numbers",
               "description": what, "url": f"{rss.SITE}{p}"}
