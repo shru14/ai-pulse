@@ -312,37 +312,71 @@ def _pts(d: float) -> str:
     return "same" if abs(d) < .05 else f"{'+' if d > 0 else '−'}{abs(d):.1f} pts"
 
 
+def _lines(months: list[str], series: list[dict], fmt, top: float, ref: tuple[float, str] | None = None,
+           ticks: tuple[float, ...] | list[float] = (), call: str | None = None) -> str:
+    """A thin line chart on one scale: a line a series over the months, a dot on this month (the last), its name and
+    value at the line's end (pushed apart so they don't touch), a light grid, an optional dashed reference line and
+    a yellow tag on one series' end. Every point has a hover title. `series`: name, colour (CSS), values, note."""
+    n, H = len(months), 240  # the plot's height in px
+    GAP = 38 if any(r.get("note") for r in series) else 20  # the least room between two end labels
+    def x(i):
+        return i / (n - 1) * 100 if n > 1 else 50
+    def y(v):
+        return 100 - min(v / top, 1) * 100
+    grid = "".join(f'<i class="gl" style="top:{y(t):.2f}%"><em>{fmt(t)}</em></i>' for t in ticks)
+    lines = "".join(f'<polyline points="{" ".join(f"{x(i):.2f},{y(v):.2f}" for i, v in enumerate(r["values"]))}" '
+                    f'style="stroke:{r["colour"]}" vector-effect="non-scaling-stroke"/>' for r in series)
+    pts = "".join(f'<i class="pt{" now" if i == n - 1 else ""}" style="left:{x(i):.2f}%;top:{y(v):.2f}%;--c:{r["colour"]}" '
+                  f'title="{escape(r["name"])}, {monthly.name(months[i])}: {fmt(v)}"></i>'
+                  for r in series for i, v in enumerate(r["values"]))
+    # the end labels, top to bottom, each at least GAP px below the one above, kept inside the plot
+    at, last = [], -GAP
+    tags = [(y(r["values"][-1]) / 100 * H, r) for r in series] + ([(y(ref[0]) / 100 * H, {"ref": ref[1]})] if ref else [])
+    for py, r in sorted(tags, key=lambda t: t[0]):
+        last = max(py, last + GAP)
+        at.append([last, r])
+    for k in range(len(at) - 1, -1, -1):
+        at[k][0] = min(at[k][0], H - (len(at) - 1 - k) * GAP)
+    labels = "".join(f'<span class="end ref" style="top:{py:.0f}px"><i></i>{escape(r["ref"])}</span>' if "ref" in r else
+                     f'<span class="end{" on" if r["name"] == call else ""}" style="top:{py:.0f}px;--c:{r["colour"]}">'
+                     f'<i></i><b>{escape(r["name"])}</b> {fmt(r["values"][-1])}'
+                     + (f' <small>{escape(r["note"])}</small>' if r.get("note") else "") + '</span>' for py, r in at)
+    rl = f'<i class="rl" style="top:{y(ref[0]):.2f}%"></i>' if ref else ""
+    axis = "".join(f'<span style="left:{x(i):.2f}%"{" class=now" if i == n - 1 else ""}>'
+                   f'{date.fromisoformat(m + "-01").strftime("%b")}</span>' for i, m in enumerate(months))
+    return (f'<div class="ins-ln" style="--h:{H}px"><div class="ln-pl">{grid}{rl}'
+            f'<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{lines}</svg>{pts}'
+            f'<div class="xa">{axis}</div></div><div class="ends">{labels}</div></div>')
+
+
+def _ticks(top: float) -> tuple[float, list[float]]:
+    """A round step for about four grid lines, the scale's top rounded up to it, and the lines."""
+    mag = 10 ** math.floor(math.log10(top))
+    step = next(k * mag for k in (.5, 1, 2, 2.5, 5, 10) if top / (k * mag) <= 5)
+    top = math.ceil(top / step) * step
+    return top, [k * step for k in range(1, round(top / step) + 1)]
+
+
 def _compare(rows: list[tuple[str, list[tuple[str, float]]]]) -> str:
-    """A row per stream on one scale: its usual share (hollow square, the months before) and this month's (filled, in
-    the stream's colour), the share, and how far it moved. The stream that moved most gets a yellow tag."""
+    """A thin line per stream: its share of each month's stories, on one scale; at the line's end this month's share
+    and how far it moved from its usual (the months before). The stream that moved most gets a yellow tag."""
     stats = []
     for s, ms in rows:
         now, before = ms[-1][1], [v for _, v in ms[:-1]]
-        stats.append((s, now, sum(before) / len(before) if before else None, before, len(ms)))
-    scale = math.ceil(max(max(now, u or 0) for _, now, u, _, _ in stats) * 10 + .5) / 10
-    moved = max((t for t in stats if t[2]), key=lambda t: abs(t[1] / (t[2] or 1) - 1), default=None)  # t[2] is set: the filter
-    def at(v):
-        return f"{v / scale * 100:.1f}%"
-    out = []
-    for t in stats:
-        s, now, usual, before, n = t
-        note = (f"Biggest in {n} months" if len(before) >= 3 and now > max(before) else
-                f"Smallest in {n} months" if len(before) >= 3 and now < min(before) else "")
-        trk = ""
-        if usual is not None:
-            lo, hi = min(now, usual), max(now, usual)
-            trk = (f'<i class="seg" style="left:{at(lo)};width:calc({at(hi)} - {at(lo)})"></i>'
-                   f'<i class="us" style="left:{at(usual)}" title="Usual: {_pct(usual)}"></i>')
-        trk += f'<i class="now" style="left:{at(now)};--c:var(--f-{COL[s]})" title="This month: {_pct(now)}"></i>'
-        on = t is moved
-        if on:
-            trk += f'<span class="call" style="left:{at(max(now, usual or 0))}">{escape(note or "Moved most")}</span>'
-        small = f"<small>{note}</small>" if note and not on else ""
-        out.append(f'<li class="{"on" if on else ""}"><span class="nm">{monthly.STREAMS[s]}</span><span class="trk">{trk}</span>'
-                   f'<b class="v">{_pct(now)}</b><span class="ch">{_pts(now - usual) if usual is not None else ""}{small}</span></li>')
-    ticks = "".join(f'<span style="left:{k / 10 / scale * 100:.1f}%">{k * 10}%</span>' for k in range(round(scale * 10) + 1))
-    return ('<p class="ins-key"><span><i class="sw us"></i>Usual (the months before)</span><span><i class="sw"></i>This month</span></p>'
-            f'<ol class="ins-db">{"".join(out)}</ol><div class="ins-axis"><span></span><span class="tk">{ticks}</span></div>')
+        stats.append((s, ms, now, sum(before) / len(before) if before else None, before))
+    moved = max((t for t in stats if t[3]), key=lambda t: abs(t[2] / (t[3] or 1) - 1), default=None)  # t[3] is set: the filter
+    series: list[dict] = []
+    for s, ms, now, usual, before in stats:
+        n = len(ms)
+        note = (f"biggest in {n} months" if len(before) >= 3 and now > max(before) else
+                f"smallest in {n} months" if len(before) >= 3 and now < min(before) else "")
+        series.append({"name": monthly.STREAMS[s], "colour": f"var(--f-{COL[s]})", "values": [v for _, v in ms],
+                       "note": " · ".join(t for t in (_pts(now - usual) if usual is not None else "", note) if t)})
+    top, ticks = _ticks(max(v for r in series for v in r["values"]))
+    key = "".join(f'<span><i class="sw" style="background:{r["colour"]}"></i>{escape(r["name"])}</span>' for r in series)
+    return (f'<p class="ins-key">{key}</p>'
+            + _lines([m for m, _ in rows[0][1]], series, _pct, top, ticks=ticks,
+                     call=monthly.STREAMS[moved[0]] if moved else None))
 
 
 def _days(daily: list[tuple[date, int]], peaks: list[dict], src: str) -> str:
@@ -385,16 +419,18 @@ PEAKS_JS = r"""<script>
 
 
 def _pace(rows: list[tuple]) -> str:
-    """A column a month: the money disclosed, the biggest round its darker top, the amount above, the month below."""
-    top = max(r[2] for r in rows) or 1
-    cols = "".join(
-        f'<li class="{"now" if k == len(rows) - 1 else ""}" title="{monthly.name(m)}: {n} rounds, {money.usd(v)}; '
-        f'biggest {escape(co)}, {money.usd(b)}"><span class="amt">{money.usd(v)}</span>'
-        f'<span class="col" style="height:{max(v / top * 100, 1):.1f}%"><i style="height:{b / v * 100:.1f}%"></i></span>'
-        f'<span class="mo">{date.fromisoformat(m + "-01").strftime("%b")}</span></li>'
-        for k, (m, n, v, b, co) in enumerate(rows))
-    return (f'<ol class="ins-pace" style="--n:{len(rows)}">{cols}</ol>'
-            '<p class="ins-key"><span><i class="sw rest"></i>Other rounds</span><span><i class="sw big"></i>The month\'s biggest round</span></p>')
+    """Two thin lines over the months: the money headlines named in funding rounds, and the single biggest round; a
+    dashed line at a typical month (the median of the months before)."""
+    usual = median([r[2] for r in rows[:-1]]) if len(rows) > 1 else None
+    big = "color-mix(in srgb,var(--focus) 45%,var(--bg))"
+    series = [{"name": "All rounds", "colour": "var(--focus)", "values": [r[2] for r in rows]},
+              {"name": "Biggest round", "colour": big, "values": [r[3] for r in rows], "note": rows[-1][4]}]
+    top, ticks = _ticks(max(r[2] for r in rows) or 1)
+    return (f'<p class="ins-key"><span><i class="sw" style="background:var(--focus)"></i>All rounds</span>'
+            f'<span><i class="sw" style="background:{big}"></i>The month\'s biggest round</span>'
+            '<span><i class="sw ln"></i>Typical month</span></p>'
+            + _lines([r[0] for r in rows], series, money.usd, top, ticks=ticks, call="All rounds",
+                     ref=(usual, f"Typical month {money.usd(usual)}") if usual else None))
 
 
 def _ipos(x: dict, src: str) -> str:
@@ -604,8 +640,8 @@ def body(month: str, x: dict) -> str:
             usual = sum(v for _, v in ms[:-1]) / (n - 1)
             points.append(f"{monthly.STREAMS[s]} moved most: {_pct(ms[-1][1])} of the month's stories, against a usual {_pct(usual)}.")
         sections.append(("compare", "How this month compares", " ".join(points) or "Each stream's share of the month's stories.",
-                         _compare(rows) + f'<p class="ins-note">How to read: each stream\'s share of {monthly.name(month)}\'s stories '
-                         f'(filled square) against its average over the {n - 1} months before (hollow). '
+                         _compare(rows) + f'<p class="ins-note">How to read: a line a stream, its share of each month\'s stories; at '
+                         f'the end, {monthly.name(month)}\'s share and how far it moved from its average over the {n - 1} months before. '
                          'A share, not a count, as the count grows with our sources.</p>'))
     # what made the busiest days
     pk = x["peaks"]
@@ -642,8 +678,8 @@ def body(month: str, x: dict) -> str:
         say = (f"{monthly.name(month).split()[0]}'s {money.usd(v)} in funding was {cmp} a typical month ({money.usd(usual)}). "
                f"The biggest round, {co} at {money.usd(b)}, was {b / v:.0%} of it.")
         sections.append(("pace", "Funding pace", say, _pace(pc)
-                         + '<p class="ins-note">How to read: one column a month, its height the money headlines named in funding '
-                           'rounds; the darker top is that month\'s single biggest round. A typical month is the median of '
+                         + '<p class="ins-note">How to read: the dark line is the money headlines named in funding rounds each month, '
+                           'the fainter line that month\'s single biggest round. A typical month (dashed) is the median of '
                            'the months before.</p>'))
     # IPO watch
     ip = x["ipo"]
@@ -712,26 +748,60 @@ def body(month: str, x: dict) -> str:
     score = surprise(x)
     top = sorted((k for k, *_ in sections if score.get(k, (0, 0))[0] >= STANDS_OUT), key=lambda k: -score[k][0])[:PROMOTED]
     sections.sort(key=lambda t: (0, top.index(t[0])) if t[0] in top else (1, ORDER.index(t[0])))
-    # each section is an exhibit headed by its finding (the first sentence); the findings open the page, each a link
+    # each section is a slide headed by its finding (the first sentence); the findings open the page as tiles
     heads = []
     for k, _, say, _ in sections:  # [headline, the rest]; one that stands out leads with the sentence that says why
         parts = re.split(r"(?<=[.!?])\s+(?=\S)", say)
         lead = score[k][1] if k in top and score[k][1] < len(parts) else 0
         rest = " ".join(parts[:lead] + parts[lead + 1:])
         heads.append([parts[lead]] + ([rest] if rest else []))
-    # ...on a departures board: circled numbers, each exhibit's colour as its "airline", the exhibit as its gate
-    def flap(n):
-        return f'<b class="fl">{n}</b>'
-    found = "".join(f'<tr style="--hue:var(--f-{HUE[k]});--i:{i}"><td class="no">{flap(i)}</td>'
-                    f'<td class="fd"><i class="air"></i>{escape(hd[0])}</td><td class="st">{"Stands out" if k in top else ""}</td>'
-                    f'<td class="gt"><a href="/{path(month)}#{k}" aria-label="Exhibit {i}"><span>EX</span>{flap(i)}</a></td></tr>'
-                    for i, ((k, *_), hd) in enumerate(zip(sections, heads), 1))
-    return (f'<section class="ins-kf"><div class="bd-top"><span class="bd-t">Key findings</span>'
-            f'<span class="bd-c">{escape(monthly.name(month).upper())}</span></div><table class="kf"><thead><tr><th>No.</th>'
-            f'<th>Finding</th><th>Status</th><th>Gate</th></tr></thead><tbody>{found}</tbody></table></section>\n'
-            + "".join(f'<section class="ex" id="{k}" style="--hue:var(--f-{HUE[k]})"><p class="ex-k"><b>Exhibit {i}</b>{t}</p><h2>{escape(hd[0])}</h2>'
-                      + (f'<p class="ins-say">{escape(hd[1])}</p>' if len(hd) > 1 else "") + f'{h}</section>\n'
-                      for i, ((k, t, _, h), hd) in enumerate(zip(sections, heads), 1)))
+    n = len(sections)
+    tabs = "".join(f'<li><a href="#{k}" data-go="{i}">{t}</a></li>' for i, (k, t, *_) in enumerate(sections))
+    tiles = "".join(f'<li><a href="#{k}" data-go="{i}"><b>{i + 1}</b><span class="tt">{escape(t)}</span>'
+                    f'<span class="fd">{escape(hd[0])}</span>{"<span class=so>Stands out</span>" if k in top else ""}</a></li>'
+                    for i, ((k, t, *_), hd) in enumerate(zip(sections, heads)))
+    bar = ('<div class="car-bar"><button type="button" data-step="-1">Previous</button>'
+           f'<span class="car-n">1 of {n}</span><button type="button" data-step="1">Next</button></div>')
+    slides = "".join(f'<section class="ex ins-sl" id="{k}" style="--hue:var(--f-{HUE[k]})" aria-label="Section {i} of {n}: {t}">'
+                     f'<h2 class="ins-st"><b>{i}</b>{t}</h2><p class="ins-lead">{escape(hd[0])}</p>'
+                     + (f'<p class="ins-say">{escape(hd[1])}</p>' if len(hd) > 1 else "") + f'{h}</section>\n'
+                     for i, ((k, t, _, h), hd) in enumerate(zip(sections, heads), 1))
+    return (f'<ol class="contents ins-tabs">{tabs}</ol>\n'
+            f'<section class="sheet ins-kf"><h2>Key findings</h2><ol class="ins-fds">{tiles}</ol></section>\n'
+            f'<section class="sheet ins-car" id="ins-car" aria-roledescription="carousel"><h2>The sections</h2>'
+            f'<div class="car-box">{bar}{slides}{bar}</div></section>\n{CAR_JS}')
+
+
+# the sections as a carousel: one at a time, Previous / Next, the contents and the findings open one; without
+# scripts, and when printed, every section shows
+CAR_JS = r"""<script>
+(() => {
+  const car = document.getElementById("ins-car"), sl = [...car.querySelectorAll(".ins-sl")];
+  const tabs = [...document.querySelectorAll(".ins-tabs a")];
+  let at = 0;
+  const show = (i, go) => {
+    at = (i + sl.length) % sl.length;
+    sl.forEach((s, k) => s.hidden = k !== at);
+    tabs.forEach((t, k) => k === at ? t.setAttribute("aria-current", "true") : t.removeAttribute("aria-current"));
+    car.querySelectorAll(".car-n").forEach(e => e.textContent = (at + 1) + " of " + sl.length);
+    if(go) { up(); history.replaceState(null, "", location.pathname + "#" + sl[at].id); }
+  };
+  const up = () => {  // the carousel's top just under the sticky header
+    const head = document.querySelector("header.top"), b = head && /sticky|fixed/.test(getComputedStyle(head).position) ? head.getBoundingClientRect().bottom : 0;
+    window.scrollTo(0, car.getBoundingClientRect().top + window.scrollY - Math.max(b, 0) - 12);
+  };
+  car.classList.add("on");
+  car.addEventListener("click", e => { const b = e.target.closest("[data-step]"); if(b) show(at + +b.dataset.step, true); });
+  document.addEventListener("click", e => { const a = e.target.closest("a[data-go]"); if(a) { e.preventDefault(); show(+a.dataset.go, true); } });
+  let x0 = null;
+  car.addEventListener("touchstart", e => x0 = e.touches[0].clientX, {passive: true});
+  car.addEventListener("touchend", e => { if(x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if(Math.abs(dx) > 70 && !e.target.closest(".mt,.ins-plot,table")) show(at + (dx < 0 ? 1 : -1), true); }, {passive: true});
+  const h = sl.findIndex(s => "#" + s.id === location.hash);
+  show(h < 0 ? 0 : h, false);
+  if(h >= 0) up();
+})();
+</script>"""
 
 
 def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:
@@ -749,16 +819,18 @@ def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:
         (out / p).mkdir(parents=True, exist_ok=True)
         (out / p / "insights.json").write_text(json.dumps({"peaks": x["peaks"], "ipo": x["ipo"]["stories"]}, separators=(",", ":"), ensure_ascii=False),
                                                encoding="utf-8")
-        prev = f'<a href="/{path(issues[i - 1])}">← {monthly.name(issues[i - 1])}</a>' if i else "<span></span>"
-        nxt = f'<a href="/{path(issues[i + 1])}">{monthly.name(issues[i + 1])} →</a>' if i + 1 < len(issues) else "<span></span>"
+        prev = f'<a href="/{path(issues[i - 1])}">{monthly.name(issues[i - 1])}</a>' if i else "<span></span>"
+        nxt = f'<a href="/{path(issues[i + 1])}">{monthly.name(issues[i + 1])}</a>' if i + 1 < len(issues) else "<span></span>"
         what = (f"What the AI news of {monthly.name(m)} adds up to: how it compares with the months before, what made the "
                 "busiest days, and the companies, themes and places in the news.")
-        html = ('<div class="mi">\n<div class="ins-top">'
-                + pages.band("all", "M4 20h16M4 20V4M8 16v-4M12 16V8M16 16v-6", "photos/cartoons/pages/monthly.svg",
-                             f"{monthly.name(m)} in numbers", f"What did {monthly.name(m)}'s AI news add up to?", escape(what),
-                             '<button class="ins-pdf" type="button" onclick="window.print()">Save as PDF</button>')
-                + f'</div>\n{body(m, x)}'
-                f'<nav class="issue-nav">{prev}<a href="/{monthly.path(m)}">Back to the issue</a>{nxt}</nav>\n</div>')
+        html = ('<div class="mi ins">\n<div class="ins-top"><div class="topic-hero ins-hero">'
+                '<img class="photo" src="/photos/cartoons/pages/monthly.svg" alt="">'
+                '<div class="over"><span class="kind">Pulse Central · The month in numbers</span>'
+                f'<span class="num">No. {monthly.number(m)}</span><h1>{monthly.name(m)} in numbers</h1>'
+                f'<p class="what">{escape(what)}</p></div>'
+                '<button class="ins-pdf" type="button" onclick="window.print()">Save as PDF</button></div></div>\n'
+                f'{body(m, x)}'
+                f'<nav class="issue-nav ins-nav">{prev}<a href="/{monthly.path(m)}">Back to the issue</a>{nxt}</nav>\n</div>')
         ld = {"@context": "https://schema.org", "@type": "WebPage", "name": f"{monthly.name(m)} in numbers",
               "description": what, "url": f"{rss.SITE}{p}"}
         (out / p).mkdir(parents=True, exist_ok=True)
