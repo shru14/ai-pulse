@@ -312,37 +312,71 @@ def _pts(d: float) -> str:
     return "same" if abs(d) < .05 else f"{'+' if d > 0 else '−'}{abs(d):.1f} pts"
 
 
+def _lines(months: list[str], series: list[dict], fmt, top: float, ref: tuple[float, str] | None = None,
+           ticks: tuple[float, ...] | list[float] = (), call: str | None = None) -> str:
+    """A thin line chart on one scale: a line a series over the months, a dot on this month (the last), its name and
+    value at the line's end (pushed apart so they don't touch), a light grid, an optional dashed reference line and
+    a yellow tag on one series' end. Every point has a hover title. `series`: name, colour (CSS), values, note."""
+    n, H = len(months), 240  # the plot's height in px
+    GAP = 38 if any(r.get("note") for r in series) else 20  # the least room between two end labels
+    def x(i):
+        return i / (n - 1) * 100 if n > 1 else 50
+    def y(v):
+        return 100 - min(v / top, 1) * 100
+    grid = "".join(f'<i class="gl" style="top:{y(t):.2f}%"><em>{fmt(t)}</em></i>' for t in ticks)
+    lines = "".join(f'<polyline points="{" ".join(f"{x(i):.2f},{y(v):.2f}" for i, v in enumerate(r["values"]))}" '
+                    f'style="stroke:{r["colour"]}" vector-effect="non-scaling-stroke"/>' for r in series)
+    pts = "".join(f'<i class="pt{" now" if i == n - 1 else ""}" style="left:{x(i):.2f}%;top:{y(v):.2f}%;--c:{r["colour"]}" '
+                  f'title="{escape(r["name"])}, {monthly.name(months[i])}: {fmt(v)}"></i>'
+                  for r in series for i, v in enumerate(r["values"]))
+    # the end labels, top to bottom, each at least GAP px below the one above, kept inside the plot
+    at, last = [], -GAP
+    tags = [(y(r["values"][-1]) / 100 * H, r) for r in series] + ([(y(ref[0]) / 100 * H, {"ref": ref[1]})] if ref else [])
+    for py, r in sorted(tags, key=lambda t: t[0]):
+        last = max(py, last + GAP)
+        at.append([last, r])
+    for k in range(len(at) - 1, -1, -1):
+        at[k][0] = min(at[k][0], H - (len(at) - 1 - k) * GAP)
+    labels = "".join(f'<span class="end ref" style="top:{py:.0f}px"><i></i>{escape(r["ref"])}</span>' if "ref" in r else
+                     f'<span class="end{" on" if r["name"] == call else ""}" style="top:{py:.0f}px;--c:{r["colour"]}">'
+                     f'<i></i><b>{escape(r["name"])}</b> {fmt(r["values"][-1])}'
+                     + (f' <small>{escape(r["note"])}</small>' if r.get("note") else "") + '</span>' for py, r in at)
+    rl = f'<i class="rl" style="top:{y(ref[0]):.2f}%"></i>' if ref else ""
+    axis = "".join(f'<span style="left:{x(i):.2f}%"{" class=now" if i == n - 1 else ""}>'
+                   f'{date.fromisoformat(m + "-01").strftime("%b")}</span>' for i, m in enumerate(months))
+    return (f'<div class="ins-ln" style="--h:{H}px"><div class="ln-pl">{grid}{rl}'
+            f'<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{lines}</svg>{pts}'
+            f'<div class="xa">{axis}</div></div><div class="ends">{labels}</div></div>')
+
+
+def _ticks(top: float) -> tuple[float, list[float]]:
+    """A round step for about four grid lines, the scale's top rounded up to it, and the lines."""
+    mag = 10 ** math.floor(math.log10(top))
+    step = next(k * mag for k in (.5, 1, 2, 2.5, 5, 10) if top / (k * mag) <= 5)
+    top = math.ceil(top / step) * step
+    return top, [k * step for k in range(1, round(top / step) + 1)]
+
+
 def _compare(rows: list[tuple[str, list[tuple[str, float]]]]) -> str:
-    """A row per stream on one scale: its usual share (hollow square, the months before) and this month's (filled, in
-    the stream's colour), the share, and how far it moved. The stream that moved most gets a yellow tag."""
+    """A thin line per stream: its share of each month's stories, on one scale; at the line's end this month's share
+    and how far it moved from its usual (the months before). The stream that moved most gets a yellow tag."""
     stats = []
     for s, ms in rows:
         now, before = ms[-1][1], [v for _, v in ms[:-1]]
-        stats.append((s, now, sum(before) / len(before) if before else None, before, len(ms)))
-    scale = math.ceil(max(max(now, u or 0) for _, now, u, _, _ in stats) * 10 + .5) / 10
-    moved = max((t for t in stats if t[2]), key=lambda t: abs(t[1] / (t[2] or 1) - 1), default=None)  # t[2] is set: the filter
-    def at(v):
-        return f"{v / scale * 100:.1f}%"
-    out = []
-    for t in stats:
-        s, now, usual, before, n = t
-        note = (f"Biggest in {n} months" if len(before) >= 3 and now > max(before) else
-                f"Smallest in {n} months" if len(before) >= 3 and now < min(before) else "")
-        trk = ""
-        if usual is not None:
-            lo, hi = min(now, usual), max(now, usual)
-            trk = (f'<i class="seg" style="left:{at(lo)};width:calc({at(hi)} - {at(lo)})"></i>'
-                   f'<i class="us" style="left:{at(usual)}" title="Usual: {_pct(usual)}"></i>')
-        trk += f'<i class="now" style="left:{at(now)};--c:var(--f-{COL[s]})" title="This month: {_pct(now)}"></i>'
-        on = t is moved
-        if on:
-            trk += f'<span class="call" style="left:{at(max(now, usual or 0))}">{escape(note or "Moved most")}</span>'
-        small = f"<small>{note}</small>" if note and not on else ""
-        out.append(f'<li class="{"on" if on else ""}"><span class="nm">{monthly.STREAMS[s]}</span><span class="trk">{trk}</span>'
-                   f'<b class="v">{_pct(now)}</b><span class="ch">{_pts(now - usual) if usual is not None else ""}{small}</span></li>')
-    ticks = "".join(f'<span style="left:{k / 10 / scale * 100:.1f}%">{k * 10}%</span>' for k in range(round(scale * 10) + 1))
-    return ('<p class="ins-key"><span><i class="sw us"></i>Usual (the months before)</span><span><i class="sw"></i>This month</span></p>'
-            f'<ol class="ins-db">{"".join(out)}</ol><div class="ins-axis"><span></span><span class="tk">{ticks}</span></div>')
+        stats.append((s, ms, now, sum(before) / len(before) if before else None, before))
+    moved = max((t for t in stats if t[3]), key=lambda t: abs(t[2] / (t[3] or 1) - 1), default=None)  # t[3] is set: the filter
+    series: list[dict] = []
+    for s, ms, now, usual, before in stats:
+        n = len(ms)
+        note = (f"biggest in {n} months" if len(before) >= 3 and now > max(before) else
+                f"smallest in {n} months" if len(before) >= 3 and now < min(before) else "")
+        series.append({"name": monthly.STREAMS[s], "colour": f"var(--f-{COL[s]})", "values": [v for _, v in ms],
+                       "note": " · ".join(t for t in (_pts(now - usual) if usual is not None else "", note) if t)})
+    top, ticks = _ticks(max(v for r in series for v in r["values"]))
+    key = "".join(f'<span><i class="sw" style="background:{r["colour"]}"></i>{escape(r["name"])}</span>' for r in series)
+    return (f'<p class="ins-key">{key}</p>'
+            + _lines([m for m, _ in rows[0][1]], series, _pct, top, ticks=ticks,
+                     call=monthly.STREAMS[moved[0]] if moved else None))
 
 
 def _days(daily: list[tuple[date, int]], peaks: list[dict], src: str) -> str:
@@ -385,16 +419,18 @@ PEAKS_JS = r"""<script>
 
 
 def _pace(rows: list[tuple]) -> str:
-    """A column a month: the money disclosed, the biggest round its darker top, the amount above, the month below."""
-    top = max(r[2] for r in rows) or 1
-    cols = "".join(
-        f'<li class="{"now" if k == len(rows) - 1 else ""}" title="{monthly.name(m)}: {n} rounds, {money.usd(v)}; '
-        f'biggest {escape(co)}, {money.usd(b)}"><span class="amt">{money.usd(v)}</span>'
-        f'<span class="col" style="height:{max(v / top * 100, 1):.1f}%"><i style="height:{b / v * 100:.1f}%"></i></span>'
-        f'<span class="mo">{date.fromisoformat(m + "-01").strftime("%b")}</span></li>'
-        for k, (m, n, v, b, co) in enumerate(rows))
-    return (f'<ol class="ins-pace" style="--n:{len(rows)}">{cols}</ol>'
-            '<p class="ins-key"><span><i class="sw rest"></i>Other rounds</span><span><i class="sw big"></i>The month\'s biggest round</span></p>')
+    """Two thin lines over the months: the money headlines named in funding rounds, and the single biggest round; a
+    dashed line at a typical month (the median of the months before)."""
+    usual = median([r[2] for r in rows[:-1]]) if len(rows) > 1 else None
+    big = "color-mix(in srgb,var(--focus) 45%,var(--bg))"
+    series = [{"name": "All rounds", "colour": "var(--focus)", "values": [r[2] for r in rows]},
+              {"name": "Biggest round", "colour": big, "values": [r[3] for r in rows], "note": rows[-1][4]}]
+    top, ticks = _ticks(max(r[2] for r in rows) or 1)
+    return (f'<p class="ins-key"><span><i class="sw" style="background:var(--focus)"></i>All rounds</span>'
+            f'<span><i class="sw" style="background:{big}"></i>The month\'s biggest round</span>'
+            '<span><i class="sw ln"></i>Typical month</span></p>'
+            + _lines([r[0] for r in rows], series, money.usd, top, ticks=ticks, call="All rounds",
+                     ref=(usual, f"Typical month {money.usd(usual)}") if usual else None))
 
 
 def _ipos(x: dict, src: str) -> str:
@@ -604,8 +640,8 @@ def body(month: str, x: dict) -> str:
             usual = sum(v for _, v in ms[:-1]) / (n - 1)
             points.append(f"{monthly.STREAMS[s]} moved most: {_pct(ms[-1][1])} of the month's stories, against a usual {_pct(usual)}.")
         sections.append(("compare", "How this month compares", " ".join(points) or "Each stream's share of the month's stories.",
-                         _compare(rows) + f'<p class="ins-note">How to read: each stream\'s share of {monthly.name(month)}\'s stories '
-                         f'(filled square) against its average over the {n - 1} months before (hollow). '
+                         _compare(rows) + f'<p class="ins-note">How to read: a line a stream, its share of each month\'s stories; at '
+                         f'the end, {monthly.name(month)}\'s share and how far it moved from its average over the {n - 1} months before. '
                          'A share, not a count, as the count grows with our sources.</p>'))
     # what made the busiest days
     pk = x["peaks"]
@@ -642,8 +678,8 @@ def body(month: str, x: dict) -> str:
         say = (f"{monthly.name(month).split()[0]}'s {money.usd(v)} in funding was {cmp} a typical month ({money.usd(usual)}). "
                f"The biggest round, {co} at {money.usd(b)}, was {b / v:.0%} of it.")
         sections.append(("pace", "Funding pace", say, _pace(pc)
-                         + '<p class="ins-note">How to read: one column a month, its height the money headlines named in funding '
-                           'rounds; the darker top is that month\'s single biggest round. A typical month is the median of '
+                         + '<p class="ins-note">How to read: the dark line is the money headlines named in funding rounds each month, '
+                           'the fainter line that month\'s single biggest round. A typical month (dashed) is the median of '
                            'the months before.</p>'))
     # IPO watch
     ip = x["ipo"]

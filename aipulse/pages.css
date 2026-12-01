@@ -684,19 +684,6 @@ a.subscribe-btn{text-decoration:none}
 .cp .fh .ins-pdf{display:block;margin-top:10px;background:transparent;color:#000;border:2px solid #000}
 .cp .ins-pdf:hover,.cp .ins-pdf:focus-visible{background:var(--mark);color:#000}
 /* funding pace: a column a month, the biggest round its darker top */
-.cp .ins-pace{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;align-items:end;height:200px;border-bottom:1px solid var(--line)}
-.cp .ins-pace li{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:0;border:0}
-.cp .ins-pace .col{display:flex;flex-direction:column;justify-content:flex-start;background:var(--ctx);min-height:2px}
-.cp .ins-pace .col i{display:block;background:color-mix(in srgb,var(--focus) 55%,var(--ctx))}
-.cp .ins-pace li.now .col{background:color-mix(in srgb,var(--focus) 45%,var(--bg))}
-.cp .ins-pace li.now .col i{background:var(--focus)}
-.cp .ins-pace .amt{font:600 10.5px var(--mono);color:var(--muted);text-align:center;margin-bottom:3px;white-space:nowrap}
-.cp .ins-pace li.now .amt{color:var(--ink)}
-.cp .ins-pace .mo{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font:600 11px var(--mono);color:var(--muted)}
-.cp .ins-pace li.now .mo{color:var(--ink)}
-.cp .ins-pace + .ins-key{margin-top:30px}
-.cp .ins-key .sw.rest{background:var(--ctx)}
-.cp .ins-key .sw.big{background:var(--focus)}
 /* IPO watch: the year's IPO talk, then the month's headlines */
 .cp .ins-ipo{display:flex;align-items:center;gap:12px;margin:0 0 10px}
 .cp .ins-ipo .ins-spark{width:220px;height:30px;border-bottom:1px solid var(--line)}
@@ -743,6 +730,32 @@ a.subscribe-btn{text-decoration:none}
 .cp .call{position:absolute;top:50%;z-index:1;transform:translateY(-50%);margin-left:10px;background:var(--mark);color:#000;border:2px solid #000;font:600 11.5px/1.25 var(--mono);padding:2px 6px;white-space:nowrap}
 .cp .call.in{transform:translate(-100%,-50%);margin-left:-6px}
 .cp .ins-key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted);margin:0 0 10px}
+/* thin line charts (how this month compares, funding pace): a line a series, end labels on the right, light grid */
+.cp .ins-ln{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:0 14px;margin:22px 0 34px}
+.cp .ins-ln .ln-pl{position:relative;height:var(--h);border-bottom:1px solid var(--line)}
+.cp .ins-ln svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cp .ins-ln polyline{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.cp .ins-ln .gl,.cp .ins-ln .rl{position:absolute;left:0;right:0;height:0;border-top:1px solid var(--rule);pointer-events:none}
+.cp .ins-ln .gl em,.cp .ins-ln .rl em{position:absolute;left:0;top:-16px;font:600 10.5px var(--mono);font-style:normal;color:var(--muted)}
+.cp .ins-ln .rl{border-top:1.5px dashed var(--muted)}
+.cp .ins-ln .pt{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;cursor:default}
+.cp .ins-ln .pt::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--c);opacity:0}
+.cp .ins-ln .pt:hover::after{opacity:1;inset:2px;box-shadow:0 0 0 2px var(--bg)}
+.cp .ins-ln .pt.now::after{opacity:1;inset:2px;box-shadow:0 0 0 2px var(--bg)}
+.cp .ins-ln .xa{position:absolute;left:0;right:0;bottom:-20px;height:16px}
+.cp .ins-ln .xa span{position:absolute;transform:translateX(-50%);font:600 11px var(--mono);color:var(--muted)}
+.cp .ins-ln .xa span.now{color:var(--ink)}
+.cp .ins-ln .xa span:first-child{transform:none}
+.cp .ins-ln .xa span:last-child{transform:translateX(-100%)}
+.cp .ins-ln .ends{position:relative;height:var(--h)}
+.cp .ins-ln .end{position:absolute;left:0;right:0;transform:translateY(-50%);display:flex;align-items:baseline;gap:1px 5px;flex-wrap:wrap;font-size:13.5px;line-height:1.15;color:var(--ink)}
+.cp .ins-ln .end i{align-self:center;flex:none;width:10px;height:2px;background:var(--c)}
+.cp .ins-ln .end b{font-weight:600}
+.cp .ins-ln .end small{flex-basis:100%;padding-left:15px;font:600 10.5px var(--mono);color:var(--muted)}
+.cp .ins-ln .end.ref{color:var(--muted);font-size:12.5px}
+.cp .ins-ln .end.ref i{height:0;background:none;border-top:2px dashed var(--muted)}
+.cp .ins-ln .end.on b{background:var(--mark);color:#000;padding:0 4px;border:1px solid #000}
+.cp .ins-key .sw.ln{height:0;width:16px;border:0;border-top:2px dashed var(--muted);background:none}
 .cp .ins-key span{display:inline-flex;align-items:center;gap:6px}
 .cp .ins-key .sw{width:13px;height:13px;background:var(--ink);border:2px solid var(--line)}
 .cp .ins-key .sw.us{background:var(--bg)}
@@ -894,6 +907,11 @@ a.subscribe-btn{text-decoration:none}
   .cp .ins-note,.cp .ins-key{font-size:12px}
   .cp .ins-top .fh .ins-pdf{margin-left:0}
   .cp .mi .issue-nav{font-size:14px}
+  .cp .ins-ln{grid-template-columns:minmax(0,1fr) 124px;gap:0 8px}
+  .cp .ins-ln .end{font-size:11.5px;gap:2px 4px}
+  .cp .ins-ln .end small{font-size:9px}
+  .cp .ins-ln .xa span{font-size:9.5px}
+  .cp .ins-ln .xa span:not(:nth-child(3n+1)):not(.now),.cp .ins-ln .xa span:nth-last-child(2){visibility:hidden}
   .cp .ins-fds{grid-template-columns:1fr 1fr;gap:6px}
   .cp .ins-fds a{padding:9px}
   .cp .ins-fds .fd{font-size:13px}
@@ -935,10 +953,6 @@ a.subscribe-btn{text-decoration:none}
   .cp .ins-riv .ins-spark i{flex-basis:6px}
   .cp .ins-opens td{font-size:13px}
   /* funding pace: amounts stand upright above their columns, as a month's column is too narrow for one lying flat */
-  .cp .ins-pace{height:150px;margin-top:44px;gap:3px}
-  .cp .ins-pace .col{flex-shrink:0}
-  .cp .ins-pace .amt{writing-mode:vertical-rl;transform:rotate(180deg);align-self:center;font-size:9.5px;margin-bottom:3px}
-  .cp .ins-pace .mo{font-size:10px}
   .cp .ins-days{height:120px}
   .cp .ins-plot{margin:34px 0 24px}
   .cp .ins-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
