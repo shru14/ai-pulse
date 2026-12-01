@@ -671,6 +671,9 @@ a.subscribe-btn{text-decoration:none}
 .cp .mi .contents li::before{color:var(--muted)}
 .cp .mi .brief{border-left-color:var(--line)}
 .cp .mi .issue-nav{border-top:2px solid var(--line)}
+.cp .mi .ins-nav{align-items:center}
+.cp .mi .ins-nav a{display:inline-block;padding:8px 14px;border:1px solid var(--ink);border-radius:8px;color:var(--ink);background:var(--bg);text-decoration:none;font-weight:500}
+.cp .mi .ins-nav a:hover,.cp .mi .ins-nav a:focus-visible{background:var(--mark);color:#000}
 .cp .mi .chapter .yr span,.cp .mi .chapter:nth-child(odd) .yr span{color:var(--ink);-webkit-text-stroke:0}
 .cp .mi .chapter.wk .yr small{font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase}
 @media (min-width:701px){

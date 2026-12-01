@@ -749,8 +749,8 @@ def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:
         (out / p).mkdir(parents=True, exist_ok=True)
         (out / p / "insights.json").write_text(json.dumps({"peaks": x["peaks"], "ipo": x["ipo"]["stories"]}, separators=(",", ":"), ensure_ascii=False),
                                                encoding="utf-8")
-        prev = f'<a href="/{path(issues[i - 1])}">← {monthly.name(issues[i - 1])}</a>' if i else "<span></span>"
-        nxt = f'<a href="/{path(issues[i + 1])}">{monthly.name(issues[i + 1])} →</a>' if i + 1 < len(issues) else "<span></span>"
+        prev = f'<a href="/{path(issues[i - 1])}">{monthly.name(issues[i - 1])}</a>' if i else "<span></span>"
+        nxt = f'<a href="/{path(issues[i + 1])}">{monthly.name(issues[i + 1])}</a>' if i + 1 < len(issues) else "<span></span>"
         what = (f"What the AI news of {monthly.name(m)} adds up to: how it compares with the months before, what made the "
                 "busiest days, and the companies, themes and places in the news.")
         html = ('<div class="mi">\n<div class="ins-top">'
@@ -758,7 +758,7 @@ def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:
                              f"{monthly.name(m)} in numbers", f"What did {monthly.name(m)}'s AI news add up to?", escape(what),
                              '<button class="ins-pdf" type="button" onclick="window.print()">Save as PDF</button>')
                 + f'</div>\n{body(m, x)}'
-                f'<nav class="issue-nav">{prev}<a href="/{monthly.path(m)}">Back to the issue</a>{nxt}</nav>\n</div>')
+                f'<nav class="issue-nav ins-nav">{prev}<a href="/{monthly.path(m)}">Back to the issue</a>{nxt}</nav>\n</div>')
         ld = {"@context": "https://schema.org", "@type": "WebPage", "name": f"{monthly.name(m)} in numbers",
               "description": what, "url": f"{rss.SITE}{p}"}
         (out / p).mkdir(parents=True, exist_ok=True)
