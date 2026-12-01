@@ -247,6 +247,8 @@ CHECKED: dict[str, dict] = {
 # Stories from SINCE checked and left out, so `python -m aipulse press` doesn't list them again: not about one paper,
 # or about a company page, blog post, poll or report, or the paper couldn't be found or checked.
 LEFT_OUT = {
+    "https://pandaily.com/triplay-rl-acl-2026-qihoo-360-peking-university",  # can't read to check (the page shows only its headline), so the paper can't be found
+    "https://www.sciencedaily.com/releases/2026/11/261128193125.htm",  # can't read to check: the paper (Nature Electronics, DOI 10.1038/s41928-026-01608-1) is behind a login, so its abstract can't be read
     "https://the-decoder.com/new-study-casts-doubt-on-how-ai-companies-test-the-safety-systems-meant-to-keep-their-agents-in-check/",  # a study by the UK AI Security Institute published as a blog post on its own site, no paper title or preprint named
     "https://the-decoder.com/three-studies-from-meta-and-ami-labs-back-yann-lecuns-bet-on-jepa-world-models-over-large-language-models/",  # more than one paper (three studies), and the story is behind a paywall so none can be checked
     "https://dcnnmagazine.com/news/products/leviton-testing-finds-paper-packaging-reduces-particles/",  # can't read to check (the page is not found), and by its title a product item, no paper
