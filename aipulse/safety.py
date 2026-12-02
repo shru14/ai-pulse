@@ -82,6 +82,16 @@ def maker(model: str) -> tuple[str, str]:
 
 # Every document the page shows, read by hand on the publisher's own pages. Checked 15 Oct 2026.
 DOCS: list[dict] = [
+    dict(date='2026-12-01', by='UK AI Security Institute', kind='eval',
+         title='Cyber Testing of GPT-6.2 Astra and GPT-6 Astra',
+         url='https://www.aisi.gov.uk/research/cyber-testing-of-gpt-6-2-astra-and-gpt-6-astra',
+         original='https://cdn.prod.website-files.com/663bd486c5e4c81588db7a1d/6b0f0232e65ca0fe164a66ee_Zero_Energy_Cyber_Report.pdf',
+         models=('GPT-6.2 Astra', 'GPT-6 Astra', 'GPT-5.6 Sol'), risks=('cyber',),
+         abstract=('AISI evaluated GPT-6.2 Astra, GPT-6 Astra and GPT-5.6 Sol on Zero Energy, a new cyber range that '
+                   'aims to test whether models can autonomously discover and exploit an attack path in a '
+                   'threat-modelled, security design reviewed enterprise network with no intentionally planted route '
+                   'to compromise. We tested these models with cyber safeguards disabled, so these results do not '
+                   'reflect performance where safeguards are engaged (e.g. in public deployment).')),
     dict(date='2026-11-24', by='NIST (CAISI)', kind='eval',
          title='Towards Best Practices for Evaluating SI-Driven Uplift',
          url='https://www.nist.gov/news-events/news/2026/11/towards-best-practices-evaluating-si-driven-uplift',
@@ -1685,6 +1695,10 @@ DOCS: list[dict] = [
 # Documents read and left out, so `python -m aipulse safety` doesn't list them again: research on training methods,
 # essays, usage studies, testimony, organisation news, a product launch, and documents from before 2026.
 LEFT_OUT: set[str] = {
+    'https://www.aisi.gov.uk/blog/letter-to-prime-minister-andy-burnham-from-ai-security-institute-29-november-2026',  # organisation news: a letter from AISI's directors to the Prime Minister
+    'https://the-decoder.com/uk-ai-security-institute-warns-ai-driven-model-development-is-outpacing-safeguards/',  # news about AISI's letter to the Prime Minister, which is organisation news
+    'https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date',  # the AISI blog post about the Zero Energy report, already in DOCS (same PDF)
+    'https://www.anthropic.com/research/server-firmware-vulnerability',  # a vulnerability disclosure (a flaw found with an unreleased model), not a safety evaluation
     'https://techpolicy.press/openais-model-card-is-a-great-step-forward-for-child-safety-and-transparency',  # news about the OpenAI CSAM Image Classifier Model Card, which is already left out
     'https://www.aisi.gov.uk/research/alignment-investigation-of-mythos-5s-behaviour-in-uk-aisis-july-2026-security-incident',  # the same report as the AISI blog post already in DOCS (same PDF)
     'https://openai.com/index/community-safety-report-and-new-protections-for-teens',  # document not readable (openai.com refuses, 403)
