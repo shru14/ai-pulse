@@ -234,6 +234,12 @@ LEFT_OUT = {
         "A company's IPO, not a model price change",
     "https://techcrunch.com/2026/11/17/google-to-keep-gemini-chats-for-two-months-up-from-72-hours-even-with-history-off/":
         "A consumer app's data retention setting, not a model price, place or pulled change",
+    "https://arxiv.org/abs/2612.02442":
+        "A research paper, not a model price, place or pulled change",
+    "https://olhardigital.com.br/2026/12/01/pro/chips-proibidos-da-nvidia-aparecem-em-servidores-de-empresas-ligadas-a-alice-huang-na-china/":
+        "Chip export news, not an AI model price, place or pulled change",
+    "https://www.channelnewsasia.com/business/anthropic-shakes-post-ipo-slump-surpass-debut-opening-price-6597056":
+        "A company's share price, not a model price change",
 }
 # the newest day every story was read for PRICES, PLACES and LEFT_OUT; the daily job moves it on
 CHECKED_TO = "2026-10-18"
