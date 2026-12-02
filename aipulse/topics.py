@@ -386,7 +386,14 @@ ADDED: dict[str, dict[str, str]] = {
         "https://dplnews.com/estados-unidos-ordena-retirar-deepseek/": "US bans federal civil agencies from buying DeepSeek products and orders existing ones removed",
         "https://techcrunch.com/2026/10/22/deepseek-reportedly-raises-15b-days-after-us-restrictions/": "DeepSeek's reported $15B raise came days after the US ordered federal agencies to remove its technology",
     },
+    "chatbots-teens": {
+        "https://techcrunch.com/2026/11/25/state-ags-fight-character-ais-plan-to-auction-off-users-private-chats/": "State attorneys general fight Character.ai's plan to auction chats, including data from 2.1 million minors' accounts",
+    },
     "openai-device": {
+        "https://www.engadget.com/2331910/apple-claims-in-court-filing-that-openai-stole-481-trade-secrets/": "Apple claims in a court filing that OpenAI stole 481 trade secrets",
+        "https://techcentral.co.za/openai-apple-war-trade-secrets/288840/": "OpenAI claims 400 Apple employees have joined it in the trade-secrets fight with Apple",
+        "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/": "OpenAI countersues Apple, accusing it of unlawfully pressuring vendors",
+        "https://the-decoder.com/openai-countersues-apple-over-trade-secret-theft-and-alleged-coercion-of-shared-suppliers/": "OpenAI countersues Apple over trade secret theft and alleged coercion of shared suppliers",
         "https://olhardigital.com.br/2026/10/14/pro/openai-acusa-ex-funcionario-de-enviar-arquivos-secretos-a-apple/": "OpenAI accuses a former employee of sending trade secrets to Apple over new AI devices",
         "https://olhardigital.com.br/2026/10/13/pro/justica-obriga-openai-a-entregar-documentos-de-contratacao-em-processo-da-apple/": "Court orders OpenAI to hand over hiring documents in the Apple trade-secrets dispute over hardware products",
     },
@@ -408,6 +415,18 @@ ADDED: dict[str, dict[str, str]] = {
         "https://www.foodandwaterwatch.org/press/2026/10/14/allentown-planning-commission-bucks-public-opinion-greenlights-data-center/": "Allentown planning commission approves a data centre against public opinion",
     },
     "nvidia-chips-china": {
+        "https://olhardigital.com.br/2026/12/01/pro/chips-proibidos-da-nvidia-aparecem-em-servidores-de-empresas-ligadas-a-alice-huang-na-china/": "Investigation finds almost 400 servers with some of Nvidia's most advanced chips at Chinese companies linked to Alice Huang",
+        "https://www.channelnewsasia.com/world/us-singapore-ai-data-centre-standard-6595496": "US official says Singapore can shape a standard for trusted AI data centres after its cooperation with the new export control rules",
+        "https://olhardigital.com.br/2026/12/01/pro/megaspeed-fechou-contratos-bilionarios-com-a-nvidia-envolvendo-a-alibaba/": "Megaspeed closed billion-dollar contracts with Nvidia involving Alibaba, as Chinese firms hired computing capacity in data centres abroad",
+        "https://w.media/nvidia-strengthens-export-control-and-national-security-compliance-measures/": "Nvidia expands its national security and export control compliance programmes",
+        "https://the-decoder.com/banned-nvidia-blackwell-chips-turn-up-in-a-shanghai-data-center-linked-to-alice-huang-bloomberg-reports/": "Bloomberg reports banned Blackwell chips at a Shanghai data centre linked to Alice Huang",
+        "https://www.xataka.com/empresas-y-economia/chips-blackwell-nvidia-aparecen-centro-datos-shanghai-vinculado-a-alice-huang": "Blackwell chips reportedly installed by two Chinese companies in a Shanghai data centre linked to Alice Huang",
+        "https://olhardigital.com.br/2026/11/27/pro/chips-avancados-da-nvidia-sao-encontrados-em-data-center-chines-ligado-a-megaspeed/": "Advanced Nvidia chips reportedly found in a Chinese data centre connected to Megaspeed",
+        "https://www.businesskorea.co.kr/news/articleView.html?idxno=282408": "US chip restrictions on China flood the distribution market with Nvidia B300 chips",
+        "https://www.businesskorea.co.kr/news/articleView.html?idxno=282321": "US block on remote access to Nvidia chips reportedly stalls China's AI development",
+        "https://the-decoder.com/nvidia-halts-server-shipments-to-malaysia-singapore-thailand-and-indonesia-after-tighter-us-export-controls/": "Nvidia tells partners to stop shipping servers to four countries after tighter US export controls",
+        "https://the-decoder.com/us-chip-access-curbs-and-anti-distillation-measures-are-reportedly-already-slowing-chinese-ai-labs/": "US chip-access curbs reportedly slow Chinese AI labs",
+        "https://www.channelnewsasia.com/world/us-blacklists-megaspeed-chip-firm-linked-nvidia-scandal-6576001": "US blacklists Megaspeed, tied to the Nvidia espionage investigation",
         "https://w.media/us-to-restrict-chinese-remote-access-to-ai-chips-from-southeast-asian-data-centers-report/": "Report that the US will soon stop Chinese AI firms remotely using advanced chips in data centres in Malaysia, Singapore, Thailand, Indonesia and other countries",
         "https://w.media/us-moves-to-stop-chip-diversion-through-southeast-asia-and-brazil/": "The US Commerce Department's BIS will require export licences for advanced chips going to Indonesia, Malaysia, Singapore, Thailand and Brazil to stop diversion",
         "https://olhardigital.com.br/2026/11/16/pro/estados-unidos-ampliam-restricoes-a-chips-de-ia-e-incluem-o-brasil/": "New US rule requires authorisation to export advanced chips to five countries to stop Chinese firms getting round sanctions through data centres abroad",
@@ -418,6 +437,9 @@ ADDED: dict[str, dict[str, str]] = {
         "https://cset.georgetown.edu/article/dutch-resist-unacceptable-us-bid-to-tighten-semiconductor-export-controls/": "The Netherlands opposes proposed US restrictions on semiconductor exports to China",
     },
     "nvidia-huang-scandal": {
+        "https://www.dawn.com/news/2048354/nvidias-huang-tells-congress-he-did-not-believe-alice-huang-was-a-chinese-intelligence-operative": "Huang tells Congress he did not believe Alice Huang was a Chinese intelligence operative",
+        "https://www.dawn.com/news/2047880/chips-china-espionage-nvidia-boss-to-face-scrutiny-from-us-congress": "Nvidia's Huang faces Congress over chips, China and the suspected spy",
+        "https://www.thelec.net/news/articleView.html?idxno=15948": "US intelligence reportedly finds no evidence China directed the spying on Nvidia's CEO",
         "https://olhardigital.com.br/2026/11/09/pro/trump-diz-que-ceo-da-nvidia-nao-sabia-que-mulher-com-quem-teve-caso-seria-espia/": "Trump says he was surprised by the accusations and believes Huang's version that he did not know the woman was a spy",
         "https://tecnoblog.net/noticias/ceos-de-tecnologia-pedem-volta-de-jensen-huang-a-nvidia/": "Tech CEOs including Elon Musk, Tim Sweeney, Garry Tan and Travis Kalanick back a campaign for Huang to return to Nvidia",
         "https://focustaiwan.tw/business/202611160014": "Taiwan shares have their second-largest daily point drop on concerns over Huang's resignation as Nvidia CEO",
@@ -465,6 +487,61 @@ ADDED: dict[str, dict[str, str]] = {
 NEW_STORYLINES: dict[str, dict[str, str]] = {}
 # Stories a topic's net caught that don't belong, checked by hand
 LEFT_OUT: set[str] = {
+    # Anthropic and OpenAI call for slower AI development, shares only tags with California's AI laws and state preemption
+    "https://www.businesskorea.co.kr/news/articleView.html?idxno=282686",
+    # OpenAI echoes Anthropic's call to pace AI, shares only tags with these topics
+    "https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/",
+    # DeepSeek runtime update, not about US chip rules or Nvidia
+    "https://pandaily.com/deepseek-deepinfer-ascend-950-inference-runtime-update",
+    # Analysis of an Anthropic encryption finding, can't tell from the summary it is about Mythos
+    "https://theconversation.com/anthropics-ai-has-poked-new-holes-in-global-cyber-security-how-worried-should-we-be-298001",
+    # Quantum encryption flaw found with Claude, can't tell from the summary it is about Mythos
+    "https://olhardigital.com.br/2026/11/30/seguranca/anthropic-encontra-possivel-brecha-em-criptografia-criada-para-resistir-a-computadores-quanticos/",
+    "https://the-decoder.com/anthropic-reportedly-used-claude-to-find-a-potential-flaw-in-encryption-meant-to-withstand-future-quantum-computers/",
+    # Approval of one Australian data centre, can't tell from the summary it is about who pays for power
+    "https://w.media/nsw-approves-au1-27bn-120mw-julius-avenue-data-centre/",
+    # Comment on a federal energy bill, can't tell from the summary it is about data centre backlash
+    "https://www.selc.org/news/next-congress-must-fix-bad-baaja-bill/",
+    # SpaceX fuel cells and air rules, about pollution rules rather than who pays for power
+    "https://techcrunch.com/2026/12/01/spacex-wants-to-power-starmind-data-center-by-skirting-major-source-air-pollution-regulations/",
+    # Character.ai chat auction, can't tell from the summary it concerns children or teenagers
+    "https://www.xataka.com/empresas-y-economia/character-ai-esta-quiebra-se-le-ha-ocurrido-genial-idea-subastar-conversaciones-privadas-21-millones-usuarios",
+    # Opinion piece on a filing already reported, reports nothing new
+    "https://www.xataka.com/opinion/openai-ha-descubierto-que-quien-paga-manda-cadena-suministro-asiatica-paga-apple",
+    # Korean finance network rules, not about the AI Basic Act
+    "https://www.businesskorea.co.kr/news/articleView.html?idxno=282652",
+    # Explainer on data centres and farmland, reports nothing new
+    "https://theconversation.com/how-ai-data-centers-feed-on-farmland-and-the-nations-agricultural-crisis-295237",
+    # Salesforce product launch, shares only tags with California's AI laws and state preemption
+    "https://siliconangle.com/2026/12/01/855889/",
+    # ESMA review of AI in investment services, not about the EU AI Act itself
+    "https://www.esma.europa.eu/press-news/esma-news/esma-and-national-authorities-examine-use-ai-investment-services",
+    # Claude Code skill bundle, not about Mythos
+    "https://www.marktechpost.com/2026/11/30/elementalsoul-claude-bughunter-bug-bounty-skills-claude-code/",
+    # Enterprise autonomy talk, not about the EU AI Act
+    "https://yourstory.com/2026/12/from-analytics-autonomy-how-enterprises-can-let-ai-act-without-losing-control",
+    # Chip benchmarking post, not about US chip rules
+    "https://developers.googleblog.com/benchmarking-moe-training-on-ironwood-part-1-scaling-to-8k-chips/",
+    # OpenAI in an Indian copyright case, shares only tags with OpenAI's restructuring and Musk v. OpenAI
+    "https://www.channelnewsasia.com/business/openai-asks-indian-court-rule-copyright-law-cannot-cover-overseas-ai-training-6592361",
+    # Robot dog research, shares only tags with OpenAI's device
+    "https://olhardigital.com.br/2026/11/29/robotica/cao-robo-usa-ia-para-percorrer-trilha-de-10-km-nos-alpes-suicos/",
+    # How-to on Gemini in CarPlay, explainer that reports nothing new about the Siri deal
+    "https://www.engadget.com/2326731/how-to-use-gemini-app-apple-carplay/",
+    # Study on testing of agent monitors, not a rogue agent incident
+    "https://the-decoder.com/new-study-casts-doubt-on-how-ai-companies-test-the-safety-systems-meant-to-keep-their-agents-in-check/",
+    # Overview of resistance to data centres, reports nothing new
+    "https://www.greenpeace.org/international/story/87482/ai-tech-resisting-data-centre/",
+    # Huawei forum on its chips, not about US rules or Nvidia
+    "https://pandaily.com/huawei-ip-forum-tau-unifiedbus-hi-one-ai-compute",
+    # Cyber incidents at US agencies, shares only tags with California's AI laws and state preemption
+    "https://the-decoder.com/back-to-back-cyber-incidents-at-us-financial-investigators-and-spy-agencies-follow-a-string-of-federal-hacks-and-outages/",
+    # Guardrail product launch, not a rogue agent incident
+    "https://developers.googleblog.com/check-what-your-ai-agents-do-before-they-do-it-with-semantic-governance-policies/",
+    # Open-model safety partnership, not a rogue agent incident
+    "https://reflection.ai/blog/advancing-open-model-safety-gray-swan",
+    # Voice AI explainer, reports nothing new
+    "https://elevenlabs.io/blog/voice-ai-infrastructure-guide",
     # AI circular financing may face tighter US scrutiny, shares only tags with California's AI laws and state preemption
     "https://focustaiwan.tw/business/202611240016",
     # University of Michigan approves a data centre project, can't tell from the summary it is about power bills
