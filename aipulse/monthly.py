@@ -539,7 +539,7 @@ def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:
                 '<ol class="contents">' + "".join(f'<li><a href="/{p}#{k}">{t}</a></li>' for k, t in sections) + "</ol>\n"
                 + f'<a class="ins-link" href="/{p}insights/"><span><span class="label">Insights</span><b>{name(m)} in numbers</b>'
                   'How it compares, what made the busiest days, the companies, themes and places.</span>'
-                  '<span class="ins-go">See the numbers →</span></a>\n'
+                  '<span class="ins-go">See the numbers</span></a>\n'
                 + (f'<section class="sheet" id="brief"><h2>The month in brief</h2><p class="brief">{marked(summary, mine)}</p></section>\n'
                    if summary else "")
                 + '<section class="sheet" id="top"><h2>What mattered most</h2><p class="key" id="top-key"></p>'

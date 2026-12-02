@@ -674,6 +674,28 @@ a.subscribe-btn{text-decoration:none}
 .cp .mi .ins-nav{align-items:center}
 .cp .mi .ins-nav a{display:inline-block;padding:8px 14px;border:1px solid var(--ink);border-radius:8px;color:var(--ink);background:var(--bg);text-decoration:none;font-weight:500}
 .cp .mi .ins-nav a:hover,.cp .mi .ins-nav a:focus-visible{background:var(--mark);color:#000}
+/* the issue page: every go-to link is a rounded button (contents, the numbers, storylines, the issue nav) */
+.cp #issue .contents{gap:8px}
+.cp #issue .contents li{display:flex}
+.cp #issue .contents li::before{display:none}
+.cp #issue .contents a{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;padding:8px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);font-weight:500;line-height:1.25;text-decoration:none}
+.cp #issue .contents a::before{content:counter(c);display:inline-grid;place-items:center;flex:none;width:20px;height:20px;border:1.5px solid currentColor;border-radius:50%;font:600 11px var(--mono);color:var(--muted)}
+.cp #issue .contents a:hover,.cp #issue .contents a:focus-visible,.cp #issue .issue-nav a:hover,.cp #issue .issue-nav a:focus-visible,.cp #issue .mt.sl a.name:hover,.cp #issue .mt.sl a.name:focus-visible{background:var(--mark);color:#000;border-color:var(--ink);text-decoration:none}
+.cp #issue .ins-link .ins-go{display:inline-block;padding:9px 16px;border:2px solid #000;border-radius:8px;background:#fff;color:#000;font:600 16px var(--body)}
+.cp #issue .ins-link:hover .ins-go,.cp #issue .ins-link:focus-visible .ins-go{text-decoration:none;background:#000;color:#fff}
+.cp #issue .mt.sl td{vertical-align:top}.cp #issue .mt.sl td:not(:nth-child(2)){padding-top:17px}
+.cp #issue .mt.sl a.name{display:inline-block;padding:6px 10px;border:1px solid var(--rule);border-radius:8px;font-weight:500!important}
+.cp #issue .issue-nav{align-items:center;flex-wrap:wrap}
+.cp #issue .issue-nav a{display:inline-block;padding:8px 14px;border:1px solid var(--ink);border-radius:8px;color:var(--ink);background:var(--bg);text-decoration:none;font-weight:500}
+@media (max-width:640px){
+  .cp #issue .contents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}  /* phones: two even columns, numbers lined up */
+  .cp #issue .contents li{white-space:normal;font-size:13.5px}
+  .cp #issue .contents a{height:100%;padding:8px 10px}
+  .cp #issue .ins-link .ins-go{width:100%;text-align:center;box-sizing:border-box}
+  .cp #issue .issue-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .cp #issue .issue-nav > *{text-align:center}
+  .cp #issue .issue-nav > a[href="/monthly/"]{grid-column:1/-1;order:3}
+  .cp #issue .issue-nav > span:empty{display:none}}
 .cp .mi .chapter .yr span,.cp .mi .chapter:nth-child(odd) .yr span{color:var(--ink);-webkit-text-stroke:0}
 .cp .mi .chapter.wk .yr small{font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase}
 @media (min-width:701px){
