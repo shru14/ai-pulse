@@ -22,7 +22,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from . import classify, money
 
-CHECKED_TO = "2026-11-28"  # stories up to this day are checked
+CHECKED_TO = "2026-12-02"  # stories up to this day are checked
 GAP = 30  # days before a company can be featured again
 REASONS = ("Concept", "Revenue", "Business model")  # why it's here
 
@@ -64,6 +64,12 @@ PROFILES: list[tuple[str, str, str, str, str, str, str, str, str]] = [
      "It trains one model from scratch with reinforcement learning, after pretraining on video as a world model.",
      "https://the-decoder.com/robotics-startup-embo-raises-110-million-in-seed-funding-to-build-world-model-ai-for-robots/",
      "The Decoder"),
+    ("2026-12-02", "Visium", "Puts its own engineers and scientists into biopharma and chemicals teams to build AI agent workflows.",
+     "Built for life sciences and specialty chemicals companies, which fund its growth through customer revenue; "
+     "the story gives no prices.", "$9M raised", "Revenue",
+     "After eight years funded only by customer revenue, it has closed its first outside round.",
+     "https://siliconangle.com/2026/12/01/after-8-years-bootstrapped-visium-bags-9m-in-funding-to-scale-its-sovereign-biopharma-ai-agents/",
+     "SiliconANGLE"),
 ]
 
 # A company's official website, checked by hand, for the front page's tile and the email's company box
@@ -85,6 +91,28 @@ LEFT_OUT: list[str] = [
     "https://yourstory.com/2026/11/xeboai-bags-10-million-funding-from-emirates-growth-fund",
     # Big tech's model, not a startup: Ant Group
     "https://www.marktechpost.com/2026/11/28/ant-group-lingsante-3-1-flash-open-source-medical-ai/",
+    # Picked another today
+    "https://latamlist.com/agent-shop-raises-2m-to-expand-internationally/",
+    # Picked another today
+    "https://latamlist.com/avra-raises-6m-seed-round-led-by-nxtp/",
+    # Picked another today
+    "https://techcrunch.com/2026/12/01/foodmarble-raises-8-9m-to-use-breath-tests-and-ai-to-decode-the-gut-microbiome/",
+    # Picked another today
+    "https://techcrunch.com/2026/12/01/india-leads-sokets-27m-round-after-vcs-doubted-its-ai-model-ambitions/",
+    # Picked another today
+    "https://techcrunch.com/2026/12/01/ai-rollup-startup-aries-global-lands-500m-in-non-dilutive-funding-from-general-catalyst/",
+    # Story couldn't be read (403), and its title doesn't say what the company does or how it earns
+    "https://yourstory.com/2026/12/ixana-raises-16m-to-power-the-next-generation-of-ai-wearables",
+    # Story couldn't be read (403), and its title doesn't say what the company does or how it earns
+    "https://yourstory.com/2026/11/physical-ai-startup-ripikai-raises-14-million-led-by-gaja-capital",
+    # Not a startup's news: a data breach at an insurer
+    "https://www.businesskorea.co.kr/news/articleView.html?idxno=282678",
+    # Not a startup's news: an AWS interview
+    "https://siliconangle.com/2026/12/01/exclusive-aws-ceo-matt-garman-reveals-the-next-cloud-platform-shift-ai-agents-become-the-new-customers/",
+    # Big tech's product, not a startup: Salesforce
+    "https://siliconangle.com/2026/12/01/855889/",
+    # Not a funding or revenue story: a product review
+    "https://www.engadget.com/2331256/fraimic-review-a-compelling-ai-art-frame/",
 ]
 
 _REVENUE = re.compile(r"\b(revenue|ARR|annuali[sz]ed|run[- ]rate|profitab\w*|customers|subscribers|paying users)\b", re.I)
