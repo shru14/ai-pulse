@@ -82,6 +82,10 @@ ADDED: list[tuple[str, str, str, str, str, str]] = [
      "2026-07-15",
      "https://highcourtofuttarakhand.gov.in/notice/extension-of-time-for-submission-of-views-comments-by-stakeholders-and-the-general-public-on-draft-regulations-for-use-of-artificial-intelligence-ai-in-courts-2026/",
      "https://cdnbbsr.s3waas.gov.in/s3bc7f621451b4f5df308a8e098112185d/uploads/2026/06/202606181796298596.pdf"),
+    ("EU", "Consultation on the draft guidelines on prohibited practices for AI systems generating non-consensual intimate material and child sexual abuse material",
+     "European Commission", "2027-01-08",
+     "https://digital-strategy.ec.europa.eu/en/consultations/consultation-draft-guidelines-prohibited-practices-ai-systems-generating-non-consensual-intimate",
+     "https://digital-strategy.ec.europa.eu/en/consultations/consultation-draft-guidelines-prohibited-practices-ai-systems-generating-non-consensual-intimate"),
 ]
 # consultations a government has said it will open, not open yet: (place, what it said it will ask about, who is
 # asking, when it said it will open, the report of what it said, the day it said so (YYYY-MM-DD)). When one opens it
