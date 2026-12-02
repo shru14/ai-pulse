@@ -28,7 +28,7 @@ from . import code_links, kind_pages, pages, rss
 
 PATH = "new-tests-for-ai/"
 SINCE = "2026-07-17"
-CHECKED_TO = "2026-11-30"
+CHECKED_TO = "2026-12-02"
 QUESTION = "What are researchers testing AI on, and how far short do the best models fall?"
 # the Research stream's subjects (kind_pages.SUBJECTS), without "Benchmarks and evaluation": every row is one
 SUBJECTS = {k: label for k, (label, _, _) in kind_pages.SUBJECTS.items() if k != "benchmarks"}
@@ -658,6 +658,9 @@ LEFT_OUT: dict[str, str] = {
         "DRIFT (another version of the same paper) names no models and gives no best result, and only a summary of it could be read",
     "https://www.amazon.science/publications/covnovbench-a-benchmark-for-evaluating-time-series-foundation-models-under-covariate-novelty":
         "CovNovBench's abstract names no best model or score, and only a summary of it could be read",
+    "https://arxiv.org/abs/2612.01503": "DC-Bench compares memory methods (and the authors' own DC-Ledger), not AI models",
+    "https://www.amazon.science/publications/time-series-forecasters-are-ranked-almost-entirely-by-accuracy-metrics-but-a-forecasts-decision-value-its-effect-on-the-downstream-decision-need-not-track-accuracy-and-is-rarely-measured-this-problem-compounds-as-large-language-model-llm-agents-increasingly-consume-forecasters-as-tools-mediating-them-through-stochastic-opaque-policies-we-present-vendster-an-evaluation-arena-measuring-how-a-forecasters-bias-and-prediction-interval-width-change-the-outcome-of-a-buyer-vendor-discount-negotiation-between-two-llm-agents-in-the-reference-instance-vendster-m5-sampling-base-demand-patterns-from-the-m5-dataset-we-evaluate-two-frontier-closed-llm-families-claude-opus-4-6-and-gpt5-6-sol-and-two-open-ones-deepseek-v3-2-and-qwen3-235b-a22b-modelgenerated-forecasts-raise-sales-target-attainment-by-up-to-17-percentage-points-p-0-001-yet-standard-forecast-evaluation-metrics-such-as-relwql-and-mase-do-not-predict-negotiation-outcomes-at-a-statistically-significant-level-to-isolate-the-causal-structure-we-substitute-in-synthetic-forecasts-with-controlled-bias-and-interval-width-under-prediction-bias-significantly-improves-outcomes-for-agents-that-react-more-to-the-forecasts-dose-response-slopes-0-387-and-0-416-p-0-001-interval-width-has-no-statistically-significant-effect-at-zero-bias-these-findings-indicate-that-the-direction-of-forecast-bias-and-agent-forecastreactivity-are-more-strongly-associated-with-downstream-outcomes-than-forecast-accuracy-vendster-is-fully-customizable-and-released-under-cc-by-nc-4-0-at-https-github-com-amazon-science-vendster":
+        "Vendster mainly tests how forecasting tools change agents' negotiations, not a ranking of AI models",
 }
 # Tests a later paper beat, by the test's address in TESTS: (the later paper's address, the day arXiv announced it, what
 # it reports in its abstract's own numbers and words, and who got it as the abstract names them). A test counts as beaten
@@ -674,7 +677,7 @@ BEATEN: dict[str, tuple[str, str, str, str]] = {
         "https://arxiv.org/abs/2611.25543", "2026-11-19", "55.9% of the same 213 tasks",
         "the authors' own auditor, a swarm of small explorers with a frontier model reviewing their reports"),
 }
-BEATS_CHECKED_TO = "2026-11-27"
+BEATS_CHECKED_TO = "2026-12-01"
 _ATOM = {"a": "http://www.w3.org/2005/Atom"}
 _MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
