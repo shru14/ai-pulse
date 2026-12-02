@@ -247,6 +247,15 @@ CHECKED: dict[str, dict] = {
 # Stories from SINCE checked and left out, so `python -m aipulse press` doesn't list them again: not about one paper,
 # or about a company page, blog post, poll or report, or the paper couldn't be found or checked.
 LEFT_OUT = {
+    "https://pandaily.com/houmo-isscc-2027-cim-centric-soc-cv-to-llm",  # can't read to check (the page shows only its headline), so the paper can't be found
+    "https://the-decoder.com/google-reportedly-plans-to-turn-search-into-a-personal-ai-agent-that-emails-shops-and-calls-businesses/",  # a news item on a Business Insider report about an internal Google document, no paper
+    "https://theconversation.com/social-medias-ai-chatbots-can-now-shape-our-conversations-but-researchers-struggle-to-study-what-they-are-saying-296883",  # an opinion piece citing many sources (a policy report, a 2016 SSRN paper in passing), no one paper reported on
+    "https://theconversation.com/ai-is-writing-police-reports-but-studies-find-it-doesnt-save-time-and-can-introduce-errors-even-when-officers-review-them-295389",  # more than one paper (several studies, over a dozen sources)
+    "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",  # a company blog post (Google DeepMind), not a paper
+    "https://www.xataka.com/videojuegos/valve-cancela-festival-demos-steam-febrero-plataforma-se-ahoga-volumen-juegos-hechos-ia",  # a news story on a Steam event cancelled, no paper
+    "https://blogs.nvidia.com/blog/genesis-mission-fusion-research/",  # a company blog post (NVIDIA), not a paper
+    "https://www.xataka.com/robotica-e-ia/china-convierte-ia-material-escolar-reparte-tokens-gratis-universidad",  # a news story on a university handing out free tokens; a PNAS paper is only linked in passing, not the subject
+    "https://the-decoder.com/more-than-half-the-electricity-feeding-americas-largest-data-centers-comes-from-gas-and-coal/",  # paper found (a Harvard study in Nature Sustainability) but its title and abstract can't be read to check: nature.com redirects us to a login page; the story also covers an IEA report and a COP31 pledge
     "https://the-decoder.com/new-study-casts-doubt-on-how-ai-companies-test-the-safety-systems-meant-to-keep-their-agents-in-check/",  # a study by the UK AI Security Institute published as a blog post on its own site, no paper title or preprint named
     "https://the-decoder.com/three-studies-from-meta-and-ami-labs-back-yann-lecuns-bet-on-jepa-world-models-over-large-language-models/",  # more than one paper (three studies), and the story is behind a paywall so none can be checked
     "https://dcnnmagazine.com/news/products/leviton-testing-finds-paper-packaging-reduces-particles/",  # can't read to check (the page is not found), and by its title a product item, no paper
