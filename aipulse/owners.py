@@ -279,6 +279,8 @@ LEFT_OUT = {
         "Anthropic buying gas generators for its data centers, no stake in a lab",
     "https://nairametrics.com/2026/11/07/openai-secures-11-billion-in-fresh-funding-at-1-25-trillion-valuation/":
         "round not fully closed (first close), reported by Bloomberg, doesn't say equity or debt; named investors are funds",
+    "https://the-decoder.com/openai-struggles-to-close-20-billion-funding-round-as-investors-balk-at-its-valuation-and-13-5-billion-loss/":
+        "Round not closed; reportedly struggling, no investor named",
 }
 
 
