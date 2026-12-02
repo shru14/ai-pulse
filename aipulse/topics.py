@@ -310,6 +310,19 @@ TOPICS: dict[str, dict] = {
         words=r"\b(OpenAI|Apple)\b.{0,80}\b(trade secrets?|countersu\w*)\b.{0,80}\b(OpenAI|Apple)\b"
               r"|\btrade secrets?\b.{0,80}\b(OpenAI|Apple)\b.{0,80}\b(OpenAI|Apple)\b|\bOpenAI and Apple go to war\b",
         related=("openai-device",)),
+    "ai-human-control": dict(
+        name="AI building AI, and human control", kind="Safety",
+        what="AI labs using AI to build the next AI, and the push to keep people in control: the warnings, the "
+             "labs' replies and the pauses that followed.",
+        words=r"\bself-improving AI\b|\brecursive self-improvement\b|\bAI-driven (model|AI) development\b"
+              r"|\bAI (is being used )?to build AI\b|\bintelligence explosion\b|\bremain in control\b"
+              r"|\bsurrender\w* (human )?(control|agency)\b|\bpauses? frontier\b"
+              r"|\bAI\b.{0,60}\b(outpac\w*|beyond|escap\w*|out of) (human|our) control\b",
+        # research write-ups, startups' funding rounds and OpenAI's nonprofit are other stories
+        exclude=r"\bGuide\b|\bmemoriz\w*|\bLoRA\b|\bOracle\b|Collective Intelligence|\bnonprofit\b|\bApex species\b"
+                r"|\bPromptbreeder\b|\bSEALONG\b|\bDarwin G\w*del\b|\bHyperagents\b|\bOpenClaw\b|\bcompute deal\b"
+                r"|\b(raises|pulls in|inks|launches with)\b.{0,30}\$",
+        related=("lab-audits", "rogue-agents")),
 }
 
 # Each topic's picture is our own cartoon, templates/photos/cartoons/<slug>.svg (no real people, no logos). LOOK holds
@@ -349,6 +362,7 @@ LOOK = {
     "lab-audits": (),
     "space-data-centres": (),
     "apple-v-openai": ("US",),
+    "ai-human-control": (),
 }
 # Topics folded into another: old slug -> the topic its page now sends readers to
 MOVED = {"riemann-proof": "ai-maths-proofs"}

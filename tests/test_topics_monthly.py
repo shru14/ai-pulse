@@ -273,6 +273,10 @@ def test_topics_rule_fixes():
     assert hit("space-data-centres", "FCC authorizes SpaceX to launch 1 million satellites for Space Data Centers")
     assert hit("apple-v-openai", "OpenAI countersues Apple over trade secret theft and alleged coercion of shared suppliers")
     assert not hit("apple-v-openai", "Talk it through with Gemini, now on Apple CarPlay")
+    assert hit("ai-human-control", "UK's Burnham warns AI could outpace human control, calls for global action")
+    assert hit("ai-human-control", "Anthropic pauses frontier model releases and shifts over 100 staff to safety")
+    assert not hit("ai-human-control", "Recursive Superintelligence raises $650M to build self-improving AI models")
+    assert not hit("ai-human-control", "OpenAI reverses course, says its nonprofit will remain in control of its business")
 
 
 def test_topics_every_topic_has_its_cartoon_and_look():
