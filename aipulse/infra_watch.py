@@ -149,6 +149,8 @@ BUILDS: list[tuple[str, ...]] = [
 
     ("https://w.media/tecto-data-centers-announces-6-mw-recife-facility-under-us-2-billion-expansion-plan/", "Tecto Data Centers", "Brazil", "Recife, Pernambuco", "1 MW at first, room for 6 MW", "", "announced"),
     ("https://www.thelec.net/news/articleView.html?idxno=15938", "KT Cloud and Keppel", "South Korea", "Ansan, Gyeonggi Province", "110 MW cluster", "", "announced"),
+    ("https://dplnews.com/serpro-invertira-539-mdd-centros-de-datos-brasil/", "Serpro", "Brazil", "São Paulo and Brasília", "12 MW at Brasília", "R$ 3bn for the two complexes", "building"),
+    ("https://w.media/atlasedge-secures-e150-million-financing-for-vienna-data-center-expansion/", "AtlasEdge", "Austria", "Vienna", "8 MW", "€150m financing", "building"),
 ]
 
 # Power: a deal or plan to power data centres. (story, who, power from, what it powers, size, status)
@@ -180,6 +182,7 @@ POWER: list[tuple[str, ...]] = [
     ("https://w.media/airtrunk-targets-610mw-of-new-renewable-generation-in-nsw/", "European Energy Australia, for AirTrunk", "renewable", "AirTrunk's data centres in New South Wales, Australia; an exclusivity agreement for solar, wind and batteries in the Hunter region, a long-term power purchase agreement still under discussion", "610 MW", "planned"),
     ("https://olhardigital.com.br/2026/11/08/pro/anthropic-investe-bilhoes-em-geradores-a-gas-para-data-centers/", "OnePWR Solutions, for Anthropic", "gas", "Gas generators for Anthropic's data centres, a US$ 3.4bn deal", "1.7 GW", "signed"),
 
+    ("https://w.media/google-signs-50-mw-geothermal-power-deal-with-quaise-energy-in-oregon/", "Quaise Energy, for Google", "renewable", "Google's data centres in The Dalles, Oregon, US, as early as 2030; superhot geothermal from Project Obsidian", "50 MW", "signed"),
 ]
 
 # Decisions on data centres by governments, councils, courts and grid operators; calls, protests and proposals aren't
@@ -220,6 +223,7 @@ DECISIONS: list[tuple[str, ...]] = [
     ("https://w.media/spain-approves-new-energy-and-digital-sovereignty-rules-for-data-centers/", "Spain", "Whole country", "Spain's Council of Ministers", "Approved a Royal Decree on data centres: 80% of their electricity must be renewable, with grid-access and connection requirements above 10 MW", "limits"),
     ("https://www.canarymedia.com/articles/data-centers/ohio-oks-gas-plant-for-data-centers", "US", "Ashville, Ohio", "Ohio Power Siting Board", "Approved an 800 MW gas plant for EdgeConneX's data-centre complex, despite 81% of voters opposing the village agreement", "approved"),
     ("https://www.404media.co/ypsilanti-michigan-data-center-vote/", "US", "Ypsilanti Township, Michigan", "University of Michigan Board of Regents", "Approved, 7-1, a US$ 1.25bn data centre for research with Los Alamos National Laboratory", "approved"),
+    ("https://w.media/nsw-approves-au1-27bn-120mw-julius-avenue-data-centre/", "Australia", "North Ryde, Sydney", "NSW Independent Planning Commission", "Approved, with conditions, ISPT's 120 MW, AUD 1.27bn Julius Avenue data centre", "approved"),
 ]
 
 # Infra stories from after CHECKED_TO checked and left out of all three tables
@@ -312,6 +316,10 @@ LEFT_OUT: set[str] = {
     "https://yourstory.com/2026/11/nexent-capital-launches-1-billion-fund-focused-on-ai-data-centres-investments",  # an investment fund, no single project
     "https://www.techerati.com/press-release/eaton-collaborates-with-nvidia-to-unveil-the-eaton-beam-rubin-dsx-platform-to-address-the-nearly-5-3-trillion-data-centre-buildout-market-from-grid-to-chip/",  # equipment platform press release, judged from its headline
     "https://www.powermag.com/how-to-underwrite-an-orbital-solar-ppa/",  # explainer, judged from its headline
+    "https://w.media/teraco-wheels-wind-energy-to-its-data-centers-ahead-of-sediba-solar-energization/",  # company power update (wind already delivered, own solar plant); no clear single deal or status; same as the itweb Teraco story
+    "https://www.datacenterknowledge.com/energy-power-supply/ai-is-squeezing-data-center-power-supply-and-enterprises-are-next",  # explainer, no single deal or decision
+    "https://www.powermag.com/bloom-energy-equinix-data-center-fuel-cells/",  # a look back at a ten-year partnership, no new agreement
+    "https://www.thelec.net/news/articleView.html?idxno=16071",  # company-wide AI spending and a new subsidiary; no site or size for a data centre
 }
 
 # a headline that may be a build (a size or an amount beside a data centre), a power deal, or a decision
