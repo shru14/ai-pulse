@@ -206,6 +206,8 @@ LEFT_OUT = {
         "company and its blacklisting has no date",
     "https://www.businesskorea.co.kr/news/articleView.html?idxno=282367":
         "A regulator's fine over AI ads, only proposed by the examiner, not final: on AI fines and bans",
+    "https://www.channelnewsasia.com/east-asia/taiwan-gigabyte-nvidia-chips-china-malaysian-customer-6591546":
+        "Gigabyte tracing banned Nvidia chips 'reportedly' in China; a company's own trace, no new government action",
     "https://techcrunch.com/2026/11/17/sec-reportedly-investigating-nvidia-amid-huang-exit/":
         "SEC civil probe of Nvidia only as the Wall Street Journal reports it; no SEC or Nvidia confirmation",
     "https://techcrunch.com/2026/11/16/sam-altman-on-nvidia-without-jensen-huang-the-industry-will-be-fine/":
