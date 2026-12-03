@@ -194,6 +194,9 @@ LEFT_OUT = {
         "Nvidia's own board probe of its CEO; a congressional briefing only requested, no government action",
     "https://www.businesskorea.co.kr/news/articleView.html?idxno=280772":
         "Nvidia's own board probe of its CEO; a senator only says he will pursue an investigation, no government action",
+    "https://www.fayerwayer.com/internet/2026/11/10/donald-trump-confirma-que-el-fbi-investiga-al-ceo-de-nvidia-por-su-"
+    "romance-con-una-presunta-espia-china/":
+        "FBI inquiry into Nvidia's CEO personally, as Trump said it; none into the company, no date given",
     "https://techcrunch.com/2026/11/17/sec-reportedly-investigating-nvidia-amid-huang-exit/":
         "SEC civil probe of Nvidia only as the Wall Street Journal reports it; no SEC or Nvidia confirmation",
     "https://techcrunch.com/2026/11/16/sam-altman-on-nvidia-without-jensen-huang-the-industry-will-be-fine/":
