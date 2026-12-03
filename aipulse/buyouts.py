@@ -389,6 +389,8 @@ LEFT_OUT = {
         "no company being bought",
     "https://www.channelnewsasia.com/business/indias-fractal-in-talks-up-25-ai-startups-acquisitions-ceo-says-6555411":
         "Talks only",
+    "https://techcrunch.com/2026/11/17/google-expands-access-to-gemini-tasks-which-can-help-with-calls-purchases/":
+        "no company being bought",
 }
 
 # the newest day every story was read for the list above; the candidates start after it
