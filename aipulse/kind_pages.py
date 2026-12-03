@@ -369,7 +369,7 @@ def build(conn, cards: list[dict], out: Path) -> list[str]:
     paths = []
     for cat, p, label, heading, what, rule in every:
         home, name = STREAMS[cat]
-        others = " · ".join(f'<a href="/{q}">{escape(label)}</a>' for c, q, label, *_ in every if c == cat)
+        others = " ".join(f'<a class="kbtn" href="/{q}">{escape(label)}</a>' for c, q, label, *_ in every if c == cat)
         who = speakers(p, rule)
         if p == "policy/governments/" and who:  # its tiles' flags, which no other page may have copied (Malaysia's)
             (out / "flags").mkdir(parents=True, exist_ok=True)
