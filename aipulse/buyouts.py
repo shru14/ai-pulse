@@ -391,6 +391,10 @@ LEFT_OUT = {
         "Talks only",
     "https://techcrunch.com/2026/11/17/google-expands-access-to-gemini-tasks-which-can-help-with-calls-purchases/":
         "no company being bought",
+    "https://www.xataka.com/seleccion/llegan-a-espana-primeros-minipcs-nvidia-rtx-spark-quieres-comprarlos-prepara-cartera":
+        "no company being bought",
+    "https://focustaiwan.tw/business/202611190023":
+        "a stake, not a buyout",
 }
 
 # the newest day every story was read for the list above; the candidates start after it
