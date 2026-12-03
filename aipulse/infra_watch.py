@@ -146,8 +146,8 @@ BUILDS: list[tuple[str, ...]] = [
     ("https://w.media/xtx-markets-launches-22-5-mw-data-center-in-finland-amid-grid-permitting-delays/", "XTX Markets", "Finland", "Kajaani", "22.5 MW", "Over EUR 400m invested in construction so far", "open"),
     ("https://w.media/nocera-to-invest-us-22-million-in-a-bitrock-ai-data-center/", "BitRock, with an investment from Nocera", "Canada", "Alberta", "10 MW, could grow to 200 MW", "US$ 22m from Nocera for a 44% stake in BitRock", "announced"),
     ("https://w.media/applied-digital-completes-75-mw-commissioning-at-polaris-forge-2/", "Applied Digital", "US", "Harwood, North Dakota", "First 75 MW of an initial 150 MW building commissioned", "", "open"),
-    ("https://dcnnmagazine.com/projects-and-infrastructure/alg-magnom-properties-plan-750m-egypt-data-centre/", "ALG and Magnom Properties", "Egypt", "Forbes International Tower, New Capital", "", "US$ 750m", "announced"),
-    ("https://w.media/airtrunk-planning-1-8-gw-of-data-center-capacity-in-andhra-pradesh/", "AirTrunk", "India", "Anakapalli district, Andhra Pradesh", "1.8 GW in all", "", "announced"),
+    ("https://dcnnmagazine.com/projects-and-infrastructure/alg-magnom-properties-plan-750m-egypt-data-centre/", "ALG and Magnom Properties", "Egypt", "", "", "US$ 750m", "announced"),
+    ("https://w.media/airtrunk-planning-1-8-gw-of-data-center-capacity-in-andhra-pradesh/", "AirTrunk", "India", "Andhra Pradesh", "1.8 GW in all", "", "announced"),
 
     ("https://w.media/tecto-data-centers-announces-6-mw-recife-facility-under-us-2-billion-expansion-plan/", "Tecto Data Centers", "Brazil", "Recife, Pernambuco", "1 MW at first, room for 6 MW", "", "announced"),
     ("https://www.thelec.net/news/articleView.html?idxno=15938", "KT Cloud and Keppel", "South Korea", "Ansan, Gyeonggi Province", "110 MW cluster", "", "announced"),
