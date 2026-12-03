@@ -71,7 +71,7 @@ TOOLS = [
 ]
 BUYERS = [
     ("2026-11-16", "US", "Advanced AI chips for Indonesia, Malaysia, Singapore, Thailand and Brazil need a licence",
-     "Also for data centres serving Chinese firms; US-headquartered buyers exempt if they report. Interim final rule",
+     "Also for data centres abroad that give Chinese firms access to advanced AI chips",
      "https://www.bis.gov/media/documents/rin-0694-ak50.pdf", "force", "", ""),
     ("2025-09-30", "US", "Firms 50% owned by a blacklisted company are blacklisted too",
      "Closes a route through subsidiaries", "https://www.federalregister.gov/documents/2025/09/30/2025-19001",
