@@ -782,6 +782,10 @@ LEFT_OUT = {
         "SRE-1: one news outlet within 3 days",
     "https://the-decoder.com/googles-latest-ai-model-is-faster-cheaper-and-smarter-than-its-flagship-predecessor-from-just-weeks-ago/":
         "same as Gemini 4 Neon",
+    "https://www.marktechpost.com/2026/11/20/nvidia-nemotron-labs-sigma-continuous-diffusion-language-model/":
+        "Nemotron-Labs-Sigma: one news outlet within 3 days",
+    "https://aws.amazon.com/blogs/machine-learning/polyai-dialog-rsn-1-is-now-on-amazon-sagemaker-jumpstart/":
+        "same as Dialog-RSN-1",
 }
 # the newest day every story was read for RELEASES and LEFT_OUT; the candidates start after it. The daily job moves
 # it on to the last day it checked, so stories that aren't model releases need no entry
