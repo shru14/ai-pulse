@@ -283,6 +283,8 @@ LEFT_OUT = {
         "round not fully closed (first close), reported by Bloomberg, doesn't say equity or debt; named investors are funds",
     "https://techcrunch.com/2026/11/25/openai-says-heavy-chatgpt-users-may-hit-limits-sooner-as-it-merges-chat-and-work/":
         "ChatGPT usage limits story; no investment or stake",
+    "https://the-decoder.com/openai-struggles-to-close-20-billion-funding-round-as-investors-balk-at-its-valuation-and-13-5-billion-loss/":
+        "Round not closed; reportedly struggling, no investor named",
 }
 
 
