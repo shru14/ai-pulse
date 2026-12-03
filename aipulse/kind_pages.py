@@ -137,13 +137,31 @@ STORIES_JS = r"""<script>
   const day = d => new Date(d.slice(0, 10) + "T00:00:00Z").toLocaleDateString(undefined, {day: "numeric", month: "short", year: "numeric", timeZone: "UTC"});
   const note = text => { const li = document.createElement("li"); li.className = "meta"; li.textContent = text; ul.replaceChildren(li); };
   let list = [], shown = 0;
+  // the line above the list saying what it holds, with a button back to every story
+  const bar = document.createElement("div"), said = document.createElement("span"), reset = document.createElement("button");
+  bar.className = "kd-bar"; said.setAttribute("aria-live", "polite");
+  reset.type = "button"; reset.className = "kd-all"; reset.textContent = "Show all";
+  bar.append(said, reset); ul.before(bar);
+  const n = k => k + " " + (k === 1 ? ul.dataset.noun : ul.dataset.nouns);
   // A tile per category (company blogs: per company, with its logo; the rest: per topic), each previewing its
   // newest story; a tile shows only its category's stories, and clicked again, all of them again
   const pick = name => {
     list = name ? all.filter(c => groups(c).includes(name)) : all;
     tiles.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.cat === name));
+    tiles.classList.toggle("picked", !!name);
+    said.textContent = name ? `Showing ${n(list.length)} from ${name}` : `Showing all ${n(list.length)}, newest first`;
+    reset.hidden = !name;
     ul.replaceChildren(); shown = 0; show();
+    ul.classList.remove("fresh"); void ul.offsetWidth; ul.classList.add("fresh");  // a brief flash: the list changed
+    if(clicked && bar.getBoundingClientRect().top > innerHeight * .6) {  // the list out of sight below the tiles: go to it,
+      const top = document.querySelector("header.top"), cover = top && getComputedStyle(top).position === "sticky" ? top.offsetHeight : 0;
+      scrollTo({top: scrollY + bar.getBoundingClientRect().top - cover - 12,  // just under the sticky site header
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+    }
+    clicked = false;
   };
+  let clicked = false;
+  reset.addEventListener("click", () => { clicked = true; pick(""); });
   const buildTiles = () => {
     if(firms) groups = c => [firm(c.source)];
     else {
@@ -171,7 +189,7 @@ STORIES_JS = r"""<script>
       label.textContent = name;
       const num = document.createElement("small"), peek = document.createElement("span");
       num.textContent = n; peek.className = "peek"; peek.textContent = c.title.trim();
-      head.append(label, num); b.append(head, peek); b.addEventListener("click", () => pick(b.getAttribute("aria-pressed") === "true" ? "" : name));
+      head.append(label, num); b.append(head, peek); b.addEventListener("click", () => (clicked = true, pick(b.getAttribute("aria-pressed") === "true" ? "" : name)));
       return b;
     };
     const names = Object.keys(count).filter(g => g !== "Other").sort((a, b) => count[b] - count[a] || a.localeCompare(b));
@@ -191,9 +209,9 @@ STORIES_JS = r"""<script>
   // the page's own stories, written into it by the build: listed at once, no download
   list = all = json("story-data").map(c => ({tags: [], ...c})).filter(has)
     .sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : 0);
-  document.getElementById("stories-count").textContent = list.length + " " + (list.length === 1 ? ul.dataset.noun : ul.dataset.nouns);
+  document.getElementById("stories-count").textContent = n(list.length);
   more.addEventListener("click", show);
-  if(!list.length) return note("None in the last 3 months.");
+  if(!list.length) return bar.remove(), note("None in the last 3 months.");
   buildTiles(); pick("");
 })();
 </script>"""
@@ -369,7 +387,7 @@ def build(conn, cards: list[dict], out: Path) -> list[str]:
     paths = []
     for cat, p, label, heading, what, rule in every:
         home, name = STREAMS[cat]
-        others = " · ".join(f'<a href="/{q}">{escape(label)}</a>' for c, q, label, *_ in every if c == cat)
+        others = " ".join(f'<a class="kbtn" href="/{q}">{escape(label)}</a>' for c, q, label, *_ in every if c == cat)
         who = speakers(p, rule)
         if p == "policy/governments/" and who:  # its tiles' flags, which no other page may have copied (Malaysia's)
             (out / "flags").mkdir(parents=True, exist_ok=True)

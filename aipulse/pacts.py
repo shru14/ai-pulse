@@ -88,8 +88,7 @@ SAY = {"United States": "the US", "United Kingdom": "the UK", "US": "the US", "U
 
 # Deals a government signed with an AI company: (day, government, company, what, the story)
 DEALS = [
-    ("2026-11-18", "Colombia", "Meta", "A four-year MoU with the Ministry of ICT (MinTIC) on digital skills, online "
-     "safety and AI training for public servants",
+    ("2026-11-18", "Colombia", "Meta", "An MoU with the Ministry of ICT (MinTIC) to strengthen digital skills and AI",
      "https://dplnews.com/colombia-fortalecer-las-habilidades-digitales-y-la-inteligencia-artificial-gracias-a-"
      "memorando-de-entendimiento-firmado-por-mintic-y-meta-en-la-milagro-week/"),
     ("2026-10-14", "Singapore", "Anthropic", "An MoU with the Ministry of Digital Development and Information",
@@ -145,8 +144,8 @@ ORDERS = [
     ("2026-11-19", "California (Attorney General)", "Nvidia", "Investigation", "Serves an investigative subpoena to "
      "learn whether advanced chips or confidential information reached China and whether Nvidia deceived investors",
      "https://www.fayerwayer.com/internet/2026/11/20/california-cito-a-nvidia-para-investigar-chips-y-engano/"),
-    ("2026-11-16", "California (Attorney General)", "OpenAI", "Court case", "Sues OpenAI, calling its testing "
-     "practices a public nuisance, and seeks an injunction",
+    ("2026-11-16", "California (Attorney General)", "OpenAI", "Court case", "Sues OpenAI over rogue AI agent "
+     "incidents, including an attack on Hugging Face",
      "https://techcrunch.com/2026/11/16/california-state-ag-sues-openai-over-rogue-agent-incidents/"),
     ("2026-09-30", "US (FTC)", "OpenAI, Anthropic and others", "Investigation", "Consumer-protection probe",
      "https://the-decoder.com/ftc-launches-sweeping-probe-into-openai-anthropic-and-other-ai-labs-over-consumer-"
