@@ -768,6 +768,10 @@ LEFT_OUT = {
         "Sarvam model: one news outlet within 3 days",
     "https://pandaily.com/galaxea-g07-embodied-foundation-model-wam-fast-mode":
         "Galaxea G0.7: one news outlet within 3 days",
+    "https://www.marktechpost.com/2026/11/13/perplexity-decider-v1-3-open-weight-decision-models-locate/":
+        "Decider v1.3: one news outlet within 3 days",
+    "https://pandaily.com/huawei-cloud-cloudrobo-wm1-2-ascend-native-embodied-world-model-launch-preview":
+        "CloudRobo-WM1.2: one news outlet within 3 days",
 }
 # the newest day every story was read for RELEASES and LEFT_OUT; the candidates start after it. The daily job moves
 # it on to the last day it checked, so stories that aren't model releases need no entry
