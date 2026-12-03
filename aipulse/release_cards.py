@@ -772,6 +772,12 @@ LEFT_OUT = {
         "Decider v1.3: one news outlet within 3 days",
     "https://pandaily.com/huawei-cloud-cloudrobo-wm1-2-ascend-native-embodied-world-model-launch-preview":
         "CloudRobo-WM1.2: one news outlet within 3 days",
+    "https://www.marktechpost.com/2026/11/15/bland-tofu-1-full-duplex-speech-to-speech-model/":
+        "Tofu-1: one news outlet within 3 days",
+    "https://the-decoder.com/meituan-releases-a-1-6-trillion-parameter-agent-model-that-never-touched-an-nvidia-gpu/":
+        "LongCat-2.5: one news outlet within 3 days",
+    "https://pandaily.com/endless-frontier-fx-bio-1031-open-weights-bioinformatics-agent-model-biomysterybench":
+        "Fx-Bio-1031: one news outlet within 3 days",
 }
 # the newest day every story was read for RELEASES and LEFT_OUT; the candidates start after it. The daily job moves
 # it on to the last day it checked, so stories that aren't model releases need no entry
