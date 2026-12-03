@@ -252,6 +252,8 @@ CHECKED: dict[str, dict] = {
 # Stories from SINCE checked and left out, so `python -m aipulse press` doesn't list them again: not about one paper,
 # or about a company page, blog post, poll or report, or the paper couldn't be found or checked.
 LEFT_OUT = {
+    "https://pandaily.com/triplay-rl-acl-2026-qihoo-360-peking-university",  # can't read to check (the page shows only its headline), so the paper can't be found
+    "https://www.sciencedaily.com/releases/2026/11/261128193125.htm",  # can't read to check: the paper (Nature Electronics, DOI 10.1038/s41928-026-01608-1) is behind a login, so its abstract can't be read
     "https://theconversation.com/you-can-fake-anything-nowadays-new-study-unpacks-assumptions-about-online-news-297503",  # paper found (Journal of Communication Inquiry, interviews on online news) but its abstract can't be read to check: the publisher refuses us, and it is mainly not about AI
     "https://www.xataka.com/robotica-e-ia/china-convierte-ia-material-escolar-reparte-tokens-gratis-universidad",  # a news story on a university giving free tokens, no one paper reported on
     "https://the-decoder.com/anthropic-rejects-claims-that-claude-sabotages-coding-work-tied-to-ai-development/",  # a story on social-media claims and a preliminary study published only as a personal blog post, on no preprint server or journal
