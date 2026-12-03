@@ -153,6 +153,11 @@ LEFT_OUT: dict[str, str] = {
         "same as US, 2026-11-16; no official notice named, shipment halt is a Financial Times report",
     "https://www.channelnewsasia.com/world/us-blacklists-megaspeed-chip-firm-linked-nvidia-scandal-6576001":
         "can't read to check; a single-company blacklisting",
+    "https://the-decoder.com/nvidia-halts-server-shipments-to-malaysia-singapore-thailand-and-indonesia-after-"
+    "tighter-us-export-controls/":
+        "same as US, 2026-11-16 (rule drafted on chips/2026-11-18); Nvidia's own server halt is company news",
+    "https://siliconangle.com/2026/11/26/report-sheds-light-on-china-ties-of-some-us-based-nvidia-partners/":
+        "report on Nvidia partners' China ties; the Commerce rule is only background, same as US, 2026-11-16",
     "https://w.media/firebirds-us-5-billion-kazakhstan-ai-factory-gets-green-light-for-45000-nvidia-gpus/":
         "grid: Firebird says it secured a US export licence for 45,000 Nvidia Grace Blackwell GPUs for Kazakhstan; "
         "a company's licence, no agency or day named, no published rule",
