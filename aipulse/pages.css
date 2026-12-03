@@ -22,7 +22,10 @@
 .cp .places{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:20px}
 .cp .places a{display:flex;align-items:center;gap:12px;border:2px solid var(--line);background:var(--bg);padding:12px 14px;color:var(--ink);font-weight:600;text-decoration:none}
 .cp .places a:hover,.cp .places a:focus-visible{background:#F0E442;color:#000}
-.cp:has(> .kd) > .back{margin-left:calc(50% - min(560px,50vw - 16px))}
+.cp:has(> .kd) > .back,.cp:has(> .kd) > .note{margin-left:calc(50% - min(560px,50vw - 16px))}
+.cp:has(> .kd) > .note{max-width:min(1120px,calc(100vw - 32px));line-height:2.2}
+.cp .note a.kbtn{display:inline-block;margin:0 4px 0 0;padding:3px 11px;border:1px solid var(--line);border-radius:6px;color:var(--ink);text-decoration:none;line-height:1.5}
+.cp .note a.kbtn:hover,.cp .note a.kbtn:focus-visible{background:var(--ink);color:var(--bg)}
 .cp .kd{width:min(1120px,calc(100vw - 32px));margin-left:calc(50% - min(560px,50vw - 16px))}  /* Industry's kinds run wide, like a topic page */
 .cp .companies{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:4px 0 26px}  /* a tile per company or topic, each previewing its newest story */
 .cp .companies button{display:flex;flex-direction:column;align-items:stretch;gap:10px;border:2px solid var(--line);background:var(--bg);padding:16px 18px;color:var(--ink);font:600 18px var(--body);text-align:left;cursor:pointer}
@@ -30,7 +33,17 @@
 .cp .companies .peek{font:400 15px/1.45 var(--body);color:var(--muted)}
 .cp .companies button:hover,.cp .companies button:focus-visible{background:#F0E442;color:#000}
 .cp .companies button:hover .peek,.cp .companies button:focus-visible .peek,.cp .companies button:hover small,.cp .companies button:focus-visible small{color:#3B3B3B}
-.cp .companies button[aria-pressed="true"]{background:color-mix(in srgb,#0072B2 12%,var(--bg))}
+.cp .companies button[aria-pressed="true"]{background:color-mix(in srgb,#0072B2 12%,var(--bg));border-color:#0072B2;outline:2px solid #0072B2}
+:root[data-theme="dark"] .cp .companies button[aria-pressed="true"]{border-color:#56B4E9;outline-color:#56B4E9;background:color-mix(in srgb,#56B4E9 16%,var(--bg))}
+.cp .companies.picked button:not([aria-pressed="true"]){opacity:.5}  /* one picked: the rest step back */
+.cp .companies.picked button:not([aria-pressed="true"]):hover,.cp .companies.picked button:focus-visible{opacity:1}
+.cp .kd-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 6px;padding:10px 14px;border:2px solid var(--line);border-radius:6px;font:600 16px var(--body);color:var(--ink);scroll-margin-top:12px}
+.cp .kd-bar .kd-all{margin-left:auto;padding:5px 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:500 14px var(--body);cursor:pointer}
+.cp .kd-bar .kd-all:hover,.cp .kd-bar .kd-all:focus-visible{background:var(--ink);color:var(--bg)}
+.cp .kd-bar .kd-all[hidden]{display:none}
+@keyframes kd-fresh{from{background:color-mix(in srgb,#F0E442 35%,transparent)}to{background:transparent}}
+.cp #kind-stories.fresh > li{animation:kd-fresh .9s ease-out}
+@media (prefers-reduced-motion:reduce){.cp #kind-stories.fresh > li{animation:none}}
 .cp .companies .logo{color:#141925;font:700 15px var(--body)}
 .cp .companies small{margin-left:auto;color:var(--muted);font-size:13px}
 .cp .def{font-size:17px;line-height:1.55;margin:10px 0 14px}
