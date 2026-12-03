@@ -607,6 +607,11 @@ TESTS: dict[str, tuple[str, str, str, str, str, float | None]] = {
         "Whether models judge job candidates consistently, on 2,484 real résumé and job-posting pairs.",
         "No top score: of four models, DeepSeek Pro and GPT-5.4 match keywords strictly, while the Gemini models "
         "infer from context", "", None),
+    "https://arxiv.org/abs/2611.30916": (
+        "TrialAgentBench", "agents",
+        "Whether AI agents can analyse simulated clinical trials and make drug-development decisions, in nearly 3,500 tasks.",
+        "On drug programmes the best agent reaches 48% of the value an oracle achieves, against 58% for a rule-based "
+        "developer", "", None),
 }
 # papers checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT: dict[str, str] = {
