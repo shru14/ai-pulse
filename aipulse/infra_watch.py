@@ -146,6 +146,8 @@ BUILDS: list[tuple[str, ...]] = [
     ("https://w.media/xtx-markets-launches-22-5-mw-data-center-in-finland-amid-grid-permitting-delays/", "XTX Markets", "Finland", "Kajaani", "22.5 MW", "Over EUR 400m invested in construction so far", "open"),
     ("https://w.media/nocera-to-invest-us-22-million-in-a-bitrock-ai-data-center/", "BitRock, with an investment from Nocera", "Canada", "Alberta", "10 MW, could grow to 200 MW", "US$ 22m from Nocera for a 44% stake in BitRock", "announced"),
     ("https://w.media/applied-digital-completes-75-mw-commissioning-at-polaris-forge-2/", "Applied Digital", "US", "Harwood, North Dakota", "First 75 MW of an initial 150 MW building commissioned", "", "open"),
+    ("https://dcnnmagazine.com/projects-and-infrastructure/alg-magnom-properties-plan-750m-egypt-data-centre/", "ALG and Magnom Properties", "Egypt", "Forbes International Tower, New Capital", "", "US$ 750m", "announced"),
+    ("https://w.media/airtrunk-planning-1-8-gw-of-data-center-capacity-in-andhra-pradesh/", "AirTrunk", "India", "Anakapalli district, Andhra Pradesh", "1.8 GW in all", "", "announced"),
 
     ("https://w.media/tecto-data-centers-announces-6-mw-recife-facility-under-us-2-billion-expansion-plan/", "Tecto Data Centers", "Brazil", "Recife, Pernambuco", "1 MW at first, room for 6 MW", "", "announced"),
     ("https://www.thelec.net/news/articleView.html?idxno=15938", "KT Cloud and Keppel", "South Korea", "Ansan, Gyeonggi Province", "110 MW cluster", "", "announced"),
@@ -324,6 +326,11 @@ LEFT_OUT: set[str] = {
     "https://www.datacenterknowledge.com/energy-power-supply/ai-is-squeezing-data-center-power-supply-and-enterprises-are-next",  # explainer, no single deal or decision
     "https://www.powermag.com/bloom-energy-equinix-data-center-fuel-cells/",  # a look back at a ten-year partnership, no new agreement
     "https://www.thelec.net/news/articleView.html?idxno=16071",  # company-wide AI spending and a new subsidiary; no site or size for a data centre
+    "https://www.canarymedia.com/articles/geothermal/google-superhot-geothermal-oregon-data-centers",  # Google agreed to buy 50 MW from Quaise's geothermal project; story doesn't say if binding
+    "https://www.channelnewsasia.com/business/giga-energy-signs-1-billion-lease-texas-ai-data-center-cloud-provider-6559516",  # can't read to check
+    "https://w.media/tensorwave-signs-457-mw-deal-to-support-openais-amd-buildout/",  # lease of capacity; no site named
+    "https://www.itweb.co.za/article/teraco-brings-wind-power-into-sa-data-centre-mix/mQwkoq6YrAnM3r9A",  # company power update (wind already delivered, own solar plant); no clear single deal or status
+    "https://w.media/blackstone-to-acquire-75-percent-stake-in-us-5-billion-aws-data-center-portfolio/",  # sale of existing data centres
 }
 
 # a headline that may be a build (a size or an amount beside a data centre), a power deal, or a decision
