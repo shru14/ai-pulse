@@ -150,7 +150,7 @@ BUILDS: list[tuple[str, ...]] = [
     ("https://w.media/tecto-data-centers-announces-6-mw-recife-facility-under-us-2-billion-expansion-plan/", "Tecto Data Centers", "Brazil", "Recife, Pernambuco", "1 MW at first, room for 6 MW", "", "announced"),
     ("https://www.thelec.net/news/articleView.html?idxno=15938", "KT Cloud and Keppel", "South Korea", "Ansan, Gyeonggi Province", "110 MW cluster", "", "announced"),
     ("https://dplnews.com/serpro-invertira-539-mdd-centros-de-datos-brasil/", "Serpro", "Brazil", "São Paulo and Brasília", "12 MW at Brasília", "R$ 3bn for the two complexes", "building"),
-    ("https://w.media/atlasedge-secures-e150-million-financing-for-vienna-data-center-expansion/", "AtlasEdge", "Austria", "Vienna", "8 MW", "€150m financing", "building"),
+    ("https://w.media/atlasedge-secures-e150-million-financing-for-vienna-data-center-expansion/", "AtlasEdge", "Austria", "Vienna", "8 MW", "€150m financing", "building"),    ("https://w.media/vistra-diamondback-and-helix-target-us-2-3-billion-investment-in-west-texas-ai-campus/", "Vistra, Diamondback Energy and Helix (KKR)", "US", "Bryant Ranch, near Midland, Texas", "486 MW of power in the first phase", "US$ 2.3bn for the first phase", "announced"),
 ]
 
 # Power: a deal or plan to power data centres. (story, who, power from, what it powers, size, status)
@@ -183,6 +183,7 @@ POWER: list[tuple[str, ...]] = [
     ("https://olhardigital.com.br/2026/11/08/pro/anthropic-investe-bilhoes-em-geradores-a-gas-para-data-centers/", "OnePWR Solutions, for Anthropic", "gas", "Gas generators for Anthropic's data centres, a US$ 3.4bn deal", "1.7 GW", "signed"),
 
     ("https://w.media/google-signs-50-mw-geothermal-power-deal-with-quaise-energy-in-oregon/", "Quaise Energy, for Google", "renewable", "Google's data centres in The Dalles, Oregon, US, as early as 2030; superhot geothermal from Project Obsidian", "50 MW", "signed"),
+    ("https://w.media/vistra-diamondback-and-helix-target-us-2-3-billion-investment-in-west-texas-ai-campus/", "Vistra, for Diamondback Energy and Helix", "gas", "A data-centre campus near Midland, Texas, US, on a 15-year power purchase agreement with Diamondback's gas as fuel", "486 MW", "signed"),
 ]
 
 # Decisions on data centres by governments, councils, courts and grid operators; calls, protests and proposals aren't
@@ -228,6 +229,9 @@ DECISIONS: list[tuple[str, ...]] = [
 
 # Infra stories from after CHECKED_TO checked and left out of all three tables
 LEFT_OUT: set[str] = {
+    "https://www.powermag.com/congress-approves-bipartisan-energy-permitting-bill-sends-measure-to-trump/",  # Congress passed it but it is not yet law; its data-centre cost rules are for FERC to write later
+    "https://www.xataka.com/energia/taiwan-vota-volver-a-energia-nuclear-justo-cuando-ia-dispara-consumo-electrico-sus-fabricas-chips",  # Taiwan nuclear referendum, not about data centres or a decision on them
+    "https://dplnews.com/brasil-agu-inaugura-data-center-apos-investir-r-176-milhoes-em-modernizacao/",  # modernisation of an existing government data centre; can't read to check
     "https://dplnews.com/fcc-spacex-lanzar-satelites-centros-datos-espacio/",  # satellites in orbit, not a data centre on the ground; FCC action type not stated
     "https://the-decoder.com/banned-nvidia-blackwell-chips-turn-up-in-a-shanghai-data-center-linked-to-alice-huang-bloomberg-reports/",  # chip smuggling report, no build, power deal or decision
     "https://dplnews.com/astella-centro-de-datos-curitiba/",  # same as the Astella row
