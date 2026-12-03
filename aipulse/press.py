@@ -242,6 +242,11 @@ CHECKED: dict[str, dict] = {
              about="Proposes a way to quantize vacuum general relativity without a fixed background spacetime, and shows "
                    "that it gives finite sums over states, a finite number of states for a causal diamond of limited "
                    "size, and the Bekenstein-Hawking black hole entropy."),
+    "https://www.sciencedaily.com/releases/2026/11/261129014723.htm":
+        dict(paper="Reconstructing the single-cell spatiotemporal dynamics of glioblastoma invasion",
+             link="https://doi.org/10.1038/s41467-026-78908-9", subject="science",
+             about="Introduces GlioTrace, which uses microscopy and machine learning to track how brain cancer cells "
+                   "spread in living brain tissue from six patients, finding that the pattern differs between patients."),
 }
 
 # Stories from SINCE checked and left out, so `python -m aipulse press` doesn't list them again: not about one paper,
@@ -510,6 +515,7 @@ LEFT_OUT = {
     "https://openai.com/index/science-at-the-frontier",  # a company page (OpenAI), not a paper
     "https://www.apple.com/newsroom/2026/11/apple-launches-research-study-to-explore-the-use-of-ai-for-health/",  # a company announcement (Apple) of a study launch, no paper
     "https://www.sciencedaily.com/releases/2026/11/261112230456.htm",  # paper found (Nature) but its abstract can't be read to check: nature.com refuses us
+    "https://www.itweb.co.za/article/financial-sector-ai-sprints-ahead-of-rules/VgZey7JlDZyqdjX9",  # a regulators' discussion paper (South African financial regulators) drawing on a survey, not a research paper
 }
 
 # a headline (or the start of its summary) that may report on a paper
