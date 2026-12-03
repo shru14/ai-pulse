@@ -602,11 +602,18 @@ TESTS: dict[str, tuple[str, str, str, str, str, float | None]] = {
         "paired scenarios.",
         "No top score: across ten frontier models, joint pass is 5.8% without authorization context and 49% with "
         "source labels and a capability list", "", None),
+    "https://research.google/pubs/a-realistic-benchmark-dataset-for-multi-model-resume-screening-and-candidate-ranking/": (
+        "Djinni-CB", "language-models",
+        "Whether models judge job candidates consistently, on 2,484 real résumé and job-posting pairs.",
+        "No top score: of four models, DeepSeek Pro and GPT-5.4 match keywords strictly, while the Gemini models "
+        "infer from context", "", None),
 }
 # papers checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT: dict[str, str] = {
     "https://www.microsoft.com/en-us/research/publication/memorydojo-benchmarking-poisoning-through-llm-agent-memory/":
         "MemoryDojo tests five memory systems, not AI models, and names no models or scores; it also proposes a poisoning method",
+    "https://www.amazon.science/publications/atod-an-evaluation-framework-and-benchmark-for-agentic-task-oriented-dialogue-systems":
+        "mainly the authors' own memory evaluator, which tops the baselines; the abstract names no models or scores",
     "https://arxiv.org/abs/2610.34051": "BEHAVIOR-Spatial reports only the authors' own baseline, no best result across models",
     "https://arxiv.org/abs/2610.26081": "mainly a new model (DeOverlay), with a benchmark",
     "https://arxiv.org/abs/2610.13644": "SelectArena compares statistics methods for picking data columns, not AI models",
