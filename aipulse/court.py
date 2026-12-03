@@ -424,6 +424,8 @@ LEFT_OUT = {
     "https://www.engadget.com/2310316/suno-ai-music-generator-sued-again-for-copyright-infringement/",  # Elvis and Eminem rights holders sue Suno, but no court, country or filing date stated
     "https://techpolicy.press/friends-of-the-court-flock-to-the-openai-copyright-fight",  # no change to the OpenAI cases: amicus briefs accepted, no ruling
     "https://japantoday.com/category/tech/nvidia-and-huang-face-class-action-lawsuit-over-affair",  # can't read to check
+    "https://japantoday.com/category/tech/google-faces-lawsuit-from-parents-over-ai-in-schools",  # can't read to check
+    "https://www.channelnewsasia.com/business/openai-asks-indian-court-rule-copyright-law-cannot-cover-overseas-ai-training-6592361",  # can't read to check
 }
 
 # The companies a case's "sued" names, where splitting it on commas and "and" would be wrong. An empty list: no
