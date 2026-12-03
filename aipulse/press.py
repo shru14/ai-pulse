@@ -252,6 +252,14 @@ CHECKED: dict[str, dict] = {
 # Stories from SINCE checked and left out, so `python -m aipulse press` doesn't list them again: not about one paper,
 # or about a company page, blog post, poll or report, or the paper couldn't be found or checked.
 LEFT_OUT = {
+    "https://pandaily.com/houmo-isscc-2027-cim-centric-soc-cv-to-llm",  # can't read to check (the page shows only its headline), so the paper can't be found
+    "https://the-decoder.com/google-reportedly-plans-to-turn-search-into-a-personal-ai-agent-that-emails-shops-and-calls-businesses/",  # a news item on a Business Insider report about an internal Google document, no paper
+    "https://theconversation.com/social-medias-ai-chatbots-can-now-shape-our-conversations-but-researchers-struggle-to-study-what-they-are-saying-296883",  # an opinion piece citing many sources (a policy report, a 2016 SSRN paper in passing), no one paper reported on
+    "https://theconversation.com/ai-is-writing-police-reports-but-studies-find-it-doesnt-save-time-and-can-introduce-errors-even-when-officers-review-them-295389",  # more than one paper (several studies, over a dozen sources)
+    "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",  # a company blog post (Google DeepMind), not a paper
+    "https://www.xataka.com/videojuegos/valve-cancela-festival-demos-steam-febrero-plataforma-se-ahoga-volumen-juegos-hechos-ia",  # a news story on a Steam event cancelled, no paper
+    "https://blogs.nvidia.com/blog/genesis-mission-fusion-research/",  # a company blog post (NVIDIA), not a paper
+    "https://the-decoder.com/more-than-half-the-electricity-feeding-americas-largest-data-centers-comes-from-gas-and-coal/",  # paper found (a Harvard study in Nature Sustainability) but its title and abstract can't be read to check: nature.com redirects us to a login page; the story also covers an IEA report and a COP31 pledge
     "https://pandaily.com/triplay-rl-acl-2026-qihoo-360-peking-university",  # can't read to check (the page shows only its headline), so the paper can't be found
     "https://www.sciencedaily.com/releases/2026/11/261128193125.htm",  # can't read to check: the paper (Nature Electronics, DOI 10.1038/s41928-026-01608-1) is behind a login, so its abstract can't be read
     "https://theconversation.com/you-can-fake-anything-nowadays-new-study-unpacks-assumptions-about-online-news-297503",  # paper found (Journal of Communication Inquiry, interviews on online news) but its abstract can't be read to check: the publisher refuses us, and it is mainly not about AI
