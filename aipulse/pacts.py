@@ -208,6 +208,9 @@ LEFT_OUT = {
         "A regulator's fine over AI ads, only proposed by the examiner, not final: on AI fines and bans",
     "https://www.channelnewsasia.com/east-asia/taiwan-gigabyte-nvidia-chips-china-malaysian-customer-6591546":
         "Gigabyte tracing banned Nvidia chips 'reportedly' in China; a company's own trace, no new government action",
+    "https://aws.amazon.com/blogs/machine-learning/navigating-eu-ai-act-requirements-for-llm-fine-tuning-on-amazon-"
+    "sagemaker-ai/":
+        "A company's technical blog post on complying with the EU AI Act, can't read to check; no government action",
     "https://techcrunch.com/2026/11/17/sec-reportedly-investigating-nvidia-amid-huang-exit/":
         "SEC civil probe of Nvidia only as the Wall Street Journal reports it; no SEC or Nvidia confirmation",
     "https://techcrunch.com/2026/11/16/sam-altman-on-nvidia-without-jensen-huang-the-industry-will-be-fine/":
