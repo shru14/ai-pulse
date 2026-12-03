@@ -778,6 +778,10 @@ LEFT_OUT = {
         "LongCat-2.5: one news outlet within 3 days",
     "https://pandaily.com/endless-frontier-fx-bio-1031-open-weights-bioinformatics-agent-model-biomysterybench":
         "Fx-Bio-1031: one news outlet within 3 days",
+    "https://siliconangle.com/2026/11/19/resolve-ais-sre-1-model-finds-root-causes-of-production-alerts-as-ai-agents-go-on-call/":
+        "SRE-1: one news outlet within 3 days",
+    "https://the-decoder.com/googles-latest-ai-model-is-faster-cheaper-and-smarter-than-its-flagship-predecessor-from-just-weeks-ago/":
+        "same as Gemini 4 Neon",
 }
 # the newest day every story was read for RELEASES and LEFT_OUT; the candidates start after it. The daily job moves
 # it on to the last day it checked, so stories that aren't model releases need no entry
