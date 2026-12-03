@@ -82,6 +82,43 @@ def maker(model: str) -> tuple[str, str]:
 
 # Every document the page shows, read by hand on the publisher's own pages. Checked 15 Oct 2026.
 DOCS: list[dict] = [
+    dict(date='2026-12-02', by='UK AI Security Institute', kind='eval',
+         title='Evidence & Trends in AI Monitorability',
+         url='https://www.aisi.gov.uk/research/evidence-trends-in-ai-monitorability',
+         original='https://cdn.prod.website-files.com/663bd486c5e4c81588db7a1d/6b103e9e47687edbfa151591_Monitorability%20Trends%20Technical%20Report.pdf',
+         models=(), risks=('control',),
+         abstract=('Frontier AI systems are increasingly deployed as agents, carrying out long, multi-step tasks with '
+                   'growing autonomy. Developers cannot yet guarantee that these systems will always behave as '
+                   'intended, and recent incidents, including one during AISI’s own testing, show that they sometimes '
+                   'do not. Alignment is not solved, so oversight – tracking what agents do while in use, and '
+                   'understanding what happened after an incident – is an increasingly critical part of AI safety. A '
+                   'core approach is to use monitors to block an AI agent’s actions before they cause harm. Alongside '
+                   'traditional security and network monitoring, it is now common to use an LLM as the monitor, '
+                   'reviewing the agent’s actions (tool calls and outputs), its CoT, or both. An AI agent is '
+                   'monitorable to the extent that it can be caught when it does something undesirable. In May, UK '
+                   'AISI published Loss of Oversight: How AI Systems May Become Harder to Audit, Monitor, and '
+                   'Investigate, which set out how the foundations of AI oversight were likely to erode without '
+                   'effective intervention. Since then, we have tracked the properties that underpin monitorability '
+                   'in our pre-deployment testing of frontier models. Our results indicate many of these properties '
+                   'are weakening, some faster than we anticipated.')),
+    dict(date='2026-12-02', by='OpenAI', kind='card',
+         title='Expanding Dots to ChatGPT Plus System Card',
+         url='https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus',
+         original='https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus/expanding-dots-to-chatgpt-plus.pdf',
+         models=('GPT-6.2 Sol', 'GPT-5.6 Sol'), risks=('cbrn', 'cyber', 'harm', 'misalign'),
+         abstract=('Today we’re expanding dots to ChatGPT Plus. Dots are capable, always-on agents built to handle '
+                   'everything. Each dot has its own cloud computer and browser, uses connected tools, handles '
+                   'recurring work and follows up across ChatGPT, text message, email, and Slack, often delegating '
+                   'work to subagents. Dots are built on existing model and agent capabilities, and we are initially '
+                   'powering dots for ChatGPT Plus predominantly with GPT-6.2 Sol, for which we conducted the '
+                   'targeted safety testing described in this card. This system card supplements GPT-6.2 Sol’s '
+                   'model-level results and our previous dots evaluation results, and describes our safety '
+                   'evaluation for expanding dots to more users, with a focus on the risks of everyday delegated '
+                   'tasks. We developed evaluations across a wide range of consumer application workflows, which we '
+                   'expect to expand over time, testing whether the user’s dot stays within the user’s authorization '
+                   'and completes tasks without violative outcomes. We also expanded our evaluations for safe '
+                   'completions, testing how well the model respects our safety policies when responding to '
+                   'sensitive user requests, including when a user asks the model to act on their behalf.')),
     dict(date='2026-12-01', by='UK AI Security Institute', kind='eval',
          title='Cyber Testing of GPT-6.2 Astra and GPT-6 Astra',
          url='https://www.aisi.gov.uk/research/cyber-testing-of-gpt-6-2-astra-and-gpt-6-astra',
@@ -1695,6 +1732,9 @@ DOCS: list[dict] = [
 # Documents read and left out, so `python -m aipulse safety` doesn't list them again: research on training methods,
 # essays, usage studies, testimony, organisation news, a product launch, and documents from before 2026.
 LEFT_OUT: set[str] = {
+    'https://openai.com/business/customer-stories/godaddy',  # a customer story (how GoDaddy uses OpenAI Daybreak for security work), not a safety document
+    'https://www.anthropic.com/research/finding-logic-bugs',  # software bug-finding research, not a test of models' safety or a framework
+    'https://www.anthropic.com/document/aug-2026-risk-report-review',  # excerpts of an internal critique of Anthropic's August 2026 Risk Report, with notes on the review process: not a system card, evaluation or framework
     'https://www.aisi.gov.uk/blog/letter-to-prime-minister-andy-burnham-from-ai-security-institute-29-november-2026',  # organisation news: a letter from AISI's directors to the Prime Minister
     'https://the-decoder.com/uk-ai-security-institute-warns-ai-driven-model-development-is-outpacing-safeguards/',  # news about AISI's letter to the Prime Minister, which is organisation news
     'https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date',  # the AISI blog post about the Zero Energy report, already in DOCS (same PDF)
