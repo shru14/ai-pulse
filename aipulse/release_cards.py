@@ -317,7 +317,7 @@ KIND = {
 # The daily job looks again for each release still without one until RECHECK days after its launch, and moves
 # SAFETY_CHECKED on; every release was first checked on FIRST_CHECKED
 FIRST_CHECKED = "2026-10-20"
-SAFETY_CHECKED = "2026-12-01"
+SAFETY_CHECKED = "2026-12-02"
 RECHECK = 30
 SAFETY = {
     "GPT-Live": ("2026-07-08", "https://deploymentsafety.openai.com/gpt-live", ""),
@@ -797,10 +797,12 @@ LEFT_OUT = {
         "LingSante-3.1-flash: one news outlet within 3 days",
     "https://pandaily.com/internlm-sage-interaction-minicpm-o-45-full-duplex":
         "Sage-Interaction: one news outlet within 3 days",
+    "https://www.marktechpost.com/2026/11/28/lamaindex-ocria-nano-1-cpu-document-parser/":
+        "OCRia-nano-1: one news outlet within 3 days",
 }
 # the newest day every story was read for RELEASES and LEFT_OUT; the candidates start after it. The daily job moves
 # it on to the last day it checked, so stories that aren't model releases need no entry
-CHECKED_TO = "2026-11-28"
+CHECKED_TO = "2026-11-29"
 WINDOW = 3  # days a release has to be reported by a second outlet; a story is checked once they are over
 # a headline from another stream that may be a model release: a release word and a model (the word, weights, or a
 # name with a version number: "Grok 4.7", "Kimi K3", "GLM-5.3"), and not hardware, a product plan or a platform
