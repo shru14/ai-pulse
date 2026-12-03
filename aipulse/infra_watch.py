@@ -337,6 +337,7 @@ LEFT_OUT: set[str] = {
     "https://www.telesemana.com/blog/2026/11/19/delloro-proyecta-que-el-mercado-de-energia-de-alta-densidad-para-centros-de-datos-superara-los-us-42-000-millones-en-2030/",  # market forecast
     "https://w.media/iren-details-900mw-wagga-campus-but-transgrid-capacity-not-yet-secured/",  # same as the IREN Wagga Wagga row: still early planning, Transgrid capacity not decided
     "https://www.canarymedia.com/articles/batteries/24-7-clean-power-giant-heat-batteries",  # explainer on a think-tank report; no named deal or plan
+    "https://techcabal.com/2026/11/30/afridata-lagos-free-zone-1bn-data-centre/",  # can't read to check
 }
 
 # a headline that may be a build (a size or an amount beside a data centre), a power deal, or a decision
