@@ -792,7 +792,7 @@ LEFT_OUT = {
         "Bison-1 and Groundhog-1: one news outlet within 3 days",
     "https://the-decoder.com/bytedance-argues-most-ai-training-phases-are-unnecessary-and-backs-it-up-with-a-competitive-open-model/":
         "Bytedance open model: one news outlet within 3 days",
-    "https://www.together.ai/blog/qwen4-max": "same as Qwen4 Max",
+    "https://www.together.ai/blog/qwen4-max": "same as Qwen4-Max",
     "https://www.marktechpost.com/2026/11/28/ant-group-lingsante-3-1-flash-open-source-medical-ai/":
         "LingSante-3.1-flash: one news outlet within 3 days",
     "https://pandaily.com/internlm-sage-interaction-minicpm-o-45-full-duplex":
