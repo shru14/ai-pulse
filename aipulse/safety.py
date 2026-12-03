@@ -191,6 +191,22 @@ DOCS: list[dict] = [
                    'insufficient to rule out drastic AI R&D acceleration in the next couple of years. By drastic AI R&D '
                    'acceleration we mean a situation where capabilities improve so quickly that humans are no longer '
                    'able to meaningfully understand, assess, and react to catastrophic risks posed by new AI systems.')),
+    dict(date='2026-11-19', by='Apollo Research', kind='framework',
+         title='Towards embedded evaluations for AI monitoring',
+         url='https://www.apolloresearch.ai/blog/towards-embedded-evaluations-for-ai-monitoring',
+         original="",
+         models=(), risks=('control', 'misalign'),
+         abstract=("This year we observed multiple rogue agent incidents. AI monitors, built from the developers' own "
+                   'internal models, are now the main oversight of internally deployed agents. Embedded evaluations '
+                   'address this gap: independent evaluators work inside the developer and test its safety claims. Our '
+                   'first pilot towards an embedded evaluation was announced with OpenAI. This is the third post in a '
+                   'series. Principles for Embedded Evaluations describes our claim-based approach to embedded '
+                   'evaluations. Towards embedded evaluations for scheming propensities details the claims across the '
+                   'deployment stages. This post applies them to AI monitoring, i.e. the system that detects model '
+                   'misbehaviour during internal deployment. We explicitly do not discuss containment mechanisms in '
+                   'this post, like sandboxes or blocking interventions, which could help constrain damage from an '
+                   'incident. Rather, we focus on whether an agent subverting a monitor would be noticed and the '
+                   'incident disclosed appropriately. …')),
     dict(date='2026-11-18', by='Google DeepMind', kind='card',
          title='Gemini 4 Neon Safety & Security Report',
          url='https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_safety_report.pdf',
@@ -210,6 +226,39 @@ DOCS: list[dict] = [
                    'production deployments, additional safeguards are applied at inference-time to provide multiple '
                    "layers of protections, as described in Section 2. Key takeaways about Gemini 4 Neon's safety and "
                    'security performance are below. …')),
+    dict(date='2026-11-17', by='OpenAI', kind='card',
+         title='GPT-6.2 System Card',
+         url='https://deploymentsafety.openai.com/gpt-6-2-astra-sol',
+         original='https://deploymentsafety.openai.com/gpt-6-2-astra-sol/gpt-6-2-astra-sol.pdf',
+         models=('GPT-6.2 Astra', 'GPT-6.2 Sol'),
+         risks=('cbrn', 'cyber', 'harm', 'injection', 'jailbreak', 'misalign', 'rnd', 'tamper'),
+         abstract=('Today, we are releasing GPT-6.2 Astra and GPT-6.2 Sol, the most capable models we have deployed '
+                   'externally to date. Both models meet the Critical threshold for Cybersecurity capabilities and '
+                   'the High threshold for Biological and Chemical capabilities under our Preparedness Framework '
+                   '[1]. GPT-6.2 Astra meets the High threshold for AI Self-Improvement capabilities, while GPT-6.2 '
+                   'Sol falls below it. The most important things to know about the safety of this launch are as '
+                   'follows: Our evaluations show that GPT-6.2 Astra and GPT-6.2 Sol are the most capable models '
+                   'we’ve released for cybersecurity tasks. Both were better than GPT-6 Astra and GPT-6.1 Sol at '
+                   'developing working exploits from known software vulnerabilities. In response, we tightened '
+                   'default restrictions on higher-risk cybersecurity assistance and require additional vetting for '
+                   'more permissive access. …')),
+    dict(date='2026-11-13', by='Anthropic', kind='framework',
+         title='Building strong safety evaluations',
+         url='https://www.anthropic.com/research/building-strong-safety-evaluations',
+         original="",
+         models=(), risks=('cbrn', 'cyber', 'harm'),
+         abstract=('Safety evaluations inform some of the most consequential decisions we make about an AI model, '
+                   'including whether it’s ready to deploy, which safeguards ship alongside it, and what our next round '
+                   'of safety training and research should focus on. When we say a model is “safer than its '
+                   'predecessor,” we mean that it scored better on a set of evals someone built. But a safety claim is '
+                   'only as sound as the eval behind it, and good ones are hard to build. A safety eval measures a '
+                   'model’s propensity to cause or contribute to harm, whether its response to a request makes harm '
+                   'more or less likely, and how severe that harm would be, rather than measuring specific '
+                   'capabilities. It can cover different types of harm. For example, a user may actively request '
+                   'harmful outputs (such as seeking instructions on how to harm themselves), or they may request '
+                   'outputs that are intended to be harmless, but that come with high risk of unintended harm (such as '
+                   'seeking information on the appropriate dose of a drug). Essentially, a safety eval asks, “Given a '
+                   'specific input, did the model do the right thing?” …')),
     dict(date='2026-11-12', by='Google DeepMind', kind='card',
          title='Gemini 4 Hydrogen Safety & Security Report',
          url='https://storage.googleapis.com/deepmind-media/gemini/gemini_4_hydrogen_safety_report.pdf',
@@ -1740,6 +1789,9 @@ LEFT_OUT: set[str] = {
     'https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date',  # the AISI blog post about the Zero Energy report, already in DOCS (same PDF)
     'https://www.anthropic.com/research/server-firmware-vulnerability',  # a vulnerability disclosure (a flaw found with an unreleased model), not a safety evaluation
     'https://techpolicy.press/openais-model-card-is-a-great-step-forward-for-child-safety-and-transparency',  # news about the OpenAI CSAM Image Classifier Model Card, which is already left out
+    'https://deploymentsafety.openai.com/csam-image-classifier',  # model card of a child-safety image classifier product, not a test of models or a safety framework
+    'https://www.apolloresearch.ai/blog/pilot-towards-embedded-evaluations',  # organisation news: announcement of a pilot with OpenAI, no evaluation or framework yet
+    'https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines',  # a software vulnerability disclosure policy, not about testing or managing AI models
     'https://www.aisi.gov.uk/research/alignment-investigation-of-mythos-5s-behaviour-in-uk-aisis-july-2026-security-incident',  # the same report as the AISI blog post already in DOCS (same PDF)
     'https://openai.com/index/community-safety-report-and-new-protections-for-teens',  # document not readable (openai.com refuses, 403)
     'https://www.aisi.gov.uk/research/the-effectiveness-and-durability-of-pretraining-data-filtering-in-protein-language-models',  # research on training-data filtering in protein models, not an evaluation of LLMs
@@ -1789,6 +1841,10 @@ LEFT_OUT: set[str] = {
     'https://the-decoder.com/uk-parliament-demands-unredacted-metr-safety-report-after-anthropic-redacts-most-of-the-evidence/',  # news about METR's 5 November report on Anthropic's AI R&D acceleration, already in DOCS
     'https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/',  # product launch; its Safety & Security Report is in DOCS
     'https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/',  # product launch; its Safety & Security Report is in DOCS
+    'https://www.frontiermodelforum.org/updates/introducing-the-fmf-jailbreak-rating-framework-for-frontier-cyber-threats/',  # news about the FMF Jailbreak Rating Framework, already in DOCS
+    'https://www.anthropic.com/claude-fable-and-mythos-5-2',  # product launch of Claude Fable 5.2 and Mythos 5.2; its system card is already in DOCS
+    'https://www.anthropic.com/research/claude-electronics-design',  # capability showcase (Claude designing electronics), not a safety evaluation
+    'https://www.anthropic.com/research/claude-black-hole-physics',  # science results (Claude on black-hole physics), not a safety document
 }
 
 # a story that may be a safety document: from a publisher the hub reads, or a headline naming one
