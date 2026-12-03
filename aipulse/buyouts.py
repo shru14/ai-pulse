@@ -385,6 +385,8 @@ LEFT_OUT = {
         "buying a data centre site, not a company",
     "https://www.databricks.com/blog/turn-buying-signals-pipeline-sendoso-gifts-genie-one":
         "no company being bought",
+    "https://tecnoblog.net/noticias/united-airlines-bane-agentes-de-ia-na-compra-de-passagens/":
+        "no company being bought",
 }
 
 # the newest day every story was read for the list above; the candidates start after it
