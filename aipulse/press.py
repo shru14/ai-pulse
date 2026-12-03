@@ -252,6 +252,9 @@ CHECKED: dict[str, dict] = {
 # Stories from SINCE checked and left out, so `python -m aipulse press` doesn't list them again: not about one paper,
 # or about a company page, blog post, poll or report, or the paper couldn't be found or checked.
 LEFT_OUT = {
+    "https://theconversation.com/you-can-fake-anything-nowadays-new-study-unpacks-assumptions-about-online-news-297503",  # paper found (Journal of Communication Inquiry, interviews on online news) but its abstract can't be read to check: the publisher refuses us, and it is mainly not about AI
+    "https://www.xataka.com/robotica-e-ia/china-convierte-ia-material-escolar-reparte-tokens-gratis-universidad",  # a news story on a university giving free tokens, no one paper reported on
+    "https://the-decoder.com/anthropic-rejects-claims-that-claude-sabotages-coding-work-tied-to-ai-development/",  # a story on social-media claims and a preliminary study published only as a personal blog post, on no preprint server or journal
     "https://the-decoder.com/new-study-casts-doubt-on-how-ai-companies-test-the-safety-systems-meant-to-keep-their-agents-in-check/",  # a study by the UK AI Security Institute published as a blog post on its own site, no paper title or preprint named
     "https://the-decoder.com/three-studies-from-meta-and-ami-labs-back-yann-lecuns-bet-on-jepa-world-models-over-large-language-models/",  # more than one paper (three studies), and the story is behind a paywall so none can be checked
     "https://dcnnmagazine.com/news/products/leviton-testing-finds-paper-packaging-reduces-particles/",  # can't read to check (the page is not found), and by its title a product item, no paper
