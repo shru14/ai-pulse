@@ -141,6 +141,9 @@ ORDERS = [
     ("2026-11-19", "California (Attorney General)", "Nvidia", "Investigation", "Serves an investigative subpoena to "
      "learn whether advanced chips or confidential information reached China and whether Nvidia deceived investors",
      "https://www.fayerwayer.com/internet/2026/11/20/california-cito-a-nvidia-para-investigar-chips-y-engano/"),
+    ("2026-11-16", "California (Attorney General)", "OpenAI", "Court case", "Sues OpenAI, calling its testing "
+     "practices a public nuisance, and seeks an injunction",
+     "https://techcrunch.com/2026/11/16/california-state-ag-sues-openai-over-rogue-agent-incidents/"),
     ("2026-09-30", "US (FTC)", "OpenAI, Anthropic and others", "Investigation", "Consumer-protection probe",
      "https://the-decoder.com/ftc-launches-sweeping-probe-into-openai-anthropic-and-other-ai-labs-over-consumer-"
      "protection-concerns/"),
@@ -189,6 +192,10 @@ LEFT_OUT = {
         "Nvidia's own board probe of its CEO; a senator only says he will pursue an investigation, no government action",
     "https://techcrunch.com/2026/11/17/sec-reportedly-investigating-nvidia-amid-huang-exit/":
         "SEC civil probe of Nvidia only as the Wall Street Journal reports it; no SEC or Nvidia confirmation",
+    "https://techcrunch.com/2026/11/16/sam-altman-on-nvidia-without-jensen-huang-the-industry-will-be-fine/":
+        "Altman's comments on Nvidia's CEO leaving; no government action",
+    "https://techcrunch.com/2026/11/16/openai-will-embed-apollo-researchers-to-investigate-ai-subversion/":
+        "OpenAI's own safety pilot; mentions a White House accord only in passing, no new government deal or action",
     "https://techcrunch.com/2026/11/13/export-banned-nvidia-chips-are-behind-chinas-most-powerful-ai-models-uh-oh-"
     "jensen/":
         "Analysis of Chinese models on export-banned chips; only an undated mention of probes into Megaspeed, a "
