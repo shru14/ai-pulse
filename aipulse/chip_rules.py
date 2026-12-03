@@ -151,6 +151,8 @@ LEFT_OUT: dict[str, str] = {
         "company board committee, no government rule",
     "https://the-decoder.com/chinese-tech-firms-face-a-double-hit-as-chip-shipments-stop-and-overseas-cloud-access-disappears/":
         "same as US, 2026-11-16; no official notice named, shipment halt is a Financial Times report",
+    "https://www.channelnewsasia.com/world/us-blacklists-megaspeed-chip-firm-linked-nvidia-scandal-6576001":
+        "can't read to check; a single-company blacklisting",
     "https://w.media/firebirds-us-5-billion-kazakhstan-ai-factory-gets-green-light-for-45000-nvidia-gpus/":
         "grid: Firebird says it secured a US export licence for 45,000 Nvidia Grace Blackwell GPUs for Kazakhstan; "
         "a company's licence, no agency or day named, no published rule",
