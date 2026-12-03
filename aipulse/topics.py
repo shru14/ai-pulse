@@ -370,6 +370,7 @@ MOVED = {"riemann-proof": "ai-maths-proofs"}
 ADDED: dict[str, dict[str, str]] = {
     "ai-ipos": {
         "https://www.thelec.net/news/articleView.html?idxno=15795": "Anthropic's shares open 34% above the IPO price on trading debut, briefly valuing it above $2 trillion",
+        "https://japantoday.com/category/tech/anthropic-ceo-sells-investors-on-safety-%27no-jerks%27-culture": "Anthropic's chief executive pitches investors on safety and hiring culture days before the stock market debut",
         "https://www.channelnewsasia.com/business/anthropic-discloses-month-long-training-pause-ai-security-breaches-in-ipo-filing-6493811": "Anthropic's IPO filing discloses a month-long training pause and AI security breaches",
         "https://techcrunch.com/2026/10/30/anthropic-expected-to-receive-high-junk-rating-from-credit-agencies-following-ipo-report-says/": "Report on the credit rating Anthropic is expected to get after its IPO",
         "https://olhardigital.com.br/2026/10/15/pro/anthropic-investidores-reduzem-expectativa-de-avaliacao-para-ipo-de-r-8-1-trilhoes/": "Investors lower their valuation hopes for Anthropic's planned November IPO",
@@ -413,6 +414,7 @@ ADDED: dict[str, dict[str, str]] = {
     },
     "data-centre-power-bills": {
         "https://www.canarymedia.com/articles/data-centers/virginia-new-energy-plan-ai-boom": "Virginia's new energy plan on utility bills and electricity demand from the AI boom",
+        "http://www.bernama.com/en/news.php?id=2635825": "Malaysia's government says its rules keep data centres' electricity supply and costs from hurting household consumers",
     },
     "data-centre-backlash": {
         "https://www.xataka.com/robotica-e-ia/zaragoza-sale-a-calle-centros-datos-no-generan-empleo-no-pagan-impuestos-se-quedan-todos-recursos": "Thousands march in Zaragoza against data centres",
@@ -576,6 +578,16 @@ LEFT_OUT: set[str] = {
     "https://theconversation.com/data-centres-may-consume-far-more-water-than-developers-suggest-296245",
     # An outside expert's estimate of whether Huang keeps his job, opinion with nothing new in the case
     "https://techcrunch.com/2026/11/08/is-jensen-huangs-job-on-the-line-yales-jeffrey-sonnenfeld-estimates-its-about-a-50-50/",
+    # Tech stocks' weekly loss with Anthropic's shares mentioned in passing, a market-wide story rather than a development in the IPO
+    "https://the-decoder.com/us-technology-stocks-suffer-their-worst-weekly-loss-since-the-pandemic-as-ai-doubts-pile-up/",
+    # Oracle says OpenAI deal is funded, can't tell from the summary it is about Stargate
+    "https://www.channelnewsasia.com/business/oracle-says-openai-infrastructure-deal-fully-funded-after-final-capital-raise-6570701",
+    # Trump urging Nvidia to take Huang back, about the Huang case rather than chip rules
+    "https://www.dawn.com/news/2045939/i-would-love-to-see-him-be-back-trump-urges-nvidia-to-give-jensen-huang-second-chance",
+    # OpenAI's approach to adversarial distillation, not about California laws or state preemption
+    "https://openai.com/index/combatting-adversarial-distillation",
+    # Conference insights on data centre risk, an explainer with nothing new about pushback, protests or votes
+    "https://www.techerati.com/news-hub/data-centre-development-is-becoming-a-longer-term-exercise-in-managing-risk/",
     # Spain's data centre decree sets renewable, efficiency and sovereignty targets, not about who pays for electricity
     "https://dplnews.com/espana-aprueba-reglamento-centros-de-datos/",
     # Opinion on whether the IPO signals a top in the AI trade, nothing new about the listing itself
@@ -636,6 +648,32 @@ LEFT_OUT: set[str] = {
     "https://www.xataka.com/robotica-e-ia/corea-sur-se-ha-convertido-termometro-ia-sus-fabricantes-chips-estan-pagando-dudas-wall-street",
     # Huang's comment on AI doomsday warnings, before the scandal and nothing about it
     "https://japantoday.com/category/tech/nvidia-boss-criticises-%27cheap%27-ai-doomsday-warnings",
+    # US chip export curbs and Southeast Asia's AI ambitions, experts' view with nothing about China or Nvidia in the summary
+    "https://www.channelnewsasia.com/singapore/us-ai-chip-export-control-southeast-asia-singapore-6558276",
+    # Oregon's child safety suit against OpenAI, not about the restructuring or Musk's case
+    "https://www.engadget.com/2320041/oregon-is-the-latest-state-to-sue-openai-over-child-safety/",
+    # SEC probe of Nvidia after Huang's exit, about the Huang case rather than chip rules or China's response
+    "https://techcrunch.com/2026/11/17/sec-reportedly-investigating-nvidia-amid-huang-exit/",
+    # OpenAI legal-AI product launch, not about the restructuring or the Musk case
+    "https://openai.com/index/astra-law-6-2",
+    # Huang asked to testify to Congress, about the Huang case rather than chip rules
+    "https://olhardigital.com.br/2026/11/17/pro/caso-com-suposta-espia-chinesa-leva-ex-chefe-da-nvidia-ao-congresso/",
+    # Nvidia's new export control committee, summary doesn't mention California laws or state preemption
+    "https://www.engadget.com/2319262/nvidia-establishes-export-control-committee-following-jensen-huang-resignation/",
+    # Nvidia's board committee on national security after Huang's exit, a company governance step rather than a chip rule or China's response
+    "https://techcrunch.com/2026/11/17/nvidias-first-big-move-after-jensen-huangs-exit-targets-national-security/",
+    # Alice Huang's husband and China data centres, about the Huang case rather than chip rules
+    "https://olhardigital.com.br/2026/11/17/pro/marido-de-alice-huang-construiu-rede-de-data-centers-na-china/",
+    # TensorWave capacity deal for OpenAI's AMD buildout, summary doesn't mention Stargate
+    "https://w.media/tensorwave-signs-457-mw-deal-to-support-openais-amd-buildout/",
+    # Sarvam inference platform hosting open models in India, not about Stargate or DeepSeek and the US
+    "https://www.marktechpost.com/2026/11/17/sarvam-token-factory-india-inference-platform/",
+    # California AG suit over OpenAI agent incidents, not about the restructuring or Musk's case
+    "https://techcrunch.com/2026/11/16/california-state-ag-sues-openai-over-rogue-agent-incidents/",
+    # Trump on the Huang affair and national security, about the Huang case rather than chip rules
+    "https://techcrunch.com/2026/11/16/trump-says-ex-nvidia-ceo-jensen-huangs-affair-with-an-alleged-chinese-spy-did-not-threaten-national-security/",
+    # Nvidia investigating reports about Huang and spy efforts, about the Huang case rather than chip rules
+    "https://www.engadget.com/2310336/nvidia-is-investigating-reports-that-ceo-jensen-huang-was-the-target-of-chinese-spy-efforts/",
     # Microsoft on a ban of Chinese parts in US data centres, not about selling AI chips to China
     "https://olhardigital.com.br/2026/11/10/pro/microsoft-tenta-barrar-proibicao-de-tecnologia-chinesa-em-data-centers/",
     # Malaysian customs seizure of smuggled AI chips, can't tell from the summary it involves Nvidia, China or the US rules
@@ -656,6 +694,12 @@ LEFT_OUT: set[str] = {
     "https://datacenterpost.com/healthcare-lans-building-reliability-into-every-connection/?utm_source=rss&utm_medium=rss&utm_campaign=healthcare-lans-building-reliability-into-every-connection",
     # Musk's reaction to Huang's resignation, a comment rather than a development in the case
     "https://www.fayerwayer.com/internet/2026/11/12/nvidia-elon-musk-quiere-reciclar-a-jensen-huang-y-dice-que-seria-un-honor/",
+    # Meituan's model trained on Chinese hardware, no US rule or Nvidia response in the summary
+    "https://the-decoder.com/meituan-releases-a-1-6-trillion-parameter-agent-model-that-never-touched-an-nvidia-gpu/",
+    # An expert's view of Nvidia's future and TSMC after Huang's exit, nothing new about the scandal itself
+    "https://focustaiwan.tw/business/202611130010",
+    # xAI's data center pollution suit in Memphis, not about Grok's images
+    "https://www.engadget.com/2303462/judge-says-xai-must-face-naacp-lawsuit-on-data-center-pollution/",
     # Huang's personal relationship and Nvidia's internal probe, not about chip rules or China's response
     "https://techcentral.co.za/nvidia-jensen-huang-problem-rattles-investors/288157/",
     # Huang scandal and the auto industry, not about chip rules

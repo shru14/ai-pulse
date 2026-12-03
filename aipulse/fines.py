@@ -134,7 +134,10 @@ OFFICIAL = ("garanteprivacy.it", "ftc.gov", "sec.gov", "gov.br", "cnil.fr", "dpa
             "autoriteitpersoonsgegevens.nl", "texasattorneygeneral.gov")
 
 # stories checked by hand and left out, with why, so they aren't checked again
-LEFT_OUT: dict[str, str] = {}
+LEFT_OUT: dict[str, str] = {
+    "https://www.businesskorea.co.kr/news/articleView.html?idxno=282367":
+        "KFTC → Apple, 2026-11-27: an examiner's report seeks a fine, not yet decided by the commission",
+}
 
 # the newest day every story was read for the lists above; the candidates start after it
 CHECKED_TO = "2026-10-19"

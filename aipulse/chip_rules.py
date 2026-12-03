@@ -70,6 +70,9 @@ TOOLS = [
      "https://www.federalregister.gov/documents/2022/10/13/2022-21658", "force", "", ""),
 ]
 BUYERS = [
+    ("2026-11-16", "US", "Advanced AI chips for Indonesia, Malaysia, Singapore, Thailand and Brazil need a licence",
+     "Also for data centres abroad that give Chinese firms access to advanced AI chips",
+     "https://www.bis.gov/media/documents/rin-0694-ak50.pdf", "force", "", ""),
     ("2025-09-30", "US", "Firms 50% owned by a blacklisted company are blacklisted too",
      "Closes a route through subsidiaries", "https://www.federalregister.gov/documents/2025/09/30/2025-19001",
      "paused", "Paused to 9 Nov 2026", "https://www.federalregister.gov/documents/2025/11/12/2025-19846"),
@@ -137,6 +140,33 @@ ENTITY = (47, 35, 140, "2024-12-05", "https://www.federalregister.gov/documents/
 
 # stories checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT: dict[str, str] = {
+    "https://w.media/us-moves-to-stop-chip-diversion-through-southeast-asia-and-brazil/": "same as US, 2026-11-16",
+    "https://tecnoblog.net/noticias/eua-impoem-restricoes-ao-brasil-para-compra-de-chips-de-ia/":
+        "same as US, 2026-11-16",
+    "https://www.channelnewsasia.com/singapore/us-ai-chip-export-control-southeast-asia-singapore-6558276":
+        "can't read to check",
+    "https://www.engadget.com/2319262/nvidia-establishes-export-control-committee-following-jensen-huang-resignation/":
+        "company board committee, no government rule",
+    "https://techcrunch.com/2026/11/17/nvidias-first-big-move-after-jensen-huangs-exit-targets-national-security/":
+        "company board committee, no government rule",
+    "https://the-decoder.com/chinese-tech-firms-face-a-double-hit-as-chip-shipments-stop-and-overseas-cloud-access-disappears/":
+        "same as US, 2026-11-16; no official notice named, shipment halt is a Financial Times report",
+    "https://www.channelnewsasia.com/world/us-blacklists-megaspeed-chip-firm-linked-nvidia-scandal-6576001":
+        "can't read to check; a single-company blacklisting",
+    "https://the-decoder.com/nvidia-halts-server-shipments-to-malaysia-singapore-thailand-and-indonesia-after-"
+    "tighter-us-export-controls/":
+        "same as US, 2026-11-16 (rule drafted on chips/2026-11-18); Nvidia's own server halt is company news",
+    "https://siliconangle.com/2026/11/26/report-sheds-light-on-china-ties-of-some-us-based-nvidia-partners/":
+        "report on Nvidia partners' China ties; the Commerce rule is only background, same as US, 2026-11-16",
+    "https://www.channelnewsasia.com/business/"
+    "nvidia-cfo-says-export-curbs-leadership-turmoil-have-not-dented-growth-plans-6596791":
+        "can't read to check",
+    "https://techcrunch.com/2026/12/01/huang-defends-china-chip-strategy-denies-national-security-violations/":
+        "testimony and hearing; no new government rule",
+    "https://techcentral.co.za/malaysia-asks-us-names-nvidia-chip-importers/288910/":
+        "same as US, 2026-11-16; Malaysia's request for a list of importers is not a rule",
+    "https://w.media/nvidia-strengthens-export-control-and-national-security-compliance-measures/":
+        "company compliance measures, not a government rule",
     "https://w.media/firebirds-us-5-billion-kazakhstan-ai-factory-gets-green-light-for-45000-nvidia-gpus/":
         "grid: Firebird says it secured a US export licence for 45,000 Nvidia Grace Blackwell GPUs for Kazakhstan; "
         "a company's licence, no agency or day named, no published rule",
@@ -156,6 +186,8 @@ LEFT_OUT: dict[str, str] = {
         "Chinese universities' chip purchases; its data-centre rule is second-hand, no notice named",
     "https://cset.georgetown.edu/article/dutch-resist-unacceptable-us-bid-to-tighten-semiconductor-export-controls/":
         "proposed US restrictions (MATCH Act), no rule published",
+    "https://www.itweb.co.za/article/nvidia-is-comeback-kid-as-shares-rocket/rxP3jMBEJRg7A2ye":
+        "company earnings and share news; export limits only as background",
 }
 
 # the newest day every story was read for the lists above; the candidates start after it

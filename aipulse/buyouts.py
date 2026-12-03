@@ -343,6 +343,8 @@ LEFT_OUT = {
     "https://techcrunch.com/2026/01/29/apple-buys-israeli-startup-q-ai-as-the-ai-race-heats-up/": "same as Apple buying Q.ai",
     "https://the-decoder.com/openai-cuts-off-cursor-after-spacex-acquisition-citing-musks-history-of-breaking-contracts/":
         "same as SpaceX buying Cursor",
+    "https://the-decoder.com/spacexsi-absorbs-cursor-into-grok-build-retiring-the-brand-it-bought-for-60-billion-in-august/":
+        "same as SpaceX buying Cursor",
     "https://dplnews.com/en-el-salvador-la-ia-y-tiktok-desplazan-a-google-en-decisiones-de-compra-de-usuarios/":
         "shoppers' purchases, not a company being bought",
     "https://www.xataka.com/servicios/amazon-cierra-puerta-a-agentes-ia-mayor-cadena-supermercados-eeuu-abre-par-par":
@@ -381,6 +383,22 @@ LEFT_OUT = {
         "PEAK:AIO makes storage software, not AI",
     "https://dcnnmagazine.com/projects-and-infrastructure/kddi-telehouse-acquire-220m-london-docklands-site/":
         "buying a data centre site, not a company",
+    "https://www.databricks.com/blog/turn-buying-signals-pipeline-sendoso-gifts-genie-one":
+        "no company being bought",
+    "https://tecnoblog.net/noticias/united-airlines-bane-agentes-de-ia-na-compra-de-passagens/":
+        "no company being bought",
+    "https://www.channelnewsasia.com/business/indias-fractal-in-talks-up-25-ai-startups-acquisitions-ceo-says-6555411":
+        "Talks only",
+    "https://techcrunch.com/2026/11/17/google-expands-access-to-gemini-tasks-which-can-help-with-calls-purchases/":
+        "no company being bought",
+    "https://www.xataka.com/seleccion/llegan-a-espana-primeros-minipcs-nvidia-rtx-spark-quieres-comprarlos-prepara-cartera":
+        "no company being bought",
+    "https://focustaiwan.tw/business/202611190023":
+        "a stake, not a buyout",
+    "https://olhardigital.com.br/2026/11/26/colunistas/seu-direito-digital-quem-responde-se-a-ia-errar-na-sua-compra-de-black-friday/":
+        "no company being bought",
+    "https://techcrunch.com/2026/11/25/want-to-buy-your-kid-an-ai-toy-this-christmas-not-in-new-york/":
+        "no company being bought",
 }
 
 # the newest day every story was read for the list above; the candidates start after it

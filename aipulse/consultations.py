@@ -100,6 +100,10 @@ COMING: list[tuple[str, str, str, str, str, str]] = [
 ]
 # stories and list entries checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT: dict[str, str] = {
+    "https://www.xataka.com/robotica-e-ia/consultar-voto-ia-que-pesa-respuesta-no-programa-electoral-eres-tu":
+        "no government asking the public (a story on chatbots and voting advice)",
+    "https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/":
+        "no government asking the public (a company's proposals for laws)",
     "https://www.mlaw.gov.sg/public-consultation-on-artificial-intelligence-and-singapore-s-intellectual-property-regime/":
         "Singapore's Ministry of Law: its terms forbid reproducing its content, and linking without its permission",
     "https://www.federalregister.gov/documents/2026/09/30/2026-20023/request-for-information-rfi-regarding-the-digitization-and-modernization-of-the-national-technical":
@@ -132,6 +136,12 @@ LEFT_OUT: dict[str, str] = {
         "no closing date on its page, and only selected stakeholders are invited (public comment comes later)",
     "https://www.federalregister.gov/documents/2026/11/16/2026-23239/federal-motor-vehicle-safety-standards-modernization-of-fmvss-no-108-to-accommodate-ads-equipped":
         "AI only in passing (a company's name, Gatik AI, in an extension notice about vehicle lamps)",
+    "https://www.federalregister.gov/documents/2026/11/19/2026-23539/policies-on-the-use-of-generative-super-intelligence-in-agency-adjudication-request-for-comments":
+        "no clear closing date (the notice says 'January 19' with no year, and the Federal Register data gives 2026-01-19, before it was published)",
+    "https://www.federalregister.gov/documents/2026/11/19/2026-23529/addressing-remote-access-to-advanced-semiconductors":
+        "AI only in passing (an export-control rule on chips and overseas data centres; AI models are its background, not what it asks about)",
+    "https://www.itweb.co.za/article/ai-governance-framework-aims-to-strengthen-business-security/WnpNgM21EeV7VrGd":
+        "a company's own framework, no government asking the public",
 }
 # a headline that may report a consultation: the words governments use for asking the public
 _ASKS = re.compile(r"\b(consult(s|ed|ing|ation|ations)?|public comments?|call for (evidence|views|input|comments?)|"

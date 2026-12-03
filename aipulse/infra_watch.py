@@ -146,6 +146,8 @@ BUILDS: list[tuple[str, ...]] = [
     ("https://w.media/xtx-markets-launches-22-5-mw-data-center-in-finland-amid-grid-permitting-delays/", "XTX Markets", "Finland", "Kajaani", "22.5 MW", "Over EUR 400m invested in construction so far", "open"),
     ("https://w.media/nocera-to-invest-us-22-million-in-a-bitrock-ai-data-center/", "BitRock, with an investment from Nocera", "Canada", "Alberta", "10 MW, could grow to 200 MW", "US$ 22m from Nocera for a 44% stake in BitRock", "announced"),
     ("https://w.media/applied-digital-completes-75-mw-commissioning-at-polaris-forge-2/", "Applied Digital", "US", "Harwood, North Dakota", "First 75 MW of an initial 150 MW building commissioned", "", "open"),
+    ("https://dcnnmagazine.com/projects-and-infrastructure/alg-magnom-properties-plan-750m-egypt-data-centre/", "ALG and Magnom Properties", "Egypt", "", "", "US$ 750m", "announced"),
+    ("https://w.media/airtrunk-planning-1-8-gw-of-data-center-capacity-in-andhra-pradesh/", "AirTrunk", "India", "Andhra Pradesh", "1.8 GW in all", "", "announced"),
 
     ("https://w.media/tecto-data-centers-announces-6-mw-recife-facility-under-us-2-billion-expansion-plan/", "Tecto Data Centers", "Brazil", "Recife, Pernambuco", "1 MW at first, room for 6 MW", "", "announced"),
     ("https://www.thelec.net/news/articleView.html?idxno=15938", "KT Cloud and Keppel", "South Korea", "Ansan, Gyeonggi Province", "110 MW cluster", "", "announced"),
@@ -234,6 +236,8 @@ LEFT_OUT: set[str] = {
     "https://dplnews.com/brasil-agu-inaugura-data-center-apos-investir-r-176-milhoes-em-modernizacao/",  # modernisation of an existing government data centre; can't read to check
     "https://dplnews.com/fcc-spacex-lanzar-satelites-centros-datos-espacio/",  # satellites in orbit, not a data centre on the ground; FCC action type not stated
     "https://the-decoder.com/banned-nvidia-blackwell-chips-turn-up-in-a-shanghai-data-center-linked-to-alice-huang-bloomberg-reports/",  # chip smuggling report, no build, power deal or decision
+    "https://energyinnovation.org/expert-voice/a-gas-customer-protection-pledge-can-fix-data-center-gas-price-hikes/",  # opinion (expert voice), no single deal or decision
+    "https://www.foodandwaterwatch.org/press/2026/11/18/schumer-must-step-down-after-pushing-pro-data-center-permitting-bill/",  # advocacy call about a bill; no decision
     "https://dplnews.com/astella-centro-de-datos-curitiba/",  # same as the Astella row
     "https://www.channelnewsasia.com/business/spacex-plans-over-74-billion-investment-in-texas-arizona-ai-campuses-6547056",  # can't read to check
     "https://dcnnmagazine.com/infrastructure/cabling/centriforce-targets-30m-sales-as-data-centre-demand-grows/",  # a supplier's sales target
@@ -324,6 +328,24 @@ LEFT_OUT: set[str] = {
     "https://www.datacenterknowledge.com/energy-power-supply/ai-is-squeezing-data-center-power-supply-and-enterprises-are-next",  # explainer, no single deal or decision
     "https://www.powermag.com/bloom-energy-equinix-data-center-fuel-cells/",  # a look back at a ten-year partnership, no new agreement
     "https://www.thelec.net/news/articleView.html?idxno=16071",  # company-wide AI spending and a new subsidiary; no site or size for a data centre
+    "https://www.canarymedia.com/articles/geothermal/google-superhot-geothermal-oregon-data-centers",  # Google agreed to buy 50 MW from Quaise's geothermal project; story doesn't say if binding
+    "https://www.channelnewsasia.com/business/giga-energy-signs-1-billion-lease-texas-ai-data-center-cloud-provider-6559516",  # can't read to check
+    "https://w.media/tensorwave-signs-457-mw-deal-to-support-openais-amd-buildout/",  # lease of capacity; no site named
+    "https://www.itweb.co.za/article/teraco-brings-wind-power-into-sa-data-centre-mix/mQwkoq6YrAnM3r9A",  # company power update (wind already delivered, own solar plant); no clear single deal or status
+    "https://w.media/blackstone-to-acquire-75-percent-stake-in-us-5-billion-aws-data-center-portfolio/",  # sale of existing data centres
+    "https://w.media/heptamax-to-acquire-singapore-data-center-operator-racks-central-in-us-388-million-reverse-takeover/",  # takeover of an existing operator
+    "https://www.telesemana.com/blog/2026/11/19/delloro-proyecta-que-el-mercado-de-energia-de-alta-densidad-para-centros-de-datos-superara-los-us-42-000-millones-en-2030/",  # market forecast
+    "https://w.media/iren-details-900mw-wagga-campus-but-transgrid-capacity-not-yet-secured/",  # same as the IREN Wagga Wagga row: still early planning, Transgrid capacity not decided
+    "https://www.canarymedia.com/articles/batteries/24-7-clean-power-giant-heat-batteries",  # explainer on a think-tank report; no named deal or plan
+    "https://techcabal.com/2026/11/30/afridata-lagos-free-zone-1bn-data-centre/",  # can't read to check
+    "https://dcnnmagazine.com/build/architecture/siemens-nvidia-stulz-develop-100mw-ai-data-centre-blueprint/",  # a design blueprint, no single project, judged from its headline
+    "https://w.media/keppel-ltd-secures-kt-cloud-as-a-tenant-for-a-planned-60-mw-south-korea-data-center/",  # same as the KT Cloud and Keppel row (Ansan); a tenant lease, stage unchanged
+    "https://www.thelec.net/news/articleView.html?idxno=16060",  # an order for chips (ASIC), judged from its headline
+    "https://w.media/ausgrid-identifies-major-network-upgrades-for-proposed-300mw-nsw-data-centre/",  # Ausgrid's preliminary connection assessment, not an approval or capacity given
+    "https://www.businesskorea.co.kr/news/articleView.html?idxno=282555",  # a cable order, parts, judged from its headline
+    "https://www.channelnewsasia.com/business/spacex-use-bloom-fuel-cells-texas-ai-data-center-bloomberg-news-reports-6594021",  # can't read to check
+    "https://dplnews.com/mexico-cerraria-2026-con-480-mw-centros-de-datos-mexdc/",  # market forecast, judged from its headline
+    "https://the-decoder.com/more-than-half-the-electricity-feeding-americas-largest-data-centers-comes-from-gas-and-coal/",  # a study report, no single deal, plant or decision
 }
 
 # a headline that may be a build (a size or an amount beside a data centre), a power deal, or a decision

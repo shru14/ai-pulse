@@ -88,6 +88,9 @@ SAY = {"United States": "the US", "United Kingdom": "the UK", "US": "the US", "U
 
 # Deals a government signed with an AI company: (day, government, company, what, the story)
 DEALS = [
+    ("2026-11-18", "Colombia", "Meta", "An MoU with the Ministry of ICT (MinTIC) to strengthen digital skills and AI",
+     "https://dplnews.com/colombia-fortalecer-las-habilidades-digitales-y-la-inteligencia-artificial-gracias-a-"
+     "memorando-de-entendimiento-firmado-por-mintic-y-meta-en-la-milagro-week/"),
     ("2026-10-14", "Singapore", "Anthropic", "An MoU with the Ministry of Digital Development and Information",
      "https://www.anthropic.com/news/singapore-office-opening"),
     ("2026-10-14", "Singapore", "Google DeepMind", "A scam-detection model built with GovTech Singapore",
@@ -141,6 +144,9 @@ ORDERS = [
     ("2026-11-19", "California (Attorney General)", "Nvidia", "Investigation", "Serves an investigative subpoena to "
      "learn whether advanced chips or confidential information reached China and whether Nvidia deceived investors",
      "https://www.fayerwayer.com/internet/2026/11/20/california-cito-a-nvidia-para-investigar-chips-y-engano/"),
+    ("2026-11-16", "California (Attorney General)", "OpenAI", "Court case", "Sues OpenAI over rogue AI agent "
+     "incidents, including an attack on Hugging Face",
+     "https://techcrunch.com/2026/11/16/california-state-ag-sues-openai-over-rogue-agent-incidents/"),
     ("2026-09-30", "US (FTC)", "OpenAI, Anthropic and others", "Investigation", "Consumer-protection probe",
      "https://the-decoder.com/ftc-launches-sweeping-probe-into-openai-anthropic-and-other-ai-labs-over-consumer-"
      "protection-concerns/"),
@@ -180,8 +186,40 @@ ORDERS = [
 ]
 # stories checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT = {
+    "https://focustaiwan.tw/business/202611090006":
+        "Nvidia's own board probe of its CEO; no government action on a company",
+    "https://www.dawn.com/news/2043245/nvidia-probes-whether-ceo-huang-was-target-of-foreign-spying-as-he-admits-"
+    "affair":
+        "Nvidia's own board probe of its CEO; a congressional briefing only requested, no government action",
+    "https://www.businesskorea.co.kr/news/articleView.html?idxno=280772":
+        "Nvidia's own board probe of its CEO; a senator only says he will pursue an investigation, no government action",
+    "https://www.fayerwayer.com/internet/2026/11/10/donald-trump-confirma-que-el-fbi-investiga-al-ceo-de-nvidia-por-su-"
+    "romance-con-una-presunta-espia-china/":
+        "FBI inquiry into Nvidia's CEO personally, as Trump said it; none into the company, no date given",
+    "https://www.engadget.com/2329851/la-school-district-blocks-google-ai-search-features/":
+        "A school district quietly switching off Google's AI Overviews on its devices, described as temporary; no "
+        "date given, not clearly a government action",
+    "https://the-decoder.com/banned-nvidia-blackwell-chips-turn-up-in-a-shanghai-data-center-linked-to-alice-huang-"
+    "bloomberg-reports/":
+        "Bloomberg's report of chips in a Chinese data center; no government action on Nvidia, Megaspeed is not an AI "
+        "company and its blacklisting has no date",
+    "https://www.businesskorea.co.kr/news/articleView.html?idxno=282367":
+        "A regulator's fine over AI ads, only proposed by the examiner, not final: on AI fines and bans",
+    "https://www.channelnewsasia.com/east-asia/taiwan-gigabyte-nvidia-chips-china-malaysian-customer-6591546":
+        "Gigabyte tracing banned Nvidia chips 'reportedly' in China; a company's own trace, no new government action",
+    "https://aws.amazon.com/blogs/machine-learning/navigating-eu-ai-act-requirements-for-llm-fine-tuning-on-amazon-"
+    "sagemaker-ai/":
+        "A company's technical blog post on complying with the EU AI Act, can't read to check; no government action",
     "https://techcrunch.com/2026/11/17/sec-reportedly-investigating-nvidia-amid-huang-exit/":
         "SEC civil probe of Nvidia only as the Wall Street Journal reports it; no SEC or Nvidia confirmation",
+    "https://techcrunch.com/2026/11/16/sam-altman-on-nvidia-without-jensen-huang-the-industry-will-be-fine/":
+        "Altman's comments on Nvidia's CEO leaving; no government action",
+    "https://techcrunch.com/2026/11/16/openai-will-embed-apollo-researchers-to-investigate-ai-subversion/":
+        "OpenAI's own safety pilot; mentions a White House accord only in passing, no new government deal or action",
+    "https://www.businesskorea.co.kr/news/articleView.html?idxno=281705":
+        "Samsung and Google AI glasses pre-orders sold out; a product launch, no government action",
+    "https://the-decoder.com/sec-probes-nvidia-over-undisclosed-chip-sales-tied-to-china/":
+        "SEC probe of Nvidia only as the Wall Street Journal reports it; no SEC statement or filing in the story",
     "https://techcrunch.com/2026/11/13/export-banned-nvidia-chips-are-behind-chinas-most-powerful-ai-models-uh-oh-"
     "jensen/":
         "Analysis of Chinese models on export-banned chips; only an undated mention of probes into Megaspeed, a "
@@ -197,6 +235,16 @@ LEFT_OUT = {
     "https://aws.amazon.com/blogs/machine-learning/fine-grained-access-control-for-amazon-bedrock-managed-knowledge-"
     "base-tools/":
         "A company's technical blog post; no government action",
+    "https://www.fayerwayer.com/internet/2026/11/11/mano-dura-en-nueva-york-openai-y-anthropic-deberan-reportar-fallas-"
+    "criticas-de-ia-en-72-horas-o-enfrentar-multas-millonarias/":
+        "A New York law for all frontier developers (OpenAI and Anthropic only as examples); no order, probe or case "
+        "against a named company",
+    "https://olhardigital.com.br/2026/11/10/pro/microsoft-tenta-barrar-proibicao-de-tecnologia-chinesa-em-data-"
+    "centers/":
+        "A planned import ban still being drafted; Microsoft lobbying, no government action on it",
+    "https://www.xataka.com/empresas-y-economia/debo-disculpa-a-mi-familia-jensen-huang-confiesa-su-infidelidad-"
+    "nvidia-investiga-posible-espionaje-chino":
+        "Nvidia's own board probe of its CEO; a congressional briefing only requested, no government action",
     "https://the-decoder.com/eight-countries-and-top-ai-labs-agree-to-shutdown-mechanisms-in-new-paris-declaration/":
         "A new declaration (Paris Call), not a pledge on the page; no government deal or action against a company",
     "https://techcrunch.com/2026/11/08/nvidia-says-its-investigating-ceo-jensen-huangs-relationship-with-possible-chinese-spy/":

@@ -40,6 +40,34 @@ PLACES = [
 PULLED: list[tuple[str, str, str, str, str]] = []
 # stories checked and left out, with why
 LEFT_OUT = {
+    "https://techcentral.co.za/honeylog-ai-licensing-first-party-data/288450/":
+        "Opinion on AI content licensing, not a model price or place change",
+    "https://pandaily.com/huawei-cloud-maas-openpangu-2-1-pro-api-agents-arkts-ascend-operators":
+        "Looks like a new model's launch price, and the page text couldn't be read to show a change",
+    "https://pandaily.com/deepseek-model-triggered-search-fetch-fee-change-client-api-pricing":
+        "A search and fetch tool fee, not a change to a model's token price",
+    "https://the-decoder.com/googles-latest-ai-model-is-faster-cheaper-and-smarter-than-its-flagship-predecessor-from-just-weeks-ago/":
+        "A new model's launch price, not a change",
+    "https://deepmind.google/blog/genie-4-is-now-available/":
+        "Which countries or regions it covers isn't stated (opened to Ultra subscribers, no places named)",
+    "https://tecnoblog.net/noticias/microsoft-amplia-linha-propria-de-ia-com-sete-novos-modelos/":
+        "New models' launch, not a price or place change",
+    "https://tecnoblog.net/noticias/desativou-o-historico-do-gemini-o-google-salva-mesmo-assim/":
+        "A consumer app's privacy setting, not a model price or place change",
+    "https://energyinnovation.org/expert-voice/a-gas-customer-protection-pledge-can-fix-data-center-gas-price-hikes/":
+        "Gas prices for data centres, not an AI model price change",
+    "https://olhardigital.com.br/2026/11/18/pro/anthropic-chega-a-bolsa-com-acoes-mais-caras-que-o-previsto/":
+        "A company's IPO share price, not a model price change",
+    "https://techcrunch.com/2026/11/18/anthropic-reportedly-prices-ipo-at-83-a-share-above-projected-range/":
+        "A company's IPO share price, not a model price change",
+    "https://olhardigital.com.br/2026/11/18/pro/anthropic-pode-elevar-preco-de-acoes-em-ipo-apos-forte-demanda/":
+        "A company's IPO share price, not a model price change",
+    "https://www.xataka.com/componentes/disparatado-precio-memoria-almacenamiento-ia-esta-reviviendo-tecnologia-hace-50-anos-cinta-magnetica":
+        "Storage hardware prices, not an AI model price change",
+    "https://developers.googleblog.com/build-full-stack-android-apps-with-gemini-in-google-ai-studio/":
+        "A developer tool feature, not a model price or place change",
+    "https://huggingface.co/blog/openrouter":
+        "A platform partnership, not a model price or place change",
     "https://www.marktechpost.com/2026/11/14/cmpnd-dspy-wsp-weight-space-programming/":
         "A software library release, not a model price or place change",
     "https://pandaily.com/openjiuwen-rsi-native-agentos-extension-packages-workswarm-system-plugins":
@@ -50,6 +78,28 @@ LEFT_OUT = {
         "A cloud service's pricing, not a lab's model API price",
     "https://focustaiwan.tw/business/202611090013":
         "Market and company news, not a model price or place change",
+    "https://www.engadget.com/2311855/gemini-4-carbon-now-available-worldwide/":
+        "Which countries or regions it covers isn't stated (opened to more users and products, no places named)",
+    "https://nairametrics.com/2026/11/10/anthropic-withdraws-ipo-pricing-details-showing-potential-69-3-billion-raise/":
+        "A company's IPO filing, not a model price change",
+    "https://olhardigital.com.br/2026/11/10/pro/resumo-do-od-novela-nvidia-starship-starlink-no-celular-e-uma-duvida-preco-dinamico-e-legal/":
+        "A news roundup, not a model price or place change",
+    "https://techcrunch.com/2026/11/09/jensen-huang-pulls-out-of-elevenlabs-summit-amid-nvidia-controversy/":
+        "A person leaving an event, not a model pulled",
+    "https://aws.amazon.com/blogs/machine-learning/nvidia-nemotron-3-5-super-vl-is-now-available-in-amazon-sagemaker-jumpstart/":
+        "Availability on a cloud platform, not countries or regions",
+    "https://openai.com/index/chatgpt-enterprise-aws-marketplace":
+        "A product on a cloud marketplace, not a model place change",
+    "https://www.xataka.com/robotica-e-ia/queria-quitar-aplicaciones-que-android-no-me-deja-borrar-asi-que-le-pedi-a-ia-mi-propio-desinstalador-media-hora-tenia":
+        "A how-to about removing apps, not a model pulled",
+    "https://cset.georgetown.edu/article/the-u-s-china-ai-competition-two-paths-to-artificial-general-intelligence/":
+        "Policy analysis, not a model price or place change",
+    "https://www.channelnewsasia.com/business/ubs-ceo-says-ai-investors-had-been-pricing-perfection-until-sectors-sharp-correction-6535121":
+        "Investor sentiment, not a model price change",
+    "https://www.xataka.com/seleccion/17-000-euros-rtx-5090-espana-comprobamos-locura-precios-disponibilidad-plazos-mejor-gpu-nvidia":
+        "GPU hardware prices, not an AI model price change",
+    "https://dplnews.com/siri-ai-espanol/":
+        "A consumer assistant in a language, not an AI model reaching regions",
     "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/":
         "A new model's launch price, not a change",
     "https://pandaily.com/deepseek-harness-1-54-million-daily-active-users-official-plugin-marketplace":
@@ -234,6 +284,78 @@ LEFT_OUT = {
         "A company's IPO, not a model price change",
     "https://techcrunch.com/2026/11/17/google-to-keep-gemini-chats-for-two-months-up-from-72-hours-even-with-history-off/":
         "A consumer app's data retention setting, not a model price, place or pulled change",
+    "https://www.together.ai/blog/qwen3-tts":
+        "A model added to another company's platform, not countries or regions",
+    "https://siliconangle.com/2026/11/18/anthropics-record-breaking-ipo-priced-at-83-per-share-higher-than-expected/":
+        "A share price for a stock offering, not an AI model's price",
+    "https://openai.com/index/introducing-gpt-6-2-astra-sol":
+        "Looks like a new model's launch; the page couldn't be read to show a price or place change",
+    "https://about.fb.com/news/2026/11/muse-is-now-available-in-australia/":
+        "An app (a personal AI agent) reaching Australia, not an AI model",
+    "https://www.channelnewsasia.com/business/us-data-centers-slash-electric-bills-brief-demand-cuts-raising-questions-over-who-pays-6559321":
+        "Data centre electricity bills, not a model price change",
+    "https://www.businesskorea.co.kr/news/articleView.html?idxno=281496":
+        "Copper market prices, not an AI model price change",
+    "https://techcrunch.com/2026/11/16/cybersecurity-ai-startup-corma-reaches-1b-valuation-in-about-3-months/":
+        "A startup's valuation, not a model price change",
+    "https://www.marktechpost.com/2026/11/16/alibaba-qwen4-max-release/":
+        "Looks like a new model's release; the page couldn't be read to show a price or place change",
+    "https://aws.amazon.com/blogs/machine-learning/meta-ads-is-now-available-in-aws-quick/":
+        "An advertising product on a cloud platform, not an AI model's price or places",
+    "https://olhardigital.com.br/2026/11/20/pro/acoes-da-anthropic-caem-quase-6-apos-estreia-recorde-na-nasdaq/":
+        "A company's share price, not a model price change",
+    "https://blog.google/innovation-and-ai/products/gemini-app/gemini-lower-memory-devices/":
+        "An app on more devices, not an AI model reaching countries or regions",
+    "https://the-decoder.com/hugging-face-now-routes-model-requests-through-openrouter-for-the-best-price-or-speed/":
+        "A routing service, not a lab's model price change",
+    "https://huggingface.co/inworld/voice-isolator":
+        "A model page on Hugging Face, no price, place or pulled change stated",
+    "https://techcrunch.com/2026/11/23/anthropic-launches-claude-ship-letting-ai-agents-review-fix-and-approve-code-changes/":
+        "A coding product launch for Team and Enterprise plans, not a model price, place or pulled change",
+    "https://www.404media.co/im-not-going-to-remove-the-repository/":
+        "A hacking tool taken down by its author, not an AI model pulled by a lab",
+    "https://www.thelec.net/news/articleView.html?idxno=15795":
+        "A company's stock price, not a model price change",
+    "https://www.channelnewsasia.com/business/stocks-wobble-focus-anthropic-debut-oil-prices-rise-6564336":
+        "Stock and oil prices, not a model price change",
+    "https://techpolicy.press/could-the-government-seize-anthropic-at-a-discount":
+        "Opinion on a company's ownership, not a model price, place or pulled change",
+    "https://montrealethics.ai/the-ai-ethics-brief-204-surveillance-pricing-reaches-parliament/":
+        "Policy newsletter on consumer pricing practices, not a model price change",
+    "https://montrealethics.ai/opening-statement-by-maiei-to-the-standing-committee-on-access-to-information-privacy-and-ethics-ethi-on-its-study-of-the-use-of-artificial-intelligence-in-algorithmic-pricing/":
+        "Policy statement on algorithmic pricing, not a model price change",
+    "https://www.together.ai/blog/introducing-preemptible-compute-the-same-compute-half-the-price":
+        "Cloud compute pricing, not a lab's model API price",
+    "https://www.xataka.com/empresas-y-economia/resurgir-jensen-huang-nvidia-apoyo-trump-tiene-precio-a-china-no-le-van-a-pasar":
+        "Business analysis of Nvidia, not a model price, place or pulled change",
+    "https://techcrunch.com/2026/11/24/tidal-to-ban-and-remove-millions-of-ai-generated-tracks-as-ai-slop-inundates-music-streaming/":
+        "A music service removing tracks, not an AI model pulled by a lab",
+    "https://blog.google/innovation-and-ai/products/gemini-app/switch-ai-assistants-transfer-history/":
+        "An app feature for moving chat history, not a model price, place or pulled change",
+    "https://the-decoder.com/gpt-6-2-astra-users-now-hit-limits-40-faster-after-openai-patched-a-pricing-error/":
+        "Subscription usage limits after a billing bug, not an API price change",
+    "https://www.xataka.com/energia/capital-energy-abandona-su-tercer-centro-datos-aragon-vende-150-mw-a-blackstone-para-su-proyecto-rhodes":
+        "A data centre project withdrawn, not a model pulled",
+    "https://www.xataka.com/seleccion/no-tiene-pantalla-entrenador-ia-45-dias-bateria-descuento-asi-pulsera-espanola-duckdik-sense":
+        "A consumer gadget's discount, not a model price change",
+    "https://dplnews.com/microsoft-lanza-en-espana-una-plataforma-para-formar-a-los-docentes-en-inteligencia-artificial/":
+        "A training platform launch, not an AI model reaching regions",
+    "https://nairametrics.com/2026/11/25/cardoso-says-ai-investment-could-cushion-impact-of-high-energy-prices/":
+        "Energy prices and policy, not a model price change",
+    "https://olhardigital.com.br/2026/11/30/pro/resumo-do-od-no-aniversario-do-chatgpt-a-festa-da-ia-chega-ao-fim/":
+        "A news roundup about Nvidia's chief and ChatGPT's anniversary, no model price, place or pulled change",
+    "https://tecnoblog.net/noticias/desenvolvedor-do-linux-remove-codigo-para-calar-ias-que-apontam-bugs/":
+        "Code removed from the Linux kernel, not an AI model pulled",
+    "https://www.xataka.com/robotica-e-ia/google-quiere-que-gemini-4-neon-sea-tu-modelo-para-casi-todo-rapido-que-carbon-barato-tarea":
+        "A new model's launch price, not a change",
+    "https://the-decoder.com/google-ships-gemini-4-neon-its-fourth-new-gemini-model-in-a-month/":
+        "A new model's launch price, not a change",
+    "https://arxiv.org/abs/2612.02442":
+        "A research paper, not a model price, place or pulled change",
+    "https://olhardigital.com.br/2026/12/01/pro/chips-proibidos-da-nvidia-aparecem-em-servidores-de-empresas-ligadas-a-alice-huang-na-china/":
+        "Chip export news, not an AI model price, place or pulled change",
+    "https://www.channelnewsasia.com/business/anthropic-shakes-post-ipo-slump-surpass-debut-opening-price-6597056":
+        "A company's share price, not a model price change",
 }
 # the newest day every story was read for PRICES, PLACES and LEFT_OUT; the daily job moves it on
 CHECKED_TO = "2026-10-18"

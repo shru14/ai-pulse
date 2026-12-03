@@ -64,6 +64,8 @@ DEALS = [
 ]
 # stories checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT = {
+    "https://www.thelec.net/news/articleView.html?idxno=15795":
+        "$26B placement among seven companies, no amount per company; Nvidia, Microsoft, Google, Micron, TSMC already in Anthropic; one source",
     "https://siliconangle.com/2026/10/22/report-openai-closing-on-30b-bridge-funding-round-to-tide-it-over-before-ipo/":
         "Report that the round is 'closing'; not closed, no per-investor amount",
     "https://openai.com/index/franklin-templeton":
@@ -279,6 +281,10 @@ LEFT_OUT = {
         "Anthropic buying gas generators for its data centers, no stake in a lab",
     "https://nairametrics.com/2026/11/07/openai-secures-11-billion-in-fresh-funding-at-1-25-trillion-valuation/":
         "round not fully closed (first close), reported by Bloomberg, doesn't say equity or debt; named investors are funds",
+    "https://techcrunch.com/2026/11/25/openai-says-heavy-chatgpt-users-may-hit-limits-sooner-as-it-merges-chat-and-work/":
+        "ChatGPT usage limits story; no investment or stake",
+    "https://the-decoder.com/openai-struggles-to-close-20-billion-funding-round-as-investors-balk-at-its-valuation-and-13-5-billion-loss/":
+        "Round not closed; reportedly struggling, no investor named",
 }
 
 

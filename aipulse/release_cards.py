@@ -766,6 +766,39 @@ LEFT_OUT = {
         "Sarvam model: one news outlet within 3 days",
     "https://yourstory.com/2026/11/nvidia-reinstates-jensen-huang-as-ceo-sarvam-unveils-upgraded-model":
         "Sarvam model: one news outlet within 3 days",
+    "https://pandaily.com/galaxea-g07-embodied-foundation-model-wam-fast-mode":
+        "Galaxea G0.7: one news outlet within 3 days",
+    "https://www.marktechpost.com/2026/11/13/perplexity-decider-v1-3-open-weight-decision-models-locate/":
+        "Decider v1.3: one news outlet within 3 days",
+    "https://pandaily.com/huawei-cloud-cloudrobo-wm1-2-ascend-native-embodied-world-model-launch-preview":
+        "CloudRobo-WM1.2: one news outlet within 3 days",
+    "https://www.marktechpost.com/2026/11/15/bland-tofu-1-full-duplex-speech-to-speech-model/":
+        "Tofu-1: one news outlet within 3 days",
+    "https://the-decoder.com/meituan-releases-a-1-6-trillion-parameter-agent-model-that-never-touched-an-nvidia-gpu/":
+        "LongCat-2.5: one news outlet within 3 days",
+    "https://pandaily.com/endless-frontier-fx-bio-1031-open-weights-bioinformatics-agent-model-biomysterybench":
+        "Fx-Bio-1031: one news outlet within 3 days",
+    "https://siliconangle.com/2026/11/19/resolve-ais-sre-1-model-finds-root-causes-of-production-alerts-as-ai-agents-go-on-call/":
+        "SRE-1: one news outlet within 3 days",
+    "https://the-decoder.com/googles-latest-ai-model-is-faster-cheaper-and-smarter-than-its-flagship-predecessor-from-just-weeks-ago/":
+        "same as Gemini 4 Neon",
+    "https://www.marktechpost.com/2026/11/20/nvidia-nemotron-labs-sigma-continuous-diffusion-language-model/":
+        "Nemotron-Labs-Sigma: one news outlet within 3 days",
+    "https://aws.amazon.com/blogs/machine-learning/polyai-dialog-rsn-1-is-now-on-amazon-sagemaker-jumpstart/":
+        "same as Dialog-RSN-1",
+    "https://www.marktechpost.com/2026/11/21/openai-gpt-live-1-1-api-standby-mode/":
+        "GPT-Live-1.1: one news outlet within 3 days",
+    "https://www.marktechpost.com/2026/11/20/baseten-bison-1-groundhog-1-gemma-4-decision-models/":
+        "Bison-1 and Groundhog-1: one news outlet within 3 days",
+    "https://the-decoder.com/bytedance-argues-most-ai-training-phases-are-unnecessary-and-backs-it-up-with-a-competitive-open-model/":
+        "Bytedance open model: one news outlet within 3 days",
+    "https://www.together.ai/blog/qwen4-max": "same as Qwen4-Max",
+    "https://www.marktechpost.com/2026/11/28/ant-group-lingsante-3-1-flash-open-source-medical-ai/":
+        "LingSante-3.1-flash: one news outlet within 3 days",
+    "https://pandaily.com/internlm-sage-interaction-minicpm-o-45-full-duplex":
+        "Sage-Interaction: one news outlet within 3 days",
+    "https://www.marktechpost.com/2026/11/28/lamaindex-ocria-nano-1-cpu-document-parser/":
+        "OCRia-nano-1: one news outlet within 3 days",
     "https://huggingface.co/blog/allenai/olmicro": "Olmicro: no news outlet within 3 days",
     "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models":
         "Granite Docling V2: one news outlet within 3 days",
