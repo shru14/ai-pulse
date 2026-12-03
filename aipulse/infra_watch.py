@@ -236,6 +236,8 @@ LEFT_OUT: set[str] = {
     "https://dplnews.com/brasil-agu-inaugura-data-center-apos-investir-r-176-milhoes-em-modernizacao/",  # modernisation of an existing government data centre; can't read to check
     "https://dplnews.com/fcc-spacex-lanzar-satelites-centros-datos-espacio/",  # satellites in orbit, not a data centre on the ground; FCC action type not stated
     "https://the-decoder.com/banned-nvidia-blackwell-chips-turn-up-in-a-shanghai-data-center-linked-to-alice-huang-bloomberg-reports/",  # chip smuggling report, no build, power deal or decision
+    "https://energyinnovation.org/expert-voice/a-gas-customer-protection-pledge-can-fix-data-center-gas-price-hikes/",  # opinion (expert voice), no single deal or decision
+    "https://www.foodandwaterwatch.org/press/2026/11/18/schumer-must-step-down-after-pushing-pro-data-center-permitting-bill/",  # advocacy call about a bill; no decision
     "https://dplnews.com/astella-centro-de-datos-curitiba/",  # same as the Astella row
     "https://www.channelnewsasia.com/business/spacex-plans-over-74-billion-investment-in-texas-arizona-ai-campuses-6547056",  # can't read to check
     "https://dcnnmagazine.com/infrastructure/cabling/centriforce-targets-30m-sales-as-data-centre-demand-grows/",  # a supplier's sales target
