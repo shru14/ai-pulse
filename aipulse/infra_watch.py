@@ -338,6 +338,14 @@ LEFT_OUT: set[str] = {
     "https://w.media/iren-details-900mw-wagga-campus-but-transgrid-capacity-not-yet-secured/",  # same as the IREN Wagga Wagga row: still early planning, Transgrid capacity not decided
     "https://www.canarymedia.com/articles/batteries/24-7-clean-power-giant-heat-batteries",  # explainer on a think-tank report; no named deal or plan
     "https://techcabal.com/2026/11/30/afridata-lagos-free-zone-1bn-data-centre/",  # can't read to check
+    "https://dcnnmagazine.com/build/architecture/siemens-nvidia-stulz-develop-100mw-ai-data-centre-blueprint/",  # a design blueprint, no single project, judged from its headline
+    "https://w.media/keppel-ltd-secures-kt-cloud-as-a-tenant-for-a-planned-60-mw-south-korea-data-center/",  # same as the KT Cloud and Keppel row (Ansan); a tenant lease, stage unchanged
+    "https://www.thelec.net/news/articleView.html?idxno=16060",  # an order for chips (ASIC), judged from its headline
+    "https://w.media/ausgrid-identifies-major-network-upgrades-for-proposed-300mw-nsw-data-centre/",  # Ausgrid's preliminary connection assessment, not an approval or capacity given
+    "https://www.businesskorea.co.kr/news/articleView.html?idxno=282555",  # a cable order, parts, judged from its headline
+    "https://www.channelnewsasia.com/business/spacex-use-bloom-fuel-cells-texas-ai-data-center-bloomberg-news-reports-6594021",  # can't read to check
+    "https://dplnews.com/mexico-cerraria-2026-con-480-mw-centros-de-datos-mexdc/",  # market forecast, judged from its headline
+    "https://the-decoder.com/more-than-half-the-electricity-feeding-americas-largest-data-centers-comes-from-gas-and-coal/",  # a study report, no single deal, plant or decision
 }
 
 # a headline that may be a build (a size or an amount beside a data centre), a power deal, or a decision
