@@ -138,6 +138,8 @@ LEFT_OUT: dict[str, str] = {
         "no clear closing date (the notice says 'January 19' with no year, and the Federal Register data gives 2026-01-19, before it was published)",
     "https://www.federalregister.gov/documents/2026/11/19/2026-23529/addressing-remote-access-to-advanced-semiconductors":
         "AI only in passing (an export-control rule on chips and overseas data centres; AI models are its background, not what it asks about)",
+    "https://www.itweb.co.za/article/ai-governance-framework-aims-to-strengthen-business-security/WnpNgM21EeV7VrGd":
+        "a company's own framework, no government asking the public",
 }
 # a headline that may report a consultation: the words governments use for asking the public
 _ASKS = re.compile(r"\b(consult(s|ed|ing|ation|ations)?|public comments?|call for (evidence|views|input|comments?)|"
