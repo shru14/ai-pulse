@@ -280,7 +280,7 @@ def page(title: str, description: str, path: str, body: str, data: dict, parts: 
             f'<meta name="twitter:card" content="summary_large_image">\n{counter()}'
             f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>\n'
             f'<link rel="stylesheet" href="site.css">\n</head>\n<body>\n<div class="wrap">\n{header}\n<main class="cp">\n'
-            + (f'<a class="back" href="{back[0]}">← {escape(back[1])}</a>\n' if back else "") + f'{body}\n'
+            + (f'<a class="back" href="{back[0]}">{escape(back[1])}</a>\n' if back else "") + f'{body}\n'
             + (f'<p class="note">{note}</p>\n' if note else "")
             + f'</main>\n{footer}\n</div>\n{LOCAL_TIME}\n{THEME_BUTTON}\n'
             + (subscribers.fill(SIGNUP_POPUP) + '\n' if signup else '') + '</body>\n</html>\n')
