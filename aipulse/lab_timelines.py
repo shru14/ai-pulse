@@ -356,6 +356,22 @@ LEFT_OUT = {
         "Chip export news, not an AI model price, place or pulled change",
     "https://www.channelnewsasia.com/business/anthropic-shakes-post-ipo-slump-surpass-debut-opening-price-6597056":
         "A company's share price, not a model price change",
+    "https://www.channelnewsasia.com/business/c3ai-withdraws-full-year-forecast-it-shifts-new-c3-code-business-model-6600431":
+        "A company's financial forecast, not a model price or place change",
+    "https://nairametrics.com/2026/12/02/anthropic-stock-cfds-are-now-available-on-justmarkets/":
+        "Trading of a company's shares, not a model price or place change",
+    "https://www.marktechpost.com/2026/12/02/cheaper-aws-alternatives/":
+        "A comparison of cloud providers, not a model price change",
+    "https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/":
+        "A consumer app feature for subscribers, not a model price or place change",
+    "https://mistral.ai/news/glm-5-4/":
+        "Another lab's model added to a cloud service, not a lab's own model reaching new places",
+    "https://japantoday.com/category/world/nvidia%27s-huang-denies-sharing-secrets-with-suspected-china-spy-as-trump-comes-to-his-defense1":
+        "Company and political news, not a model price or place change",
+    "https://www.thelec.net/news/articleView.html?idxno=15755":
+        "A company's IPO, not a model price change",
+    "https://siliconangle.com/2026/11/18/googles-latest-midtier-model-gemini-4-neon-is-three-times-faster-than-carbon-and-wins-on-some-metrics/":
+        "A new model's launch, not a change to an existing model's price",
 }
 # the newest day every story was read for PRICES, PLACES and LEFT_OUT; the daily job moves it on
 CHECKED_TO = "2026-10-18"
