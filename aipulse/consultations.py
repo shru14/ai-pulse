@@ -440,25 +440,23 @@ def body(saved: dict, today: date) -> str:
     out.append('<p class="sh-none" hidden>No consultation matches. Clear a tag or the search.</p>\n')
     read = max((saved[p]["read"] for p in LISTS if p in saved), default="")
     limits = [
-        ("Counted", "Consultations whose own title names AI (artificial intelligence, algorithms, automated decisions, "
-                    "deepfakes, chatbots), and ones checked by hand whose official summary is about AI or that our "
-                    "stories reported from other places."),
-        ("Closes", "The last day to respond, as the list gives it. The US counts proposed rules and notices taking "
-                   "comments; the EU counts every stage of Have Your Say where feedback is open."),
-        ("Marked rows", f"Open consultations closing in the next {SOON} days."),
-        ("Coming soon", "A government has said it will ask the public, and nothing is open yet. Expected is what it "
-                        "said and when, and the title links to a news report of that, since no official page exists "
-                        f"yet. A row leaves after {COMING_DAYS} days unless the government says it again."),
-        ("Place", "A place's name links to its official list where we read one."),
+        ("Counted", "Consultations whose title names AI (algorithms, automated decisions, deepfakes, chatbots), plus "
+                    "ones checked by hand: about AI in their summary, or reported in our stories."),
+        ("Closes", "The last day to respond. US: proposed rules and notices taking comments. EU: every open Have Your "
+                   "Say stage."),
+        ("Marked rows", f"Closing in the next {SOON} days."),
+        ("Coming soon", "A government said it will consult; nothing is open yet, so the title links to the news "
+                        f"report. A row leaves after {COMING_DAYS} days unless the government says it again."),
+        ("Place", "Links to its official list where we read one."),
     ]
     if any(r.get("outcome") for r in shown):
         limits.insert(3, ("Outcome published", "Shown where the list links the government's response (GOV.UK and "
                                                "Canada's list do)."))
     if read:
         limits.append(("Last read", f"{_when(read[:10])}, {read[11:16]} UTC"))
-    out.append('<section class="jb-lim"><h2>About these consultations</h2>\n<table class="mt jb-small jb-limits">'
-               "<tbody>" + "".join(f"<tr><td>{escape(a)}</td><td>{escape(b)}</td></tr>" for a, b in limits)
-               + "</tbody></table></section></div>\n" + SCRIPT)
+    out.append('<section class="jb-lim am-about"><h2>About these consultations</h2>\n'
+               + "".join(f"<details><summary>{escape(a)}</summary><p>{escape(b)}</p></details>" for a, b in limits)
+               + "</section></div>\n" + SCRIPT)
     return "".join(out)
 
 

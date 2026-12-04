@@ -260,16 +260,13 @@ def body(today: date) -> str:
              + (f"; {court} challenged or annulled in court" if court else "")
              + (f". {counts[most]} are on {most}." if counts.get(most, 0) > 1 else "."))
     limits = [
-        ("What counts", "A regulator deciding under the law against an AI product or a company's use of AI: a ban, "
-         "block or order to stop, a fine, or a settlement paid to a regulator. Investigations not yet decided, "
-         "lawsuits by people and courts fining lawyers are left out; what governments made AI companies do is on "
+        ("What counts", "A regulator's legal decision against an AI product or use: a ban, order to stop, fine or "
+         "settlement. Open investigations, private lawsuits and fined lawyers are left out; government deals are on "
          "AI pacts and orders."),
-        ("Amounts as set", "Each amount in the currency it was set in. Amounts aren't added up: some were annulled, "
-         "suspended or never paid."),
-        ("Where it stands", "A ban is in force until a lifting is announced; a fine stands until a court annuls it. "
-         "Challenged: the company has appealed or said it will."),
-        ("Checked by hand", "Each row links to the regulator's own notice, or to a news report where the regulator "
-         "published none; new actions are added once checked."),
+        ("Amounts as set", "In the original currency, never added up: some were annulled, suspended or unpaid."),
+        ("Where it stands", "A ban stands until lifted, a fine until a court annuls it. Challenged: appealed, or the "
+         "company said it will."),
+        ("Checked by hand", "Each row links to the regulator's notice, or a news report if it published none."),
     ]
     return ('<div class="ft jb pc fx">\n'
             + pages.feature_head(PATH, "AI fines and bans",
@@ -286,9 +283,9 @@ def body(today: date) -> str:
             f'since {SINCE[:4]}</p></div><div class="pc-in iw"><p class="pc-lead">{escape(flead)}</p>'
             f'{_count(len(fines), "fines")}<table class="pc-rows fx-t xf-t">{_head("Date", "Company", "Regulator", "Amount", "Why", "Where it stands")}'
             f'<tbody>{frows}</tbody></table></div></section></div>\n'
-            '<section class="jb-lim"><h2>About these rows</h2>\n<table class="mt jb-small jb-limits"><tbody>'
-            + "".join(f"<tr><td>{escape(a)}</td><td>{escape(b)}</td></tr>" for a, b in limits)
-            + "</tbody></table></section></div>\n" + infra_watch.SCRIPT + "\n")
+            '<section class="jb-lim am-about"><h2>About these rows</h2>\n'
+            + "".join(f"<details><summary>{escape(a)}</summary><p>{escape(b)}</p></details>" for a, b in limits)
+            + "</section></div>\n" + infra_watch.SCRIPT + "\n")
 
 
 def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:

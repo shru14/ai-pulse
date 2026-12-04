@@ -823,22 +823,19 @@ def _table(rows: list[dict], links: dict) -> str:
 def _limits(rows: list[dict]) -> str:
     """About these counts, as a small table: what each count is made of."""
     notes = [
-        ("New tests", f"Papers from arXiv's AI sections and Hugging Face's daily list since {_day(SINCE)} whose title "
-         "names a benchmark, each read by hand. A paper counts when its main point is a new test that scores AI "
-         "models other than the authors' own."),
-        ("Left out", f"{_plural(len(LEFT_OUT), 'paper')} that mainly present a new model, a training method or a tool "
-         "for building tests."),
-        ("Best result", "The paper's own words and numbers, from its whole abstract. Each test is scored its own way, "
-         "so a score is only comparable with others on the same test."),
-        ("Subjects", "Set by hand, one per test, from the Research stream's subjects."),
-        ("Links", "The links the authors give in the paper's abstract on arXiv, and the code and project page Hugging "
-         "Face lists for it: Code (a code host), Data (a dataset), Try it (a demo in the browser), Site (the project's "
-         "own page). Read again every week."),
-        ("Beaten", f"{_plural(len(BEATEN), 'test')} where a later paper's abstract reports a better result on the same "
-         "measure, checked by hand. Gains over a later paper's own starting point don't count."),
+        ("New tests", f"Papers since {_day(SINCE)} from arXiv's AI sections and Hugging Face's daily list whose title "
+         "names a benchmark, read by hand: a new test scoring models other than the authors' own."),
+        ("Left out", f"{_plural(len(LEFT_OUT), 'paper')} mainly about a new model, training method or test-building "
+         "tool."),
+        ("Best result", "The paper's own words and numbers. Scores compare only on the same test."),
+        ("Subjects", "One per test, set by hand from Research's subjects."),
+        ("Links", "From the arXiv abstract and Hugging Face: Code, Data, Try it (a demo), Site (the project's page). "
+         "Read again weekly."),
+        ("Beaten", f"{_plural(len(BEATEN), 'test')} where a later paper reports a better result on the same measure, "
+         "checked by hand. Gains over its own starting point don't count."),
     ]
-    body = "".join(f"<tr><td>{escape(a)}</td><td>{escape(b)}</td></tr>" for a, b in notes)
-    return f'<section><h2>About these counts</h2>\n<table class="mt pn-notes"><tbody>{body}</tbody></table></section>\n'
+    body = "".join(f"<details><summary>{escape(a)}</summary><p>{escape(b)}</p></details>" for a, b in notes)
+    return f'<section class="jb-lim am-about"><h2>About these counts</h2>\n{body}</section>\n'
 
 
 def page_body(rows: list[dict], links: dict | None = None) -> str:

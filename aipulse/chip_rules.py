@@ -314,12 +314,12 @@ def body(today: date) -> str:
     feet = "".join(f'<li>Reported by <a href="{escape(u)}" rel="noopener">{escape(REPORTS[u][0])}</a>, '
                    f'{_short(REPORTS[u][1])}</li>' for u in notes)
     limits = [
-        ("The grid", "What the US required for each chip sold to China in each period, from the rules and the "
-         "companies' own filings. China's own import decisions are in the line under it."),
-        ("Dates", "The day a rule was published; the day it took effect is in the line under it when different."),
-        ("Left out", "Smuggling cases, and tariffs unless they come with a rule."),
-        ("Checked by hand", "Each row links to the official notice or the company's filing; the few that rest on a "
-         "news report are numbered and listed under the page."),
+        ("The grid", "What the US required for each chip sold to China, by period, from the rules and company filings. "
+         "China's own decisions are in the line under it."),
+        ("Dates", "When a rule was published; the start date is under it when different."),
+        ("Left out", "Smuggling cases, and tariffs without a rule."),
+        ("Checked by hand", "Each row links to the official notice or filing; the few from news reports are numbered "
+         "under the page."),
     ]
     return ('<div class="ft ce">\n'
             + pages.feature_head(PATH, "Chip export rules",
@@ -332,9 +332,9 @@ def body(today: date) -> str:
             f'List (the US trade blacklist), {cn} of them mentioning China; the largest added {big} on '
             f'<a href="{url}" rel="noopener">{_short(day)}</a>.</p>'
             + (f'<ol class="ce-notes">{feet}</ol>' if feet else "")
-            + '<section class="jb-lim"><h2>About these rows</h2>\n<table class="mt jb-small jb-limits"><tbody>'
-            + "".join(f"<tr><td>{escape(a)}</td><td>{escape(b)}</td></tr>" for a, b in limits)
-            + "</tbody></table></section></div>\n")
+            + '<section class="jb-lim am-about"><h2>About these rows</h2>\n'
+            + "".join(f"<details><summary>{escape(a)}</summary><p>{escape(b)}</p></details>" for a, b in limits)
+            + "</section></div>\n")
 
 
 def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:

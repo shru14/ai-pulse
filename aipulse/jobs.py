@@ -253,28 +253,27 @@ def _limits(rows: list[dict], total: int) -> str:
     unknown = sum(not c["n"] for c in rows)
     edge = [c for c in rows if c["reason"] == "mentioned"]
     limits = [
-        ("What a company says isn't always the whole story",
-         "A company may leave AI out of its reasons, or credit AI for a cut with other causes. The page shows what "
-         "each company said, not whether AI was the cause."),
+        ("In the company's words",
+         "We show what each company said, not whether AI was really the cause."),
         ("Only announced layoffs",
-         "Jobs that are never filled, or hiring that stops, don't appear in layoff announcements."),
+         "Unfilled jobs and hiring freezes don't show up."),
         (f"{len(rows)} cuts from the news we read",
-         "Big cuts that outlets we read linked to AI: not every job cut, and not a count of jobs lost to AI."),
+         "Big cuts outlets linked to AI: not every cut, nor a count of jobs lost to AI."),
     ]
     if top and total:
         limits.append(("A few big cuts weigh heavily",
-                       f"{top['company']}'s {top['n']:,} jobs are {_share(top['n'], total)} of the jobs we could count, "
-                       "so totals of jobs move with a single company. The charts count cuts."))
+                       f"{top['company']}'s {top['n']:,} jobs are {_share(top['n'], total)} of the jobs we could count; "
+                       "the charts count cuts, not jobs."))
     if edge:
         limits.append(("Some cuts are judgement calls",
-                       f"{_names([c['company'] for c in edge])} spoke about AI but gave another reason. Each cut is put "
-                       "where its own words point, and they are quoted."))
+                       f"{_names([c['company'] for c in edge])} spoke about AI but gave another reason; "
+                       "each is placed by its own words, quoted."))
     limits.append(("Some cuts are missing or partly known",
                    (f"{unknown} cut{'s' * (unknown != 1)} gave no job count. " if unknown else "")
-                   + "Cuts the company didn't confirm, and stories we couldn't read to check, are left out."))
-    body = "".join(f"<tr><td>{escape(a)}</td><td>{escape(b)}</td></tr>" for a, b in limits)
-    return ('<section class="jb-lim"><h2>About these counts</h2>\n'
-            f'<table class="mt jb-small jb-limits"><tbody>{body}</tbody></table></section>\n')
+                   + "Unconfirmed cuts, and stories we couldn't check, are left out."))
+    body = "".join(f"<details><summary>{escape(a)}</summary><p>{escape(b)}</p></details>" for a, b in limits)
+    return ('<section class="jb-lim am-about"><h2>About these counts</h2>\n'
+            f'{body}</section>\n')
 
 
 def _jobs_text(n: int) -> str:

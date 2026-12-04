@@ -605,16 +605,15 @@ def _limits(rows: list[dict], read: int) -> str:
     from collections import Counter
     top, top_n = (Counter(r["source"] for r in rows).most_common(1) or [("", 0)])[0]
     notes = [
-        ("Papers in the news", f"Stories since {_day(SINCE)} from the outlets we read, each checked by hand and put "
-         "under one subject."),
-        ("Papers we read", f"The {read:,} new papers from arXiv's AI sections and Hugging Face's daily list, counted "
-         "by the words in their titles, so one can count under several subjects, or none."),
+        ("Papers in the news", f"Stories since {_day(SINCE)} from the outlets we read, checked by hand, one subject "
+         "each."),
+        ("Papers we read", f"The {read:,} new papers from arXiv's AI sections and Hugging Face's daily list, sorted by "
+         "title words: one can fit several subjects, or none."),
         *([("Outlets", f"{top_n} of the {len(rows)} stories are from {top}.")] if rows and top_n * 2 > len(rows) else []),
-        ("Not counted", "Stories about a company page, blog post, poll or report, and stories whose paper we couldn't "
-         "find or check."),
+        ("Not counted", "Stories on a company page, blog post, poll or report, or whose paper we couldn't check."),
     ]
-    body = "".join(f"<tr><td>{escape(a)}</td><td>{escape(b)}</td></tr>" for a, b in notes)
-    return f'<section><h2>About these counts</h2>\n<table class="mt pn-notes"><tbody>{body}</tbody></table></section>\n'
+    body = "".join(f"<details><summary>{escape(a)}</summary><p>{escape(b)}</p></details>" for a, b in notes)
+    return f'<section class="jb-lim am-about"><h2>About these counts</h2>\n{body}</section>\n'
 
 
 def page_body(rows: list[dict], read_by: dict[str, int], read: int) -> str:

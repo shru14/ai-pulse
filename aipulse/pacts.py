@@ -679,13 +679,11 @@ def body(cards: list[dict], today: date) -> str:
     bans = [b for b in BANS if b[4] in have and b[0][:4] == year]
     orders = [r for r in ORDERS if r[-1] in have and r[0][:4] == year]
     limits = [
-        ("Pledges", "The summit statements bind no one in law; the Council of Europe's AI treaty binds each country "
-         f"that ratifies it, once {IN_FORCE_AT} have. Who signed is as each official list gives it, a country's name "
-         "written one way across the lists."),
-        ("Deals, bans, orders", "Something a government did to or with a named AI company, each checked by hand "
-         "against the story that reported it, which each row links. Talks, reported plans and threats are left out "
-         "until they happen. Bans and fines a regulator decided under the law are on AI fines and bans."),
-        ("Courts", "Only cases a government brought or answers; every other AI case is in AI in court."),
+        ("Pledges", "Summit statements don't bind in law; the Council of Europe's AI treaty binds each country that "
+         f"ratifies it, once {IN_FORCE_AT} have. Signers are as each official list gives them."),
+        ("Deals, bans, orders", "What a government did to or with a named AI company, checked against the linked "
+         "story. Talks, plans and threats wait until they happen. Regulators' bans and fines are on AI fines and bans."),
+        ("Courts", "Only cases a government brought or answers; the rest are in AI in court."),
     ]
     return ('<div class="ft jb pc">\n'
             + pages.feature_head(PATH, "AI pacts and orders",
@@ -694,9 +692,9 @@ def body(cards: list[dict], today: date) -> str:
                                  "orders and investigations from our stories, each checked by hand.")
             + '<div class="pc-stack">' + _pledges_box(_pledges()) + (_deals_box(deals) if deals else "")
             + (_bans_box(bans, today) if bans else "") + (_orders_box(orders, today) if orders else "") + "</div>\n"
-            '<section class="jb-lim"><h2>About these rows</h2>\n<table class="mt jb-small jb-limits"><tbody>'
-            + "".join(f"<tr><td>{escape(a)}</td><td>{escape(b)}</td></tr>" for a, b in limits)
-            + f"</tbody></table></section></div>\n{_JS}")
+            '<section class="jb-lim am-about"><h2>About these rows</h2>\n'
+            + "".join(f"<details><summary>{escape(a)}</summary><p>{escape(b)}</p></details>" for a, b in limits)
+            + f"</section></div>\n{_JS}")
 
 
 def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:

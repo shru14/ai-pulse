@@ -252,19 +252,17 @@ def body(saved: dict, today: date) -> str:
     out.append('<p class="sh-none" hidden>No model matches. Clear a tag or the search.</p>\n')
     read = max((saved[lab]["read"] for lab in labs), default="")
     limits = [
-        ("Shuts down", "The date on the lab's page. OpenAI calls it a shutdown date, Anthropic a retirement date and "
-         "Mistral a retirement date; Google gives the earliest date it may happen."),
-        ("Announced", "The day the lab told developers (OpenAI and Anthropic date each notice; for Mistral, the day "
-         "it deprecated the model). Google's page gives none."),
-        ("Marked rows", f"Models shutting down in the next {SOON} days."),
-        ("Lab", "Each lab's name links to its deprecation page."),
-        ("Left out", "Models with no shut-down date yet, and \"not sooner than\" dates for models still in full use."),
+        ("Shuts down", "The date on the lab's page; Google gives the earliest it may happen."),
+        ("Announced", "When the lab told developers (for Mistral, the deprecation day). Google gives none."),
+        ("Marked rows", f"Shutting down in the next {SOON} days."),
+        ("Lab", "Links to its deprecation page."),
+        ("Left out", "Models with no date yet, and \"not sooner than\" dates for models in full use."),
     ]
     if read:
         limits.append(("Last read", f"{_day(read[:10])}, {read[11:16]} UTC"))
-    out.append('<section class="jb-lim"><h2>About these dates</h2>\n<table class="mt jb-small jb-limits"><tbody>'
-               + "".join(f"<tr><td>{escape(a)}</td><td>{escape(b)}</td></tr>" for a, b in limits)
-               + "</tbody></table></section></div>\n" + SCRIPT)
+    out.append('<section class="jb-lim am-about"><h2>About these dates</h2>\n'
+               + "".join(f"<details><summary>{escape(a)}</summary><p>{escape(b)}</p></details>" for a, b in limits)
+               + "</section></div>\n" + SCRIPT)
     return "".join(out)
 
 

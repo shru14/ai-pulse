@@ -237,14 +237,11 @@ open=t.hidden;t.hidden=!open;b.setAttribute('aria-expanded',open);b.textContent=
 
 def body(ps: list[dict], ws: list[dict]) -> str:
     limits = [
-        ("Launch prices", "The price on the lab's own API when the model launched, per million tokens sent in "
-         "and written out, from Release cards. The model before is the last one in the same line (Opus after "
-         "Opus, Flash after Flash), its launch price checked by hand against its story or the lab's page. Models "
-         "priced per image, minute or hour, and models with no earlier one in their line, aren't shown."),
-        ("Warning", "The days between the day a lab told developers a model will shut down and the shutdown, from "
-         "each lab's own deprecation page (Models being retired). Models shutting down since 1 Jan 2026, including "
-         "those scheduled; whole products (an app builder, an API) are left out. Under 30 days is marked."),
-        ("Median", "The middle value: half the lab's models had more warning, half less."),
+        ("Launch prices", "Per million tokens in and out at launch, from Release cards, against the last model in the "
+         "same line (Opus after Opus), checked by hand. Per-image, per-minute and first-in-line models aren't shown."),
+        ("Warning", "Days from a lab's shutdown notice to the shutdown, from its deprecation page, for models shutting "
+         "down since 1 Jan 2026. Whole products are left out. Under 30 days is marked."),
+        ("Median", "Half the lab's models had more warning, half less."),
     ]
     return ('<div class="ft jb pc me">\n'
             + pages.feature_head(PATH, "The model economy", "What do new models cost, and how long before you must "
@@ -253,9 +250,9 @@ def body(ps: list[dict], ws: list[dict]) -> str:
                                  "deprecation page.", sub="The cost of keeping up")
             + '<div class="pc-stack">' + (_prices_box(ps) if ps else "") + (_warnings_box(ws) if ws else "")
             + "</div>\n"
-            '<section class="jb-lim"><h2>About these rows</h2>\n<table class="mt jb-small jb-limits"><tbody>'
-            + "".join(f"<tr><td>{escape(a)}</td><td>{escape(b)}</td></tr>" for a, b in limits)
-            + f"</tbody></table></section></div>\n{SCRIPT}")
+            '<section class="jb-lim am-about"><h2>About these rows</h2>\n'
+            + "".join(f"<details><summary>{escape(a)}</summary><p>{escape(b)}</p></details>" for a, b in limits)
+            + f"</section></div>\n{SCRIPT}")
 
 
 def build(conn, cards: list[dict], out: Path, today) -> list[str]:

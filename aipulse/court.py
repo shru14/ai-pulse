@@ -562,20 +562,18 @@ def _limits(rows: list[dict]) -> str:
     first = min((c["steps"][0]["date"][:4] for c in rows), default=SINCE[:4])
     limits = [
         (f"{len(rows)} cases from the news we read",
-         f"Lawsuits against AI makers over copyright, privacy or likeness that outlets we read reported since {first}. "
-         "Cases that were joined together in court may appear as the separate suits the news reported."),
+         f"Lawsuits against AI makers over copyright, privacy or likeness, since {first}. Joined cases may show as "
+         "separate suits."),
         ("Where a case stands",
-         "Its latest step in the news we read, with the date. A case counts as open until a story reports a decision, "
-         "a settlement or that it was thrown out."),
+         "Its latest reported step. Open until a story reports a decision, settlement or dismissal."),
         ("A decision isn't always the end",
-         "Decided cases can be appealed; an appeal is added as a new step once reported."),
+         "Appeals are added as new steps once reported."),
         ("Left out",
-         "Lawsuits over competition, contracts, trade secrets or harm done by chatbots, and cases over who owns "
-         "AI-made work."),
+         "Competition, contract, trade-secret and chatbot-harm suits, and who owns AI-made work."),
     ]
-    body = "".join(f"<tr><td>{escape(a)}</td><td>{escape(b)}</td></tr>" for a, b in limits)
-    return ('<section class="jb-lim"><h2>About these counts</h2>\n'
-            f'<table class="mt jb-small jb-limits"><tbody>{body}</tbody></table></section>\n')
+    body = "".join(f"<details><summary>{escape(a)}</summary><p>{escape(b)}</p></details>" for a, b in limits)
+    return ('<section class="jb-lim am-about"><h2>About these counts</h2>\n'
+            f'{body}</section>\n')
 
 
 def page_body(rows: list[dict]) -> str:

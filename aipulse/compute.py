@@ -271,21 +271,19 @@ def _limits(rows: list[dict], base: dict, read: str, today: date) -> str:
     missing = [r for r in rows if not r["flop"] and r["date"] >= start]
     closed = sum(not r["open"] for r in missing)
     notes = [
-        ("Source", f"Epoch AI's dataset of notable AI models (CC BY 4.0), last read {_day(read[:10])}. "
-         "Notable means it meets Epoch's criteria, such as being the best at something, widely cited or "
-         "historically important."),
-        ("Estimates", "Epoch's own, from what the makers published, each marked Confident, Likely or Speculative "
-         "(Epoch's documentation says what each means)."),
+        ("Source", f"Epoch AI's notable models dataset (CC BY 4.0), read {_day(read[:10])}. Notable: best at "
+         "something, widely cited or historically important, by Epoch's criteria."),
+        ("Estimates", "Epoch's own, from what makers published, marked Confident, Likely or Speculative."),
         ("Built on another model", f"{sum(bool(r['base']) for r in rows if r['flop'])} models with an estimate were "
-         "built on another model. Epoch's figure for them includes the base model's training, so they aren't ranked "
-         "among the largest runs; post-training is shown on its own where Epoch gives it."),
-        ("Against GPT-4", f"1× is Epoch's estimate for GPT-4 ({flops(base['flop'])} FLOP, marked {base['sure']}). "
-         "FLOP counts the single calculations a computer made while training the model."),
-        *([("No estimate", f"{len(missing)} notable models released since {_day(start)} have none, so they aren't "
-            f"shown; {closed} of them {'does' if closed == 1 else 'do'}n't share their weights.")] if missing else []),
+         "built on another; their figure includes the base model's, so they aren't ranked among the largest. "
+         "Post-training is shown on its own where Epoch gives it."),
+        ("Against GPT-4", f"1× is Epoch's GPT-4 estimate ({flops(base['flop'])} FLOP, marked {base['sure']}). FLOP: "
+         "the single calculations made in training."),
+        *([("No estimate", f"{len(missing)} notable models since {_day(start)} have none and aren't shown; {closed} "
+            f"of them {'does' if closed == 1 else 'do'}n't share their weights.")] if missing else []),
     ]
-    body = "".join(f"<tr><td>{escape(a)}</td><td>{escape(b)}</td></tr>" for a, b in notes)
-    return (f'<section><h2>About these counts</h2>\n<table class="mt pn-notes"><tbody>{body}</tbody></table></section>\n')
+    body = "".join(f"<details><summary>{escape(a)}</summary><p>{escape(b)}</p></details>" for a, b in notes)
+    return (f'<section class="jb-lim am-about"><h2>About these counts</h2>\n{body}</section>\n')
 
 
 def page_body(saved: dict, today: date) -> str:

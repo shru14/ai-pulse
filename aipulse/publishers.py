@@ -148,20 +148,16 @@ def _people(ppl: list[dict], today: date) -> str:
 def _limits(rows: list[dict], comp: list[dict]) -> str:
     n = sum(any(t.lower() in _COMPANY for t in c["tags"]) for c in rows)
     notes = [
-        ("Papers", f"{n:,} of the {len(rows):,} papers we read this year are a company's: Hugging Face's daily papers "
-         "list names the company as the paper's organization, a company team is an author, or it comes from the "
-         "company's own research blog. Companies that rarely use the list show few papers here even when they "
-         "publish elsewhere."),
-        ("Companies", f"Those with {MIN} or more papers this year; a paper with two companies counts for both. "
-         "Based in is where the company has its head office."),
-        ("Subjects", "Read from each paper's title, as on Research's subject pages; a paper can have several, and "
-         "some have none."),
-        ("Rising", "The subject whose share of papers grew most from the year's first three months to its last "
-         "three full months."),
-        ("Researchers", "Only the professors and scholars whose papers we follow, not all researchers."),
+        ("Papers", f"{n:,} of the {len(rows):,} papers we read this year are a company's: named so on Hugging Face's "
+         "daily list, by a company author, or on its research blog. Companies that rarely use the list show few."),
+        ("Companies", f"Those with {MIN} or more papers this year; a shared paper counts for each. Based in: the head "
+         "office."),
+        ("Subjects", "From each paper's title, as on Research; a paper can have several, or none."),
+        ("Rising", "The subject whose share grew most from the year's first three months to its last three full ones."),
+        ("Researchers", "Only the professors and scholars whose papers we follow."),
     ]
-    body = "".join(f"<tr><td>{escape(a)}</td><td>{escape(b)}</td></tr>" for a, b in notes)
-    return f'<section><h2>About these counts</h2>\n<table class="mt pn-notes"><tbody>{body}</tbody></table></section>\n'
+    body = "".join(f"<details><summary>{escape(a)}</summary><p>{escape(b)}</p></details>" for a, b in notes)
+    return f'<section class="jb-lim am-about"><h2>About these counts</h2>\n{body}</section>\n'
 
 
 def page_body(rows: list[dict], today: date) -> str:
