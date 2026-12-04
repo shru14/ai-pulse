@@ -685,6 +685,7 @@ def main():
         start = getattr(m, "SINCE", "")
         since = max(start, (date.today() - timedelta(days=a.days)).isoformat()) if a.days else start
         todo = m.candidates(found, since)
+        day = since  # the plain date: `since` becomes a label below
         since = since if m not in (infra_watch, owners, release_cards, lab_timelines, pacts, new_tests, fines, chip_rules, buyouts, finance_uses, mistakes, companies) else f"after {max(since, m.CHECKED_TO)}"
         done = (f"{len(court.CASES)} cases" if m is court else f"{len(press.CHECKED)} checked" if m is press
                 else f"{len(safety.DOCS)} documents" if m is safety else f"{len(owners.DEALS)} deals" if m is owners
@@ -710,7 +711,7 @@ def main():
                 print(f"  {t['date']} {t['points']} points, {t['comments']} comments: {t['title']}\n    {t['url']}\n    {t['hn']}")
         if m is owners:  # AI money's $1B+ rounds and compute deals, on the same page
             from . import ai_money
-            more = ai_money.candidates(found, since if a.days else "")
+            more = ai_money.candidates(found, day if a.days else "")
             print(f"AI money: {len(ai_money.ROUNDS)} rounds, {len(ai_money.COMPUTE)} compute deals, {len(ai_money.SKIPPED)} "
                   f"left out. To check after {ai_money.CHECKED_TO} ({len(more)}):")
             for c in more:
