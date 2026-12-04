@@ -252,6 +252,10 @@ CHECKED: dict[str, dict] = {
 # Stories from SINCE checked and left out, so `python -m aipulse press` doesn't list them again: not about one paper,
 # or about a company page, blog post, poll or report, or the paper couldn't be found or checked.
 LEFT_OUT = {
+    "https://pandaily.com/alibaba-qwen-research-model-system-opens-scientists",  # can't read to check (the page shows only its headline); a company product launch (Alibaba), no paper found
+    "https://theconversation.com/ai-breakthroughs-in-maths-and-science-are-posing-existential-questions-for-scientists-298030",  # a write-up of a podcast episode, no paper named (only company announcements and news links)
+    "https://africadca.org/en/artificial-intelligence-data-centre-aidc-infrastructure-design-and-construction-white-paper-africa",  # an industry white paper (Africa Data Centres Association), not a research paper
+    "https://www.itweb.co.za/article/huawei-unveils-blueprint-for-sustainable-ai-data-centres-in-africa/RgeVDvPR2bpMKJN3",  # a news item on a company-backed white paper (Huawei), not a research paper
     "https://pandaily.com/houmo-isscc-2027-cim-centric-soc-cv-to-llm",  # can't read to check (the page shows only its headline), so the paper can't be found
     "https://the-decoder.com/google-reportedly-plans-to-turn-search-into-a-personal-ai-agent-that-emails-shops-and-calls-businesses/",  # a news item on a Business Insider report about an internal Google document, no paper
     "https://theconversation.com/social-medias-ai-chatbots-can-now-shape-our-conversations-but-researchers-struggle-to-study-what-they-are-saying-296883",  # an opinion piece citing many sources (a policy report, a 2016 SSRN paper in passing), no one paper reported on
