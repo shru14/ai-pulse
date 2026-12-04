@@ -28,7 +28,7 @@ from . import code_links, kind_pages, pages, rss
 
 PATH = "new-tests-for-ai/"
 SINCE = "2026-07-17"
-CHECKED_TO = "2026-12-02"
+CHECKED_TO = "2026-12-03"
 QUESTION = "What are researchers testing AI on, and how far short do the best models fall?"
 # the Research stream's subjects (kind_pages.SUBJECTS), without "Benchmarks and evaluation": every row is one
 SUBJECTS = {k: label for k, (label, _, _) in kind_pages.SUBJECTS.items() if k != "benchmarks"}
@@ -602,6 +602,24 @@ TESTS: dict[str, tuple[str, str, str, str, str, float | None]] = {
         "paired scenarios.",
         "No top score: across ten frontier models, joint pass is 5.8% without authorization context and 49% with "
         "source labels and a capability list", "", None),
+    "https://arxiv.org/abs/2612.05396": (
+        "WBench-Long", "robotics",
+        "Whether interactive video world models follow navigation commands and remember places over sessions of one "
+        "minute to one hour.",
+        "Even the strongest model passes 82.52% of revisits within 2 minutes but only 19.39% beyond 10 minutes", "",
+        None),
+    "https://arxiv.org/abs/2612.05675": (
+        "Dream-Folding-Bench", "science",
+        "Whether coding agents can predict the 3D shape of proteins from their amino acid sequences within a fixed "
+        "time.",
+        "The best agents reach a mean GDT_TS of 56.9 with database access (open-book) and 24.1 without (closed-book)",
+        "Fable 5.2", None),
+    "https://arxiv.org/abs/2612.04362": (
+        "EmbodiVerse", "robotics",
+        "Whether AI models can control many kinds of robot bodies in 1,000 tasks, including when sensors or motors "
+        "fail.",
+        "Reliable, safe action remains challenging for precise contact control and continuous dynamic stabilization",
+        "", None),
 }
 # papers checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT: dict[str, str] = {
@@ -663,6 +681,9 @@ LEFT_OUT: dict[str, str] = {
     "https://arxiv.org/abs/2612.01503": "DC-Bench compares memory methods (and the authors' own DC-Ledger), not AI models",
     "https://www.amazon.science/publications/time-series-forecasters-are-ranked-almost-entirely-by-accuracy-metrics-but-a-forecasts-decision-value-its-effect-on-the-downstream-decision-need-not-track-accuracy-and-is-rarely-measured-this-problem-compounds-as-large-language-model-llm-agents-increasingly-consume-forecasters-as-tools-mediating-them-through-stochastic-opaque-policies-we-present-vendster-an-evaluation-arena-measuring-how-a-forecasters-bias-and-prediction-interval-width-change-the-outcome-of-a-buyer-vendor-discount-negotiation-between-two-llm-agents-in-the-reference-instance-vendster-m5-sampling-base-demand-patterns-from-the-m5-dataset-we-evaluate-two-frontier-closed-llm-families-claude-opus-4-6-and-gpt5-6-sol-and-two-open-ones-deepseek-v3-2-and-qwen3-235b-a22b-modelgenerated-forecasts-raise-sales-target-attainment-by-up-to-17-percentage-points-p-0-001-yet-standard-forecast-evaluation-metrics-such-as-relwql-and-mase-do-not-predict-negotiation-outcomes-at-a-statistically-significant-level-to-isolate-the-causal-structure-we-substitute-in-synthetic-forecasts-with-controlled-bias-and-interval-width-under-prediction-bias-significantly-improves-outcomes-for-agents-that-react-more-to-the-forecasts-dose-response-slopes-0-387-and-0-416-p-0-001-interval-width-has-no-statistically-significant-effect-at-zero-bias-these-findings-indicate-that-the-direction-of-forecast-bias-and-agent-forecastreactivity-are-more-strongly-associated-with-downstream-outcomes-than-forecast-accuracy-vendster-is-fully-customizable-and-released-under-cc-by-nc-4-0-at-https-github-com-amazon-science-vendster":
         "Vendster mainly tests how forecasting tools change agents' negotiations, not a ranking of AI models",
+    "https://www.amazon.science/publications/benchmarking-continual-learning-in-orchestration-agents":
+        "ContinualOrchestrationBench compares memory and in-context learning methods, not AI models, and only a "
+        "summary of its abstract could be read",
 }
 # Tests a later paper beat, by the test's address in TESTS: (the later paper's address, the day arXiv announced it, what
 # it reports in its abstract's own numbers and words, and who got it as the abstract names them). A test counts as beaten
@@ -679,7 +700,7 @@ BEATEN: dict[str, tuple[str, str, str, str]] = {
         "https://arxiv.org/abs/2611.25543", "2026-11-19", "55.9% of the same 213 tasks",
         "the authors' own auditor, a swarm of small explorers with a frontier model reviewing their reports"),
 }
-BEATS_CHECKED_TO = "2026-12-01"
+BEATS_CHECKED_TO = "2026-12-03"
 _ATOM = {"a": "http://www.w3.org/2005/Atom"}
 _MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
