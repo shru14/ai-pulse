@@ -186,6 +186,9 @@ ORDERS = [
 ]
 # stories checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT = {
+    "https://techcrunch.com/2026/12/03/huang-explains-why-nvidia-banned-megaspeed-in-june-2025/":
+        "Nvidia's own ban of Megaspeed, a company acting on another company; the investigation named has no stated "
+        "government body or action",
     "https://focustaiwan.tw/business/202611090006":
         "Nvidia's own board probe of its CEO; no government action on a company",
     "https://www.dawn.com/news/2043245/nvidia-probes-whether-ceo-huang-was-target-of-foreign-spying-as-he-admits-"
