@@ -61,6 +61,8 @@ DEALS = [
      "https://siliconangle.com/2026/05/28/anthropic-launches-claude-opus-4-8-raises-65b-new-funding/"),
     ("TSMC", "Anthropic", "$500M for a 0.03% stake", "Nov 2026", True,
      "https://focustaiwan.tw/business/202611190023"),
+    ("SK Telecom", "Anthropic", "$200M for under 0.5%", "Nov 2026", True,
+     "https://www.businesskorea.co.kr/news/articleView.html?idxno=281809"),
 ]
 # stories checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT = {

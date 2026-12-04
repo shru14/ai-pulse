@@ -67,6 +67,10 @@ ROUNDS = [
      "https://techcrunch.com/2026/09/28/viral-ai-agent-instinct-raises-1b-series-c-at-a-10b-valuation/"),
     ("2026-10-21", "Flapping Airplanes", "$1B", 1, "Series A; valued at $6B, Bloomberg reported",
      "https://siliconangle.com/2026/10/21/year-old-ai-research-lab-flapping-airplanes-raises-1b-at-a-reported-6b-valuation/"),
+    ("2026-11-13", "Mirendil", "$1B", 1, "Series A; led by Kleiner Perkins and Clearlake Capital",
+     "https://siliconangle.com/2026/11/13/mirendil-raises-1b-in-funding-to-speed-up-ai-model-development/"),
+    ("2026-11-17", "Isomorphic Labs", "$5B", 5, "Series C; valuation not disclosed",
+     "https://techcrunch.com/2026/11/17/isomorphic-labs-raises-5b-as-it-looks-to-take-drug-candidates-to-clinical-trials/"),
 ]
 
 # Compute deals of $1B or more, signed: (day, buyer, seller, amount as the story gives it, billions for the dot,
@@ -172,6 +176,64 @@ SKIPPED: dict[str, str] = {
     "https://siliconangle.com/2026/10/20/ai-infrastructure-management-software-startup-asi-hits-3b-valuation-after-raising-325m-in-funding/":
         "round far under $1B",
     "https://w.media/singapores-sttgdc-seeks-us-2-4-billion-data-center-loan/": "loan, still in talks with banks",
+    "https://w.media/airtrunk-plans-us-20-billion-investment-in-japan-data-center-expansion/":
+        "plans; a company's own build",
+    "https://www.telesemana.com/blog/2026/12/03/bancos-revisan-prestamo-de-us1-200-millones-para-el-centro-de-datos-de-bytedance-en-brasil/":
+        "loan under review",
+    "https://techcrunch.com/2026/12/01/spacex-is-planning-to-launch-19-billion-of-chips-into-space-every-year/":
+        "plans; a company's own build",
+    "https://the-decoder.com/openai-struggles-to-close-20-billion-funding-round-as-investors-balk-at-its-valuation-and-13-5-billion-loss/":
+        "round not closed",
+    "https://www.channelnewsasia.com/business/nvidia-backed-uk-quantum-start-up-riverlane-valued-12-billion-after-fund-raising-6592356":
+        "valuation only, no $1B round",
+    "https://techcabal.com/2026/11/30/afridata-lagos-free-zone-1bn-data-centre/":
+        "proposed data-centre build",
+    "https://w.media/tecto-data-centers-announces-6-mw-recife-facility-under-us-2-billion-expansion-plan/":
+        "data-centre build a company announces on its own",
+    "https://w.media/esds-details-us1-26bn-sharon-ai-deal-as-8208-gpu-cluster-nears-handover/":
+        "update on an earlier deal; no signing date in the story",
+    "https://siliconangle.com/2026/11/25/voice-ai-startup-elevenlabs-reportedly-seeking-new-funding-at-33b-valuation/":
+        "reportedly seeking; not closed",
+    "https://yourstory.com/2026/11/nexent-capital-launches-1-billion-fund-focused-on-ai-data-centres-investments":
+        "venture fund raising money",
+    "https://yourstory.com/2026/11/india-ai-funding-nearly-doubles-jan-sept-2026-tracxn":
+        "market statistics, no round",
+    "https://techcrunch.com/2026/11/23/sierra-doubles-valuation-to-30b-within-six-months-as-demand-for-ai-in-cx-takes-off/":
+        "valuation only, round amount not $1B+ stated in headline",
+    "https://www.telesemana.com/blog/2026/11/19/delloro-proyecta-que-el-mercado-de-energia-de-alta-densidad-para-centros-de-datos-superara-los-us-42-000-millones-en-2030/":
+        "market forecast",
+    "https://www.businesskorea.co.kr/news/articleView.html?idxno=281484":
+        "plans and talks; $500B is a target for third-party capital, no closed round or signed purchase",
+    "https://techcrunch.com/2026/11/16/cybersecurity-ai-startup-corma-reaches-1b-valuation-in-about-3-months/":
+        "valuation only, no $1B round",
+    "https://techcrunch.com/2026/11/13/ai-agent-startup-langchain-hits-3b-valuation/":
+        "valuation only, no $1B round",
+    "https://www.powermag.com/rowan-digital-infrastructure-secures-1-5-billion-in-financing-for-hyperscale-development-platform/":
+        "financing for a company's own build, not a share round",
+    "https://siliconangle.com/2026/11/10/mercor-raises-750m-at-20b-valuation-to-take-ai-agent-evaluation-to-enterprises/":
+        "round under $1B",
+    "https://japantoday.com/category/tech/anthropic-seeks-valuation-of-about-1.3-trillion-when-it-becomes-a-publicly-traded-company":
+        "IPO plans only",
+    "https://www.channelnewsasia.com/business/nvidia-backed-ai-cloud-firm-nscale-considers-delaying-35-billion-listing-telegraph-reports-6540571":
+        "IPO plans only",
+    "https://w.media/ohio-data-center-power-equipment-writedown-pushes-softbank-to-us-7-billion-loss/":
+        "public company's results",
+    "https://nairametrics.com/2026/11/10/anthropic-withdraws-ipo-pricing-details-showing-potential-69-3-billion-raise/":
+        "IPO plans only",
+    "https://the-decoder.com/openai-lands-an-11-billion-funding-round-but-has-to-court-dentists-for-more-capital/":
+        "first tranche only, round not closed",
+    "https://techcrunch.com/2026/11/06/openai-reportedly-raises-an-additional-11-billion-at-a-1-25-trillion-valuation/":
+        "reportedly; round not closed",
+    "https://www.channelnewsasia.com/business/google-plans-17-billion-wyoming-data-center-amid-rising-threats-curbs-6529006":
+        "plans; a company's own build",
+    "https://www.businesskorea.co.kr/news/articleView.html?idxno=280558":
+        "deal derailed, not signed",
+    "https://www.channelnewsasia.com/business/goldman-apollo-seek-buyers-40-billion-spacex-ai-chip-deal-bloomberg-news-reports-6525526":
+        "seeking buyers; financing, not a signed purchase",
+    "https://w.media/pdg-secures-usd-1-3-billion-green-loan-for-johor-data-center-expansion/":
+        "loan",
+    "https://www.channelnewsasia.com/business/amds-openai-meta-chip-deals-trigger-1-billion-quarterly-charge-6519501":
+        "public company's results",
 }
 # the newest day every story was read for the lists above; the daily candidates start after it
 CHECKED_TO = "2026-10-20"
