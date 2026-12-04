@@ -417,6 +417,7 @@ ADDED: dict[str, dict[str, str]] = {
         "http://www.bernama.com/en/news.php?id=2635825": "Malaysia's government says its rules keep data centres' electricity supply and costs from hurting household consumers",
     },
     "data-centre-backlash": {
+        "https://www.foodandwaterwatch.org/press/2026/12/02/sen-gonzalez-100-nyers-call-on-hochul-to-sign-the-responsible-data-center-development-act/": "More than 100 New Yorkers urge the governor to sign the bipartisan bill to protect communities from the data centre buildout",
         "https://www.xataka.com/robotica-e-ia/zaragoza-sale-a-calle-centros-datos-no-generan-empleo-no-pagan-impuestos-se-quedan-todos-recursos": "Thousands march in Zaragoza against data centres",
         "https://www.foodandwaterwatch.org/press/2026/11/05/new-yorkers-to-governor-hochul-stop-the-rush-to-build-ai-data-centers/": "New Yorkers press Governor Hochul to stop the rush to build AI data centres",
         "https://www.engadget.com/2307590/openai-says-it-will-protect-local-resources-and-report-on-the-impact-of-its-data-centers/": "OpenAI pledges to protect local resources and report on its data centres' impact after the vote",
@@ -431,6 +432,8 @@ ADDED: dict[str, dict[str, str]] = {
         "https://www.foodandwaterwatch.org/press/2026/10/14/allentown-planning-commission-bucks-public-opinion-greenlights-data-center/": "Allentown planning commission approves a data centre against public opinion",
     },
     "nvidia-chips-china": {
+        "https://w.media/malaysia-to-enforce-us-rules-on-advanced-chips-used-in-data-centers/": "Malaysia will require data centre operators using advanced US-made chips to comply with Washington's export controls",
+        "https://olhardigital.com.br/2026/12/03/pro/nvidia-jensen-huang-admite-brechas-na-cadeia-que-levam-chips-a-china/": "Huang tells the US Senate that computers with Nvidia chips are being smuggled in and the company works to close gaps in distribution",
         "https://olhardigital.com.br/2026/12/01/pro/chips-proibidos-da-nvidia-aparecem-em-servidores-de-empresas-ligadas-a-alice-huang-na-china/": "Investigation finds almost 400 servers with some of Nvidia's most advanced chips at Chinese companies linked to Alice Huang",
         "https://www.channelnewsasia.com/world/us-singapore-ai-data-centre-standard-6595496": "US official says Singapore can shape a standard for trusted AI data centres after its cooperation with the new export control rules",
         "https://olhardigital.com.br/2026/12/01/pro/megaspeed-fechou-contratos-bilionarios-com-a-nvidia-envolvendo-a-alibaba/": "Megaspeed closed billion-dollar contracts with Nvidia involving Alibaba, as Chinese firms hired computing capacity in data centres abroad",
@@ -503,6 +506,34 @@ ADDED: dict[str, dict[str, str]] = {
 NEW_STORYLINES: dict[str, dict[str, str]] = {}
 # Stories a topic's net caught that don't belong, checked by hand
 LEFT_OUT: set[str] = {
+    # Opinion-style outlook on ChatGPT in 2027, reports nothing new on the OpenAI restructuring or Musk's suit
+    "https://olhardigital.com.br/2026/12/04/inteligencia-artificial/o-que-esperar-do-chatgpt-em-2027-e-desafios-que-a-openai-vai-encarar/",
+    # MiniMax model release, not about US chip rules or Nvidia
+    "https://www.marktechpost.com/2026/12/03/minimax-m4-open-weight-2-74t-moe-model/",
+    # Huang on testing AI agents before deployment, shares only tags with the rogue agents topic
+    "https://www.thelec.net/news/articleView.html?idxno=16157",
+    # Huang scandal testimony about his relationship with Alice Huang, not about US chip rules
+    "https://www.channelnewsasia.com/world/nvidia-jensen-huang-explored-job-alice-huang-tim-teter-testimony-6600941",
+    # Congressional testimony in the Huang scandal, can't tell from the summary it is about US chip rules
+    "https://olhardigital.com.br/2026/12/02/pro/advogado-da-nvidia-contradiz-jensen-huang-em-depoimento-sobre-chips-enviados-a-china/",
+    # Congress grilling of Huang, about the Huang scandal rather than US chip rules
+    "https://www.channelnewsasia.com/business/nvidia-jensen-huang-accused-willful-blindness-us-congress-6597131",
+    # Huang denies sharing secrets with a suspected spy, about the Huang scandal rather than US chip rules
+    "https://japantoday.com/category/world/nvidia%27s-huang-denies-sharing-secrets-with-suspected-china-spy-as-trump-comes-to-his-defense1",
+    # Character.AI sale after bankruptcy, can't tell from the summary it concerns children or teenagers
+    "https://www.engadget.com/2334587/characterai-reaches-a-deal-to-sell-whats-left-of-its-brand-and-business/",
+    # Grid reliability proposals for large loads, shares only tags with California's AI laws and state preemption
+    "https://www.powermag.com/nerc-pjm-advance-computational-load-reliability-requirements-as-large-load-transfers-raise-stability-concerns/",
+    # Stock market report, shares only tags with California's AI laws and state preemption
+    "https://www.channelnewsasia.com/world/wall-street-us-stocks-ai-nvidia-nasdaq-6600321",
+    # Stock CFDs offered by a broker, not a development in the IPO itself
+    "https://nairametrics.com/2026/12/02/anthropic-stock-cfds-are-now-available-on-justmarkets/",
+    # AI agents and cloud trust, shares only tags with California's AI laws and state preemption
+    "https://siliconangle.com/2026/12/02/ai-agents-regulated-industries-trust-awsreinvent/",
+    # Google TPU training benchmark, not about DeepSeek and the US
+    "https://developers.googleblog.com/benchmarking-moe-training-on-ironwood-part-2-pursuing-peak-performance/",
+    # Google Cloud approval for NATO workloads, shares only tags with California's AI laws and state preemption
+    "https://cloud.google.com/blog/topics/public-sector/google-achieves-approval-for-nato-restricted-workloads-across-cloud-and-ai-services/",
     # Anthropic and OpenAI call for slower AI development, shares only tags with California's AI laws and state preemption
     "https://www.businesskorea.co.kr/news/articleView.html?idxno=282686",
     # OpenAI echoes Anthropic's call to pace AI, shares only tags with these topics
