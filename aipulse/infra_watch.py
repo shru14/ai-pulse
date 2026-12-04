@@ -153,6 +153,8 @@ BUILDS: list[tuple[str, ...]] = [
     ("https://www.thelec.net/news/articleView.html?idxno=15938", "KT Cloud and Keppel", "South Korea", "Ansan, Gyeonggi Province", "110 MW cluster", "", "announced"),
     ("https://dplnews.com/serpro-invertira-539-mdd-centros-de-datos-brasil/", "Serpro", "Brazil", "São Paulo and Brasília", "12 MW at Brasília", "R$ 3bn for the two complexes", "building"),
     ("https://w.media/atlasedge-secures-e150-million-financing-for-vienna-data-center-expansion/", "AtlasEdge", "Austria", "Vienna", "8 MW", "€150m financing", "building"),    ("https://w.media/vistra-diamondback-and-helix-target-us-2-3-billion-investment-in-west-texas-ai-campus/", "Vistra, Diamondback Energy and Helix (KKR)", "US", "Bryant Ranch, near Midland, Texas", "486 MW of power in the first phase", "US$ 2.3bn for the first phase", "announced"),
+    ("https://w.media/prime-data-centers-breaks-ground-on-20-mw-facility-in-germany/", "Prime Data Centers, with Süwag Energie", "Germany", "Hofheim-Marxheim, Frankfurt-Rhine-Main", "20 MW", "", "building"),
+    ("https://w.media/skylab-upsizes-south-australia-data-centre-to-1-2gw-adds-up-to-840mw-gas-plant/", "Skylab Australia", "Australia", "Cooke Plains, near Tailem Bend, South Australia", "1.2 GW", "", "announced"),
 ]
 
 # Power: a deal or plan to power data centres. (story, who, power from, what it powers, size, status)
@@ -186,6 +188,7 @@ POWER: list[tuple[str, ...]] = [
 
     ("https://w.media/google-signs-50-mw-geothermal-power-deal-with-quaise-energy-in-oregon/", "Quaise Energy, for Google", "renewable", "Google's data centres in The Dalles, Oregon, US, as early as 2030; superhot geothermal from Project Obsidian", "50 MW", "signed"),
     ("https://w.media/vistra-diamondback-and-helix-target-us-2-3-billion-investment-in-west-texas-ai-campus/", "Vistra, for Diamondback Energy and Helix", "gas", "A data-centre campus near Midland, Texas, US, on a 15-year power purchase agreement with Diamondback's gas as fuel", "486 MW", "signed"),
+    ("https://w.media/skylab-upsizes-south-australia-data-centre-to-1-2gw-adds-up-to-840mw-gas-plant/", "Skylab Australia", "gas", "An on-site gas plant for its planned data centre at Cooke Plains, South Australia", "Up to 840 MW", "planned"),
 ]
 
 # Decisions on data centres by governments, councils, courts and grid operators; calls, protests and proposals aren't
@@ -227,6 +230,7 @@ DECISIONS: list[tuple[str, ...]] = [
     ("https://www.canarymedia.com/articles/data-centers/ohio-oks-gas-plant-for-data-centers", "US", "Ashville, Ohio", "Ohio Power Siting Board", "Approved an 800 MW gas plant for EdgeConneX's data-centre complex, despite 81% of voters opposing the village agreement", "approved"),
     ("https://www.404media.co/ypsilanti-michigan-data-center-vote/", "US", "Ypsilanti Township, Michigan", "University of Michigan Board of Regents", "Approved, 7-1, a US$ 1.25bn data centre for research with Los Alamos National Laboratory", "approved"),
     ("https://w.media/nsw-approves-au1-27bn-120mw-julius-avenue-data-centre/", "Australia", "North Ryde, Sydney", "NSW Independent Planning Commission", "Approved, with conditions, ISPT's 120 MW, AUD 1.27bn Julius Avenue data centre", "approved"),
+    ("https://w.media/wa-planning-panel-rejects-cdcs-proposed-hazelmere-data-centre/", "Australia", "Hazelmere, Western Australia", "Metro Outer Development Assessment Panel", "Rejected CDC's proposed data centre, 4-1", "blocked"),
 ]
 
 # Infra stories from after CHECKED_TO checked and left out of all three tables
@@ -346,6 +350,8 @@ LEFT_OUT: set[str] = {
     "https://www.channelnewsasia.com/business/spacex-use-bloom-fuel-cells-texas-ai-data-center-bloomberg-news-reports-6594021",  # can't read to check
     "https://dplnews.com/mexico-cerraria-2026-con-480-mw-centros-de-datos-mexdc/",  # market forecast, judged from its headline
     "https://the-decoder.com/more-than-half-the-electricity-feeding-americas-largest-data-centers-comes-from-gas-and-coal/",  # a study report, no single deal, plant or decision
+    "https://w.media/airtrunk-plans-us-20-billion-investment-in-japan-data-center-expansion/",  # a company-wide plan across Osaka, Greater Tokyo and an unnamed regional site, no single project
+    "https://www.telesemana.com/blog/2026/12/03/bancos-revisan-prestamo-de-us1-200-millones-para-el-centro-de-datos-de-bytedance-en-brasil/",  # banks reviewing a loan for a campus already under construction
 }
 
 # a headline that may be a build (a size or an amount beside a data centre), a power deal, or a decision
