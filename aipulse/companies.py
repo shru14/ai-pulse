@@ -22,7 +22,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from . import classify, money
 
-CHECKED_TO = "2026-12-02"  # stories up to this day are checked
+CHECKED_TO = "2026-12-04"  # stories up to this day are checked
 GAP = 30  # days before a company can be featured again
 REASONS = ("Concept", "Revenue", "Business model")  # why it's here
 
@@ -70,6 +70,10 @@ PROFILES: list[tuple[str, str, str, str, str, str, str, str, str]] = [
      "After eight years funded only by customer revenue, it has closed its first outside round.",
      "https://siliconangle.com/2026/12/01/after-8-years-bootstrapped-visium-bags-9m-in-funding-to-scale-its-sovereign-biopharma-ai-agents/",
      "SiliconANGLE"),
+    ("2026-12-04", "Fly Media", "Uses AI to create animated characters and build entertainment brands around them.",
+     "Its brands earn from advertising, licensing and merchandise; the story gives no prices.", "$10M raised",
+     "Business model", "Its characters' audience data guides how new characters are developed; the money moves it to Miami.",
+     "https://latamlist.com/fly-media-raises-10m-to-expand-in-the-us/", "LatamList"),
 ]
 
 # A company's official website, checked by hand, for the front page's tile and the email's company box
@@ -113,6 +117,12 @@ LEFT_OUT: list[str] = [
     "https://siliconangle.com/2026/12/01/855889/",
     # Not a funding or revenue story: a product review
     "https://www.engadget.com/2331256/fraimic-review-a-compelling-ai-art-frame/",
+    # Picked another today
+    "https://www.siliconrepublic.com/start-ups/ai-detection-start-up-pangram-raises-50m-in-round-led-by-a16z",
+    # Title doesn't say a round, revenue or prices: AI agent orchestration at AWS re:Invent
+    "https://siliconangle.com/2026/12/03/voice-ai-agent-orchestration-closer-customers-awsreinvent/",
+    # Big tech's product, not a startup: ByteDance's Doubao
+    "https://pandaily.com/doubao-work-ai-coworker-formal-opening-enterprise",
 ]
 
 _REVENUE = re.compile(r"\b(revenue|ARR|annuali[sz]ed|run[- ]rate|profitab\w*|customers|subscribers|paying users)\b", re.I)
