@@ -217,7 +217,7 @@ def test_tracker_has_a_page_per_country_with_official_records_only(tmp_path):
     assert '"@type": "Dataset"' in (tmp_path / "tracker" / "index.html").read_text(encoding="utf-8") and '"contentUrl": "https://projectaipulse.com/tracker.csv"' in (tmp_path / "tracker" / "index.html").read_text(encoding="utf-8")
     # the site's own masthead and footer, a plain way back, and each place's flag (copied beside the pages)
     assert '<header class="top home">' in page and '<footer class="site-foot">' in page and 'href="/#subscribe"' in page
-    assert "← Back to the live Regulation tracker page" in page and 'src="flags/gb.svg"' in page
+    assert "Back to the live Regulation tracker page" in page and 'src="flags/gb.svg"' in page
     assert 'src="flags/gb.svg"' in (tmp_path / "tracker" / "index.html").read_text(encoding="utf-8")
     assert (tmp_path / "flags" / "gb.svg").is_file() and not (tmp_path / "flags" / "in.svg").exists()
 
