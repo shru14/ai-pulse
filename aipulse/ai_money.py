@@ -261,7 +261,7 @@ def _lanes(rows: list[dict], today: date) -> str:
            '</i>Compute deal</span><span><i class="by-k am-k-buyout"></i>Buyout</span><span><i class="by-k am-k-r"></i>'
            'Figure from a news report</span><span>A bigger dot is more money. Point at a dot to see the deal, click to '
            'jump to its row.</span></p>')
-    return (f'<section class="by-ls am-ls"><h2>The big money, month by month</h2>{key}<div class="by-g">'
+    return (f'<section class="by-ls am-ls am-box"><h2>The big money, month by month</h2>{key}<div class="by-g">'
             f'<div class="by-ax">{"".join(months)}</div>{"".join(out)}</div></section>')
 
 
@@ -278,12 +278,10 @@ def _lead(rows: list[dict]) -> str:
     for r in late:
         buyers[r["who"]] = buyers.get(r["who"], 0) + 1
     who, n = max(buyers.items(), key=lambda t: t[1])
-    since = date.fromisoformat(SINCE)
-    return (f'<p class="by-lead">Since April, <b>{escape(who)}</b> was the buyer in <b>{n} of the {len(late)}</b> compute '
-            f'deals of $1B or more. The biggest funding round: <b>{escape(big["who"])}</b>, {escape(big["shown"])} in '
-            f'{date.fromisoformat(big["day"]):%B}.</p>'
-            f'<p class="by-sub">Every funding round, compute deal and buyout of $1B or more in our stories since 1 Jan '
-            f'{since.year}, each checked by hand against its story.</p>')
+    # two plain sentences, no bold; the feature head above already says what the page counts
+    return (f'<p class="by-lead">{escape(who)} was the buyer in {n} of the {len(late)} compute deals of $1B or more '
+            f'since April. The biggest funding round on our list: {escape(big["who"])}’s {escape(big["shown"])}, in '
+            f'{date.fromisoformat(big["day"]):%B}.</p>')
 
 
 def _table(rows: list[dict]) -> str:
@@ -294,9 +292,9 @@ def _table(rows: list[dict]) -> str:
         f'<td data-f="{escape(r["who"])}"><b>{escape(_name(r))}</b>'
         + (f'<span class="fx-c">{escape(r["note"])}</span>' if r["note"] else "") + "</td>"
         f'<td class="by-p" data-f="{"Reported" if r["reported"] else "Stated"}">{escape(r["shown"])}{REP if r["reported"] else ""}'
-        f'<span class="fx-c"><a href="{escape(r["url"])}" rel="noopener">story</a></span></td></tr>'
+        f' <a class="am-st" href="{escape(r["url"])}" rel="noopener">story</a></td></tr>'
         for n, r in sorted(enumerate(rows), key=lambda t: t[1]["day"], reverse=True))
-    return (f'<section class="iw by-all"><h2>Every deal, newest first</h2>'
+    return (f'<section class="iw by-all am-box"><h2>Every deal, newest first</h2>'
             f'<div class="iw-fbar"></div><p class="iw-count" aria-live="polite">Showing <b>{len(rows)}</b> of {len(rows)} '
             'deals. Pick a ▾ to filter. <button type="button" class="iw-clear" hidden>Clear filters</button></p>'
             '<table class="pc-rows fx-t xf-t"><thead><tr><th data-seen>Date</th><th>Kind</th><th data-nof>Who</th>'
@@ -304,38 +302,36 @@ def _table(rows: list[dict]) -> str:
 
 
 def _circle(rows: list) -> str:
+    """A tile per loop: the two companies, what went in (→) and what comes back (←), each linking to its story."""
     def link(u, words):
         return f'<a href="{escape(u)}" rel="noopener">{escape(words)}</a>'
     return "".join(
-        f'<tr><td class="am-who"><b>{escape(a)}</b></td>'
-        f'<td class="am-loop"><span class="am-go">{link(u1, put)} <small>{m1}</small></span>'
-        f'<span class="am-back">{link(u2 or u1, back)}{REP if rep else ""} <small>{m2}</small></span></td>'
-        f'<td class="am-who"><b>{escape(b)}</b></td></tr>'
+        f'<li><p class="am-ab">{escape(a)} <span aria-hidden="true">⇄</span> {escape(b)}</p>'
+        f'<p class="am-go"><i title="What went in">→</i><span>{link(u1, put)} <small>{m1}</small></span></p>'
+        f'<p class="am-back"><i title="What comes back">←</i><span>{link(u2 or u1, back)}{REP if rep else ""} '
+        f'<small>{m2}</small></span></p></li>'
         for a, b, put, m1, back, m2, u1, u2, rep in rows)
 
 
 def _circles() -> str:
     makers = sorted({r[0] for r in INVEST_SELL})
-    # each row a loop: what went in on the arrow to the right, what comes back on the arrow below it, to the left
-    head = ('<thead><tr><th>From</th><th><span class="am-go-k">What went in</span> · '
-            '<span class="am-back-k">What comes back</span></th><th>Into</th></tr></thead>')
-    return ('<section class="am-cc"><h2>Money that comes back</h2>'
+    return ('<section class="am-cc am-box"><h2>Money that comes back</h2>'
             f'<p class="ins-say">{escape(", ".join(makers[:-1]))} and {escape(makers[-1])} each put money into a company '
             'that, in the same deal or an earlier one, agreed to buy their chips or cloud.</p>'
+            '<p class="am-key"><span><i class="am-go-k">→</i>What went in</span>'
+            '<span><i class="am-back-k">←</i>What comes back</span></p>'
             '<h3>They invest, and the company buys from them</h3>'
-            f'<table class="mt am-ct">{head}<tbody>{_circle(INVEST_SELL)}</tbody></table>'
+            f'<ul class="am-pairs">{_circle(INVEST_SELL)}</ul>'
             '<h3>They sell, and hand the buyer a share of themselves</h3>'
-            f'<table class="mt am-ct">{head}<tbody>{_circle(SHARES_BACK)}</tbody></table></section>\n')
+            f'<ul class="am-pairs">{_circle(SHARES_BACK)}</ul></section>\n')
 
 
 # "About these deals" rows for the added sections, after the stakes' own
 LIMITS = [
-    ("Big money", "Funding rounds, compute deals (chips, cloud or data-centre capacity bought for years ahead) and "
-     "buyouts of $1B or more since 1 Jan 2026. Loans, bonds and venture funds raising money are left out. Rounds are "
-     "closed ones: talks, plans and \"is raising\" stories wait until a story says the money came in. Buyouts are the "
-     "ones on AI buyouts."),
+    ("Big money", "Funding rounds, compute deals (chips, cloud or data-centre space bought ahead) and buyouts of $1B "
+     "or more since 1 Jan 2026. Only closed rounds; loans, bonds and fund raises are left out."),
     ("Reported", "The figure came from a news report, not the companies."),
-    ("Money that comes back", "Only pairs where our stories say both halves: the money in, and the buying back."),
+    ("Money that comes back", "Only pairs where our stories show both the money in and the buying back."),
 ]
 
 

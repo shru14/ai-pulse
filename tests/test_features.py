@@ -202,8 +202,8 @@ def test_who_owns_whom_grid_shows_only_deals_whose_story_we_have(tmp_path):
     assert rows and {r["lab"] for r in rows} <= {"OpenAI", "Anthropic"}
     assert owners.build(None, cards, tmp_path, date(2026, 10, 16)) == ["who-owns-a-piece-of-whom/"]
     page = (tmp_path / "who-owns-a-piece-of-whom" / "index.html").read_text(encoding="utf-8")
-    assert "<th scope=\"col\">OpenAI</th>" in page and "Thinking Machines" not in page  # no empty columns
-    assert 'class="ow-deal ow-up"' in page and "Up to $40B" in page  # "up to" money is dashed
+    assert "<h3>OpenAI</h3>" in page and "Thinking Machines" not in page  # a tile per lab, none empty
+    assert 'class="ow-deal ow-up"' in page and "Up to $40B" in page  # "up to" money is marked
     assert "have money in both OpenAI and Anthropic" in page
     assert owners.build(None, [], tmp_path / "none", date(2026, 10, 16)) == []
 

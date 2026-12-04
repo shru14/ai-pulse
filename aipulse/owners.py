@@ -357,19 +357,16 @@ def body(rows: list[dict], today: date | None = None) -> str:
         return (f'<a class="ow-deal{"" if r["paid"] else " ow-up"}" href="{escape(r["url"])}" rel="noopener" '
                 f'title="{escape(r["source"])}: {escape(r["title"])}">{escape(r["what"])}<small>{r["when"]}</small></a>')
 
-    head = '<tr><th scope="col">Investor ↓ · Lab →</th>' + "".join(f'<th scope="col">{escape(lab)}</th>' for lab in labs)
-    by_lab = "".join(f'<div class="ow-lab"><b>{escape(lab)}</b><ul>'
+    # a plain tile per lab, its backers as rows (investor, then the amount linking to its story)
+    by_lab = "".join(f'<div class="ow-lab"><h3>{escape(lab)}</h3><ul>'
                      + "".join(f'<li><span>{escape(i)}</span>{box(cell[i, lab])}</li>' for i in investors if (i, lab) in cell)
                      + "</ul></div>" for lab in labs)
-    grid = "".join(f'<tr><th scope="row">{escape(i)}</th>'
-                   + "".join(f"<td>{box(cell[i, lab]) if (i, lab) in cell else ''}</td>" for lab in labs) + "</tr>"
-                   for i in investors)
     limits = [
-        ("What counts", "Money put into a lab in return for a share of it, or a stake it holds, as the story states it. "
-         "Talks, reported plans, and rounds where it isn't known whether the money bought a share are left out."),
-        ("Amounts", "As each story gives them, never added up: some are cash, some part cash and part computing "
-         "power. A dashed box is money promised \"up to\" that amount, paid in stages."),
-        ("Each box", "Links to the story that reported the deal; the month is when it was reported."),
+        ("What counts", "Money put into a lab for a share of it, or a stake it holds. Talks, plans and rounds where "
+         "the share isn't known are left out."),
+        ("Amounts", "As each story gives them, never added up. Some include computing power; \"up to\" is paid in "
+         "stages."),
+        ("Each amount", "Links to the story that reported it, with the month it was reported."),
     ]
     lanes, circles, table = ai_money.sections(today or date.today())
     return ('<div class="ft jb ow pc fx by am">\n'
@@ -378,18 +375,17 @@ def body(rows: list[dict], today: date | None = None) -> str:
                                  "companies' stakes in the AI labs, and the deals where the money comes back, each "
                                  "checked by hand against its story.", "Who owns a piece of whom")
             + lanes
-            + '<section class="ow-st"><h2>Who owns a piece of whom</h2>'
+            + '<section class="ow-st am-box"><h2>Who owns a piece of whom</h2>'
             f'<p class="ins-say">{len(rows)} stakes in {len(labs)} AI labs, from the news we read, each checked by hand '
             f'against its story. {escape(_sentence(rows))}</p>'
-            '<p class="ow-key"><span><i></i>Money in</span><span><i class="ow-up"></i>"Up to": promised, paid in '
-            'stages</span><span>Each box links to its story.</span></p>\n'
-            f'<div class="ow-wrap"><table class="ow-grid"><thead>{head}</tr></thead><tbody>{grid}</tbody></table></div>'
             f'<div class="ow-labs">{by_lab}</div>'
+            '<p class="ow-key">"Up to" is money promised and paid in stages. Each amount links to its story.</p>'
             '</section>\n'
             + circles + table
-            + '<section class="jb-lim"><h2>About these deals</h2>\n<table class="mt jb-small jb-limits"><tbody>'
-            + "".join(f"<tr><td>{escape(a)}</td><td>{escape(b)}</td></tr>" for a, b in limits + ai_money.LIMITS)
-            + "</tbody></table></section></div>\n" + infra_watch.SCRIPT + "\n")
+            + '<section class="jb-lim am-box am-about"><h2>About these deals</h2>\n'
+            + "".join(f"<details><summary>{escape(a)}</summary><p>{escape(b)}</p></details>"
+                      for a, b in limits + ai_money.LIMITS)
+            + "</section></div>\n" + infra_watch.SCRIPT + "\n")
 
 
 def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:
