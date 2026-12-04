@@ -17,7 +17,7 @@ PATH = "release-cards/"
 SINCE = "2026-07-01"
 # each lab's home country, as the stories give it
 COUNTRY = {
-    "Alibaba": "China", "Aleph Alpha": "Germany", "Anthropic": "US", "Baidu": "China", "Black Forest Labs": "Germany",
+    "Alibaba": "China", "Amazon": "US", "Aleph Alpha": "Germany", "Anthropic": "US", "Baidu": "China", "Black Forest Labs": "Germany",
     "Cisco": "US",
     "Cloudflare": "US", "DeepSeek": "China", "Google": "US", "IBM": "US", "Meta": "US", "Microsoft": "US",
     "MiniMax": "China", "Mistral": "France", "Moonshot": "China", "Nvidia": "US", "OpenAI": "US", "PolyAI": "UK",
@@ -274,6 +274,12 @@ RELEASES = [
      "https://huggingface.co/thinkingmachines/Inkling-2-Mini"),
     ("2026-11-23", "Z.ai", "GLM-5.4", "Closed", "Only in GLM Coding Plan; weights promised later", "", "", "", False, "",
      "https://www.xataka.com/robotica-e-ia/china-se-hizo-hueco-regalando-sus-modelos-ia-para-competir-openai-anthropic-z-ai-lanza-glm-5-4-primero-pago", ""),
+    ("2026-12-01", "Amazon", "Ergo", "Open", "", "Amazon Ergo Open-Weights License",
+     "Businesses selling access to the model (Model as a Service) with over $20M a year need a separate agreement with Amazon",
+     "Not on Amazon Bedrock in Hong Kong, UAE, Saudi Arabia or Bahrain", True,
+     "$1 / $3|global routing; US-only routing $1.10 / $3.30",
+     "https://the-decoder.com/amazon-pitches-open-weight-model-ergo-against-chinas-top-ai-but-restricts-resellers-above-20-million/",
+     "https://huggingface.co/Amazon-FMR/Ergo"),
 ]
 # what each release is for, from its story: "General" reads and writes text (images or audio too, for some);
 # the rest do one job. The adoption planner lists a model only for the jobs its kind can do
@@ -310,6 +316,7 @@ KIND = {
     "Qwen4-Max": "General",
     "Gemini 4 Neon": "General",
     "GLM-5.4": "General",
+    "Ergo": "General",
 }
 # the lab's first document with safety test results for a release (a system card, a safety report, a launch post that
 # gives results, or a model card or technical report with a safety section that gives them): model -> (its day, its link, a note). A model missing
@@ -317,7 +324,7 @@ KIND = {
 # The daily job looks again for each release still without one until RECHECK days after its launch, and moves
 # SAFETY_CHECKED on; every release was first checked on FIRST_CHECKED
 FIRST_CHECKED = "2026-10-20"
-SAFETY_CHECKED = "2026-12-03"
+SAFETY_CHECKED = "2026-12-04"
 RECHECK = 30
 SAFETY = {
     "GPT-Live": ("2026-07-08", "https://deploymentsafety.openai.com/gpt-live", ""),
@@ -813,10 +820,22 @@ LEFT_OUT = {
         "Mistral Multimodal Embed: Kind unclear",
     "https://the-decoder.com/mistral-releases-its-first-open-multimodal-embedding-model-and-it-rivals-systems-six-times-its-size/":
         "Mistral Multimodal Embed: Kind unclear",
+    "https://siliconangle.com/2026/12/01/aws-adds-open-weight-ai-model-ergo-for-agentic-coding-and-complex-workloads/":
+        "same as Ergo",
+    "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/":
+        "same as Ergo",
+    "https://siliconangle.com/2026/12/01/google-deepmind-launches-lightweight-cellgemma-model-to-accelerate-cancer-treatment-research/":
+        "CellGemma: Kind unclear",
+    "https://siliconangle.com/2026/12/01/nvidia-previews-new-nemotron-reasoning-decision-models/":
+        "Nemotron 4: preview only, no weights, licence or price yet",
+    "https://pandaily.com/stepfun-formal-step-5-api-qoder-command-code":
+        "Step 5: one news outlet within 3 days",
+    "https://siliconangle.com/2026/12/01/interhuman-launches-inter-2-deep-an-ai-model-that-explains-how-it-reads-social-signals/":
+        "Inter-2 Deep: one news outlet within 3 days",
 }
 # the newest day every story was read for RELEASES and LEFT_OUT; the candidates start after it. The daily job moves
 # it on to the last day it checked, so stories that aren't model releases need no entry
-CHECKED_TO = "2026-11-30"
+CHECKED_TO = "2026-12-01"
 WINDOW = 3  # days a release has to be reported by a second outlet; a story is checked once they are over
 # a headline from another stream that may be a model release: a release word and a model (the word, weights, or a
 # name with a version number: "Grok 4.7", "Kimi K3", "GLM-5.3"), and not hardware, a product plan or a platform
