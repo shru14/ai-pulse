@@ -323,6 +323,19 @@ TOPICS: dict[str, dict] = {
                 r"|\bPromptbreeder\b|\bSEALONG\b|\bDarwin G\w*del\b|\bHyperagents\b|\bOpenClaw\b|\bcompute deal\b"
                 r"|\b(raises|pulls in|inks|launches with)\b.{0,30}\$",
         related=("lab-audits", "rogue-agents")),
+    "ai-encryption": dict(
+        name="AI and the locks of the internet", kind="Security",
+        what="AI models finding weak spots in the maths that encryption rests on, and the push by labs, tech firms and "
+             "governments to switch to quantum-safe encryption sooner.",
+        words=r"\bpost-quantum\b|\bquantum-safe\b|\bquantum-resistant\b|\blattice(-based)? cryptograph\w*|\bRSA-2048\b"
+              r"|\bcryptograph\w* (panel|incident)\b"
+              r"|\b(crack\w*|break\w*|rattles?|threat\w*|risks? to|flaw|weakness|vulnerabilit\w*|alarm|holes)\b.{0,60}"
+              r"\b(encryption|cryptograph\w*|cyber security)\b"
+              r"|\b(encryption|cryptograph\w*)\b.{0,40}\b(threat|risks?|upgrade|alarm|warning)\b",
+        # vendors' explainers, deals, launch round-ups and the eval story where a model "cracked" a test are other stories
+        exclude=r"\bquantum-safe architecture\b|\bquantum readiness\b|\bOpaque buys\b|\bBirthday Week\b|\bISO 27001\b"
+                r"|\bsaw through an AI test\b|\bcyberattackers\b|\bchart a course\b|\bKyber Galaxy\b|\bVera Rubin\b|\bMythos\b",
+        related=("ai-human-control",)),
 }
 
 # Each topic's picture is our own cartoon, templates/photos/cartoons/<slug>.svg (no real people, no logos). LOOK holds
@@ -363,6 +376,7 @@ LOOK = {
     "space-data-centres": (),
     "apple-v-openai": ("US",),
     "ai-human-control": (),
+    "ai-encryption": (),
 }
 # Topics folded into another: old slug -> the topic its page now sends readers to
 MOVED = {"riemann-proof": "ai-maths-proofs"}

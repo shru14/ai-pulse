@@ -277,6 +277,11 @@ def test_topics_rule_fixes():
     assert hit("ai-human-control", "Anthropic pauses frontier model releases and shifts over 100 staff to safety")
     assert not hit("ai-human-control", "Recursive Superintelligence raises $650M to build self-improving AI models")
     assert not hit("ai-human-control", "OpenAI reverses course, says its nonprofit will remain in control of its business")
+    assert hit("ai-encryption", "NSA, CISA, and ONCD warn of AI risks to current encryption systems")
+    assert hit("ai-encryption", "Joint statement on transition to post-quantum cryptography")
+    assert hit("ai-encryption", "Bitcoin buckles as AI rattles encryption")
+    assert not hit("ai-encryption", "HPE accelerates quantum readiness ahead of Q-day")
+    assert not hit("ai-encryption", "Anthropic's Claude Opus 4.6 saw through an AI test, cracked the encryption, and grabbed the answers itself")
 
 
 def test_topics_every_topic_has_its_cartoon_and_look():
