@@ -188,6 +188,11 @@ LEFT_OUT: dict[str, str] = {
         "proposed US restrictions (MATCH Act), no rule published",
     "https://www.itweb.co.za/article/nvidia-is-comeback-kid-as-shares-rocket/rxP3jMBEJRg7A2ye":
         "company earnings and share news; export limits only as background",
+    "https://www.channelnewsasia.com/world/nvidia-scandal-exposes-china-access-us-chips-6604111":
+        "can't read to check",
+    "https://w.media/malaysia-to-enforce-us-rules-on-advanced-chips-used-in-data-centers/":
+        "ministers' statements that operators must follow US BIS rules; no Malaysian rule or notice published, "
+        "no start date, legislation only being considered",
 }
 
 # the newest day every story was read for the lists above; the candidates start after it
