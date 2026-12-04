@@ -535,16 +535,13 @@ def body(today: date) -> str:
             f'<p class="by-sub">{len(deals)} deals by {len(count)} buyers since 1 Jan {SINCE[:4]}, counting the ones '
             f'still waiting to complete and the ones blocked.</p>')
     limits = [
-        ("What counts", "A company bought, merged in or hired away whole (its team joining the buyer) where the company "
-         "bought makes AI or tools built for AI, or the buyer is an AI lab. Stakes that don't buy the company are on Who "
-         "owns a piece of whom."),
-        ("Checked by hand", "Each deal links to the story that reported it: the story states the deal as fact, or a "
-         "company confirmed it. Talks, letters of intent and deals known only from \"reportedly\" stories are left "
-         "out until confirmed."),
-        ("Prices", "As each story gives them, in US dollars. \"Reported\" means the figure came from a news report, not "
-         "the companies. Prices aren't added up: many weren't given."),
-        ("Where it stands", "Bought: the story says the deal is done. Agreed: announced or signed, not completed when "
-         "last reported. Blocked: a government stopped it."),
+        ("What counts", "Companies making AI or tools for it, bought, merged in or hired away whole, and anything an AI "
+         "lab bought. Stakes are on Who owns a piece of whom."),
+        ("Checked by hand", "Each deal links to a story that states it as fact, or a company confirmed it. Talks and "
+         "\"reportedly\" deals wait until confirmed."),
+        ("Prices", "In US dollars as each story gives them, never added up. \"Reported\": from a news report, not the "
+         "companies."),
+        ("Where it stands", "Bought: done. Agreed: signed, not yet completed. Blocked: stopped by a government."),
     ]
     rows = "".join(_row(n, r) for n, r in enumerate(deals))
     return ('<div class="ft jb pc fx by">\n'
@@ -559,9 +556,9 @@ def body(today: date) -> str:
               '</button></p><table class="pc-rows fx-t xf-t"><thead><tr><th data-seen>Date</th><th>Buyer</th>'
               '<th data-nof>Bought</th><th>Price</th><th>Where it stands</th></tr></thead>'
               f'<tbody>{rows}</tbody></table></section>\n'
-            '<section class="jb-lim"><h2>About these deals</h2>\n<table class="mt jb-small jb-limits"><tbody>'
-            + "".join(f"<tr><td>{escape(a)}</td><td>{escape(b)}</td></tr>" for a, b in limits)
-            + "</tbody></table></section></div>\n" + infra_watch.SCRIPT + "\n")
+            '<section class="jb-lim am-about"><h2>About these deals</h2>\n'
+            + "".join(f"<details><summary>{escape(a)}</summary><p>{escape(b)}</p></details>" for a, b in limits)
+            + "</section></div>\n" + infra_watch.SCRIPT + "\n")
 
 
 def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:

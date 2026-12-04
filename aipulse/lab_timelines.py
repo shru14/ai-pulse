@@ -530,18 +530,16 @@ def body(ev: list[dict], today: date) -> str:
 
     head = "".join(f"<th>{_MONTHS[int(m[5:]) - 1]}{' ' + m[:4] if m[5:] == '01' else ''}</th>" for m in months)
     limits = [
-        ("Releases", "From Release cards: new AI models at least two news outlets reported within three days of "
-         "launch. The dot is green when the weights can be downloaded and used commercially, orange when they can be "
-         "downloaded but not used commercially, black when there is nothing to download."),
-        ("↓ ↑ Price", "A model already on sale whose API price went down or up, from the day it took effect. A new "
-         "model that costs less than the one before is a release, not a price cut. Each checked against its story or "
-         "the lab's own page."),
-        ("+ New places", "A model reaching countries or regions after its launch, as the lab or a story names them."),
-        ("Shut down", "From Models being retired: models OpenAI, Anthropic, Google and Mistral switched off, or have "
-         "set a date to switch off within the next three months (the grey column). Other labs publish no such dates."),
-    ] + ([("✕ Pulled", "A model the lab took away from its users after launching it, as the lab or a story says. A "
-           "model cancelled before launch, or a feature taken out of an app, is not counted.")] if PULLED else []) + [
-        ("Each lab", "Tap a lab's name for its rows as a table, each linking to its source."),
+        ("Releases", "New models from Release cards. Dot: green, open for commercial use; orange, download only; black, "
+         "nothing to download."),
+        ("↓ ↑ Price", "A model's API price cut or raised after launch, checked against its story or the lab's page. A "
+         "cheaper new model is a release, not a cut."),
+        ("+ New places", "A model reaching new countries after launch, as the lab or a story names them."),
+        ("Shut down", "From Models being retired: OpenAI, Anthropic, Google and Mistral models switched off, or due "
+         "within three months (the grey column). Other labs give no dates."),
+    ] + ([("✕ Pulled", "A model the lab withdrew after launch. Cancelled models and removed app features don't "
+           "count.")] if PULLED else []) + [
+        ("Each lab", "Tap a name for its rows, each linked to its source."),
     ]
     few_rows = (f'<tbody class="lt-few" hidden>{"".join(row(lab) for lab in few)}</tbody>' if few else "")
     more = (f'<button type="button" class="lt-more" aria-expanded="false" '
@@ -558,9 +556,9 @@ def body(ev: list[dict], today: date) -> str:
             + '<th class="lt-fut">Next 3 months</th></tr></thead><tbody>' + "".join(row(lab) for lab in main)
             + "</tbody>" + few_rows + "</table></div>\n" + more
             + "".join(_details(lab, by[lab], today) for lab in order)
-            + '\n<section class="jb-lim"><h2>About these timelines</h2>\n<table class="mt jb-small jb-limits"><tbody>'
-            + "".join(f"<tr><td>{escape(a)}</td><td>{escape(b)}</td></tr>" for a, b in limits)
-            + "</tbody></table></section></div>\n" + SCRIPT)
+            + '\n<section class="jb-lim am-about"><h2>About these timelines</h2>\n'
+            + "".join(f"<details><summary>{escape(a)}</summary><p>{escape(b)}</p></details>" for a, b in limits)
+            + "</section></div>\n" + SCRIPT)
 
 
 def build(conn, cards: list[dict], out: Path, today) -> list[str]:

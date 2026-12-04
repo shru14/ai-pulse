@@ -1958,18 +1958,17 @@ def _limits(rows: list[dict]) -> str:
     publishers = sorted({d["by"] for d in rows})
     limits = [
         (f"{len(rows)} documents from {len(publishers)} publishers",
-         "Published in 2026 by " + ", ".join(publishers) + ". Each was read by hand on the publisher's own pages."),
+         "Published in 2026 by " + ", ".join(publishers) + ", each read by hand on the publisher's pages."),
         ("From the publisher",
-         "The document's abstract or executive summary word for word, else the opening of its introduction, else "
-         "the publisher's description of it. Text that runs for pages is cut at a sentence, marked …."),
-        ("Risks", "A document is tagged with a risk when it has a section or passage on it. The number on each risk "
-                  "is how many documents cover it."),
-        ("Weights", "Open when the model's maker published its weights; closed when it didn't."),
-        ("Left out", "Research on training methods, essays, usage studies, testimony and organisation news."),
+         "The abstract or summary word for word, else the opening, else the publisher's description; long text is "
+         "cut at a sentence (…)."),
+        ("Risks", "Tagged when a document has a section on the risk; the number is how many cover it."),
+        ("Weights", "Open if the maker published them, closed if not."),
+        ("Left out", "Training-method research, essays, usage studies, testimony and organisation news."),
     ]
-    body = "".join(f"<tr><td>{escape(a)}</td><td>{escape(b)}</td></tr>" for a, b in limits)
-    return ('<section class="jb-lim"><h2>About these documents</h2>\n'
-            f'<table class="mt jb-small jb-limits"><tbody>{body}</tbody></table></section>\n')
+    body = "".join(f"<details><summary>{escape(a)}</summary><p>{escape(b)}</p></details>" for a, b in limits)
+    return ('<section class="jb-lim am-about"><h2>About these documents</h2>\n'
+            f'{body}</section>\n')
 
 
 def page_body(rows: list[dict]) -> str:

@@ -963,22 +963,19 @@ def body(rs: list[dict]) -> str:
              f"Safety test results: {when['day']} out on launch day, {when['later']} later, {when['none']} none found.",
              f"{out} left some places out at launch."]
     limits = [
-        ("What counts", "A new AI model that at least two news outlets reported within three days of its launch. The "
-         "lab's own posts, its partners' blogs and hosting services don't count towards the two."),
-        ("Weights", "Open: you can download them and use them commercially, though some licences ask big companies "
-         "for a deal. Weights only: you can download them, but the licence bars commercial use. Closed: nothing to "
-         "download."),
-        ("Licence", "Named as the lab names it, linking to the model's Hugging Face page; under it, the main limit "
-         "from the licence text."),
-        ("Where you can use it", "Only places the lab or a story names. \"No limits stated\" means neither names "
-         "any, not that it works everywhere."),
-        ("Launch price", "The lab's own API price on launch day, in US dollars, for 1 million tokens in and out "
-         "unless the cell says otherwise. Left blank when the lab sold no API access at launch."),
-        ("Safety report", "The lab's first document giving results of its safety tests on the model: a system card, "
-         "a safety report, a launch post that gives results, or a model card or technical report with a safety "
-         "section that gives them. Day one: out by launch day. \"None found\" means none was on the lab's own pages "
-         "on the date shown; a line saying the model was tested, with no results, doesn't count."),
-        ("Each model", "Links to the story or lab page its facts were checked against."),
+        ("What counts", "A new AI model at least two outlets reported within three days of launch, not counting the "
+         "lab, its partners or hosts."),
+        ("Weights", "Open: download and use commercially (some licences ask big firms for a deal). Weights only: "
+         "download, no commercial use. Closed: nothing to download."),
+        ("Licence", "As the lab names it, linked to Hugging Face, with its main limit under it."),
+        ("Where you can use it", "Only places the lab or a story names. \"No limits stated\" doesn't mean "
+         "everywhere."),
+        ("Launch price", "The lab's API price on launch day, US dollars per 1M tokens in and out unless noted. Blank: "
+         "no API at launch."),
+        ("Safety report", "The lab's first document with safety test results: a system card, safety report, or a post "
+         "or card that gives them. Day one: out at launch. \"None found\": none on the lab's pages on that date; "
+         "saying it was tested, without results, doesn't count."),
+        ("Each model", "Links to the story or lab page it was checked against."),
     ]
     return ('<div class="ft jb rm rc">\n'
             + pages.feature_head(PATH, "Release cards", "What came out and can I use it?",
@@ -992,9 +989,9 @@ def body(rs: list[dict]) -> str:
               '<th>Launch price (in / out, per 1M tokens)</th><th>Safety report</th></tr></thead><tbody>'
             + "".join(_row(r) for r in rs) + "</tbody></table></div>\n"
             '<p class="sh-none" hidden>No release matches. Clear the tag or the search.</p>\n'
-            '<section class="jb-lim"><h2>About these releases</h2>\n<table class="mt jb-small jb-limits"><tbody>'
-            + "".join(f"<tr><td>{escape(a)}</td><td>{escape(b)}</td></tr>" for a, b in limits)
-            + "</tbody></table></section></div>\n" + SCRIPT)
+            '<section class="jb-lim am-about"><h2>About these releases</h2>\n'
+            + "".join(f"<details><summary>{escape(a)}</summary><p>{escape(b)}</p></details>" for a, b in limits)
+            + "</section></div>\n" + SCRIPT)
 
 
 def build(conn, cards: list[dict], out: Path, today) -> list[str]:

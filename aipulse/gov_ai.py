@@ -447,25 +447,21 @@ def _lead(saved: dict, counts: dict[str, dict[str, int]]) -> str:
 def _about(read: str) -> str:
     """The notes under each page; `read` is when the lists were last read."""
     limits = [
-        ("Counted", "What each government lists, in its own categories. The lists count different things: the US its "
-                    "AI uses, Canada its AI systems, the Netherlands every algorithm (AI or not), the UK the tools a "
-                    "public body published a record for."),
-        ("Uses that touch people", "Each list's own answer: US uses the agency calls high-impact (they can affect "
-                                   "people's rights or safety) that are in use or on trial; Canadian systems the public "
-                                   "uses; Dutch systems the body marked as high-risk AI under the EU AI Act; every UK "
-                                   "record."),
-        ("Suppliers", "Counted from each entry's supplier field and its name, matched to company and product names "
-                      "and checked by hand. Entries with no supplier given aren't counted."),
-        ("Other lists", "Only lists a government keeps itself. France's inventory is kept by an independent "
-                        "observatory and Chile's by a university, so they aren't counted."),
-        ("Left out", "Uses an agency kept out of its public list, as the rules allow. The US Department of Defense and "
-                     "intelligence agencies aren't in the US inventory."),
+        ("Counted", "Each government's own list, and they count different things: US AI uses, Canadian AI systems, "
+                    "every Dutch algorithm (AI or not), UK tools with a published record."),
+        ("Uses that touch people", "Each list's own answer: US high-impact uses in use or on trial, Canadian "
+                                   "public-facing systems, Dutch high-risk AI under the EU AI Act, every UK record."),
+        ("Suppliers", "From each entry's supplier field and name, checked by hand. Entries with none aren't counted."),
+        ("Other lists", "Only lists governments keep, so France's (an observatory) and Chile's (a university) aren't "
+                        "counted."),
+        ("Left out", "Uses kept off public lists, as the rules allow; US defence and intelligence agencies aren't "
+                     "listed."),
     ]
     if read:
         limits.append(("Last read", f"{_when(read)}, {read[11:16]} UTC (once a day)"))
-    return ('<section class="jb-lim"><h2>About these counts</h2>\n<table class="mt jb-small jb-limits"><tbody>'
-            + "".join(f"<tr><td>{escape(a)}</td><td>{escape(b)}</td></tr>" for a, b in limits)
-            + "</tbody></table></section>\n")
+    return ('<section class="jb-lim am-about"><h2>About these counts</h2>\n'
+            + "".join(f"<details><summary>{escape(a)}</summary><p>{escape(b)}</p></details>" for a, b in limits)
+            + "</section>\n")
 
 
 def body(saved: dict, today: date) -> str:

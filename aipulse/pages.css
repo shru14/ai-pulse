@@ -1503,7 +1503,10 @@ a.subscribe-btn{text-decoration:none}
 /* Each section in its own soft box, plain rows inside */
 .cp .am .am-box{border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:12px;padding:18px 22px;margin:22px 0}
 .cp .am .am-box > h2{margin:0 0 6px;padding:0;border:0}
-/* About these deals: a fold per note, its title with a chevron on the right, closed until tapped */
+/* About these … on every feature page: a fold per note, its title with a chevron on the right, closed until tapped,
+   in the same soft box as AI money's sections */
+.cp .am-about{border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:12px;padding:18px 22px;margin:22px 0}
+.cp .am-about > h2{margin:0 0 6px;padding:0;border:0}
 .cp .am-about details{border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
 .cp .am-about details:last-child{border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
 .cp .am-about summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 2px;cursor:pointer;list-style:none;font-size:14.5px}
@@ -1821,7 +1824,7 @@ a.subscribe-btn{text-decoration:none}
   /* every filterable list of deals, fines or uses: a box to scroll in, as Infra's tables (the filters stay above it) */
   .cp table.xf-t,.cp table.fx-t{display:block;max-height:72vh;overflow-y:auto;overscroll-behavior-y:contain;border-bottom:3px solid var(--ink)}
   /* AI money: boxes closer to the edge, one tile a row */
-  .cp .am .am-box{padding:14px 14px}
+  .cp .am .am-box,.cp .am-about{padding:14px 14px}
   .cp .am-pairs{grid-template-columns:1fr}
   /* Lab timelines: a card per lab to swipe, its months down the card (empty months left out), the grey column last */
   .cp .lt-wrap{overflow:visible;max-height:none}

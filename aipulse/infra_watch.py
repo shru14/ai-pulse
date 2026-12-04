@@ -488,9 +488,9 @@ def _when(d: str) -> str:
 
 
 def _limits(limits: list[tuple[str, str]]) -> str:
-    body = "".join(f"<tr><td>{escape(a)}</td><td>{escape(b)}</td></tr>" for a, b in limits)
-    return ('<section class="jb-lim"><h2>About these counts</h2>\n'
-            f'<table class="mt jb-small jb-limits"><tbody>{body}</tbody></table></section>\n')
+    body = "".join(f"<details><summary>{escape(a)}</summary><p>{escape(b)}</p></details>" for a, b in limits)
+    return ('<section class="jb-lim am-about"><h2>About these counts</h2>\n'
+            f'{body}</section>\n')
 
 
 def _page(title: str, key: str, intro: str, glance: str, heading: str, noun: str, n: int, table: str,
@@ -527,15 +527,12 @@ def builds_body(rows: list[dict]) -> str:
     table = _table(("Reported", "Who", "Where", "Size", "Money", "Stage", "Story"), body)
     limits = _limits([
         (f"{len(rows)} projects from the news we read",
-         f"New data centres and campuses whose story names who is behind it, where it is, and its size or cost, since "
-         f"{first}. Sales of existing data centres, loans for ones already running, leases of space and market "
+         f"New data centres since {first} whose story names who, where, and size or cost. Sales, loans, leases and "
          "forecasts are left out."),
-        ("Stage", "What the story says: announced (a plan, an agreement or land bought), building (work has started) "
-         "or opened."),
-        ("Size and money", "As each story states them. Size is electrical power: 1 GW (gigawatt) is 1,000 MW "
-         "(megawatts). Some stories give the power a whole site draws and others the power for its computers, so "
-         "sizes aren't added up. A dash means the story gives none."),
-        ("Planning decisions", "Approvals, pauses and refusals of data centres are on Pushback & permits."),
+        ("Stage", "As the story says: announced (a plan, agreement or land), building, or opened."),
+        ("Size and money", "As each story states them. Size is power: 1 GW is 1,000 MW. Stories measure it "
+         "differently, so sizes aren't added up. A dash: none given."),
+        ("Planning decisions", "Approvals, pauses and refusals are on Pushback & permits."),
     ])
     return _page("Data-centre builds", "builds", intro, glance, "Every project", "projects", len(rows), table, limits)
 
@@ -556,14 +553,11 @@ def power_body(rows: list[dict]) -> str:
     table = _table(("Reported", "Who", "Power from", "What it powers", "Size", "Status", "Story"), body)
     limits = _limits([
         (f"{len(rows)} deals from the news we read",
-         f"Agreements to supply power to data centres, and plans to build it, reported since {first}. Orders for "
-         "parts such as switchgear, or for batteries kept as backup, are left out."),
-        ("Power from", "The source the story names. From a utility: power bought from a power company whose mix "
-         "the story doesn't give. Not stated: the story doesn't say."),
-        ("Status", "Signed: a contract, an order or a binding agreement. Planned or in talks: a plan, a non-binding "
-         "agreement or talks. Dropped: called off."),
-        ("Size", "Electrical power as the story states it: 1 GW (gigawatt) is 1,000 MW (megawatts). A dash means "
-         "the story gives none."),
+         f"Deals and plans to power data centres since {first}. Orders for parts or backup batteries are left out."),
+        ("Power from", "The source the story names. From a utility: its mix isn't given. Not stated: the story "
+         "doesn't say."),
+        ("Status", "Signed: binding. Planned or in talks: non-binding, or talks. Dropped: called off."),
+        ("Size", "As the story states it: 1 GW is 1,000 MW. A dash: none given."),
     ])
     return _page("Who powers AI", "power", intro, glance, "Every deal", "deals", len(rows), table, limits)
 
@@ -584,13 +578,12 @@ def decisions_body(rows: list[dict]) -> str:
     table = _table(("Reported", "Where", "Who decided", "What", "Outcome", "Story"), body)
     limits = _limits([
         (f"{len(rows)} decisions from the news we read",
-         f"Decisions on data centres by governments, councils, courts, regulators and grid operators, reported since "
-         f"{first}. Calls for a pause, protests and proposals not yet decided are left out; they are on Infra's Land "
-         "& local pushback page."),
-        ("Outcome", "Approved: a permit, planning approval or grid capacity given. Paused: a moratorium or an order "
-         "to stop. Blocked: a refusal. New limits: rules restricting where or how data centres are built. More "
-         "review ordered: sent back for a fuller assessment. Pause turned down: a call to pause refused."),
-        ("Who decided", "As the story names it; where it doesn't, the row says so."),
+         f"Decisions on data centres by governments, councils, courts, regulators and grid operators since {first}. "
+         "Calls for a pause, protests and undecided proposals are on Land & local pushback."),
+        ("Outcome", "Approved: a permit or grid capacity given. Paused: a moratorium or stop order. Blocked: refused. "
+         "New limits: rules on where or how to build. More review ordered: sent back. Pause turned down: a call to "
+         "pause refused."),
+        ("Who decided", "As the story names it; if it doesn't, the row says so."),
     ])
     return _page("Pushback & permits", "decisions", intro, glance, "Every decision", "decisions", len(rows), table,
                  limits)
