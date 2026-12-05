@@ -28,7 +28,7 @@ from . import code_links, kind_pages, pages, rss
 
 PATH = "new-tests-for-ai/"
 SINCE = "2026-07-17"
-CHECKED_TO = "2026-12-03"
+CHECKED_TO = "2026-12-05"
 QUESTION = "What are researchers testing AI on, and how far short do the best models fall?"
 # the Research stream's subjects (kind_pages.SUBJECTS), without "Benchmarks and evaluation": every row is one
 SUBJECTS = {k: label for k, (label, _, _) in kind_pages.SUBJECTS.items() if k != "benchmarks"}
@@ -563,6 +563,12 @@ TESTS: dict[str, tuple[str, str, str, str, str, float | None]] = {
         "reasoning in words.",
         "No top score: off-the-shelf models consistently struggle with both reasoning and numerical forecasting",
         "", None),
+    "https://www.amazon.science/publications/coldcast-a-benchmark-and-evaluation-of-foundation-models-for-cold-start-forecasting": (
+        "ColdCast", "language-models",
+        "Whether forecasting models can predict demand or ratings for a brand-new item (news, book, game, fashion, "
+        "movie) with no past data.",
+        "No top score: prior-data fitted networks beat time series foundation models and are best on 2 of 5 datasets; "
+        "full-shot baselines are best on the other 3", "", None),
     "https://www.microsoft.com/en-us/research/publication/synthetic-web-benchmarking-language-agents-under-adversarial-search-ranking/": (
         "Synthetic Web Benchmark", "agents",
         "Whether web-search agents still find the true answer when a single convincing false article is planted in "
