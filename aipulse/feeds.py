@@ -64,7 +64,8 @@ API_HOSTS = {"export.arxiv.org", "www.wikidata.org", "api.congress.gov", "cdn.js
 # (https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies) allows scraping the
 # website only for research or archiving, and says "Scraping does not refer to the collection of information through
 # our API": github.com pages are never fetched, api.github.com is (no robots.txt; GITHUB_TOKEN on Actions, so its
-# rate limit is the project's own).
+# rate limit is the project's own, for the robots.txt check too: without it a shared runner's anonymous limit runs
+# out and the 403 would read as "keep out").
 API_ONLY = {"github.com"}
 
 
@@ -115,11 +116,22 @@ class Robots:
 
 _robots: dict[str, Robots] = {}
 _robots_lock = threading.Lock()
+_last_unread: dict[str, str] = {}  # host -> why its robots.txt couldn't be read (5xx, rate limit) this time
+
+
+def _rate_limited(e: urllib.error.HTTPError) -> bool:
+    """A 429, or a 403 that says the caller's rate limit is used up (GitHub's API on a shared Actions runner):
+    "slow down", not "keep out"."""
+    return e.code == 429 or (e.code == 403 and (e.headers.get("X-RateLimit-Remaining") == "0"
+                                                 or e.headers.get("Retry-After") is not None))
 
 
 def _rules(scheme: str, host: str) -> Robots:
     rules = Robots()
-    req = urllib.request.Request(f"{scheme}://{host}/robots.txt", headers={"User-Agent": USER_AGENT})
+    headers = {"User-Agent": USER_AGENT}
+    if host == "api.github.com" and config.github_token():  # as fetch does: the project's own rate limit
+        headers["Authorization"] = "Bearer " + config.github_token()
+    req = urllib.request.Request(f"{scheme}://{host}/robots.txt", headers=headers)
     try:
         with urllib.request.urlopen(req, timeout=20, context=TLS) as resp:
             body = resp.read()
@@ -128,10 +140,12 @@ def _rules(scheme: str, host: str) -> Robots:
     except urllib.error.HTTPError as e:
         if e.code in (404, 410):  # no robots.txt: no rules
             rules.parse([])
-        else:  # 401/403 mean "keep out"; 5xx: can't tell, so don't fetch this time
+        else:  # 401/403 mean "keep out"; 5xx or a rate limit: can't tell, so don't fetch this time
             rules.parse(["User-agent: *", "Disallow: /"])
-            if e.code >= 500:
+            if e.code >= 500 or _rate_limited(e):
+                _last_unread[host] = f"HTTP {e.code}{', rate limited' if _rate_limited(e) else ''}"
                 return rules  # not remembered: asked again on the next run
+    _last_unread.pop(host, None)
     _robots[host] = rules
     return rules
 
@@ -174,7 +188,10 @@ def fetch(url: str, timeout: int = 20, attempts: int = ATTEMPTS) -> bytes:
     """GET a URL the site allows (see allowed), retrying rate limits (429), 5xx errors and network
     timeouts with backoff."""
     if not allowed(url):
-        raise Disallowed(f"robots.txt of {urlsplit(url).netloc} doesn't allow fetching {url}")
+        host = urlsplit(url).netloc.lower()
+        unread = "" if host in _robots else _last_unread.get(host, "")
+        raise Disallowed(f"robots.txt of {host} couldn't be read ({unread}), so {url} wasn't fetched this run"
+                         if unread else f"robots.txt of {host} doesn't allow fetching {url}")
     headers = {"User-Agent": USER_AGENT}
     if urlsplit(url).netloc.lower() == "api.github.com" and config.github_token():
         headers["Authorization"] = "Bearer " + config.github_token()
