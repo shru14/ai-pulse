@@ -606,6 +606,8 @@ def build(conn, out: str | Path, compass_open: bool = False) -> int:
     places += compute.build(conn, cards, out, today)  # Epoch AI's training-compute estimates for notable models (Research's feature)
     from . import publishers
     places += publishers.build(conn, cards, out, today)  # company papers by company, the rising subject, top researchers (Research's feature)
+    from . import story_tree
+    story_tree.build(out)  # each topic's rows across the six sections' features, on its page (after every feature)
     (out / "sitemap.xml").write_text(sitemap(published, today, [f"{p}/" for p, *_ in STREAM_PAGES.values()] + ["daily/", "about/", "discussing/", "today/"] + ["daily/sample.html"] * bool(sample) + places), encoding="utf-8")
     shutil.copy(TEMPLATE.parent / "og.png", out / "og-pulse.png")  # the link preview image (our own drawing); a new name on 10 Nov so apps drop the old yellow one
     for icon in ("favicon.ico", "apple-touch-icon.png"):  # the tab and phone home-screen icons (our own drawing)

@@ -1688,6 +1688,7 @@ def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:
                 f'{escape(t["kind"])}</span>{status}<h1>{escape(t["name"])}</h1><p class="what">{escape(t["what"])}</p>'
                 f'<div class="badges">{badges}</div></div></div>\n'
                 + STORY_HTML.replace("<!--posts-->", _posts(slug)) +
+                '<!--tree-->'  # the story across the site's features (story_tree.py, once they are built)
                 '<h2>How it unfolded</h2>\n'
                 + ('<p class="legend"><span class="lg official">Official record</span>'
                    '<span class="lg news">In the news</span></p>\n' if any(e["official"] for e in ev) else "")
