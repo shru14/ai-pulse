@@ -771,9 +771,24 @@ header.top:has(.secnav){border-bottom:0}  /* the strip ends the masthead itself 
 .today-main{display:flex;flex-direction:column;gap:14px;min-width:0}
 /* Today's leaderboard (today.py): ranks 4 and 5 under the cards */
 .today-tags{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0 0 14px}
-.today-tags p{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;font:500 14px/1.4 var(--mono);color:var(--ink)}
-.today-tags p span{background:color-mix(in srgb,var(--ink) 7%,transparent);border:1px solid var(--line);border-radius:8px;padding:5px 10px}
-.today-tags small{color:var(--muted);font-size:12px;margin-left:6px}
+.today-tags .tcloud{position:relative;margin:12px 0 8px;font-family:var(--mono)}
+.tbub{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;
+  border-radius:50%;border:1.5px solid #141925;background:var(--cat-f);color:#141925;font-family:inherit;font-weight:500;line-height:1.1;cursor:pointer;
+  transition:scale .15s}
+.tbub{animation:tb-in .45s cubic-bezier(.2,1.4,.4,1) both,tb-float 5s ease-in-out infinite alternate}
+.tbub:hover{scale:1.06;animation-play-state:paused}
+.tbub em{margin-top:2px;font:600 max(9px,.42em) var(--mono);font-style:normal;background:#141925;color:#fff;border-radius:999px;padding:1px 6px;white-space:nowrap}
+@keyframes tb-in{from{transform:scale(0);opacity:0}}
+@keyframes tb-float{to{translate:0 var(--fy,3px)}}
+.tt-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.tt-live{display:inline-flex;align-items:center;gap:6px;font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--c-reg)}
+.tt-live i{width:8px;height:8px;border-radius:50%;background:currentColor;animation:tt-pulse 1.6s ease-out infinite}
+@keyframes tt-pulse{0%{outline:2px solid color-mix(in srgb,currentColor 70%,transparent);outline-offset:0}100%{outline:2px solid transparent;outline-offset:6px}}
+@media (prefers-reduced-motion:reduce){.tbub,.tt-live i{animation:none}}
+.tbub small{font-size:max(10px,.5em);opacity:.8}
+.tbub[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:3px}
+.tbub:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#today-tag-note{margin:0;font:500 12px var(--mono);color:var(--muted)}
 .board-t{width:100%;border-collapse:collapse;font-size:14px;line-height:1.3}
 .board-t th{text-align:left;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:0 8px 6px 0}
 .board-t td{border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent);padding:8px 8px 8px 0;vertical-align:top}
@@ -1373,7 +1388,7 @@ header.top .menu-btn:hover{background:color-mix(in srgb,var(--ink) 8%,var(--bg))
   <section class="about-page" id="today-page" hidden>
     <header class="fh" style="--f:var(--f-all)"><div class="fh-t"><span class="fh-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20v-7h4v7M10 20V8h4v12M15 20v-5h4v5"/></svg></span><div><h2>Today in AI</h2><p class="fh-q">Which AI stories are the most reported right now?</p></div></div>
       <p class="fh-d">Every story of the last 2 days, ranked by how many different outlets report it, with how far each has moved up or down since 00:00 UTC.</p><img class="fh-art" src="/photos/cartoons/pages/today.svg" alt="" aria-hidden="true"></header>
-    <div class="today-tags" id="today-tags" hidden><span class="kicker">Today's topics</span><p id="today-tag-list"></p></div>
+    <div class="today-tags" id="today-tags" hidden><div class="tt-head"><span class="tt-live"><i aria-hidden="true"></i>Live</span><span class="kicker">Today's topics</span><span class="kicker" id="today-tag-when"></span></div><div class="tcloud" id="today-tag-list"></div><p id="today-tag-note"></p></div>
     <table class="board-t"><thead><tr><th>#</th><th>Story</th><th title="How many different outlets reported this story">Outlets reporting</th><th title="Places moved up or down since 00:00 UTC; new = not in the top 30 then">Rank change today</th></tr></thead>
       <tbody id="today-rows"></tbody></table>
   </section>
@@ -2102,6 +2117,8 @@ function renderMast(){
 
 // ---------- Front page: the past 7 days' stories, ranked as in the daily email (by how many outlets reported them) ----------
 const HOME = {by: null, loading: false, error: false};
+// the /today/ page's bubble cloud: its tags, the one picked (the table shows only its stories), the width drawn at
+const TODAY_TAG = {pick: null, tags: [], w: 0};
 const outlets = it => (it.also || []).length + 1;
 const byWeight = (a, b) => outlets(b) - outlets(a) || (b.date > a.date ? 1 : b.date < a.date ? -1 : 0);
 // The masthead's total: every stream of all time (no range, no search), read again each time the front page
@@ -2425,20 +2442,68 @@ function renderTodayPage(){
   if(!HOME.by){ const tr = el("tr"); tr.append(el("td"), el("td", null, HOME.error ? "Couldn't load today's stories. Try reloading the page." : "Loading today's stories…"));
     tb.replaceChildren(tr); return; }
   const top = (HOME.lastWeek || []).filter(it => CATS.includes(it.category)).sort(byWeight)[0];
-  const rows = todayBoard(top).slice(0, 200);
-  tb.replaceChildren(...boardRows(rows));
-  // Today's topics: the tags most stories on the board carry (topics and companies), so a reader sees at a glance
-  // what the day is about; each with how many of the stories carry it
+  const rows = todayBoard(top).slice(0, 200), pick = TODAY_TAG.pick;
+  tb.replaceChildren(...boardRows(pick ? rows.filter(r => (r.it.tags || []).includes(pick)) : rows));
+  // Today's topics: the tags most stories on the board carry (topics and companies), each with how many carry it
+  // and the stream it comes up in most; drawn as a bubble cloud, and a bubble narrows the table to its stories
   const n = new Map();
-  rows.forEach(r => new Set(r.it.tags || []).forEach(t => n.set(t, (n.get(t) || 0) + 1)));
-  const tags = [...n].filter(([, k]) => k > 1).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 10);
-  $("today-tag-list").replaceChildren(...tags.map(([t, k]) => {
-    const s = el("span", null, "#" + t.replace(/[^\p{L}\p{N}]+/gu, "")); s.title = k + " of today's stories are tagged " + t;
-    s.append(el("small", null, String(k)));
+  rows.forEach(r => new Set(r.it.tags || []).forEach(t => {
+    const x = n.get(t) || {k: 0, fresh: 0, by: {}}; x.k++; x.by[r.it.category] = (x.by[r.it.category] || 0) + 1;
+    if(moved(r) === "new") x.fresh++;
+    n.set(t, x);
+  }));
+  TODAY_TAG.tags = [...n].filter(([, x]) => x.k > 1).sort((a, b) => b[1].k - a[1].k || a[0].localeCompare(b[0])).slice(0, 14)
+    .map(([t, x]) => ({t, k: x.k, fresh: x.fresh, cat: Object.entries(x.by).sort((a, b) => b[1] - a[1])[0][0]}));
+  $("today-tags").hidden = !TODAY_TAG.tags.length;
+  const last = (state.status && state.status.lastRun) || (typeof BOOT !== "undefined" && BOOT && BOOT.lastRun && BOOT.lastRun.ran_at);
+  $("today-tag-when").textContent = last ? "Updated " + new Date(last).toLocaleTimeString(undefined, {hour: "2-digit", minute: "2-digit"}) + " · every 6 hours" : "";
+  drawTagCloud();
+}
+// The bubble cloud: area by story count, packed around the biggest in the middle, re-packed when the width changes
+function drawTagCloud(){
+  const box = $("today-tag-list"), tags = TODAY_TAG.tags, W = box.clientWidth;
+  if(!tags.length || !W) return;
+  TODAY_TAG.w = W;
+  const hi = tags[0].k, lo = tags[tags.length - 1].k, zoom = Math.min(1, W / 900);
+  const ctx = (drawTagCloud.c ||= document.createElement("canvas")).getContext("2d");
+  const font = getComputedStyle(box).fontFamily;
+  // the area grows with the count; the words shrink to fit their bubble, never the other way round
+  const bubbles = tags.map(x => {
+    const f = hi > lo ? (x.k - lo) / (hi - lo) : 1, r = Math.sqrt(1600 + 4800 * f) * Math.max(zoom, .9);
+    const label = "#" + x.t.replace(/[^\p{L}\p{N}]+/gu, "");
+    let size = Math.round(r * .3);
+    ctx.font = `500 ${size}px ${font}`;
+    size = Math.max(9, Math.min(size, Math.floor(size * (2 * r - 14) / ctx.measureText(label).width)));
+    return {...x, label, size, r};
+  });
+  // each bubble at the first free spot on a widening oval spiral from the middle
+  const placed = [], cx = W / 2;
+  bubbles.forEach(b => {
+    for(let a = 0; ; a += .25){
+      const d = a * 2.2, x = cx + Math.cos(a) * d * (W > 600 ? 2.6 : 1.2), y = Math.sin(a) * d;
+      if(x - b.r < 0 || x + b.r > W){ if(d > 3 * W){ b.x = cx; b.y = Math.max(...placed.map(p => p.y + p.r)) + b.r + 4; break; } continue; }
+      if(placed.every(p => Math.hypot(p.x - x, p.y - y) >= p.r + b.r + 4)){ b.x = x; b.y = y; break; }
+    }
+    placed.push(b);
+  });
+  const top = Math.min(...placed.map(b => b.y - b.r)), bottom = Math.max(...placed.map(b => b.y + b.r));
+  box.style.height = Math.ceil(bottom - top) + "px";
+  box.replaceChildren(...placed.map((b, i) => {
+    const s = el("button", "tbub k-" + b.cat);
+    s.type = "button"; s.title = b.k + " of today's stories are tagged " + b.t;
+    s.setAttribute("aria-pressed", String(TODAY_TAG.pick === b.t));
+    Object.assign(s.style, {left: b.x - b.r + "px", top: b.y - b.r - top + "px", width: 2 * b.r + "px", height: 2 * b.r + "px", fontSize: b.size + "px"});
+    s.append(el("span", null, b.label), el("small", null, b.r >= 40 ? b.k + " stories" : String(b.k)));
+    if(b.fresh) s.append(el("em", null, "+" + b.fresh + " new"));
+    s.style.animationDelay = (i * 60) + "ms, " + (i * 60 + 500) + "ms";
+    s.style.setProperty("--fy", (i % 2 ? 1 : -1) * (2 + i % 3) + "px");
+    s.onclick = () => { TODAY_TAG.pick = TODAY_TAG.pick === b.t ? null : b.t; renderTodayPage(); };
     return s;
   }));
-  $("today-tags").hidden = !tags.length;
+  $("today-tag-note").textContent = TODAY_TAG.pick ? `Showing the ${TODAY_TAG.pick} stories. Click the bubble again to see all.`
+    : "Bigger bubble, more of today's stories. Colour: the section it is most in. Click one to see its stories.";
 }
+addEventListener("resize", () => { const b = $("today-tag-list"); if(TODAY_TAG.tags.length && b.clientWidth && b.clientWidth !== TODAY_TAG.w) drawTagCloud(); });
 // Follow the story: the three topics most in the news, each with its newest event (topics/front.json, from the build)
 async function loadTopics(){
   try{
