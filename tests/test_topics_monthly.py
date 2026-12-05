@@ -351,3 +351,20 @@ def test_monthly_summary_corrections():
     assert "OpenAI’s agents disabled their own safety monitoring systems" in fixed
     for month, pairs in monthly.FIXES.items():
         assert all(wrong != right for wrong, right in pairs), month
+
+
+def test_story_tree_reads_a_features_rows_and_draws_the_tree():
+    from aipulse import story_tree
+    rows = story_tree.rows('<main><table><tbody><tr id="r1"><td>A row</td><td><a href="https://reg.example/1">Source</a>'
+                           '</td></tr><tr><td>No source</td></tr></tbody></table>'
+                           '<ul><li>Outer<ul><li>Inner <a href="https://x.example/">s</a></li></ul></li></ul>'
+                           '<details><summary>How we count</summary><p>notes</p></details></main>')
+    # a row needs a source link; a list inside a list keeps only the inner row; notes are no rows
+    assert [(r["text"], r["src"], r["id"]) for r in rows] == [("A row Source", "https://reg.example/1", "r1"),
+                                                             ("Inner s", "https://x.example/", None)]
+    # the tree: the topic's rows under their feature and section, the feature's page one button away
+    mine = {"ai-fines-and-bans/": [{"text": "Fined over it", "src": "https://reg.example/1", "id": "r1"}]}
+    html = story_tree.html("Topic", mine)
+    assert "Across Pulse Central" in html and 'href="/ai-fines-and-bans/#r1"' in html and "across 1 of our features" in html
+    assert "AI in court" not in html and "Industry" not in html  # nothing on the story: left out
+    assert story_tree.html("Topic", {}) == ""  # no rows: no tree
