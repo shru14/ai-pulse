@@ -1845,6 +1845,8 @@ LEFT_OUT: set[str] = {
     'https://www.anthropic.com/claude-fable-and-mythos-5-2',  # product launch of Claude Fable 5.2 and Mythos 5.2; its system card is already in DOCS
     'https://www.anthropic.com/research/claude-electronics-design',  # capability showcase (Claude designing electronics), not a safety evaluation
     'https://www.anthropic.com/research/claude-black-hole-physics',  # science results (Claude on black-hole physics), not a safety document
+    'https://the-decoder.com/anthropic-refuses-to-give-the-uk-parliament-an-unredacted-metr-safety-report/',  # news about METR's 5 November report on Anthropic's AI R&D acceleration, already in DOCS
+    'https://www.anthropic.com/research/honeytokens',  # a containment technique (honeytokens with inference hooks) and open-source tool, not a test of models or a safety framework
 }
 
 # a story that may be a safety document: from a publisher the hub reads, or a headline naming one
