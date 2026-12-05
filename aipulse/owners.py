@@ -66,6 +66,10 @@ DEALS = [
 ]
 # stories checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT = {
+    "https://www.siliconrepublic.com/start-ups/ai-coding-start-up-cognition-valued-at-78bn-after-3bn-raise-devin":
+        "venture funds only; Cognition not an AI lab",
+    "https://yourstory.com/2026/11/meet-the-8-women-powering-indias-deeptech-future-anthropic-ipo":
+        "IPO, not a company's stake; one unsourced line, no investors named, can't read to check",
     "https://www.thelec.net/news/articleView.html?idxno=15795":
         "$26B placement among seven companies, no amount per company; Nvidia, Microsoft, Google, Micron, TSMC already in Anthropic; one source",
     "https://siliconangle.com/2026/10/22/report-openai-closing-on-30b-bridge-funding-round-to-tide-it-over-before-ipo/":

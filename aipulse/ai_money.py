@@ -71,6 +71,8 @@ ROUNDS = [
      "https://siliconangle.com/2026/11/13/mirendil-raises-1b-in-funding-to-speed-up-ai-model-development/"),
     ("2026-11-17", "Isomorphic Labs", "$5B", 5, "Series C; valuation not disclosed",
      "https://techcrunch.com/2026/11/17/isomorphic-labs-raises-5b-as-it-looks-to-take-drug-candidates-to-clinical-trials/"),
+    ("2026-12-04", "Cognition", "$3B", 3, "At a $78B valuation; led by Founders Fund, General Catalyst, Lightspeed, Khosla Ventures and Avenir",
+     "https://www.siliconrepublic.com/start-ups/ai-coding-start-up-cognition-valued-at-78bn-after-3bn-raise-devin"),
 ]
 
 # Compute deals of $1B or more, signed: (day, buyer, seller, amount as the story gives it, billions for the dot,
@@ -234,6 +236,8 @@ SKIPPED: dict[str, str] = {
         "loan",
     "https://www.channelnewsasia.com/business/amds-openai-meta-chip-deals-trigger-1-billion-quarterly-charge-6519501":
         "public company's results",
+    "https://yourstory.com/2026/11/meet-the-8-women-powering-indias-deeptech-future-anthropic-ipo":
+        "IPO, not a funding round; one unsourced line in a newsletter, no investors, can't check",
 }
 # the newest day every story was read for the lists above; the daily candidates start after it
 CHECKED_TO = "2026-10-20"
