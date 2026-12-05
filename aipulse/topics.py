@@ -1487,13 +1487,14 @@ _ICON = {
     "X": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>',
     "Substack": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>',
 }
-VIDEO_POSTS = {
-    "nvidia-huang-scandal": (
-        ("Instagram", "https://www.instagram.com/reel/Df0dyCdMNB3/"),
-        ("YouTube", "https://youtu.be/6HKMCG5LMDQ"),
-        ("X", "https://x.com/Pulse_Central_/status/2122462365732286874"),
-        ("Substack", "https://substack.com/@pulsecentral/note/c-389313756"),
-    ),
+VIDEO_POSTS = {  # YouTube only (owner, 5 Dec 2026)
+    "nvidia-huang-scandal": (("YouTube", "https://youtu.be/6HKMCG5LMDQ"),),
+    "ai-ipos": (("YouTube", "https://youtu.be/ebv9MWlzIFU"),),
+    "nvidia-chips-china": (("YouTube", "https://youtu.be/89V9sdaa8r4"),),
+    "always-on-agents": (("YouTube", "https://youtu.be/yLg5AfYQ7UA"),),
+    "data-centre-backlash": (("YouTube", "https://youtu.be/xBDx2VdNiuI"),),
+    "ai-human-control": (("YouTube", "https://youtu.be/R98BlSqRKMI"),),
+    "ai-encryption": (("YouTube", "https://youtu.be/ONeAVElCEHg"),),
 }
 
 
