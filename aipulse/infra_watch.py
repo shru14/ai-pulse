@@ -231,6 +231,7 @@ DECISIONS: list[tuple[str, ...]] = [
     ("https://www.404media.co/ypsilanti-michigan-data-center-vote/", "US", "Ypsilanti Township, Michigan", "University of Michigan Board of Regents", "Approved, 7-1, a US$ 1.25bn data centre for research with Los Alamos National Laboratory", "approved"),
     ("https://w.media/nsw-approves-au1-27bn-120mw-julius-avenue-data-centre/", "Australia", "North Ryde, Sydney", "NSW Independent Planning Commission", "Approved, with conditions, ISPT's 120 MW, AUD 1.27bn Julius Avenue data centre", "approved"),
     ("https://w.media/wa-planning-panel-rejects-cdcs-proposed-hazelmere-data-centre/", "Australia", "Hazelmere, Western Australia", "Metro Outer Development Assessment Panel", "Rejected CDC's proposed data centre, 4-1", "blocked"),
+    ("https://w.media/google-halts-construction-of-ai-data-center-in-belgium/", "Belgium", "Farciennes, near Charleroi, Wallonia", "Regional authorities", "Ordered work stopped on Google's data centre over building without the required planning permission; Google halted it", "paused"),
 ]
 
 # Infra stories from after CHECKED_TO checked and left out of all three tables
