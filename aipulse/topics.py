@@ -1480,28 +1480,31 @@ def speak(site: Path, cache: Path, log=print) -> int:
     return spoken
 
 
-# Where we posted a topic's video, shown as icons in the story bar: (name, post link, icon)
+# The YouTube icon on the story bar's video button
 _ICON = {
-    "Instagram": '<svg class="ln" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg>',
     "YouTube": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.930 24 12 24 12s0-3.930-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>',
-    "X": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>',
-    "Substack": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>',
 }
-VIDEO_POSTS = {  # YouTube only (owner, 5 Dec 2026)
-    "nvidia-huang-scandal": (("YouTube", "https://youtu.be/6HKMCG5LMDQ"),),
-    "ai-ipos": (("YouTube", "https://youtu.be/ebv9MWlzIFU"),),
-    "nvidia-chips-china": (("YouTube", "https://youtu.be/89V9sdaa8r4"),),
-    "always-on-agents": (("YouTube", "https://youtu.be/yLg5AfYQ7UA"),),
-    "data-centre-backlash": (("YouTube", "https://youtu.be/xBDx2VdNiuI"),),
-    "ai-human-control": (("YouTube", "https://youtu.be/R98BlSqRKMI"),),
-    "ai-encryption": (("YouTube", "https://youtu.be/ONeAVElCEHg"),),
+# A topic's video on YouTube (owner, 5 Dec 2026: YouTube only), with the day it was made: the bar dates the video, and
+# STORY_JS counts the moments after that day ("2 new moments since the video") and marks the first one on its card.
+VIDEOS = {
+    "nvidia-huang-scandal": ("2026-11-16", "https://youtu.be/6HKMCG5LMDQ"),
+    "ai-ipos": ("2026-11-18", "https://youtu.be/ebv9MWlzIFU"),
+    "nvidia-chips-china": ("2026-11-21", "https://youtu.be/89V9sdaa8r4"),
+    "always-on-agents": ("2026-11-24", "https://youtu.be/yLg5AfYQ7UA"),
+    "data-centre-backlash": ("2026-11-28", "https://youtu.be/xBDx2VdNiuI"),
+    "ai-human-control": ("2026-12-02", "https://youtu.be/R98BlSqRKMI"),
+    "ai-encryption": ("2026-12-04", "https://youtu.be/ONeAVElCEHg"),
 }
 
 
 def _posts(slug):
-    links = "".join(f'<a href="{u}" target="_blank" rel="noopener" aria-label="Watch on {n}" title="Watch on {n}">{_ICON[n]}</a>'
-                    for n, u in VIDEO_POSTS.get(slug, ()))
-    return f'<div class="st-posts"><span>Watch the video</span>{links}</div>' if links else ""
+    if slug not in VIDEOS:
+        return ""
+    made, url = VIDEOS[slug]
+    d = date.fromisoformat(made)
+    return (f'<div class="st-posts" data-made="{made}"><span>Watch the video, made {d.day} {d:%b}</span>'
+            f'<a href="{url}" target="_blank" rel="noopener" aria-label="Watch on YouTube" title="Watch on YouTube">'
+            f'{_ICON["YouTube"]}</a><button type="button" class="st-since" hidden></button></div>')
 
 
 STORY_HTML = (
@@ -1587,6 +1590,7 @@ window.tellStory = list => {
   const show = () => {
     const e = beats[at], c = el("article", "st-card");
     const top = el("p", "st-cue"); top.append(el("span", "", cue(e, at)), el("span", "st-when", full(e.date)));
+    if(at === after) top.append(el("span", "st-after", "After the video"));
     c.append(top, el("h3", "", e.title));
     if(e.line) c.append(el("p", "st-line", e.line));
     const src = el("div", "st-src"), lg = logo(e); if(lg) src.append(lg);
@@ -1648,6 +1652,14 @@ window.tellStory = list => {
   stage.addEventListener("pointerdown", p => { sx = p.clientX; });
   stage.addEventListener("pointerup", p => { if(sx == null) return; const dx = p.clientX - sx; sx = null;
     if(Math.abs(dx) > 45) { stop(); go(at + (dx < 0 ? 1 : -1)); } });
+  // the video: moments after the day it was made
+  const posts = $(".st-posts"), made = posts && posts.dataset.made;
+  const after = made ? beats.findIndex(e => e.date.slice(0, 10) > made) : -1;
+  if(after >= 0) {
+    const k = beats.length - after, since = $(".st-since");
+    since.textContent = (k === 1 ? "1 new moment" : k + " new moments") + " since the video";
+    since.hidden = false; since.addEventListener("click", () => { stop(); go(after); });
+  }
   box.hidden = false;
   show();
   new ResizeObserver(draw).observe(chart);
