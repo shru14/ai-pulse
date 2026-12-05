@@ -280,6 +280,9 @@ RELEASES = [
      "$1 / $3|global routing; US-only routing $1.10 / $3.30",
      "https://the-decoder.com/amazon-pitches-open-weight-model-ergo-against-chinas-top-ai-but-restricts-resellers-above-20-million/",
      "https://huggingface.co/Amazon-FMR/Ergo"),
+    ("2026-12-02", "Google", "Gemini 4 Live and Gemini 4 Live Translate", "Closed", "Gemini 4 Live in preview for developers",
+     "", "", "", False, "Live $3 / $12; Live Translate $3.50 / $21|audio, per 1M tokens",
+     "https://the-decoder.com/google-launches-real-time-audio-models-gemini-4-live-and-gemini-4-live-translate/", ""),
 ]
 # what each release is for, from its story: "General" reads and writes text (images or audio too, for some);
 # the rest do one job. The adoption planner lists a model only for the jobs its kind can do
@@ -317,6 +320,7 @@ KIND = {
     "Gemini 4 Neon": "General",
     "GLM-5.4": "General",
     "Ergo": "General",
+    "Gemini 4 Live and Gemini 4 Live Translate": "Voice",
 }
 # the lab's first document with safety test results for a release (a system card, a safety report, a launch post that
 # gives results, or a model card or technical report with a safety section that gives them): model -> (its day, its link, a note). A model missing
@@ -324,7 +328,7 @@ KIND = {
 # The daily job looks again for each release still without one until RECHECK days after its launch, and moves
 # SAFETY_CHECKED on; every release was first checked on FIRST_CHECKED
 FIRST_CHECKED = "2026-10-20"
-SAFETY_CHECKED = "2026-12-04"
+SAFETY_CHECKED = "2026-12-05"
 RECHECK = 30
 SAFETY = {
     "GPT-Live": ("2026-07-08", "https://deploymentsafety.openai.com/gpt-live", ""),
@@ -375,6 +379,8 @@ SAFETY = {
                         "Model card gives no test results for it"),
     "Gemini 3.5 Transcribe": ("", "https://deepmind.google/models/model-cards/gemini-3-5-audio/",
                               "Model card gives no test results for it"),
+    "Gemini 4 Live and Gemini 4 Live Translate": ("", "https://deepmind.google/models/model-cards/gemini-4-audio/",
+                                                  "Model card gives no test results for it"),
 }
 # release stories checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT = {
@@ -832,10 +838,22 @@ LEFT_OUT = {
         "Step 5: one news outlet within 3 days",
     "https://siliconangle.com/2026/12/01/interhuman-launches-inter-2-deep-an-ai-model-that-explains-how-it-reads-social-signals/":
         "Inter-2 Deep: one news outlet within 3 days",
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/":
+        "same as Gemini 4 Live and Gemini 4 Live Translate",
+    "https://siliconangle.com/2026/12/02/googles-gemini-4-live-and-gemini-4-live-translate-models-are-much-faster-and-smarter/":
+        "same as Gemini 4 Live and Gemini 4 Live Translate",
+    "https://mistral.ai/news/glm-5-4/": "same as GLM-5.4",
+    "https://www.marktechpost.com/2026/12/02/alibaba-qwen-audio-3-1-live-full-duplex-speech-model/":
+        "Qwen-Audio-3.1-Live: one news outlet within 3 days",
+    "https://siliconangle.com/2026/12/02/subquadratic-releases-savant-ai-model-to-bring-low-cost-ultra-long-context-reasoning-to-agents/":
+        "Savant: one news outlet within 3 days",
+    "https://huggingface.co/blog/allenai/molmoweb2": "MolmoWeb 2: one news outlet within 3 days",
+    "https://www.marktechpost.com/2026/12/02/prior-labs-tabpfn-4-tabular-foundation-model-10-million-rows/":
+        "TabPFN-4: one news outlet within 3 days",
 }
 # the newest day every story was read for RELEASES and LEFT_OUT; the candidates start after it. The daily job moves
 # it on to the last day it checked, so stories that aren't model releases need no entry
-CHECKED_TO = "2026-12-01"
+CHECKED_TO = "2026-12-02"
 WINDOW = 3  # days a release has to be reported by a second outlet; a story is checked once they are over
 # a headline from another stream that may be a model release: a release word and a model (the word, weights, or a
 # name with a version number: "Grok 4.7", "Kimi K3", "GLM-5.3"), and not hardware, a product plan or a platform
