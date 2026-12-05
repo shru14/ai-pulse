@@ -59,6 +59,41 @@ def test_only_free_articles_of_a_paywalled_outlet_are_kept(tmp_path, monkeypatch
     assert drop_subscriber_only(conn, fetcher, log=lambda *_: None) == 0 and len(read) == 2  # each page read once
 
 
+def test_a_rate_limited_robots_txt_is_asked_again_and_says_so(monkeypatch):
+    # 5 Dec 2026: GitHub's API answered our robots.txt check with a 403 rate limit on a shared Actions runner;
+    # it was read as "keep out" and 32 GitHub sources were reported as stopped. The check now carries the token,
+    # and a rate limit means "can't tell this run", not "keep out".
+    import email.message
+    import pytest
+    from aipulse import config
+    monkeypatch.setattr(feeds, "_robots", {})
+    monkeypatch.setattr(feeds, "_last_unread", {})
+    monkeypatch.setattr(config, "github_token", lambda: "tok")
+    sent, answers = [], ["limit", "none"]
+
+    def urlopen(req, timeout, context=None):
+        sent.append(req)
+        headers = email.message.Message()
+        if answers.pop(0) == "limit":
+            headers["X-RateLimit-Remaining"] = "0"
+            raise feeds.urllib.error.HTTPError(req.full_url, 403, "rate limit exceeded", headers, None)
+        raise feeds.urllib.error.HTTPError(req.full_url, 404, "Not Found", headers, None)
+    monkeypatch.setattr(feeds.urllib.request, "urlopen", urlopen)
+    url = "https://api.github.com/orgs/openai/repos"
+    with pytest.raises(feeds.Disallowed, match=r"couldn't be read \(HTTP 403, rate limited\)"):
+        feeds.fetch(url)
+    assert sent[0].get_header("Authorization") == "Bearer tok"
+    assert "api.github.com" not in feeds._robots  # not remembered
+    assert feeds.allowed(url) and len(sent) == 2  # asked again: no robots.txt, so allowed
+    # a plain 403 is still "keep out", and remembered
+    feeds._robots.clear()
+    monkeypatch.setattr(feeds.urllib.request, "urlopen", lambda req, timeout, context=None: (_ for _ in ()).throw(
+        feeds.urllib.error.HTTPError(req.full_url, 403, "Forbidden", email.message.Message(), None)))
+    assert not feeds.allowed("https://blocked.example/feed")
+    with pytest.raises(feeds.Disallowed, match="doesn't allow"):
+        feeds.fetch("https://blocked.example/feed")
+
+
 def test_nothing_is_fetched_against_robots_txt(monkeypatch):
     import pytest
     rules = feeds.Robots()
