@@ -770,6 +770,10 @@ header.top:has(.secnav){border-bottom:0}  /* the strip ends the masthead itself 
 .social-t .ci svg{width:13px;height:13px;display:block}
 .today-main{display:flex;flex-direction:column;gap:14px;min-width:0}
 /* Today's leaderboard (today.py): ranks 4 and 5 under the cards */
+.today-tags{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0 0 14px}
+.today-tags p{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;font:500 14px/1.4 var(--mono);color:var(--ink)}
+.today-tags p span{background:color-mix(in srgb,var(--ink) 7%,transparent);border:1px solid var(--line);border-radius:8px;padding:5px 10px}
+.today-tags small{color:var(--muted);font-size:12px;margin-left:6px}
 .board-t{width:100%;border-collapse:collapse;font-size:14px;line-height:1.3}
 .board-t th{text-align:left;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:0 8px 6px 0}
 .board-t td{border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent);padding:8px 8px 8px 0;vertical-align:top}
@@ -1369,6 +1373,7 @@ header.top .menu-btn:hover{background:color-mix(in srgb,var(--ink) 8%,var(--bg))
   <section class="about-page" id="today-page" hidden>
     <header class="fh" style="--f:var(--f-all)"><div class="fh-t"><span class="fh-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20v-7h4v7M10 20V8h4v12M15 20v-5h4v5"/></svg></span><div><h2>Today in AI</h2><p class="fh-q">Which AI stories are the most reported right now?</p></div></div>
       <p class="fh-d">Every story of the last 2 days, ranked by how many different outlets report it, with how far each has moved up or down since 00:00 UTC.</p><img class="fh-art" src="/photos/cartoons/pages/today.svg" alt="" aria-hidden="true"></header>
+    <div class="today-tags" id="today-tags" hidden><span class="kicker">Today's topics</span><p id="today-tag-list"></p></div>
     <table class="board-t"><thead><tr><th>#</th><th>Story</th><th title="How many different outlets reported this story">Outlets reporting</th><th title="Places moved up or down since 00:00 UTC; new = not in the top 30 then">Rank change today</th></tr></thead>
       <tbody id="today-rows"></tbody></table>
   </section>
@@ -2420,7 +2425,19 @@ function renderTodayPage(){
   if(!HOME.by){ const tr = el("tr"); tr.append(el("td"), el("td", null, HOME.error ? "Couldn't load today's stories. Try reloading the page." : "Loading today's stories…"));
     tb.replaceChildren(tr); return; }
   const top = (HOME.lastWeek || []).filter(it => CATS.includes(it.category)).sort(byWeight)[0];
-  tb.replaceChildren(...boardRows(todayBoard(top).slice(0, 200)));
+  const rows = todayBoard(top).slice(0, 200);
+  tb.replaceChildren(...boardRows(rows));
+  // Today's topics: the tags most stories on the board carry (topics and companies), so a reader sees at a glance
+  // what the day is about; each with how many of the stories carry it
+  const n = new Map();
+  rows.forEach(r => new Set(r.it.tags || []).forEach(t => n.set(t, (n.get(t) || 0) + 1)));
+  const tags = [...n].filter(([, k]) => k > 1).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 10);
+  $("today-tag-list").replaceChildren(...tags.map(([t, k]) => {
+    const s = el("span", null, "#" + t.replace(/[^\p{L}\p{N}]+/gu, "")); s.title = k + " of today's stories are tagged " + t;
+    s.append(el("small", null, String(k)));
+    return s;
+  }));
+  $("today-tags").hidden = !tags.length;
 }
 // Follow the story: the three topics most in the news, each with its newest event (topics/front.json, from the build)
 async function loadTopics(){
