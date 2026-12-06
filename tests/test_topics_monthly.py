@@ -55,13 +55,15 @@ def test_monthly_issue_pages(tmp_path):
     cards = [card("a", "Big launch of a reasoning model", 5, "2026-08-03", "tool"), card("b", "Small news", 1, "2026-08-20"),
              card("c", "Funding round", 3, "2026-08-25"), card("d", "September story", 2, "2026-09-02")]
     paths = monthly.build(conn, cards, tmp_path, date(2026, 10, 11))
-    assert paths == ["monthly/", "monthly/2026-08/", "monthly/2026-09/"]  # October isn't over
+    assert paths[:3] == ["monthly/", "monthly/2026-08/", "monthly/2026-09/"]  # October isn't over
+    assert "findings/" in paths and all(p.startswith("findings/") for p in paths[3:])  # then the findings' pages
     page = (tmp_path / "monthly" / "2026-08" / "index.html").read_text(encoding="utf-8")
     assert "<h1>August 2026</h1>" in page and "No. 8" in page and "August in brief." in page
     # the top headlines are in the HTML for search engines (seo.py, owner 6 Nov 2026), the full view from issue.json
     assert 'rel="noopener">Big launch of a reasoning model</a>' in page and "September story" not in page
     assert 'href="/monthly/2026-09/">September 2026 →' in page
-    assert '<a href="/monthly/2026-08/#streams">' in page  # the contents: this page's sections (its <base> is "/")
+    assert '<a href="/monthly/2026-08/#news">' in page  # the contents: this page's sections (its <base> is "/")
+    assert 'id="streams"' in page and 'id="storylines"' in page  # folded under the news, old addresses still land
     issue = json.loads((tmp_path / "monthly" / "2026-08" / "issue.json").read_text(encoding="utf-8"))
     assert [e["title"] for e in issue["top"]] == ["Big launch of a reasoning model", "Funding round", "Small news"]
     assert "weeks" not in issue and 'id="weeks"' not in page  # Week by week: dropped, it repeated the sections above

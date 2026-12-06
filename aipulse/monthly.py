@@ -1,6 +1,8 @@
 """The monthly issue: a booklet for each month of 2026 on (monthly/<YYYY-MM>/), shelved at monthly/.
 
-Each issue has the month in brief (a short summary), the stories most outlets carried, the top stories of each
+An issue opens with what our hand-checked tables show (findings.py: up to three findings, each with its own page to
+cite, then The month's record), and then What the news talked about, which counts our own stories: Most reported,
+with the sections below folded. Under the news, the month in brief (a short summary), the stories most outlets carried, the top stories of each
 stream (none of them repeated from the sections above), the glossary's words of the
 month and the storylines (topics.py) that moved. Rules that moved lists every tracked law that passed a stage that month
 and every standard published that month, each with a badge for where it got to. An issue is made once its month is over.
@@ -436,6 +438,12 @@ ISSUE_JS = r"""<script>
 
 
 
+# an old address to a folded part (#brief, #words) opens it
+OPEN_JS = """<script>
+(() => { const t = location.hash && document.getElementById(location.hash.slice(1)); const d = t && t.closest("details"); if(d) { d.open = true; t.scrollIntoView(); } })();
+</script>"""
+
+
 def marked(summary: str, cards: list[dict]) -> str:
     """The summary as HTML with its names marked: each run of capitalised words holding a name the month's headlines
     use (a company, a model, a place) or a number (GPT-5.6), from its first name to its last."""
@@ -497,6 +505,7 @@ def _img(photo: list | None) -> str:
 def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:
     """Write monthly/ (the shelf of issues), each issue's page and issue.json, and monthly/front.json (the front
     page's strip). Returns the pages' paths."""
+    from . import findings  # it reads this module's names
     connect(conn)
     parts = pages.frame(conn, len(cards))
     summaries = {r[0]: corrected(r[0], r[1]) for r in conn.execute("SELECT month, summary FROM monthly")}
@@ -507,6 +516,10 @@ def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:
     laws = [c for c in cards if c.get("lifecycle") or (c.get("bill") or "").startswith(standards.MARK)]
     issues = [m for m in months(today) if by_month.get(m)]
     counts = {m: word_counts(by_month[m]) for m in issues}
+    recs, found = findings.build(conn, out, issues, parts)  # each issue's findings and record, and their pages
+    from . import behind
+    pieces = behind.build(conn, out, issues, recs, parts)  # Behind the Numbers, the strongest finding in depth
+    found += [behind.path(m) for m in pieces]
     (out / "monthly").mkdir(parents=True, exist_ok=True)
     used: set[str] = set()
     shelf, paths = [], []
@@ -522,10 +535,9 @@ def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:
         ws = words(counts[m], [counts[mm] for mm in months(date.fromisoformat(m + "-01"))[-3:] if mm in counts], m)
         photo = _cover(data["storylines"], used)
         summary = summaries.get(m)
-        sections = ([("brief", "The month in brief")] if summary else []) + [
-            ("top", "What mattered most")] + ([("rules", "Rules that moved")] if data["rules"] else []) + [
-            ("streams", "Stream by stream")] + (
-            [("words", "Words of the month")] if ws else []) + [("storylines", "Storylines that moved")]
+        fs, boxes = recs[m]
+        sections = ([("findings", "What our records show")] if fs else []) + (
+            [("record", "The month's record")] if boxes or data["rules"] else []) + [("news", "What the news talked about")]
         word_rows = "".join(
             f'<a class="blk" href="/glossary/{w["id"]}/"><b>{escape(w["term"])}'
             + ('<span class="new">New</span>' if w["new"] else "")
@@ -537,27 +549,40 @@ def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:
                 f'<div class="topic-hero">{_img(photo)}<div class="over"><span class="kind">Pulse Central · The month in AI</span>'
                 f'<span class="num">No. {number(m)}</span><h1>{name(m)}</h1></div></div>\n'
                 '<ol class="contents">' + "".join(f'<li><a href="/{p}#{k}">{t}</a></li>' for k, t in sections) + "</ol>\n"
-                + f'<a class="ins-link" href="/{p}insights/"><span><span class="label">Insights</span><b>{name(m)} in numbers</b>'
-                  'How it compares, what made the busiest days, the companies, themes and places.</span>'
-                  '<span class="ins-go">See the numbers</span></a>\n'
-                + (f'<section class="sheet" id="brief"><h2>The month in brief</h2><p class="brief">{marked(summary, mine)}</p></section>\n'
-                   if summary else "")
-                + '<section class="sheet" id="top"><h2>What mattered most</h2><p class="key" id="top-key"></p>'
+                # 1. what our hand-checked tables show (findings.py): a page each to cite
+                + (f'<section class="sheet" id="findings"><h2>What our records show</h2><p class="fd-intro">'
+                   f'{["One finding", "Two findings", "Three findings"][len(fs) - 1]} from tables we check by hand. '
+                   f'Each has its own page to link to and cite.</p>{findings.section(fs)}'
+                   + (behind.link(m, pieces[m]) if m in pieces else "") + '</section>\n' if fs else "")
+                # 2. what happened: the tables' counts, then every rule that moved
+                + (f'<section class="sheet" id="record"><h2>The month\'s record</h2><p class="fd-intro">What happened in '
+                   f'{name(m).split()[0]}, from official records and the labs\' own pages.</p>{findings.record_html(boxes)}'
+                   + ('<details class="fd-fold" id="rules"><summary>Every rule that moved</summary><div class="groups" id="rule-groups">'
+                      '<p class="meta">Loading…</p></div></details>' if data["rules"] else "")
+                   + '</section>\n' if boxes or data["rules"] else "")
+                # 3. the news: counts of our own stories, so where the news looked, not how much happened
+                + '<section class="sheet" id="news"><h2>What the news talked about</h2><p class="fd-intro">This part counts '
+                  'the stories in our sources, so it shows where the news looked, not how much happened.</p>'
+                + '<div id="top"><h3 class="fd-h">Most reported</h3><p class="key" id="top-key"></p>'
                   + (f'<ol class="tiles" id="top-rows" data-ssr="1">{seo.items(data["top"])}</ol>' if data["top"] else
                      '<ol class="tiles" id="top-rows"><li class="meta">Loading…</li></ol>')  # headlines in the HTML (seo.py)
                   + '<p class="meta">How to read: ranked by how many outlets carried each story; '
-                  'each tile is in the colour of its stream.</p></section>\n'
-                + ('<section class="sheet" id="rules"><h2>Rules that moved</h2><div class="groups" id="rule-groups">'
-                   '<p class="meta">Loading…</p></div></section>\n' if data["rules"] else "")
-                + '<section class="sheet" id="streams"><h2>Stream by stream</h2><div class="sgrid" id="stream-rows">'
-                '<p class="meta">Loading…</p></div></section>\n'
-                + (f'<section class="sheet" id="words"><h2>Words of the month</h2><div class="blocks">{word_rows}</div></section>\n'
+                  'each tile is in the colour of its stream.</p></div>\n'
+                + (f'<details class="fd-fold" id="brief"><summary>The month in brief</summary><p class="brief">{marked(summary, mine)}</p></details>\n'
+                   if summary else "")
+                + '<details class="fd-fold" id="streams"><summary>Stream by stream</summary><div class="sgrid" id="stream-rows">'
+                '<p class="meta">Loading…</p></div></details>\n'
+                + (f'<details class="fd-fold" id="words"><summary>Words of the month</summary><div class="blocks">{word_rows}</div></details>\n'
                    if ws else "")
-                + '<section class="sheet" id="storylines"><h2>Storylines that moved</h2><table class="mt sl"><thead><tr>'
+                + '<details class="fd-fold" id="storylines"><summary>Storylines that moved</summary><table class="mt sl"><thead><tr>'
                   '<th>#</th><th>Storyline</th><th>Its biggest story this month</th><th>Date</th><th>Stories</th></tr></thead>'
-                  '<tbody id="story-rows"></tbody></table></section>\n'
+                  '<tbody id="story-rows"></tbody></table></details>\n'
+                + f'<a class="ins-link" href="/{p}insights/"><span><span class="label">Insights</span><b>{name(m)} in numbers</b>'
+                  'How the news compared, what made the busiest days, the companies, themes and places.</span>'
+                  '<span class="ins-go">See the numbers</span></a>\n'
+                '</section>\n'
                 f'<nav class="issue-nav">{prev}<a href="/monthly/">All issues</a>{nxt}</nav>\n'
-                f'</div>\n{ISSUE_JS}')
+                f'</div>\n{ISSUE_JS}{findings.CITE_JS}{OPEN_JS}')
         what = (summary or f"What happened in AI in {name(m)}: the biggest stories, stream by stream, and the words to know.")
         ld = {"@context": "https://schema.org", "@type": "PublicationIssue", "issueNumber": number(m),
               "name": f"The month in AI: {name(m)}", "description": what, "url": f"{rss.SITE}{p}",
@@ -589,4 +614,4 @@ def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:
         {"href": f"/{path(s['month'])}", "name": name(s["month"]), "number": number(s["month"]), "photo": s["photo"],
          "lede": lede(s["summary"] or "")} for s in reversed(shelf[-FRONT:])],
         separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
-    return ["monthly/", *paths]
+    return ["monthly/", *paths, *found]
