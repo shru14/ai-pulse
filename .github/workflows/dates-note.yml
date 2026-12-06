@@ -1,0 +1,32 @@
+# The daily Dates ahead job (a scheduled Claude routine) drafts new, moved or removed key dates on a dates/<day> branch;
+# this emails the project inbox what that branch changes, to approve. Nothing goes on the site until the branch is merged
+# into main (only with the owner's yes). Sent with the same Gmail account as the other drafts' notes.
+name: Dates ahead to approve
+
+on:
+  push:
+    branches: ["dates/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  note:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Email the date changes to the project inbox
+        env:
+          DIGEST_EMAIL: ${{ secrets.DIGEST_EMAIL }}
+          DIGEST_APP_PASSWORD: ${{ secrets.DIGEST_APP_PASSWORD }}
+        run: |
+          git show origin/main:aipulse/dates_ahead.py > "$RUNNER_TEMP/base_dates_ahead.py"
+          python -m aipulse dates-note --base "$RUNNER_TEMP/base_dates_ahead.py" --branch "$GITHUB_REF_NAME"

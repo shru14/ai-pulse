@@ -23,7 +23,7 @@ six streams and links every card to the original.
 - **One card per event**, in English (other languages translated offline).
 - **Pulse Daily and Pulse Weekly:** an email with the streams and topics you pick, a company of the day and of the week, a two-minute audio digest and a page of the day's stories for each kind of reader. [See a sample](https://projectaipulse.com/daily/sample.html).
 - **Weekly dossier:** your own questions, answered with the week's stories.
-- **[AI laws by country](https://projectaipulse.com/tracker/):** laws, bills, AI bodies, [standards](https://projectaipulse.com/standards/) and [sector-specific rules](https://projectaipulse.com/tracker/sector-specific/), each with its stage.
+- **[AI laws by country](https://projectaipulse.com/tracker/):** laws, bills, AI bodies, [standards](https://projectaipulse.com/standards/) and [sector-specific rules](https://projectaipulse.com/tracker/sector-specific/), each with its stage, and the dates ahead for AI rules from their official pages, checked daily by hand.
 - **[Topics](https://projectaipulse.com/topics/):** storylines followed over time, news and laws on one timeline, each opening with The story so far.
 - **[The month in AI](https://projectaipulse.com/monthly/):** a booklet and a page of insights for every month since January 2026.
 - **[Glossary](https://projectaipulse.com/glossary/):** AI words in plain English, each with its newest story.
