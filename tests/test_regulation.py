@@ -261,6 +261,37 @@ def test_dates_ahead_from_checked_rules_and_open_consultations(tmp_path, monkeyp
     assert dates_ahead.section([], [], today) == ""
 
 
+def test_dates_job_candidates_recheck_and_note(monkeypatch):
+    from aipulse import dates_ahead
+    monkeypatch.setattr(dates_ahead, "CHECKED_TO", "2026-12-01")
+    monkeypatch.setattr(dates_ahead, "LEFT_OUT", {"https://n.example/out": "no date"})
+    story = lambda i, title, cat="regulation", d="2026-12-03": {"date": d, "category": cat, "title": title,
+                                                               "url": f"https://n.example/{i}", "summary": ""}
+    cards = [story(1, "New York's AI safety law takes effect"), story(2, "EU delays AI Act high-risk rules"),
+             story(3, "Chip tariffs take effect", "regulation"), story(4, "AI law takes effect", "industry"),
+             story(5, "AI law comes into force", d="2026-11-30"), {**story("out", "AI rule takes effect"),
+                                                                    "url": "https://n.example/out"}]
+    assert [c["url"][-1] for c in dates_ahead.candidates(cards)] == ["1", "2"]  # AI, a date, Policy or Regulation, new
+    assert dates_ahead.recheck_due(date(2026, 12, 7))  # a Monday
+    assert not dates_ahead.recheck_due(date(2026, 12, 8)) and dates_ahead.recheck_due(date(2026, 12, 13))  # a week on
+    base = ('_P = "https://eu.example/a"\nLEFT_OUT: dict[str, str] = {}\nKEY_DATES = [\n'
+            '    ("2027-08-02", "EU", "Rule A", "Applies", _P, ""),\n'
+            '    ("2027-01-01", "US-NY", "Rule B", "Takes effect", "https://ny.example/b", ""),\n'
+            '    ("2028-01-01", "CN", "Rule C", "Applies", "https://cn.example/c", "")]\n')
+    assert dates_ahead.rows_in(base)[0] == ("2027-08-02", "EU", "Rule A", "Applies", "https://eu.example/a", "")
+    monkeypatch.setattr(dates_ahead, "KEY_DATES", [
+        ("2027-12-02", "EU", "Rule A", "Applies", "https://eu.example/a", ""),  # moved
+        ("2027-01-01", "US-NY", "Rule B", "Takes effect", "https://ny.example/b", ""),  # the same
+        ("2027-03-01", "VN", "Rule D", "Deadline", "https://vn.example/d", "12 months after 1 Mar 2026")])  # new
+    subject, text, _html = dates_ahead.note(base, "dates/2026-12-07")
+    assert "3 new date changes to approve" in subject
+    assert "Changed (was 2027-08-02, Applies)" in text and "New" in text and "Taken out" in text and "Rule C" in text
+    assert "Rule B" not in text and "Also checked and left out: 1 story." in text
+    monkeypatch.setattr(dates_ahead, "KEY_DATES", dates_ahead.rows_in(base))
+    monkeypatch.setattr(dates_ahead, "LEFT_OUT", {})
+    assert dates_ahead.note(base, "dates/2026-12-07") is None
+
+
 def test_type_pages_are_tables_with_column_filters(tmp_path):
     from aipulse import countries
     conn = store.connect(tmp_path / "t.db")

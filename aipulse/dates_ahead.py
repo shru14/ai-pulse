@@ -25,8 +25,14 @@ _ALIASES = {"UK": "GB"}  # the consultations' place names that aren't the tracke
 # out. A row leaves the page by itself once its day has passed. Not confirmed on an official page, so not here (6 Dec):
 # India's DPDP Rules main start (sites refuse robots), Illinois SB 315, Oregon SB 1546, Idaho S1297, Nebraska LB 525,
 # Georgia SB 540 (sites refuse robots), California SB 1119 and SB 942's later dates, Utah HB 276 (signature).
+# The daily job (python -m aipulse dates, a scheduled Claude routine) keeps KEY_DATES right, and the owner approves each
+# branch: stories after CHECKED_TO that may report a new or moved date, and on Mondays every row read again on its page.
+CHECKED_TO = "2026-12-06"
+RECHECKED = "2026-12-06"  # the day every row was last read again on its official page
+# stories and pages checked by hand and left out, with why, so they aren't checked again
+LEFT_OUT: dict[str, str] = {}
 _EUR = "https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng"
-_CT = "https://prdext3.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00015-R00SB-00005-PA.PDF"
+_CT ="https://prdext3.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00015-R00SB-00005-PA.PDF"
 _CPPA = "https://www.cppa.ca.gov/announcements/2025/20250923.html"
 _PERU = "https://busquedas.elperuano.pe/dispositivo/NL/2436426-1"
 _VN = "https://en.baochinhphu.vn/viet-nams-law-on-artificial-intelligence-111260715113551787.htm"
@@ -212,3 +218,74 @@ def section(dated: list[dict], later: list[dict], today: date, links: dict[str, 
                              f'said {_shown(r["said"], False, False)}.</li>' for r in later)
                    + "</ul>\n")
     return "".join(out) + "</section>\n"
+
+
+# --- the daily job ---
+
+# a story that may report a date for a rule: taking effect, a deadline, or a date moved
+_DATED = re.compile(r"\b(takes? effect|taking effect|took effect|comes? into (force|effect)|coming into (force|effect)|"
+                    r"enters? into force|entry into force|in force (from|on)|effective (from|on|date)|compliance "
+                    r"(deadline|date)|deadline to comply|must comply by|grace period|transition period|"
+                    r"(delay|postpone|push(es|ed)? back|defer)\w*)\b", re.I)
+
+
+def checked() -> set[str]:
+    return {r[4] for r in KEY_DATES} | set(LEFT_OUT)
+
+
+def candidates(cards: list[dict], since: str = "") -> list[dict]:
+    """Policy and Regulation stories from after CHECKED_TO (or `since`, if later) naming AI and a rule's date (taking
+    effect, a deadline, a delay), that KEY_DATES and LEFT_OUT don't hold: one per event, newest first."""
+    since, done = max(since, CHECKED_TO + "~"), checked()  # '~' sorts after any time of day
+    return [c for c in sorted(cards, key=lambda c: c["date"], reverse=True)
+            if c["date"] >= since and c.get("category") in ("policy", "regulation")
+            and not any(s["url"] in done for s in [c, *(c.get("also") or [])])
+            and _DATED.search(f"{c['title']} {c.get('summary') or ''}")
+            and consultations._about_ai(c["title"], c.get("summary") or "")]
+
+
+def recheck_due(today: date) -> bool:
+    """Every row is read again on its official page once a week (Mondays), or when a week has gone by without it."""
+    return today.weekday() == 0 or (today - date.fromisoformat(RECHECKED)).days >= 7
+
+
+def rows_in(source: str) -> list[tuple[str, ...]]:
+    """KEY_DATES as another copy of this module (main's) gives it, its page names (_EUR, ...) filled in."""
+    import ast
+    names: dict[str, str] = {}
+
+    class Fill(ast.NodeTransformer):  # a page name's value in its place, so literal_eval can read the list
+        def visit_Name(self, n):
+            return ast.copy_location(ast.Constant(names[n.id]), n) if n.id in names else n
+
+    for node in ast.parse(source).body:
+        if isinstance(node, (ast.Assign, ast.AnnAssign)) and node.value is not None:
+            for t in (node.targets if isinstance(node, ast.Assign) else [node.target]):
+                if isinstance(t, ast.Name) and isinstance(node.value, ast.Constant) and isinstance(node.value.value, str):
+                    names[t.id] = node.value.value
+                elif isinstance(t, ast.Name) and t.id == "KEY_DATES":
+                    return [tuple(r) for r in ast.literal_eval(Fill().visit(node.value))]
+    return []
+
+
+def note(base: str, branch: str) -> tuple[str, str, str] | None:
+    """The project inbox's note for a dates/<day> branch: each key date it adds, changes or takes out, and what it
+    left out; None when it changes nothing. `base` is main's copy of this file."""
+    from . import approve
+    old, new = rows_in(base), [tuple(r) for r in KEY_DATES]
+    had_out = approve.lists_in(base, ("LEFT_OUT",))["LEFT_OUT"]
+    by_url_old = {(r[4], r[2]): r for r in old}
+    rows = []
+    for r in new:
+        if r not in old:
+            was = by_url_old.get((r[4], r[2]))
+            change = f"Changed (was {was[0]}, {was[3]})" if was else "New"
+            rows.append((change, r[1], r[2], r[3], r[0], r[5] or "–", r[4]))
+    rows += [("Taken out", r[1], r[2], r[3], r[0], r[5] or "–", r[4]) for r in old
+             if r not in new and (r[4], r[2]) not in {(n[4], n[2]) for n in new}]
+    dropped = [u for u in LEFT_OUT if u not in had_out]
+    if not rows and not dropped:
+        return None
+    return approve.note("Dates ahead", f"date change{'s' * (len(rows) != 1)}", branch,
+                        ("Change", "Place", "Rule", "What happens", "Date", "How worked out", "Official page"), rows,
+                        dropped)

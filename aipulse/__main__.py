@@ -146,6 +146,8 @@ def main():
                         "infra_watch.BUILDS, POWER or DECISIONS, or to infra_watch.LEFT_OUT)")
     ow = sub.add_parser("owners", help="stories not checked yet for AI money: stakes in AI labs (owners.DEALS or LEFT_OUT) and "
                         "$1B+ rounds and compute deals (ai_money.ROUNDS, COMPUTE or SKIPPED)")
+    da = sub.add_parser("dates", help="stories not checked yet for Dates ahead, and on Mondays its key dates to read "
+                        "again (to check by hand and update dates_ahead.KEY_DATES or dates_ahead.LEFT_OUT)")
     cs = sub.add_parser("consultations", help="stories and official list entries not checked yet for AI consultations "
                         "(to check by hand and add to consultations.ADDED or consultations.LEFT_OUT)")
     rc = sub.add_parser("releases", help="release stories not checked yet for Release cards (to check by hand and add "
@@ -193,7 +195,7 @@ def main():
     bl.add_argument("--data", metavar="FILE", help="add the stories in the site's data.json (or data.json.gz) the "
                     "database doesn't have")
     bl.add_argument("--two-outlets", action="store_true", help="only stories another outlet also reported")
-    for q in (ct, tp, pp, sh, iw, ow, cs, rc, lt, me, pa, nt, fb, cr, bo, gv, us, mk, co):
+    for q in (ct, tp, pp, sh, iw, ow, cs, da, rc, lt, me, pa, nt, fb, cr, bo, gv, us, mk, co):
         q.add_argument("--days", type=int, default=0, help="stories from the last DAYS days only (default 0: all)")
         q.add_argument("--data", metavar="FILE", help="read the stories from the site's data.json (or data.json.gz) "
                        "instead of the database")
@@ -202,7 +204,7 @@ def main():
                          ("timelines", "lab_timelines"), ("pacts", "pacts"), ("tests", "new_tests"), ("fines", "fines"),
                          ("chips", "chip_rules"), ("promises", "promises"), ("buyouts", "buyouts"), ("govai", "gov_ai"),
                          ("prices", "planner"), ("uses", "finance_uses"), ("mistakes", "mistakes"), ("topics", "topics"),
-                         ("companies", "companies"), ("memes", "memes_written")):
+                         ("companies", "companies"), ("memes", "memes_written"), ("dates", "dates_ahead")):
         q = sub.add_parser(f"{name}-note", help=f"email the project inbox what a {name}/ branch adds, to approve")
         q.add_argument("--base", required=True, metavar="FILE", help=f"main's aipulse/{module}.py, to compare with")
         q.add_argument("--branch", required=True, help=f"the branch the drafts are on ({name}/<day>)")
@@ -622,6 +624,24 @@ def main():
                       f"Summary: {r['summary'][:600]}")
         except Exception as e:
             print(f"Official lists not read ({e})")
+    elif a.cmd == "dates":
+        # the daily job's to-check list for Dates ahead: stories that may report a rule's date, and the key dates to read
+        # again on their official pages when a recheck is due
+        from . import dates_ahead as da
+        found = site_data(a.data) if a.data else store.cards(store.connect(a.db), limit=10**9)[0]
+        since = (date.today() - timedelta(days=a.days)).isoformat() if a.days else ""
+        todo = da.candidates(found, since)
+        print(f"{len(da.KEY_DATES)} key dates, {len(da.LEFT_OUT)} left out. Stories to check after "
+              f"{max(since, da.CHECKED_TO)} ({len(todo)}):")
+        for c in todo:
+            print(f"  {c['date']} {c['source']}: {c['title']}\n    {c['url']}")
+        if da.recheck_due(date.today()):
+            ahead = [r for r in da.KEY_DATES if r[0] >= date.today().isoformat()]
+            print(f"Recheck due (last {da.RECHECKED}): read each again on its official page ({len(ahead)}):")
+            for r in ahead:
+                print(f"  {r[0]} {r[1]}: {r[2]} ({r[3]}){' [' + r[5] + ']' if r[5] else ''}\n    {r[4]}")
+        else:
+            print(f"No recheck due (last {da.RECHECKED}).")
     elif a.cmd == "govai":
         # the daily job's to-check list for What governments use AI for: stories of a government's list of its own AI,
         # and each hand-kept list's page read again (live)
@@ -732,10 +752,11 @@ def main():
     elif a.cmd in ("court-note", "press-note", "safety-note", "infra-note", "owners-note", "consultations-note",
                    "releases-note", "timelines-note", "pacts-note", "tests-note", "promises-note", "fines-note",
                    "chips-note", "buyouts-note", "govai-note", "prices-note", "uses-note", "mistakes-note", "topics-note", "companies-note",
-                   "memes-note"):
+                   "memes-note", "dates-note"):
         # A court/, press/, safety/ or infra/<day> branch's drafts, to the project inbox for approval
         from . import (buyouts, chip_rules, companies, consultations, court, digest, fines, gov_ai, infra_watch, lab_timelines,
                        memes_written, new_tests, owners, pacts, press, promises, release_cards, safety, topics)
+        from . import dates_ahead
         # Pulse Compass's lists: only in the private repo's checkout (aipulse/__init__.py)
         planner = import_module(".planner", __package__) if a.cmd == "prices-note" else None
         finance_uses = import_module(".finance_uses", __package__) if a.cmd == "uses-note" else None
@@ -746,7 +767,7 @@ def main():
              "promises-note": promises, "fines-note": fines, "chips-note": chip_rules, "buyouts-note": buyouts,
              "govai-note": gov_ai, "prices-note": planner, "uses-note": finance_uses,
              "mistakes-note": mistakes, "topics-note": topics, "companies-note": companies,
-             "memes-note": memes_written}[a.cmd]
+             "memes-note": memes_written, "dates-note": dates_ahead}[a.cmd]
         extra = [open(a.base_money, encoding="utf-8").read()] if getattr(a, "base_money", None) else []
         note = m.note(open(a.base, encoding="utf-8").read(), a.branch, *extra)
         if not note:
