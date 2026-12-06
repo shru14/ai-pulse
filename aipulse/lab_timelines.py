@@ -372,6 +372,16 @@ LEFT_OUT = {
         "A company's IPO, not a model price change",
     "https://siliconangle.com/2026/11/18/googles-latest-midtier-model-gemini-4-neon-is-three-times-faster-than-carbon-and-wins-on-some-metrics/":
         "A new model's launch, not a change to an existing model's price",
+    "https://www.together.ai/blog/step-5-api":
+        "A new model's launch price on a host's page, not a change to an existing model's price",
+    "https://siliconangle.com/2026/12/03/three-holes-and-a-truck-what-the-pga-tours-ai-playbook-can-teach-enterprise-it/":
+        "Opinion about a company's AI use, not a model price or place change",
+    "https://huggingface.co/Qwen/Qwen4-35B-A3B":
+        "A new model's release, not a price or place change",
+    "https://www.engadget.com/2334587/characterai-reaches-a-deal-to-sell-whats-left-of-its-brand-and-business/":
+        "A company sale, not a model taken away from its users",
+    "https://elevenlabs.io/blog/nerdwallet":
+        "A customer story, not a model price or place change",
 }
 # the newest day every story was read for PRICES, PLACES and LEFT_OUT; the daily job moves it on
 CHECKED_TO = "2026-10-18"
