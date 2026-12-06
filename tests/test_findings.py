@@ -19,9 +19,9 @@ def test_safety_by_country_needs_both_countries_and_says_none():
     t = tables([rel("2026-07-02", "A", "US"), rel("2026-07-09", "B", "US", doc=False), rel("2026-08-01", "C", "US"),
                 rel("2026-07-03", "D", "China", doc=False), rel("2026-08-04", "E", "China", doc=False)])
     f = findings._safety_by_country("2026-08", t)
-    assert f["big"] == "0 of 2" and "Chinese" in f["small"]
-    assert "<mark>2 of 3</mark>" in f["head"] and "Chinese labs published none." in f["head"]
-    assert f["why"] == "In August, 1 of 1 US releases did; none of the 1 from China did."
+    assert f["big"] == "2 of 3" and f["small"].startswith("major US model releases")  # what is there leads
+    assert f["head"] == "In August, <mark>1 of 1</mark> US releases came with one, from C."
+    assert "none" not in f["head"]
     assert len(f["rows"]) == 5
     assert findings._safety_by_country("2026-06", t) is None  # before Release cards start
     assert findings._safety_by_country("2026-07", tables(t["releases"][:2])) is None  # no Chinese release: no comparison

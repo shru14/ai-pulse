@@ -160,25 +160,23 @@ def _safety_by_country(month: str, t: dict) -> dict | None:
             labels.append(_of(sum(map(_has_doc, mine)), len(mine)) if mine else "")
         series.append({"name": f"{ADJ[c]} labs", "colour": COL[c], "values": vals, "labels": labels})
     since = _mon(first)
-    kl, nl = tot[low]
     kh, nh = tot[high]
-    now = {c: [r for r in rs if r["country"] == c and r["day"][:7] == month] for c in COL}
-    def said(c):
-        k, n = sum(map(_has_doc, now[c])), len(now[c])
-        if not n:
-            return f"{ADJ[c]} labs had no major release"
-        return (f"none of the {n} from {'the US' if c == 'US' else 'China'} did" if not k else
-                f"{_of(k, n)} {ADJ[c]} releases did")
-    head = (f"{ADJ[high]} labs published one for <mark>{_of(kh, nh)}</mark> of their major releases."
-            + (f" {ADJ[low]} labs published none." if not kl else f" {ADJ[low]} labs, for {_of(kl, nl)}."))
-    why = f"In {_mon(month)}, {said('US')}; {said('China')}."
-    why = why[0].upper() + why[1:]
+    # what is there, not what isn't (owner, 6 Dec 2026): it leads with the labs that published, and who they are
+    mine = [r for r in rs if r["country"] == high and r["day"][:7] == month]
+    def who(xs):
+        return _and(sorted({r["lab"] for r in xs if _has_doc(r)}))
+    if mine and any(map(_has_doc, mine)):
+        head = (f"In {_mon(month)}, <mark>{_of(sum(map(_has_doc, mine)), len(mine))}</mark> {ADJ[high]} releases came "
+                f"with one, from {who(mine)}.")
+    else:
+        head = f"Published by <mark>{who([r for r in rs if r['country'] == high])}</mark>."
+    why = ""
     # a release is looked for a safety document until RECHECK days after launch
     late = [r for r in rs if not _has_doc(r) and r["safety"]["checked"]
             < (date.fromisoformat(r["day"]) + timedelta(days=release_cards.RECHECK)).isoformat()]
     return {
         "slug": "safety-documents-by-country", "area": "Releases and safety",
-        "big": _of(kl, nl), "small": f"major {ADJ[low]} model releases since {since} came with a safety document",
+        "big": _of(kh, nh), "small": f"major {ADJ[high]} model releases since {since} came with a safety document",
         "head": head, "why": why,
         "title": f"Safety documents for major AI releases by US and Chinese labs, {since} to {monthly.name(month)}",
         "chart": _lines(ms, series), "read": "Each dot is one month's major releases from that country's labs; the label says how many came with a safety document.",
