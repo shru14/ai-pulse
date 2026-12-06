@@ -135,17 +135,15 @@ PIECES: dict[str, dict] = {
                 "rules for frontier AI developers. We'll count releases after that date in the same way."]),
         ],
         "sources": [
-            ("Release cards", "/release-cards/", "Every release, its safety document and its link"),
+            ("Release cards", "/release-cards/", "Every release and its safety document"),
             ("The finding", "/findings/2026-11/safety-documents-by-country/", "Every row behind the number"),
-            ("RAISE Act (S8828), New York State Senate", "https://www.nysenate.gov/legislation/bills/2025/S8828",
-             "The law and its changes"),
-            ("Dates ahead, Regulation tracker", "/tracker/", "The day it takes effect"),
+            ("RAISE Act (S8828)", "https://www.nysenate.gov/legislation/bills/2025/S8828", "The law, New York State Senate"),
+            ("Dates ahead", "/tracker/", "When it takes effect"),
         ],
         "method": [
-            ("Major release", "Two or more news outlets reported it within three days of launch."),
-            ("Safety document", "A system card, a model card with safety test results or a technical report on the "
-                                "lab's own pages. Text about safety with no results doesn't count."),
-            ("Labs", "Counted by where they are based."),
+            ("Major release", "Two or more outlets within three days of launch"),
+            ("Safety document", "Safety test results in a system card, model card or technical report, on the lab's own pages"),
+            ("Labs", "By home country"),
         ],
     },
 }
@@ -186,10 +184,14 @@ def _page(month: str, f: dict, t: dict, parts) -> str:
             + f'<section class="fd-box fd-cite-box"><h2>Cite this piece</h2><p class="fd-cite">{escape(cite(month))}</p>'
             f'<div class="fd-acts"><button class="fd-btn p" type="button" data-cite="{escape(cite(month))}">Copy citation</button>'
             f'<a class="fd-btn" href="/{f["path"]}">Open the finding</a></div></section>\n'
-            '<section class="bn-src"><h2>Sources</h2><table class="bn-st"><thead><tr><th>Source</th><th>What it gives</th></tr></thead><tbody>'
+            '<section class="bn-src"><details class="bn-fold"><summary><span class="bn-k">Sources</span>'
+            + "".join(f'<a class="bn-hl" href="{escape(u)}"{_ext(u)}>{escape(w)}</a>' for w, u, _ in p["sources"])
+            + '</summary><table class="bn-st"><thead><tr><th>Source</th><th>What it gives</th></tr></thead><tbody>'
             + "".join(f'<tr><td><a href="{escape(u)}"{_ext(u)}>{escape(w)}</a></td><td>{escape(g)}</td></tr>' for w, u, g in p["sources"])
-            + "</tbody></table><p>" + " ".join(f"{escape(k)}: {escape(v)}" for k, v in p["method"])
-            + f' Checked by hand, most recently on {escape(p["checked"])}.</p></section>\n'
+            + '</tbody></table></details><details class="bn-fold"><summary><span class="bn-k">How we counted</span></summary>'
+            '<table class="bn-st"><tbody>'
+            + "".join(f"<tr><th>{escape(k)}</th><td>{escape(v)}</td></tr>" for k, v in p["method"])
+            + f'<tr><th>Checked</th><td>By hand, last on {escape(p["checked"])}</td></tr></tbody></table></details></section>\n'
             f'<nav class="issue-nav ins-nav"><a href="/{monthly.path(month)}">The {monthly.name(month)} issue</a>'
             f'<a href="/{f["path"]}">The finding</a></nav>\n</div>\n{findings.CITE_JS}')
     plain = " ".join(p["answer"]).replace("<mark>", "").replace("</mark>", "")
