@@ -143,7 +143,7 @@ def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:
         body = (pages.band("reg", f'<img src="flags/{flag(code)}" alt="">', "photos/cartoons/pages/tracker.svg",
                            heading(code, name), ask, 'Official records of bills, laws and regulators, newest '
                            'first, each with its stage and a link to the source. <a href="/tracker/">All places</a>')
-                + dates_ahead.section(dates_ahead.mine(dated, code), dates_ahead.mine(later, code), today)
+                + dates_ahead.section(dates_ahead.mine(dated, code), dates_ahead.mine(later, code), today, own=code)
                 + "\n".join(sections))
         (out / path).mkdir(parents=True, exist_ok=True)
         (out / path / "index.html").write_text(pages.page(title, description, path, body, data, parts, back, note), encoding="utf-8")

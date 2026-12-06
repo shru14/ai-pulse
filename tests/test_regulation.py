@@ -237,18 +237,26 @@ def test_dates_ahead_from_checked_rules_and_open_consultations(tmp_path, monkeyp
         ("India", "Closed one", "MeitY", "2026-11-01", "https://gov.example/closed", "")])
     monkeypatch.setattr(consultations, "COMING", [("India", "Paper on AI", "MeitY", "In the coming weeks",
                                                    "https://news.example/in", "2026-11-20")])
+    monkeypatch.setattr(dates_ahead, "KEY_DATES", [
+        ("2026-11-01", "EU", "Gone", "Applies", "https://eu.example/gone", ""),  # past: left out
+        ("2027-02-17", "US", "Key F", "Deadline", "https://us.example/f", "About: 90 days after 19 Nov 2026"),
+        ("2030-12-31", "EU", "Key G", "Deadline", "https://eu.example/g", "")])
     conn = store.connect(tmp_path / "t.db")
     today = date(2026, 12, 6)
     rows = dates_ahead.rows(conn, today)
     assert [(r["code"], r["title"], r["what"], r["shown"]) for r in rows] == [
         ("GB", "Open one", "Consultation closes", "20 Dec 2026"), ("DE", "Rule B", "Ends", "31 Dec 2026"),
-        ("US", "Rule E", "Takes effect", "1 Jan 2027"), ("IN", "Rule C", "Takes effect", "About May 2027"),
-        ("EU", "Rule A", "Takes effect", "2 Dec 2027")]  # soonest first; "was 2 Aug 2026" isn't a date ahead
+        ("US", "Rule E", "Takes effect", "1 Jan 2027"), ("US", "Key F", "Deadline", "About 17 Feb 2027"),
+        ("IN", "Rule C", "Takes effect", "About May 2027"), ("EU", "Rule A", "Takes effect", "2 Dec 2027"),
+        ("EU", "Key G", "Deadline", "31 Dec 2030")]  # soonest first; "was 2 Aug 2026" isn't a date ahead
     later = dates_ahead.expected(today)
     box = dates_ahead.section(rows, later, today, {"IN": "/tracker/india/"})
-    assert box.count("<tr>") == 6 and "in 14 days" in box and "About May 2027</td>" in box  # no countdown on "about"
+    assert box.count("<tr>") == 9 and "in 14 days" in box and "About May 2027</td>" in box  # no countdown on "about"
+    assert 'About 17 Feb 2027<small class="da-how">90 days after 19 Nov 2026</small>' in box
+    # more than a year off: folded, with the span it covers
+    assert box.index("Rule A") < box.index("<details") < box.index("Key G") and "Further ahead: Dec 2030 (1 date)" in box
     assert '<a href="/tracker/india/">India</a>: <a href="https://news.example/in"' in box and "said 20 Nov 2026" in box
-    india = dates_ahead.section(dates_ahead.mine(rows, "IN"), dates_ahead.mine(later, "IN"), today)
+    india = dates_ahead.section(dates_ahead.mine(rows, "IN"), dates_ahead.mine(later, "IN"), today, own="IN")
     assert "Rule C" in india and "Rule E" not in india and "<th>Place</th>" not in india
     assert dates_ahead.section([], [], today) == ""
 

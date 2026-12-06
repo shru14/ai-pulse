@@ -150,7 +150,9 @@
 .cp .da h2{margin-top:0}.cp .da h3{font-size:15px;margin:0 0 6px}
 .cp .da-note{margin:0 0 4px;color:var(--muted);font-size:14px}
 .cp .da .gt-wrap{margin-bottom:16px}
-.cp .da-left{display:block;color:var(--muted);font-size:12.5px}
+.cp .da-left,.cp .da-how{display:block;color:var(--muted);font-size:12.5px}.cp .da-how{white-space:normal;max-width:220px}
+@media (max-width:640px){.cp .da .gt-wrap{max-height:72vh;overflow-y:auto}}  /* phones: a long list scrolls in its box */
+.cp .da-more{margin:0 0 16px}.cp .da-more summary{cursor:pointer;font-weight:600;padding:6px 0}
 .cp .da-later{margin:0 0 14px;padding-left:20px;font-size:14px}.cp .da-later a{color:var(--ink);font-weight:600;text-decoration:none}
 /* phones: each record a card, its title on top, source, stage and date labelled side by side under it (data-l) */
 @media (max-width:640px){.cp .gt-wrap{overflow:visible}
