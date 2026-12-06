@@ -282,6 +282,25 @@ def test_topics_rule_fixes():
     assert hit("ai-encryption", "Bitcoin buckles as AI rattles encryption")
     assert not hit("ai-encryption", "HPE accelerates quantum readiness ahead of Q-day")
     assert not hit("ai-encryption", "Anthropic's Claude Opus 4.6 saw through an AI test, cracked the encryption, and grabbed the answers itself")
+    # outlets' curly apostrophes match rules written with '
+    assert hit("nvidia-huang-scandal", "Jensen Huang’s exit puts Nvidia’s support for open source in question")
+    assert hit("nvidia-huang-scandal", "Taiwan chip suppliers see limited impact from Nvidia leadership change")
+    assert hit("nvidia-huang-scandal", "Nvidia CEO faces public grilling at US Senate as Congress questions Jensen Huang")
+    assert not hit("nvidia-huang-scandal", "Nvidia clarifies when it will keep financing neoclouds after Huang's exit")
+    assert hit("ai-maths-proofs", "Anthropic uses Claude to formalize proof of Fermat’s Last Theorem")
+    assert hit("ai-human-control", "Anthropic delays its next AI model as Amodei calls for laws to slow the frontier")
+    assert hit("ai-human-control", "Anthropic CEO Amodei outlines plan to put 'speed limit' on AI improving itself")
+    assert hit("google-ai-schools", "Google will let schools disable its AI tools, but not without sacrificing Search")
+    assert hit("google-ai-schools", "Google's push for AI in schools sparks class action suit from parents")
+    assert not hit("google-ai-schools", "Google Classroom gives teachers an AI feature for quiz questions")
+    assert hit("korea-ai-exam-cheating", "South Korea education chief resigns amid AI cheating scandal")
+    assert not hit("korea-ai-exam-cheating", "Korea Ranked 10th in Digital and AI Competitiveness")
+    assert hit("meta-ai-labels", "Instagram cracks down on undisclosed realistic AI-generated content")
+    assert not hit("meta-ai-labels", "Vimeo joins YouTube and TikTok in launching new AI content labels")
+    assert hit("anthropic-compute-deals", "Anthropic signs $11.6 billion cloud deal with Akamai")
+    assert not hit("anthropic-compute-deals", "Anthropic's S-1 shows its compute commitments of $500 billion")
+    assert hit("openai-safety-firings", "OpenAI cuts ties with 3 safety researchers, WSJ reports")
+    assert not hit("openai-safety-firings", "OpenAI fires two AI safety researchers for alleged leaks")
 
 
 def test_topics_every_topic_has_its_cartoon_and_look():
@@ -307,6 +326,24 @@ def test_topics_note_lists_suggested_storylines(monkeypatch):
               "also": [{"url": "https://y.test/t"}]},
              {**card, "url": "https://x.test/r", "title": "OpenAI alerts 100 organisations after rogue AI agent incidents"}]
     assert [c["url"] for c in topics.unfollowed(cards, "2026-11-01")] == ["https://x.test/t"]
+
+
+def test_topics_storylines_need_more_than_five_alike(monkeypatch):
+    import numpy as np
+    from aipulse import topics
+    monkeypatch.setattr(topics, "NEW_STORYLINES", {})
+    card = {"category": "news", "summary": ""}
+    run = [{**card, "url": f"https://x.test/k{i}", "title": f"Exam cheating case, part {i}", "date": f"2026-11-1{i}"}
+           for i in range(6)]
+    short = [{**card, "url": f"https://x.test/s{i}", "title": f"Port strike, day {i}", "date": f"2026-11-1{i}"}
+             for i in range(5)]
+    one_day = [{**card, "url": f"https://x.test/d{i}", "title": f"Launch day {i}", "date": "2026-11-12"} for i in range(6)]
+
+    def encode(texts):  # stories of one run read alike, others don't
+        keys = ["Exam", "Port", "Launch"]
+        return np.array([[1.0 if t.startswith(k) else 0.0 for k in keys] for t in texts])
+    got = topics.storylines(run + short + one_day, "2026-11-01", encode=encode)
+    assert [[c["url"] for c in g] for g in got] == [[c["url"] for c in run]]
 
 
 def test_topics_note_lists_what_the_branch_adds(monkeypatch):

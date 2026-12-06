@@ -136,6 +136,8 @@ def main():
                         "topics.ADDED or topics.LEFT_OUT)")
     tp.add_argument("--unfollowed", action="store_true", help="instead, the stories no topic follows, most-carried "
                     "first (to spot new storylines for topics.NEW_STORYLINES)")
+    tp.add_argument("--storylines", action="store_true", help="instead, groups of more than 5 unfollowed stories that "
+                    "read alike (the local story model): new storylines for topics.NEW_STORYLINES")
     pp = sub.add_parser("press", help="stories that may report on a paper, not checked yet for Papers that made the "
                         "news (to check by hand and add to press.CHECKED or press.LEFT_OUT)")
     sh = sub.add_parser("safety", help="stories that may be a new safety document, not checked yet for the AI safety "
@@ -647,6 +649,14 @@ def main():
         from . import topics
         found = site_data(a.data) if a.data else store.cards(store.connect(a.db), limit=10**9)[0]
         since = (date.today() - timedelta(days=a.days)).isoformat() if a.days else ""
+        if a.storylines:
+            groups = topics.storylines(found, since)
+            print(f"Possible new storylines from {since or 'the start'} ({len(groups)}), most recently active first:")
+            for g in groups:
+                print(f"\n  {len(g)} stories, {g[0]['date']} to {g[-1]['date']}:")
+                for c in g:
+                    print(f"    {c['date']} {c['source']}: {c['title']}\n      {c['url']}\n      {c.get('summary') or ''}")
+            return
         if a.unfollowed:
             rest = topics.unfollowed(found, since)
             print(f"In no topic from {since or 'the start'} ({len(rest)}), most-carried first:")
