@@ -10,11 +10,12 @@ corrected rather than left wrong.
 """
 from __future__ import annotations
 
+import re
 from collections import Counter
 from html import escape
 from pathlib import Path
 
-from . import findings, monthly, pages, release_cards, rss
+from . import findings, kind_pages, monthly, pages, release_cards, rss
 
 SLUG = "behind-the-numbers/"
 NAME = "Behind the Numbers"
@@ -134,6 +135,15 @@ PIECES: dict[str, dict] = {
                 "On 1 January 2027, New York's RAISE Act, as amended, takes effect, with safety and transparency "
                 "rules for frontier AI developers. We'll count releases after that date in the same way."]),
         ],
+        # the pages the words name, linked where first named (labs link to their releases page on their own)
+        # labs with no page of their own here: their own site, or their Hugging Face organisation, as Release cards shows
+        "links": {"RAISE Act": "https://www.nysenate.gov/legislation/bills/2025/S8828",
+                  "finding page": "/findings/2026-11/safety-documents-by-country/",
+                  "Thinking Machines": "https://thinkingmachines.ai/", "Cloudflare": "https://www.cloudflare.com/",
+                  "MiniMax": "https://www.minimax.io/", "Reflection AI": "https://reflection.ai/",
+                  "Writer": "https://writer.com/", "Tencent": "https://www.tencent.com/",
+                  "Baidu": "https://huggingface.co/baidu", "Moonshot": "https://huggingface.co/moonshotai",
+                  "StepFun": "https://huggingface.co/stepfun-ai", "Z.ai": "https://huggingface.co/zai-org"},
         "sources": [
             ("Release cards", "/release-cards/", "Every release and its safety document"),
             ("The finding", "/findings/2026-11/safety-documents-by-country/", "Every row behind the number"),
@@ -151,15 +161,36 @@ PIECES: dict[str, dict] = {
 
 # ---------- HTML ----------
 
-def _labs_table(rows: list[tuple[str, int, int]]) -> str:
+def lab_pages() -> dict[str, str]:
+    """Each lab with its own page of releases on the site (releases/<lab>/)."""
+    have = set(kind_pages.paths())
+    return {lab: f"/releases/{kind_pages.slug(lab)}/" for lab in release_cards.COUNTRY
+            if f"releases/{kind_pages.slug(lab)}/" in have}
+
+
+def _labs_table(rows: list[tuple[str, int, int]], links: dict[str, str]) -> str:
+    def name(lab):
+        return f'<a href="{escape(links[lab])}"{_ext(links[lab])}>{escape(lab)}</a>' if lab in links else escape(lab)
     return ('<div class="fd-scroll"><table class="mt fd-rows bn-labs"><thead><tr><th>Lab</th><th>Major releases</th>'
             '<th>With a safety document</th></tr></thead><tbody>'
-            + "".join(f"<tr><td>{escape(lab)}</td><td>{n}</td><td>{k}</td></tr>" for lab, n, k in rows)
+            + "".join(f"<tr><td>{name(lab)}</td><td>{n}</td><td>{k}</td></tr>" for lab, n, k in rows)
             + "</tbody></table></div>")
 
 
-def _paras(ps: list[str], table: str) -> str:
-    return "".join(table if p == LABS else f"<p>{p}</p>" for p in ps)
+def _linked(p: str, links: dict[str, str], used: set[str]) -> str:
+    """A paragraph with each name in `links` linked where the page first names it."""
+    for name in sorted(links, key=len, reverse=True):
+        if name in used:
+            continue
+        p, n = re.subn(rf"(?<![\w/>-]){re.escape(name)}(?![\w<])",
+                       f'<a class="bn-a" href="{escape(links[name])}"{_ext(links[name])}>{escape(name)}</a>', p, count=1)
+        if n:
+            used.add(name)
+    return p
+
+
+def _paras(ps: list[str], table: str, links: dict[str, str], used: set[str]) -> str:
+    return "".join(table if p == LABS else f"<p>{_linked(p, links, used)}</p>" for p in ps)
 
 
 def _ext(url: str) -> str:
@@ -173,14 +204,16 @@ def cite(month: str) -> str:
 
 def _page(month: str, f: dict, t: dict, parts) -> str:
     p = PIECES[month]
-    table = _labs_table(labs(month, t))
+    links = {**lab_pages(), **p.get("links", {})}
+    used: set[str] = set()
+    table = _labs_table(labs(month, t), links)
     body = (f'<div class="mi fdp bnp">\n<div class="topic-hero ins-hero"><img class="photo" src="/photos/cartoons/pages/monthly.svg" alt="">'
             f'<div class="over"><span class="kind">Pulse Central · {NAME}</span>'
             f'<span class="num">{monthly.name(month)}</span><h1>{escape(p["question"])}</h1></div></div>\n'
-            f'<section class="fd-box"><h2>What we studied</h2>{_paras(p["studied"], table)}</section>\n'
-            f'<section class="fd fd-lead"><div class="fd-in"><div><h2 class="bn-h">The short answer</h2>{_paras(p["answer"], table)}</div>'
+            f'<section class="fd-box"><h2>What we studied</h2>{_paras(p["studied"], table, links, used)}</section>\n'
+            f'<section class="fd fd-lead"><div class="fd-in"><div><h2 class="bn-h">The short answer</h2>{_paras(p["answer"], table, links, used)}</div>'
             f'<div class="fd-fig">{f["chart"]}<p class="fd-read">How to read: {escape(f["read"])}</p></div></div></section>\n'
-            + "".join(f'<section class="fd-box"><h2>{escape(h)}</h2>{_paras(ps, table)}</section>\n' for h, ps in p["parts"])
+            + "".join(f'<section class="fd-box"><h2>{escape(h)}</h2>{_paras(ps, table, links, used)}</section>\n' for h, ps in p["parts"])
             + f'<section class="fd-box fd-cite-box"><h2>Cite this piece</h2><p class="fd-cite">{escape(cite(month))}</p>'
             f'<div class="fd-acts"><button class="fd-btn p" type="button" data-cite="{escape(cite(month))}">Copy citation</button>'
             f'<a class="fd-btn" href="/{f["path"]}">Open the finding</a></div></section>\n'

@@ -2953,3 +2953,5 @@ a.subscribe-btn{text-decoration:none}
 .cp .bn-st a{color:inherit}
 @media (max-width:640px){.cp .bn-st tbody th{white-space:normal}}
 .cp #findings .bn-link{margin-top:14px}
+.cp .bnp .bn-a,.cp .bnp .bn-labs a{color:inherit;font-weight:inherit;text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:3px;text-underline-offset:3px}
+.cp .bnp .bn-a:hover,.cp .bnp .bn-labs a:hover{background:var(--mark);color:#000}
