@@ -209,7 +209,8 @@ def test_tracker_has_a_page_per_country_with_official_records_only(tmp_path):
     page = (tmp_path / "tracker" / "united-kingdom" / "index.html").read_text(encoding="utf-8")
     assert '<img src="flags/gb.svg" alt=""></span><div><h1>AI laws and bills in the United Kingdom</h1>' in page and "<h2>Proposals</h2>" in page
     assert "<h2>AI bodies</h2>" in page and page.index("AI Act 3") < page.index("AI Act 1")  # newest first
-    assert page.count('<table class="gt">') == 2 and '<li><a href="https://e.com/' not in page  # a table per kind: Proposals, AI bodies
+    records = page.split('<section class="da">')[0] + page.split('<section class="da">')[-1].split("</section>", 1)[-1]
+    assert records.count('<table class="gt">') == 2 and '<li><a href="https://e.com/' not in page  # a table per kind: Proposals, AI bodies
     assert 'rel="canonical" href="https://projectaipulse.com/tracker/united-kingdom/"' in page
     assert 'href="/tracker/united-kingdom/"' in (tmp_path / "tracker" / "index.html").read_text(encoding="utf-8")
     # labels for search engines: each bill is Legislation; tracker.csv is a Dataset (Google Dataset Search)
@@ -220,6 +221,36 @@ def test_tracker_has_a_page_per_country_with_official_records_only(tmp_path):
     assert "Back to the live Regulation tracker page" in page and 'src="flags/gb.svg"' in page
     assert 'src="flags/gb.svg"' in (tmp_path / "tracker" / "index.html").read_text(encoding="utf-8")
     assert (tmp_path / "flags" / "gb.svg").is_file() and not (tmp_path / "flags" / "in.svg").exists()
+
+
+def test_dates_ahead_from_checked_rules_and_open_consultations(tmp_path, monkeypatch):
+    from aipulse import consultations, dates_ahead, sector_rules
+    monkeypatch.setattr(sector_rules, "HAND", [
+        ("finance", "EU", "Law", "Rule A", "From 2 Dec 2027, set by a later act (was 2 Aug 2026)", "", "https://eu.example/a"),
+        ("health", "EU", "Law", "Rule A", "From 2 Dec 2027", "", "https://eu.example/a"),  # same rule, two sectors: once
+        ("finance", "DE", "Rule", "Rule B", "KAIT ended 16 Jan 2025; BAIT ends by 31 Dec 2026", "", "https://de.example/b"),
+        ("finance", "IN", "Law", "Rule C", "Rules notified Nov 2025; duties apply from about May 2027", "", "https://in.example/c"),
+        ("finance", "US", "Law", "Rule D", "Since 17 Apr 2026", "", "https://us.example/d"),  # past: left out
+        ("finance", "US", "Law", "Rule E", "Signed 14 May 2026; from 1 Jan 2027", "", "https://us.example/e")])
+    monkeypatch.setattr(consultations, "ADDED", [
+        ("UK", "Open one", "DSIT", "2026-12-20", "https://gov.example/open", ""),
+        ("India", "Closed one", "MeitY", "2026-11-01", "https://gov.example/closed", "")])
+    monkeypatch.setattr(consultations, "COMING", [("India", "Paper on AI", "MeitY", "In the coming weeks",
+                                                   "https://news.example/in", "2026-11-20")])
+    conn = store.connect(tmp_path / "t.db")
+    today = date(2026, 12, 6)
+    rows = dates_ahead.rows(conn, today)
+    assert [(r["code"], r["title"], r["what"], r["shown"]) for r in rows] == [
+        ("GB", "Open one", "Consultation closes", "20 Dec 2026"), ("DE", "Rule B", "Ends", "31 Dec 2026"),
+        ("US", "Rule E", "Takes effect", "1 Jan 2027"), ("IN", "Rule C", "Takes effect", "About May 2027"),
+        ("EU", "Rule A", "Takes effect", "2 Dec 2027")]  # soonest first; "was 2 Aug 2026" isn't a date ahead
+    later = dates_ahead.expected(today)
+    box = dates_ahead.section(rows, later, today, {"IN": "/tracker/india/"})
+    assert box.count("<tr>") == 6 and "in 14 days" in box and "About May 2027</td>" in box  # no countdown on "about"
+    assert '<a href="/tracker/india/">India</a>: <a href="https://news.example/in"' in box and "said 20 Nov 2026" in box
+    india = dates_ahead.section(dates_ahead.mine(rows, "IN"), dates_ahead.mine(later, "IN"), today)
+    assert "Rule C" in india and "Rule E" not in india and "<th>Place</th>" not in india
+    assert dates_ahead.section([], [], today) == ""
 
 
 def test_type_pages_are_tables_with_column_filters(tmp_path):
