@@ -43,7 +43,10 @@ _HUANG = (r"\bAlice Huang\b|\b(Jensen )?Huang\b.{0,120}\b(spy|spies|spying|espio
           # his exit as chief in November 2026 and his return
           r"|\bHuang'?s (return|comeback|departure|exit|resignation)\b|\bHuang\b.{0,40}\b(reinstat\w*|returns to|back as CEO"
           r"|back at Nvidia|steps? down|stepped down)\b|\bHuang back\b|\breinstat\w*.{0,40}\bJensen Huang\b"
-          r"|\bNvidia\b.{0,60}\bwithout (Jensen )?Huang\b|\bNvidia CEO'?s? (exit|departure)\b|\bMegaspeed\b")
+          r"|\bNvidia\b.{0,60}\bwithout (Jensen )?Huang\b|\bNvidia CEO'?s? (exit|departure)\b|\bMegaspeed\b"
+          r"|\bHuang'?s?\b.{0,30}\b(return|exit|departure|resign\w*)\b|\bNvidia\b.{0,40}\bleadership change\b"
+          r"|\bwho'?s Colette Kress\b|\bColette Kress\b.{0,30}\btakes over\b|\b(Senate|Congress)\b.{0,80}\bJensen Huang\b"
+          r"|\bJensen Huang\b.{0,60}\b(security clearance|apologi\w*|dimisi\w*|(once )?again leads Nvidia)\b|\bBack to Nvidia\b")
 _HUANG_ONLY = rf"(?s)^(?!.*\b(exports?|curbs?|export controls?|smuggl\w*)\b).*(?:{_HUANG})"
 TOPICS: dict[str, dict] = {
     "eu-ai-act": dict(
@@ -71,6 +74,8 @@ TOPICS: dict[str, dict] = {
              "the board's inquiry, his exit and return as chief, lawsuits, questions from Congress and the swings in "
              "Nvidia's shares.",
         words=_HUANG,
+        # chip rules, Nvidia's financing and results previews only mention his exit in passing
+        exclude=r"\bchip curbs\b|\bneoclouds?\b|\bquestions Nvidia should answer\b",
         related=("nvidia-chips-china",)),
     "anthropic-pentagon": dict(
         name="Anthropic and the Pentagon", kind="Company",
@@ -317,7 +322,10 @@ TOPICS: dict[str, dict] = {
         words=r"\bself-improving AI\b|\brecursive self-improvement\b|\bAI-driven (model|AI) development\b"
               r"|\bAI (is being used )?to build AI\b|\bintelligence explosion\b|\bremain in control\b"
               r"|\bsurrender\w* (human )?(control|agency)\b|\bpauses? frontier\b"
-              r"|\bAI\b.{0,60}\b(outpac\w*|beyond|escap\w*|out of) (human|our) control\b",
+              r"|\bAI\b.{0,60}\b(outpac\w*|beyond|escap\w*|out of) (human|our) control\b"
+              # calls to slow the frontier (Amodei's "speed limit", Sep-Nov 2026)
+              r"|\bspeed limit\b.{0,40}\bAI improving itself\b|\bslow(ing)? the (AI )?frontier\b|\bcalls? to (slow|pace) AI\b"
+              r"|\bplan to slow AI development\b|\bslowdown calls\b",
         # research write-ups, startups' funding rounds and OpenAI's nonprofit are other stories
         exclude=r"\bGuide\b|\bmemoriz\w*|\bLoRA\b|\bOracle\b|Collective Intelligence|\bnonprofit\b|\bApex species\b"
                 r"|\bPromptbreeder\b|\bSEALONG\b|\bDarwin G\w*del\b|\bHyperagents\b|\bOpenClaw\b|\bcompute deal\b"
@@ -336,6 +344,57 @@ TOPICS: dict[str, dict] = {
         exclude=r"\bquantum-safe architecture\b|\bquantum readiness\b|\bOpaque buys\b|\bBirthday Week\b|\bISO 27001\b"
                 r"|\bsaw through an AI test\b|\bcyberattackers\b|\bchart a course\b|\bKyber Galaxy\b|\bVera Rubin\b|\bMythos\b",
         related=("ai-human-control",)),
+    "google-ai-schools": dict(
+        name="Google, AI and schools", kind="Education",
+        what="Google's plan that schools which turn off its AI tools also lose Search, and the backlash from teachers, "
+             "staff and parents that followed, up to a class action.",
+        words=r"\bGoogle\b.{0,80}\b(AI|AI tools|AI Search)\b.{0,60}\b(in schools|in classrooms?|school systems?)\b"
+              r"|\bschools? (that )?(ban|restrict|turn off|disable)\w*\b.{0,30}\bAI\b.{0,80}\bSearch\b"
+              r"|\bSearch\b.{0,60}\bschools? (that )?(ban|restrict)\w* AI\b|\bschools\b.{0,40}\b(disable|turn off)\b.{0,30}"
+              r"\b(Google's|its) AI\b|\bclassroom accounts\b.{0,80}\bAI\b|\bGoogle without AI\b|\bAI in Google search\w*\b"
+              r"|\bGoogle\b.{0,40}\b(forc\w*|push\w*) AI on students\b|\bDuckDuckGo\b.{0,60}\bschools\b",
+        related=("google-antitrust-ai",)),
+    "korea-ai-exam-cheating": dict(
+        name="AI cheating in South Korea's exams", kind="Education",
+        what="Cases of AI used to cheat in South Korea's national exams: AI glasses at the entrance exam, a top "
+             "scorer's confession, the inquiry and the resignations that followed.",
+        words=r"\b(South )?Korea\w*\b.{0,120}\b(exam|test)\w*\b.{0,120}\b(cheat\w*|AI glasses)\b"
+              r"|\b(cheat\w*|AI glasses)\b.{0,120}\b(South )?Korea\w*\b.{0,120}\b(exam|test)\w*\b"
+              r"|\b(South )?Korea\w*\b.{0,60}\bAI cheating\b"),
+    "meta-ai-labels": dict(
+        name="Meta's AI content labels", kind="Platforms",
+        what="How Meta marks AI-made posts on Instagram, Facebook and Threads: its labels, the rows over real photos "
+             "tagged as AI, and the crackdown on unlabelled AI content and AI profiles.",
+        words=r"\b(Meta|Instagram|Facebook|Threads)\b.{0,80}\b(Made with AI|AI info|Imagined with AI|undisclosed|unlabel\w*"
+              r"|unmarked)\b|\b(label\w*|penaliz\w*|hide|hid\w*|crack\w* down|disclos\w*)\b.{0,60}\b(AI[- ]generated"
+              r"|realistic AI|AI) (content|images?|imagery|profiles?|posts?)\b.{0,80}\b(Meta|Instagram|Facebook|Threads)\b"
+              r"|\b(Meta|Instagram|Facebook|Threads)\b.{0,80}\b(label\w*|penaliz\w*|hide|hid\w*|crack\w* down|disclos\w*)\b"
+              r".{0,60}\b(AI[- ]generated|realistic AI|AI) (content|images?|imagery|profiles?|posts?)\b"
+              r"|\bInstagram\b.{0,60}\bsynthetic influencers\b",
+        # other platforms' labels, publishers' licences, training data, teens and explicit images are other stories
+        exclude=r"\bpublishers\b|\btraining\b|\bteens?\b|\bOpenAI will\b|\bVimeo\b|\bexplicit\b",
+        related=("grok-deepfakes",)),
+    "anthropic-compute-deals": dict(
+        name="Anthropic's compute deals", kind="Infrastructure",
+        what="The run of cloud, chip and data-centre deals Anthropic has signed to train and run Claude, and what they "
+             "add up to.",
+        words=r"\bAnthropic\b.{0,120}\b(compute|cloud|data[- ]cent(er|re)|GPU|TPU|chips?|capacity)\b.{0,40}\b(deals?"
+              r"|contracts?|agreements?|commitments?|pact|spending)\b|\b(compute|cloud|data[- ]cent(er|re)|GPU|TPU|capacity) "
+              r"(deals?|contracts?|agreements?|commitments?)\b.{0,80}\bAnthropic\b|\bAnthropic\b.{0,60}\b(compute"
+              r"|computing infrastructure)\b.{0,40}\$\d",
+        # its IPO filings and a staffing story are other stories
+        exclude=r"\bIPO\b|\bS-1\b|\bdata cent(er|re) team\b|\bClaude Code subscription\b",
+        related=("ai-ipos", "stargate")),
+    "openai-safety-firings": dict(
+        name="OpenAI's fired safety researchers", kind="Company",
+        what="OpenAI's firing of three safety researchers in October 2026 over alleged leaks to an outside safety "
+             "group, and their dispute of the claims.",
+        words=r"\bOpenAI\b.{0,80}\b(fires?|fired|firings|cuts ties with|dismiss\w*|let go)\b.{0,80}\b(safety|researchers?)\b"
+              r"|\b(fired|dismissed) (OpenAI )?(AI )?safety researchers?\b|\bOpenAI'?s safety crisis\b"
+              r"|\bfirings\b.{0,80}\bOpenAI'?s safety\b",
+        # the 2024 firings were a different case
+        exclude=r"\btwo AI safety researchers\b",
+        related=("lab-audits",)),
 }
 
 # Each topic's picture is our own cartoon, templates/photos/cartoons/<slug>.svg (no real people, no logos). LOOK holds
@@ -377,6 +436,11 @@ LOOK = {
     "apple-v-openai": ("US",),
     "ai-human-control": (),
     "ai-encryption": (),
+    "google-ai-schools": ("US",),
+    "korea-ai-exam-cheating": ("KR",),
+    "meta-ai-labels": (),
+    "anthropic-compute-deals": (),
+    "openai-safety-firings": (),
 }
 # Topics folded into another: old slug -> the topic its page now sends readers to
 MOVED = {"riemann-proof": "ai-maths-proofs"}
@@ -1141,7 +1205,8 @@ def matches(slug: str, card: dict) -> bool:
     if card.get("bill"):  # a tracked bill: only where the topic lists it
         return card["bill"] in t.get("bills", ())
     words, exclude = _RULES[slug]
-    text = f"{card.get('title') or ''} {card.get('summary') or ''}"
+    # outlets write ’ for ': the rules are written with '
+    text = f"{card.get('title') or ''} {card.get('summary') or ''}".replace("\u2019", "'").replace("\u2018", "'")
     return bool(words.search(text)) and not (exclude and exclude.search(text))
 
 
@@ -1224,6 +1289,47 @@ def unfollowed(cards: list[dict], since: str = "") -> list[dict]:
     held = {u for urls in NEW_STORYLINES.values() for u in urls}
     out = [c for c in cards if _open(c, since, held) and not any(matches(s, c) for s in TOPICS)]
     return sorted(out, key=lambda c: (len(c.get("also") or []), c["date"]), reverse=True)
+
+
+# New storylines (owner, 6 Dec 2026): a run of stories counts as a storyline only past 5 linking points. The local
+# story model joins two unfollowed stories when they read at least STORY_NEAR alike; a group of STORY_MIN or more on
+# at least STORY_DAYS days is suggested. A group over STORY_MAX is a broad theme the joins chained, not one storyline.
+# 0.82 was set on the stories of 6 Sep-6 Dec 2026: it found the Korean exam cheating, Google's AI in schools and
+# OpenAI's safety firings groups, each whole, and nothing chained past 35.
+STORY_NEAR, STORY_MIN, STORY_DAYS, STORY_MAX = 0.82, 6, 2, 60
+
+
+def storylines(cards: list[dict], since: str = "", encode=None) -> list[list[dict]]:
+    """Groups of STORY_MIN or more unfollowed stories from `since` that read alike (the local story model), each oldest
+    first, the most recently active group first: where the daily job finds new storylines. [] without the model.
+    `encode` (texts -> unit vectors) is for tests."""
+    if encode is None:
+        from . import embed
+        if not embed.available():
+            return []
+        encode = embed.encode
+    from . import embed
+    import numpy as np
+    rest = unfollowed(cards, since)
+    if len(rest) < STORY_MIN:
+        return []
+    vecs = np.asarray(encode([embed.story_text(c["title"], c.get("summary") or "") for c in rest]))
+    alike = vecs @ vecs.T
+    root = list(range(len(rest)))
+
+    def find(i: int) -> int:
+        while root[i] != i:
+            root[i] = root[root[i]]
+            i = root[i]
+        return i
+    for a, b in zip(*np.nonzero(np.triu(alike, 1) >= STORY_NEAR)):
+        root[find(int(a))] = find(int(b))
+    groups: dict[int, list[dict]] = {}
+    for i, c in enumerate(rest):
+        groups.setdefault(find(i), []).append(c)
+    out = [sorted(g, key=lambda c: c["date"]) for g in groups.values()
+           if STORY_MIN <= len(g) <= STORY_MAX and len({c["date"] for c in g}) >= STORY_DAYS]
+    return sorted(out, key=lambda g: (g[-1]["date"], len(g)), reverse=True)
 
 
 def note(base: str, branch: str) -> tuple[str, str, str] | None:
