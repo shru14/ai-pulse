@@ -13,7 +13,7 @@ from datetime import date
 from html import escape
 from pathlib import Path
 
-from . import infra_watch, jurisdictions, pages, rss
+from . import dates_ahead, infra_watch, jurisdictions, pages, rss
 from .bills import LABELS, OFFICIAL_SOURCES
 
 MIN_RECORDS = 2  # the owner's choice, 12 Oct 2026 (was 3)
@@ -108,6 +108,8 @@ def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:
     (out / "flags").mkdir(parents=True, exist_ok=True)
     for code in places:
         shutil.copy(FLAGS / flag(code), out / "flags" / flag(code))
+    links = {code: f"/tracker/{slug(names[code])}/" for code in places}
+    dated, later = dates_ahead.rows(conn, today), dates_ahead.expected(today)
     paths = []
     for code in places:
         name, items = names[code], sorted(by_place[code], key=lambda c: c["date"], reverse=True)
@@ -141,6 +143,7 @@ def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:
         body = (pages.band("reg", f'<img src="flags/{flag(code)}" alt="">', "photos/cartoons/pages/tracker.svg",
                            heading(code, name), ask, 'Official records of bills, laws and regulators, newest '
                            'first, each with its stage and a link to the source. <a href="/tracker/">All places</a>')
+                + dates_ahead.section(dates_ahead.mine(dated, code), dates_ahead.mine(later, code), today, own=code)
                 + "\n".join(sections))
         (out / path).mkdir(parents=True, exist_ok=True)
         (out / path / "index.html").write_text(pages.page(title, description, path, body, data, parts, back, note), encoding="utf-8")
@@ -150,12 +153,13 @@ def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:
             (out / "tracker" / old / "index.html").write_text(
                 f'<!doctype html><meta charset="utf-8"><link rel="canonical" href="/{path}">'
                 f'<meta http-equiv="refresh" content="0; url=/{path}"><a href="/{path}">{escape(name)}</a>', encoding="utf-8")
-    links = "\n".join(f'<a href="/tracker/{slug(names[code])}/"><img class="flag" src="flags/{flag(code)}" alt="">{escape(names[code])}</a>' for code in places)
+    buttons = "\n".join(f'<a href="/tracker/{slug(names[code])}/"><img class="flag" src="flags/{flag(code)}" alt="">{escape(names[code])}</a>' for code in places)
     body = (pages.band("reg", "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18",
                        "photos/cartoons/pages/tracker.svg", "AI laws by country", "Where are AI rules being made?",
                        "The Regulation tracker's official records, a page per place. Places with fewer records are on "
                        'the live tracker. <a href="/standards/">AI standards</a>')
-            + f'<div class="places">\n{links}\n</div>')
+            + (ahead := dates_ahead.section(dated, later, today, links))
+            + ("<h2>Places</h2>\n" if ahead else "") + f'<div class="places">\n{buttons}\n</div>')
     data = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "name": "AI laws by country", "url": f"{rss.SITE}tracker/"},
         dataset([c for code in by_place for c in by_place[code]], [names[code] for code in places], today)]}
