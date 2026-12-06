@@ -2860,3 +2860,70 @@ a.subscribe-btn{text-decoration:none}
 .pz-m[data-kind=error]{color:var(--c-reg)}
 .pz-s{font-size:13px;color:var(--muted);margin:12px 0 0}
 @media (max-width:640px){.pz{width:100%;max-width:100%;margin:auto 0 0;border-radius:14px 14px 0 0;border-bottom:0;padding:18px 16px 22px}.pz h2{font-size:18px}}
+
+/* Findings (findings.py): the issue's What our records show and The month's record, and each finding's own page.
+   Boxed, thin charts with a value on every mark, the phrase to quote on yellow, rounded buttons */
+.cp .mi{--fd-us:var(--focus);--fd-cn:#D55E00;--fd-focus:var(--focus);--fd-ctx:var(--ctx);--fd-box:color-mix(in srgb,var(--ink) 16%,transparent)}
+:root[data-theme="dark"] .cp .mi{--fd-cn:#E69F00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cp .mi{--fd-cn:#E69F00}}
+.cp .fd-intro{margin:8px 0 16px;color:var(--muted)}
+.cp .fd,.cp .fd-box{border:1px solid var(--fd-box);border-radius:12px;padding:20px 22px;margin-top:14px;background:var(--bg)}
+.cp .fd-in{display:grid;grid-template-columns:minmax(260px,5fr) 7fr;gap:26px;align-items:start}
+.cp .fd-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.cp .fd-two .fd{margin-top:0;display:flex;flex-direction:column}
+.cp .fd-two .fd-in{grid-template-columns:1fr;gap:10px}
+.cp .fd-two .fd-cite{margin-top:auto}
+.cp .fd-tag{font-size:13px;color:var(--muted)}
+.cp .fd-big{font:400 clamp(40px,4.6vw,54px)/1 var(--display);margin:10px 0 4px;color:var(--ink)}
+.cp .fd.fd-lead .fd-big{font-size:clamp(46px,5.6vw,66px)}
+.cp .fd-big small{display:block;margin-top:8px;font:400 17px/1.35 var(--body)}
+.cp .fd-head{font:400 clamp(18px,1.8vw,21px)/1.4 var(--body);margin:12px 0 8px}
+.cp .fd-head mark,.cp .fd-cite-box mark{background:var(--mark);color:#000;padding:0 4px;border-radius:3px}
+.cp .fd-why{margin:0 0 10px}
+.cp .fd-fig{min-width:0}
+.cp .fd-ch{display:block;width:100%;height:auto;overflow:visible}
+.cp .fd-ch text{font:12.5px var(--body);fill:var(--muted)}
+.cp .fd-ch .vl{font-size:12.5px;paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.cp .fd-ch .key{fill:var(--ink);font-size:13px}
+.cp .fd-ch .mo.now{fill:var(--ink)}
+.cp .fd-ch .gl{stroke:color-mix(in srgb,var(--ink) 12%,transparent)}
+.cp .fd-ch .ax{stroke:var(--ink)}
+.cp .fd-read{font-size:13.5px;color:var(--muted);margin:6px 0 0}
+.cp .fd-cite{font:12.5px/1.5 var(--mono);background:color-mix(in srgb,var(--ink) 5%,var(--bg));border-radius:8px;padding:8px 10px;margin:14px 0 0;overflow-wrap:anywhere}
+.cp .fd-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cp .fd-btn{display:inline-block;padding:7px 14px;border:1px solid var(--ink);border-radius:9px;background:var(--bg);color:var(--ink);font:500 14px var(--body);text-decoration:none;cursor:pointer}
+.cp .fd-btn.p{background:var(--focus);border-color:var(--focus);color:#fff}
+:root[data-theme="dark"] .cp .fd-btn.p{color:#000}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cp .fd-btn.p{color:#000}}
+.cp .fd-btn:hover,.cp .fd-btn:focus-visible{background:var(--mark);border-color:var(--mark);color:#000;text-decoration:none}
+.cp .fd-rec{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.cp .fd-rec .fd-box{margin-top:0;display:flex;flex-direction:column}
+.cp .fd-rec h3{font:600 16px/1.3 var(--body);margin:0}
+.cp .fd-n{font:400 38px/1.1 var(--display);margin:6px 0 2px}
+.cp .fd-sub{font-size:14px;color:var(--muted);margin:0 0 10px}
+.cp .fd-t{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:12px}
+.cp .fd-t th,.cp .fd-t td{text-align:left;font-weight:400;padding:6px 0;border-top:1px solid var(--fd-box);vertical-align:top}
+.cp .fd-t th{color:var(--muted);padding-right:12px}
+.cp .fd-rec .fd-t td{text-align:right;white-space:nowrap}
+.cp .fd-rec .fd-btn{margin-top:auto;align-self:flex-start}
+.cp .mi .fd-h{font:400 clamp(18px,2vw,22px)/1.2 var(--display);margin:6px 0 4px}
+.cp .fd-fold{border-top:1px solid var(--fd-box);padding:0;margin-top:14px}
+.cp .fd-fold:last-of-type{border-bottom:1px solid var(--fd-box)}
+.cp .fd-fold > summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;cursor:pointer;padding:12px 4px;font:400 18px/1.3 var(--display)}
+.cp .fd-fold > summary::-webkit-details-marker{display:none}
+.cp .fd-fold > summary::after{content:"+";font:400 18px var(--mono);color:var(--muted)}
+.cp .fd-fold[open] > summary::after{content:"–"}
+.cp .fd-fold > summary:hover{background:color-mix(in srgb,var(--ink) 5%,transparent);border-radius:8px}
+.cp .fd-fold[open]{padding-bottom:14px}
+.cp #news .ins-link{margin-top:20px}
+.cp .fdp .fd-box h2{font:400 20px/1.2 var(--display);margin:0 0 10px;border:0;padding:0;text-transform:none;letter-spacing:0}
+.cp .mi.fdp .ins-hero h1{font-size:clamp(22px,2.6vw,32px);line-height:1.2;max-width:min(720px,62%)}
+@media (max-width:640px){.cp .mi.fdp .ins-hero h1{max-width:none}}
+.cp .fdp .fd-box h2::before{content:none}
+.cp .fdp .fd-t th{width:170px}
+.cp .fd-scroll{overflow-x:auto}
+.cp .fd-rows{width:100%;font-size:14px}
+.cp .fdp .issue-nav{margin-top:22px}
+@media (max-width:860px){.cp .fd-in,.cp .fd-two{grid-template-columns:1fr}}
+@media (max-width:640px){.cp .fd-ch text,.cp .fd-ch .vl{font-size:19px}.cp .fd-ch .key{font-size:20px}.cp .fd,.cp .fd-box{padding:16px}.cp .fd-scroll{max-height:72vh;overflow:auto}.cp .fdp .fd-t th{width:auto}}
+@media print{.cp .fd-acts,.cp .fd-btn{display:none!important}.cp .fd-fold{display:block}.cp .fd,.cp .fd-box{break-inside:avoid}}
