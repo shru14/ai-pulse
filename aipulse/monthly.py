@@ -517,6 +517,9 @@ def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:
     issues = [m for m in months(today) if by_month.get(m)]
     counts = {m: word_counts(by_month[m]) for m in issues}
     recs, found = findings.build(conn, out, issues, parts)  # each issue's findings and record, and their pages
+    from . import behind
+    pieces = behind.build(conn, out, issues, recs, parts)  # Behind the Numbers, the strongest finding in depth
+    found += [behind.path(m) for m in pieces]
     (out / "monthly").mkdir(parents=True, exist_ok=True)
     used: set[str] = set()
     shelf, paths = [], []
@@ -549,7 +552,8 @@ def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:
                 # 1. what our hand-checked tables show (findings.py): a page each to cite
                 + (f'<section class="sheet" id="findings"><h2>What our records show</h2><p class="fd-intro">'
                    f'{["One finding", "Two findings", "Three findings"][len(fs) - 1]} from tables we check by hand. '
-                   f'Each has its own page to link to and cite.</p>{findings.section(fs)}</section>\n' if fs else "")
+                   f'Each has its own page to link to and cite.</p>{findings.section(fs)}'
+                   + (behind.link(m, pieces[m]) if m in pieces else "") + '</section>\n' if fs else "")
                 # 2. what happened: the tables' counts, then every rule that moved
                 + (f'<section class="sheet" id="record"><h2>The month\'s record</h2><p class="fd-intro">What happened in '
                    f'{name(m).split()[0]}, from official records and the labs\' own pages.</p>{findings.record_html(boxes)}'

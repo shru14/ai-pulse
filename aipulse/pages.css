@@ -2927,3 +2927,20 @@ a.subscribe-btn{text-decoration:none}
 @media (max-width:860px){.cp .fd-in,.cp .fd-two{grid-template-columns:1fr}}
 @media (max-width:640px){.cp .fd-ch text,.cp .fd-ch .vl{font-size:19px}.cp .fd-ch .key{font-size:20px}.cp .fd,.cp .fd-box{padding:16px}.cp .fd-scroll{max-height:72vh;overflow:auto}.cp .fdp .fd-t th{width:auto}}
 @media print{.cp .fd-acts,.cp .fd-btn{display:none!important}.cp .fd-fold{display:block}.cp .fd,.cp .fd-box{break-inside:avoid}}
+/* Behind the Numbers (behind.py): the finding's page, with the words in boxed parts and the sources in small print */
+.cp .bnp .fd-box p,.cp .bnp .fd p{margin:0 0 12px;line-height:1.6}
+.cp .bnp .fd-box p:last-child,.cp .bnp .fd p:last-child{margin-bottom:0}
+.cp .bnp .fd p mark{background:var(--mark);color:#000;padding:0 4px;border-radius:3px}
+.cp .bnp .bn-h{font:400 20px/1.2 var(--display);margin:0 0 10px;border:0;padding:0;text-transform:none;letter-spacing:0}
+.cp .bnp .bn-h::before{content:none}
+.cp .bnp .bn-labs{margin:4px 0 14px}
+.cp .bnp .bn-labs td:not(:first-child),.cp .bnp .bn-labs th:not(:first-child){text-align:right}
+.cp .bn-src{margin-top:22px;font-size:13px;color:var(--muted)}
+.cp .bn-src h2{font:600 13px var(--body);margin:0 0 6px;border:0;padding:0;text-transform:none;letter-spacing:0}
+.cp .bn-src h2::before{content:none}
+.cp .bn-st{border-collapse:collapse;margin:0 0 8px;font-size:13px}
+.cp .bn-st th,.cp .bn-st td{text-align:left;font-weight:400;padding:3px 18px 3px 0;vertical-align:top}
+.cp .bn-st th{color:var(--muted);border-bottom:1px solid var(--fd-box)}
+.cp .bn-st a{color:inherit}
+.cp .bn-src p{margin:0}
+.cp #findings .bn-link{margin-top:14px}
