@@ -395,6 +395,13 @@ TOPICS: dict[str, dict] = {
         # the 2024 firings were a different case
         exclude=r"\btwo AI safety researchers\b",
         related=("lab-audits",)),
+    "google-health-models": dict(
+        name="Google's open health AI models", kind="Science",
+        what="Google's open health and biology models built on Gemma, from TxGemma for drug discovery to MedGemma, "
+             "the cancer-pathway find and CellGemma, which developers can download and run themselves.",
+        words=r"\b(MedGemma|CellGemma|TxGemma|MedASR|C2S-Scale|Cell2Sentence)\b"
+              r"|\bGoogle\b.{0,60}\bopen'? (AI )?models?\b.{0,30}\bdrug discovery\b"
+              r"|\bGemma model\b.{0,80}\bcancer\b"),
 }
 
 # Each topic's picture is our own cartoon, templates/photos/cartoons/<slug>.svg (no real people, no logos). LOOK holds
@@ -441,6 +448,7 @@ LOOK = {
     "meta-ai-labels": (),
     "anthropic-compute-deals": (),
     "openai-safety-firings": (),
+    "google-health-models": (),
 }
 # Topics folded into another: old slug -> the topic its page now sends readers to
 MOVED = {"riemann-proof": "ai-maths-proofs"}
