@@ -19,6 +19,11 @@ from html import escape
 
 # One meme a key: the template's fields as memes.py keeps them, and "based_on": the headlines it jokes about, word for word.
 WRITTEN: dict[str, dict] = {
+    "day:2026-12-07": {
+        "format": "always",
+        "labels": ["Wait, agent memory is just a text file?", "Always has been"],
+        "based_on": ["How QUIPU is building the memory layer underneath enterprise AI agents"],
+    },
     "day:2026-12-06": {
         "format": "gru",
         "labels": [
