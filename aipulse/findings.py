@@ -62,29 +62,18 @@ def _open(r: dict) -> bool:
     return r["weights"] != "Closed"
 
 
-# ---------- Chart: a thin dot plot of the month's shares, the count on every dot ----------
-
-W = 560
-
+# ---------- Chart: one line per group, its share filled in, the count and % beside it ----------
+# HTML, not a scaled SVG, so the words stay the same size in a wide card, a narrow one and on a phone.
 
 def _dots(rows: list[tuple[str, int, int, str]]) -> str:
-    """A line from 0 to 100% for each row (name, with, of, colour), its share as a dot labelled "7 of 11"."""
-    L, R, step, top = 24, 40, 52, 30
-    H = top + step * len(rows) + 10
-    def x(v):
-        return L + v * (W - L - R)
-    out = [f'<svg class="fd-ch" viewBox="0 0 {W} {H + 18}" role="img" aria-label="{escape(", ".join(r[0] for r in rows))}">']
-    for v in (0, .5, 1):
-        out.append(f'<line class="{"ax" if v == 0 else "gl"}" x1="{x(v):.1f}" x2="{x(v):.1f}" y1="12" y2="{H}"/>'
-                   f'<text class="tk" x="{x(v):.1f}" y="{H + 16}" text-anchor="middle">{v:.0%}</text>')
-    for i, (name, k, n, colour) in enumerate(rows):
-        y, v = top + 14 + i * step, k / n if n else 0
-        out.append(f'<text class="key" x="{L + 8}" y="{y - 14}">{escape(name)}</text>'
-                   f'<line class="gl" x1="{L}" x2="{W - R}" y1="{y}" y2="{y}"/>'
-                   f'<circle cx="{x(v):.1f}" cy="{y}" r="7" fill="{colour}"><title>{escape(name)}: {_of(k, n)}</title></circle>'
-                   f'<text class="vl" x="{x(v) + (-12 if v > .8 else 12):.1f}" y="{y + 5}" '
-                   f'text-anchor="{"end" if v > .8 else "start"}" fill="{colour}">{_of(k, n)}</text>')
-    return "".join(out) + "</svg>"
+    """A row for each (name, with, of, colour): the name, a thin line that is the whole, filled to the share, and "7 of 11 · 64%"."""
+    out = [f'<div class="fd-sh" role="img" aria-label="{escape(", ".join(f"{r[0]}: {_of(r[1], r[2])}" for r in rows))}">']
+    for name, k, n, colour in rows:
+        v = k / n if n else 0
+        out.append(f'<span class="k">{escape(name)}</span>'
+                   f'<span class="tr"><i style="width:{v:.1%};background:{colour}"></i></span>'
+                   f'<span class="v">{_of(k, n)}<small>{v:.0%}</small></span>')
+    return "".join(out) + "</div>"
 
 
 # ---------- The findings ----------
@@ -114,7 +103,7 @@ def _safety_by_country(month: str, t: dict) -> dict | None:
         "head": f"From <mark>{who}</mark>.", "why": "",
         "title": f"Safety documents for major AI releases by US and Chinese labs, {monthly.name(month)}",
         "chart": _dots([(f"{ADJ[c]} labs", *tot[c], COL[c]) for c in COL]),
-        "read": "Each dot is the share of that country's major releases this month that came with a safety document; the label gives the count.",
+        "read": "Each line is all of that country's major releases this month; the filled part came with a safety document.",
         "method": [("Major release", "Two or more news outlets reported it within three days of launch."),
                    ("Safety document", "A system card, a model card with safety results or a technical report on the lab's own pages, read by hand, on launch day or later."),
                    ("Small counts", f"Chinese labs had {tot['China'][1]} major releases this month, so one release moves the share a lot.")]
@@ -143,7 +132,7 @@ def _open_weights(month: str, t: dict) -> dict | None:
         "title": f"Major AI releases whose weights can be downloaded, {monthly.name(month)}",
         "chart": _dots([("All labs", k, n, "var(--fd-focus)")]
                        + [(f"{ADJ[c]} labs", sum(map(_open, by[c])), len(by[c]), COL[c]) for c in COL if by[c] and any(map(_open, by[c]))]),
-        "read": "Share of the month's major releases whose weights can be downloaded (open, or weights only); the label gives the count.",
+        "read": "Each line is all of that group's major releases this month; the filled part can be downloaded (open, or weights only).",
         "method": [("Major release", "Two or more news outlets reported it within three days of launch."),
                    ("Downloadable", "Its weights are on Hugging Face: open (commercial use allowed) or weights only (it isn't). Checked on each model's page and licence.")],
         "cols": ("Day", "Lab", "Model", "Weights"),
@@ -171,7 +160,7 @@ def _safety_count(month: str, t: dict) -> dict | None:
         "head": head, "why": "",
         "title": f"AI safety documents published in {monthly.name(month)}",
         "chart": _dots([(safety.KINDS[kk][0], cc, n, "var(--fd-focus)") for kk, cc in kinds]),
-        "read": "Share of the month's safety documents of each kind; the label gives the count.",
+        "read": "Each line is all of the month's safety documents; the filled part is the share of that kind.",
         "method": [("Safety document", "A system card, evaluation, red-teaming report or safety framework from an AI lab, a government safety institute, an independent evaluator or an industry body."),
                    ("Checked", "Each was read by hand on its publisher's own pages and dated by when it was published.")],
         "cols": ("Day", "Publisher", "Document", "Kind"),
@@ -201,7 +190,7 @@ def _risk(month: str, t: dict) -> dict | None:
         "why": f"{name}: {safety.RISKS[best][1][0].lower()}{safety.RISKS[best][1][1:]}",
         "title": f"{name} in AI safety documents, {monthly.name(month)}",
         "chart": _dots([(safety.RISKS[r][0], count[r], len(now), "var(--fd-focus)") for r in ranked[:5]]),
-        "read": "Share of the month's safety documents that look at each risk, the five most looked at; the label gives the count.",
+        "read": "Each line is all of the month's safety documents; the filled part looks at that risk. The five most looked at.",
         "method": [("Risk", "The risks a document covers are read from the document itself, by hand."),
                    ("Looked at most", f"Of the {len(safety.RISKS)} risks we tag, the one most of the month's documents cover.")],
         "cols": ("Day", "Publisher", "Document", "Kind"),

@@ -31,7 +31,7 @@ def test_a_piece_counts_its_own_month_only():
     f = behind.facts("2026-08", t)
     assert f["us"] == (2, 5) and f["china"] == (0, 1) and f["launch day"] == (2, 2) and "A" not in f
     svg = behind.chart("2026-08", t)
-    assert svg.count("<circle") == 2 and ">2 of 5</text>" in svg and ">0 of 1</text>" in svg and "July" not in svg
+    assert svg.count('class="tr"') == 2 and ">2 of 5<small>" in svg and ">0 of 1<small>" in svg and "July" not in svg
 
 
 

@@ -60,28 +60,11 @@ def facts(month: str, t: dict) -> dict[str, tuple[int, int]]:
 
 
 def chart(month: str, t: dict) -> str:
-    """A dot plot: for US and for Chinese labs, the share of the month's major releases with a safety document."""
-    W, L, R = findings.W, 24, 40
-    def x(v):
-        return L + v * (W - L - R)
-    out = [f'<svg class="fd-ch" viewBox="0 0 {W} 170" role="img" aria-label="Share of major releases in '
-           f'{monthly.name(month)} that came with a safety document, US and Chinese labs">']
-    for v in (0, .5, 1):
-        out.append(f'<line class="{"ax" if v == 0 else "gl"}" x1="{x(v):.1f}" x2="{x(v):.1f}" y1="22" y2="140"/>'
-                   f'<text class="tk" x="{x(v):.1f}" y="162" text-anchor="middle">{v:.0%}</text>')
-    for i, c in enumerate(findings.COL):
-        k, n = _of(_mine(month, t, c))
-        y, v = 52 + i * 62, k / n if n else 0
-        out.append(f'<text class="key" x="{L + 8}" y="{y - 14}">{findings.ADJ[c]} labs</text>'
-                   f'<line class="gl" x1="{L}" x2="{W - R}" y1="{y}" y2="{y}"/>'
-                   f'<circle cx="{x(v):.1f}" cy="{y}" r="7" fill="{findings.COL[c]}"><title>{findings.ADJ[c]} labs: '
-                   f'{findings._of(k, n)}</title></circle>'
-                   f'<text class="vl" x="{x(v) + (-12 if v > .8 else 12):.1f}" y="{y + 5}" '
-                   f'text-anchor="{"end" if v > .8 else "start"}" fill="{findings.COL[c]}">{findings._of(k, n)}</text>')
-    return "".join(out) + "</svg>"
+    """For US and for Chinese labs, the share of the month's major releases with a safety document (findings' chart)."""
+    return findings._dots([(f"{findings.ADJ[c]} labs", *_of(_mine(month, t, c)), findings.COL[c]) for c in findings.COL])
 
 
-READ = "Each dot is the share of that country's major releases this month that came with a safety document; the label gives the count."
+READ = "Each line is all of that country's major releases this month; the filled part came with a safety document."
 
 
 # ---------- The pieces, one a month, as approved ----------
