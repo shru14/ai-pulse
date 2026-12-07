@@ -304,6 +304,10 @@ def test_topics_rule_fixes():
     assert not hit("anthropic-compute-deals", "Anthropic's S-1 shows its compute commitments of $500 billion")
     assert hit("openai-safety-firings", "OpenAI cuts ties with 3 safety researchers, WSJ reports")
     assert not hit("openai-safety-firings", "OpenAI fires two AI safety researchers for alleged leaks")
+    assert hit("google-health-models", "Google releases MedGemma 2 as an open healthcare AI that runs offline on phones")
+    assert hit("google-health-models", "Google plans to release new ‘open’ AI models for drug discovery")
+    assert hit("google-health-models", "Google Deepmind's new Gemma model helped discover a new cancer treatment pathway.")
+    assert not hit("google-health-models", "Google's AMIE is a medical chatbot for expert-level differential diagnosis")
 
 
 def test_topics_every_topic_has_its_cartoon_and_look():
