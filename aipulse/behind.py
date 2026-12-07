@@ -91,10 +91,8 @@ LABS = "{labs}"
 
 
 def _studied(month: str, us: int, cn: int) -> list[str]:
-    return [f"Every major AI model release by a US or Chinese lab in {monthly.name(month)}: {us + cn} releases, "
-            f"{us} from US labs and {cn} from Chinese labs. For each one we looked on the lab's own pages for a safety "
-            "document: a system card, a model card with safety test results, or a technical report with them. We "
-            "read each one by hand, on launch day and again for up to 30 days after."]
+    return [f"{us + cn} major AI releases in {monthly.name(month)}: {us} from US labs, {cn} from Chinese labs. We "
+            "checked each lab's own pages by hand for a safety document with test results, up to 30 days after launch."]
 
 
 # the same limits hold every month
