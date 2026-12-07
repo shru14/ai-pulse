@@ -155,6 +155,7 @@ BUILDS: list[tuple[str, ...]] = [
     ("https://w.media/atlasedge-secures-e150-million-financing-for-vienna-data-center-expansion/", "AtlasEdge", "Austria", "Vienna", "8 MW", "€150m financing", "building"),    ("https://w.media/vistra-diamondback-and-helix-target-us-2-3-billion-investment-in-west-texas-ai-campus/", "Vistra, Diamondback Energy and Helix (KKR)", "US", "Bryant Ranch, near Midland, Texas", "486 MW of power in the first phase", "US$ 2.3bn for the first phase", "announced"),
     ("https://w.media/prime-data-centers-breaks-ground-on-20-mw-facility-in-germany/", "Prime Data Centers, with Süwag Energie", "Germany", "Hofheim-Marxheim, Frankfurt-Rhine-Main", "20 MW", "", "building"),
     ("https://w.media/skylab-upsizes-south-australia-data-centre-to-1-2gw-adds-up-to-840mw-gas-plant/", "Skylab Australia", "Australia", "Cooke Plains, near Tailem Bend, South Australia", "1.2 GW", "", "announced"),
+    ("https://w.media/bharti-airtel-to-invest-us-129-million-to-build-three-data-centers-in-assam/", "Bharti Airtel", "India", "Guwahati, Jorhat and Silchar, Assam", "15 MW, 10 MW and 15 MW", "US$ 129m (₹ 1,200 crore) under an MoU with the state", "announced"),
 ]
 
 # Power: a deal or plan to power data centres. (story, who, power from, what it powers, size, status)
@@ -189,6 +190,7 @@ POWER: list[tuple[str, ...]] = [
     ("https://w.media/google-signs-50-mw-geothermal-power-deal-with-quaise-energy-in-oregon/", "Quaise Energy, for Google", "renewable", "Google's data centres in The Dalles, Oregon, US, as early as 2030; superhot geothermal from Project Obsidian", "50 MW", "signed"),
     ("https://w.media/vistra-diamondback-and-helix-target-us-2-3-billion-investment-in-west-texas-ai-campus/", "Vistra, for Diamondback Energy and Helix", "gas", "A data-centre campus near Midland, Texas, US, on a 15-year power purchase agreement with Diamondback's gas as fuel", "486 MW", "signed"),
     ("https://w.media/skylab-upsizes-south-australia-data-centre-to-1-2gw-adds-up-to-840mw-gas-plant/", "Skylab Australia", "gas", "An on-site gas plant for its planned data centre at Cooke Plains, South Australia", "Up to 840 MW", "planned"),
+    ("https://w.media/amazon-secures-114-mw-renewable-energy-supply-for-malaysian-data-centers/", "Solarvest, for Amazon Data Services Malaysia", "renewable", "Amazon's data centre in Negeri Sembilan, Malaysia; solar with batteries on a 20-year power purchase agreement, some conditions still to be met", "114 MW", "signed"),
 ]
 
 # Decisions on data centres by governments, councils, courts and grid operators; calls, protests and proposals aren't
@@ -232,6 +234,7 @@ DECISIONS: list[tuple[str, ...]] = [
     ("https://w.media/nsw-approves-au1-27bn-120mw-julius-avenue-data-centre/", "Australia", "North Ryde, Sydney", "NSW Independent Planning Commission", "Approved, with conditions, ISPT's 120 MW, AUD 1.27bn Julius Avenue data centre", "approved"),
     ("https://w.media/wa-planning-panel-rejects-cdcs-proposed-hazelmere-data-centre/", "Australia", "Hazelmere, Western Australia", "Metro Outer Development Assessment Panel", "Rejected CDC's proposed data centre, 4-1", "blocked"),
     ("https://w.media/google-halts-construction-of-ai-data-center-in-belgium/", "Belgium", "Farciennes, near Charleroi, Wallonia", "Regional authorities", "Ordered work stopped on Google's data centre over building without the required planning permission; Google halted it", "paused"),
+    ("https://www.gov.uk/government/publications/sl0-9ee-amazon-data-services-uk-limited-environmental-permit-issued-eprmp3824mga001", "UK", "Iver, Buckinghamshire", "Environment Agency", "Issued Amazon's environmental permit for the emergency back-up generators at its Thorney Lane data centre", "approved"),
 ]
 
 # Infra stories from after CHECKED_TO checked and left out of all three tables
@@ -256,6 +259,7 @@ LEFT_OUT: set[str] = {
     "https://www.thelec.net/news/articleView.html?idxno=14473",  # owner of the Cheongna project not named in the story
     "https://www.thelec.net/news/articleView.html?idxno=14800",  # supercapacitor orders, parts
     "https://www.thelec.net/news/articleView.html?idxno=14726",  # supercapacitor orders, parts
+    "https://w.media/danantara-courts-investors-for-us-20-billion-indonesian-digital-infrastructure-push/",  # a general investment pipeline, no single project or site; mostly MoUs
     "http://www.bernama.com/en/news.php?id=2623689",  # a GPU cluster, not a new data centre
     "https://www.foodandwaterwatch.org/press/2026/10/20/as-110-new-jersey-municipalities-have-blocked-ai-data-centers-advocates-and-impacted-residents-call-for-statewide-moratorium/",  # call for a statewide moratorium; no state decision
     "https://w.media/nextdc-cuts-fy27-guidance-pauses-new-projects-over-m3-power-delay/",  # the company's own pause, not a government decision
