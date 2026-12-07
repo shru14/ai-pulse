@@ -66,7 +66,9 @@ def _open(r: dict) -> bool:
 # HTML, not a scaled SVG, so the words stay the same size in a wide card, a narrow one and on a phone.
 
 def _dots(rows: list[tuple[str, int, int, str]]) -> str:
-    """A row for each (name, with, of, colour): the name, a thin line that is the whole, filled to the share, and "7 of 11 · 64%"."""
+    """A row for each (name, with, of, colour): the name, a thin line that is the whole, filled to the share, and "7 of 11 · 64%".
+    A group with none is left out: an empty line with "0%" says nothing (owner, 7 Dec 2026)."""
+    rows = [r for r in rows if r[1]]
     out = [f'<div class="fd-sh" role="img" aria-label="{escape(", ".join(f"{r[0]}: {_of(r[1], r[2])}" for r in rows))}">']
     for name, k, n, colour in rows:
         v = k / n if n else 0
