@@ -60,11 +60,11 @@ def facts(month: str, t: dict) -> dict[str, tuple[int, int]]:
 
 
 def chart(month: str, t: dict) -> str:
-    """For US and for Chinese labs, the share of the month's major releases with a safety document (findings' chart)."""
+    """For US and for Chinese labs, the share of the month's model releases with a safety document (findings' chart)."""
     return findings._dots([(f"{findings.ADJ[c]} labs", *_of(_mine(month, t, c)), findings.COL[c]) for c in findings.COL])
 
 
-READ = "Each line is all of that country's major releases this month; the filled part came with a safety document."
+READ = "Each line is all of that country's model releases this month; the filled part came with a safety document."
 
 
 # ---------- The pieces, one a month, as approved ----------
@@ -75,7 +75,7 @@ LABS = "{labs}"
 
 
 def _studied(month: str, us: int, cn: int) -> list[str]:
-    return [f"{us + cn} major AI releases in {monthly.name(month)}: {us} from US labs, {cn} from Chinese labs. We "
+    return [f"{us + cn} AI model releases in {monthly.name(month)}: {us} from US labs, {cn} from Chinese labs. We "
             "checked each lab's own pages by hand for a safety document with test results, up to 30 days after launch."]
 
 
@@ -85,8 +85,8 @@ LIMITS = ("What it doesn't tell us", [
     "one doesn't show that it isn't. We don't grade what the documents say.",
     "A month is a small count. One release more or less moves the share a lot, so this piece reads the month on its "
     "own and doesn't compare it with other months.",
-    "The count covers major releases only: models that two or more news outlets reported within three days of "
-    "launch. Smaller releases aren't in it.",
+    "The count covers every new model, of any kind, from the labs we follow: the same list of labs for both "
+    "countries. Labs we don't follow aren't in it.",
     "We look on the lab's own pages. A document published somewhere else, or given only to a government, isn't "
     "counted.",
     "We read the pages in English: the lab's English-language posts and its model pages on Hugging Face. A document "
@@ -99,7 +99,7 @@ LINKS = {"Thinking Machines": "https://thinkingmachines.ai/", "Cloudflare": "htt
          "Moonshot": "https://huggingface.co/moonshotai", "StepFun": "https://huggingface.co/stepfun-ai",
          "Z.ai": "https://huggingface.co/zai-org"}
 
-METHOD = [("Major release", "Two or more outlets within three days of launch"),
+METHOD = [("Model release", "Any new model from the labs we follow, the same list for both countries"),
           ("Safety document", "Safety test results in a system card, model card or technical report, on the lab's own pages"),
           ("General or one job", "As Release cards sorts each model: general-purpose, or built for one job such as voice"),
           ("Labs", "By home country")]
@@ -129,131 +129,147 @@ def _piece(month: str, said: dict, answer: list[str], parts: list, links: dict |
 
 PIECES: dict[str, dict] = {
     "2026-07": _piece("2026-07",
-        {"us": (7, 10), "china": (0, 2), "closed": (5, 6), "open": (2, 4), "general": (4, 6), "specialist": (3, 4),
-         "launch day": (6, 7), "Thinking Machines": (2, 2), "OpenAI": (1, 1), "Anthropic": (1, 1), "Google": (1, 1),
-         "Meta": (1, 1), "Microsoft": (1, 1), "xAI": (0, 1), "PrismML": (0, 1), "Cisco": (0, 1)},
-        ["<mark>7 of the 10 US releases</mark> in July came with a safety document, from Anthropic, Google, Meta, "
+        {"us": (9, 15), "china": (0, 4), "closed": (7, 11), "open": (2, 4), "general": (6, 7), "specialist": (3, 8),
+         "launch day": (8, 9), "Thinking Machines": (2, 2), "OpenAI": (1, 1), "Anthropic": (1, 1), "Meta": (1, 1),
+         "Microsoft": (1, 1), "Google": (3, 5), "Nvidia": (0, 2), "xAI": (0, 2)},
+        ["<mark>9 of the 15 US releases</mark> in July came with a safety document, from Anthropic, Google, Meta, "
          "Microsoft, OpenAI and Thinking Machines.",
-         "Each of those six labs published one for every release it made in July."],
+         "Five of those six labs published one for every release they made in July. Google published one for 3 of "
+         "its 5."],
         [("What the record shows", [
             "Each lab's July releases:",
             LABS,
             "Thinking Machines released two models, Inkling and Inkling Small, and published a safety document for "
             "both. Anyone can download their weights.",
-            "Six of the seven came out on launch day. Google's came a day later, for Gemini Robotics 2.",
-            "xAI's Grok 4.5, PrismML's Bonsai 27B and Cisco's Antares had no safety document when we checked.",
-            "The two Chinese releases, Moonshot's Kimi K3 and MiniMax H3, had no safety document on the labs' pages "
-            "when we checked."]),
+            "Eight of the nine came out on launch day. Google's came a day later, for Gemini Robotics 2.",
+            "xAI's Grok 4.5 and Grok Voice 2.0, Nvidia's Cosmos 3 Edge and StormScope-Meteosat, and Google's Gemini "
+            "3.5 Flash Cyber and Lyria 3.5 had no safety document when we checked.",
+            "The four Chinese releases, DeepSeek V4 Flash 0731, Moonshot's Kimi K3, MiniMax H3 and Tencent's Hy3, "
+            "had no safety document on the labs' pages when we checked."]),
          ("What explains it", [
             "The records point to two things.",
-            "Closed models had one more often than open ones. 5 of the 6 US models you can only use through the "
+            "General-purpose models had one far more often. 6 of the 7 came with a safety document; xAI's Grok 4.5 "
+            "didn't. 3 of the 8 built for one job did: OpenAI's GPT-Live for voice, Microsoft's MAI-Cyber-1-Flash "
+            "for cybersecurity and Google's Gemini Robotics 2 for robots.",
+            "Closed models had one more often than open ones. 7 of the 11 US models you can only use through the "
             "lab's own app or service came with a safety document. 2 of the 4 whose weights you can download did, "
-            "both from Thinking Machines.",
-            "Models built for one job had them too. 3 of the 4 came with one: OpenAI's GPT-Live for voice, "
-            "Microsoft's MAI-Cyber-1-Flash for cybersecurity and Google's Gemini Robotics 2 for robots. 4 of the 6 "
-            "general-purpose models did."])]),
+            "both from Thinking Machines."])]),
     "2026-08": _piece("2026-08",
-        {"us": (3, 8), "china": (0, 4), "open": (1, 3), "general": (3, 6), "specialist": (0, 2), "launch day": (2, 3),
-         "Google": (1, 2), "Meta": (1, 1), "Writer": (1, 1), "OpenAI": (0, 1), "Nvidia": (0, 1), "xAI": (0, 1),
-         "IBM": (0, 1)},
-        ["<mark>3 of the 8 US releases</mark> in August came with a safety document: Meta's Muse Glimmer, Google's "
+        {"us": (3, 13), "china": (0, 11), "closed": (2, 6), "open": (1, 7), "general": (3, 6), "specialist": (0, 7),
+         "launch day": (2, 3), "Google": (1, 5), "Meta": (1, 1), "Writer": (1, 1), "OpenAI": (0, 1), "Nvidia": (0, 3),
+         "xAI": (0, 1), "IBM": (0, 1)},
+        ["<mark>3 of the 13 US releases</mark> in August came with a safety document: Meta's Muse Glimmer, Google's "
          "Gemini 3.7 Flash and Writer's Palmyra X6.",
          "All three were general-purpose models: 3 of the 6 released that month."],
         [("What the record shows", [
             "Each lab's August releases:",
             LABS,
             "Two came out on launch day. Writer's came 4 days later, in Palmyra X6's technical report.",
-            "Muse Glimmer was the one model you can download that came with a safety document: 1 of 3. Nvidia's "
-            "Nemotron 3.5 Lightning and IBM's Granite 4.2 had none when we checked.",
-            "OpenAI's GPT-5.6-Cyber, xAI's Grok 4.6 and Google's Gemini 3.5 Transcribe had no safety document when "
-            "we checked.",
-            "The four Chinese releases, two from Alibaba and two from Z.ai, had no safety document on the labs' "
-            "pages when we checked."]),
+            "Muse Glimmer was the one model you can download that came with a safety document: 1 of 7. Nvidia's "
+            "three releases (Nemotron 3.5 Lightning, NemotronLabs VoiceChat 11B and Alpamayo 2 Super), IBM's Granite "
+            "4.2 and Google's WeatherNext Cyclones and TimesFM-3 had none when we checked.",
+            "OpenAI's GPT-5.6-Cyber, xAI's Grok 4.6 and Google's Gemini 3.5 Transcribe and Gemini Omni 1.1 Flash had "
+            "no safety document when we checked.",
+            "The 11 Chinese releases, five from Alibaba, two each from DeepSeek and Z.ai, and one each from MiniMax "
+            "and Tencent, had no safety document on the labs' pages when we checked."]),
          ("What explains it", [
             "The records point to two things.",
-            "Models built for one job came without one. August had two: OpenAI's GPT-5.6-Cyber for cybersecurity and "
-            "Google's Gemini 3.5 Transcribe for speech.",
+            "Models built for one job came without one. August had seven: OpenAI's GPT-5.6-Cyber for cybersecurity, "
+            "Google's Gemini 3.5 Transcribe and Nvidia's VoiceChat for speech, Google's Gemini Omni 1.1 Flash for "
+            "video, Nvidia's Alpamayo 2 Super for driving, and Google's WeatherNext Cyclones and TimesFM-3 for "
+            "forecasting.",
             "At Google, a model card isn't always a safety document. Gemini 3.5 Transcribe had a model card, but it "
             "gave no safety test results. We count a document only when it includes results."])]),
     "2026-09": _piece("2026-09",
-        {"us": (9, 11), "china": (0, 2), "closed": (9, 11), "general": (9, 10), "specialist": (0, 1),
-         "launch day": (9, 9), "Anthropic": (3, 3), "OpenAI": (3, 3), "xAI": (1, 1), "Google": (2, 3), "Meta": (0, 1)},
-        ["<mark>9 of the 11 US releases</mark> in September came with a safety document, from Anthropic, Google, "
+        {"us": (10, 17), "china": (0, 5), "closed": (10, 15), "open": (0, 2), "general": (9, 10), "specialist": (1, 7),
+         "launch day": (10, 10), "OpenAI": (4, 4), "Anthropic": (3, 3), "xAI": (1, 2), "Google": (2, 5),
+         "Nvidia": (0, 2), "Meta": (0, 1)},
+        ["<mark>10 of the 17 US releases</mark> in September came with a safety document, from Anthropic, Google, "
          "OpenAI and xAI.",
-         "Anthropic, Google and OpenAI made 9 of the 11 releases and published a document for 8 of them."],
+         "Anthropic and OpenAI published one for every release they made in September: seven between them."],
         [("What the record shows", [
             "Each lab's September releases:",
             LABS,
             "Anthropic (Claude Fable 5.1, Claude Opus 5.5 and Claude Sonnet 5.5) and OpenAI (GPT-6 Astra, GPT-6 Sol "
-            "and Luna, and GPT-6.1 Sol) published one for all three of their releases. xAI published one for Grok "
-            "4.7.",
-            "All nine came out on launch day.",
-            "Meta's Muse Spark 1.3 and Google's Gemini 3.8 Live had no safety document when we checked.",
-            "The two Chinese releases, DeepSeek V4.1 Flash and Alibaba's Qwen3.8-Omni-Flash, had no safety document "
-            "on the labs' pages when we checked."]),
+            "and Luna, GPT-6.1 Sol and GPT-Image-2.5) published one for each release. Google published one for "
+            "Gemini 3.8 Flash and Gemini 4 Argon, and xAI for Grok 4.7.",
+            "All ten came out on launch day.",
+            "Meta's Muse Spark 1.3, Google's Gemini 3.8 Live, Gemini 3.8 Flash TTS and WeatherNext 3, xAI's Grok "
+            "Voice Transcribe 2.0 and Nvidia's Nemotron 3 Diarization and Nemotron-Labs-Image had no safety document "
+            "when we checked. The two Nvidia models were the month's only US releases you can download.",
+            "The five Chinese releases, three from Alibaba and one each from DeepSeek and Tencent, had no safety "
+            "document on the labs' pages when we checked."]),
          ("What explains it", [
             "The records point to two things.",
-            "Most of the month's releases were general-purpose models from the labs that published documents. 9 of "
-            "the 10 general-purpose US models came with one. Every US release in September was closed: used only "
-            "through the lab's own app or service.",
-            "The one model built for a single job, Gemini 3.8 Live for voice, had a model card, but it gave no "
-            "safety test results. We count a document only when it includes results."])]),
+            "General-purpose models had one almost every time: 9 of the 10. Meta's Muse Spark 1.3 was the one "
+            "without. Models built for one job mostly didn't: 1 of the 7 did, OpenAI's GPT-Image-2.5 for images. "
+            "Four of the seven were for speech.",
+            "At Google, a model card isn't always a safety document. Gemini 3.8 Live and Gemini 3.8 Flash TTS had "
+            "model cards, but they gave no safety test results. We count a document only when it includes "
+            "results."])]),
     "2026-10": _piece("2026-10",
-        {"us": (6, 14), "china": (0, 3), "general": (6, 8), "specialist": (0, 6), "launch day": (5, 6),
-         "Meta": (2, 2), "Anthropic": (1, 1), "OpenAI": (1, 1), "Reflection AI": (1, 1), "Google": (1, 2),
-         "Nvidia": (0, 3), "Cloudflare": (0, 2), "Microsoft": (0, 1), "xAI": (0, 1)},
-        ["<mark>6 of the 14 US releases</mark> in October came with a safety document, from Anthropic, Google, Meta, "
+        {"us": (7, 16), "china": (0, 9), "closed": (5, 8), "open": (2, 8), "general": (6, 8), "specialist": (1, 8),
+         "launch day": (6, 7), "Meta": (2, 2), "OpenAI": (2, 2), "Anthropic": (1, 1), "Reflection AI": (1, 1),
+         "Google": (1, 3), "Nvidia": (0, 4), "IBM": (0, 1), "Microsoft": (0, 1), "xAI": (0, 1)},
+        ["<mark>7 of the 16 US releases</mark> in October came with a safety document, from Anthropic, Google, Meta, "
          "OpenAI and Reflection AI.",
-         "All six were general-purpose models: 6 of the 8 released that month."],
+         "Six were general-purpose models: 6 of the 8 released that month. The seventh was OpenAI's GPT-Live-1.1, "
+         "for voice."],
         [("What the record shows", [
             "Each lab's October releases:",
             LABS,
             "Meta published one for both of its releases: Muse Wonder, used through Meta's own service, and Muse "
             "Spark Open, which anyone can download.",
-            "Five of the six came out on launch day. Reflection AI's came 11 days later, with Beam's downloadable "
+            "Six of the seven came out on launch day. Reflection AI's came 11 days later, with Beam's downloadable "
             "weights.",
-            "Nvidia released three Nemotron 3.5 models, Cloudflare two, and Microsoft and xAI one each. None of "
-            "these came with a safety document when we checked.",
-            "The three Chinese releases, from MiniMax, Moonshot and StepFun, had no safety document on the labs' "
-            "pages when we checked."]),
+            "Nvidia's four Nemotron 3.5 models, Google's Genie 4 and EmbeddingGemma 2, IBM's Granite Speech 5.0, "
+            "Microsoft's MAI-Transcribe-2 and xAI's Grok Voice 3.0 had no safety document when we checked.",
+            "The nine Chinese releases, three from Tencent and one each from Alibaba, Baidu, DeepSeek, MiniMax, "
+            "Moonshot and StepFun, had no safety document on the labs' pages when we checked."]),
          ("What explains it", [
             "The records point to two things.",
-            "The kind of model matters. October had six US models built for one job: three for speech (Microsoft's "
-            "MAI-Transcribe-2, xAI's Grok Voice 3.0 and Nvidia's Nemotron 3.5 Transcribe), Cloudflare's Clef for "
-            "classification and Clairic for extraction, and Google's world model Genie 4. None came with a safety "
-            "document. The two general-purpose models without one were Nvidia's Nemotron 3.5 Super VL and Bolt.",
+            "The kind of model matters. October had eight US models built for one job: five for speech (OpenAI's "
+            "GPT-Live-1.1, Microsoft's MAI-Transcribe-2, xAI's Grok Voice 3.0, Nvidia's Nemotron 3.5 Transcribe and "
+            "IBM's Granite Speech 5.0), Nvidia's Nemotron 3.5 Parse for reading documents, Google's EmbeddingGemma 2 "
+            "for search and its world model Genie 4. Only GPT-Live-1.1 came with a safety document. The two "
+            "general-purpose models without one were Nvidia's Nemotron 3.5 Super VL and Bolt.",
             "At Google, a model card isn't always a safety document. Genie 4 had a model card, but it gave no safety "
             "test results. We count a document only when it includes results."])]),
     "2026-11": _piece("2026-11",
-        {"us": (7, 11), "china": (0, 4), "general": (6, 8), "specialist": (1, 3), "launch day": (7, 7),
-         "OpenAI": (2, 2), "Thinking Machines": (2, 2), "Anthropic": (1, 1), "Google": (2, 4), "Meta": (0, 1),
+        {"us": (9, 21), "china": (0, 7), "closed": (8, 14), "open": (1, 7), "general": (6, 10), "specialist": (3, 11),
+         "launch day": (9, 9), "OpenAI": (3, 3), "Thinking Machines": (2, 2), "Anthropic": (1, 1), "Google": (3, 5),
+         "Microsoft": (0, 4), "Nvidia": (0, 2), "IBM": (0, 1), "Meta": (0, 1), "Reflection AI": (0, 1),
          "Ricursive Intelligence": (0, 1)},
-        ["<mark>7 of the 11 US releases</mark> in November came with a safety document, from Anthropic, Google, "
+        ["<mark>9 of the 21 US releases</mark> in November came with a safety document, from Anthropic, Google, "
          "OpenAI and Thinking Machines.",
-         "Three of those labs published one for every release they made in November: OpenAI and Thinking Machines "
-         "for both of theirs, Anthropic for its one."],
+         "Three of those labs published one for every release they made in November: OpenAI for its three, Thinking "
+         "Machines for both of its, Anthropic for its one."],
         [("What the record shows", [
             "Each lab's November releases:",
             LABS,
-            "Google released four models and two came with a document: Gemini 4 Neon and Gemini 4 Hydrogen. The "
-            "other two were built for one job: Gemini Omni 1.2 Flash for video and Gemini Decision 1 for "
-            "classification.",
-            "All seven came out on launch day.",
-            "Meta's Muse Ember and Ricursive Intelligence's Ripple-65B Preview had no safety document when we "
-            "checked.",
-            "The four Chinese releases, from Alibaba, Baidu, Tencent and Z.ai, had no safety document on the labs' "
-            "pages when we checked."]),
+            "Google released five models and three came with a document: Gemini 4 Neon, Gemini 4 Hydrogen and Gemini "
+            "Robotics 2.5. The other two were built for one job: Gemini Omni 1.2 Flash for video and Gemini Decision "
+            "1 for classification.",
+            "All nine came out on launch day.",
+            "Microsoft released four models (MAI-Code-2, MAI-Image-2.7, MAI-Cyber-2-Flash and Aion 1.0) and none "
+            "came with a safety document when we checked. Nor did Nvidia's Alpamayo 2 Edge and Nemotron-Labs-Sigma, "
+            "IBM's Granite Docling V2, Reflection AI's Iris models, Meta's Muse Ember or Ricursive Intelligence's "
+            "Ripple-65B Preview.",
+            "The seven Chinese releases, three from Tencent and one each from Alibaba, Baidu, MiniMax and Z.ai, had "
+            "no safety document on the labs' pages when we checked."]),
          ("What explains it", [
             "The records point to two things.",
-            "General-purpose models had one more often. 6 of the 8 general-purpose US models came with a safety "
-            "document. Of the 3 built for one job, OpenAI's GPT-6 Cyber, for cybersecurity, did.",
+            "General-purpose models had one more often. 6 of the 10 general-purpose US models came with a safety "
+            "document. Of the 11 built for one job, 3 did: OpenAI's GPT-6 Cyber and GPT-Image-2.6, and Google's "
+            "Gemini Robotics 2.5.",
             "At Google, a model card isn't always a safety document. Gemini Omni 1.2 Flash had a model card, but it "
             "gave no safety test results. We count a document only when it includes results."])],
         links={"RAISE Act": "https://www.nysenate.gov/legislation/bills/2025/S8828"},
         more=(("What to watch", [
-            "Four November releases are still inside our 30-day window: Meta's Muse Ember, Google's Gemini Decision "
-            "1, Alibaba's Qwen4-Max and Z.ai's GLM-5.4. If a document appears for any of them within 30 days of its "
-            "launch, the November figure will change, and the finding page will show it.",
+            "Most of November's releases without a document are still inside our 30-day window, among them Meta's "
+            "Muse Ember, Google's Gemini Decision 1, Microsoft's four models, Alibaba's Qwen4-Max and Z.ai's GLM-5.4. "
+            "If a document appears for any of them within 30 days of its launch, the November figure will change, "
+            "and the finding page will show it.",
             "On 1 January 2027, New York's RAISE Act, as amended, takes effect, with safety and transparency rules "
             "for frontier AI developers. We'll count releases after that date in the same way."]),
             (("RAISE Act (S8828)", "https://www.nysenate.gov/legislation/bills/2025/S8828", "The law, New York State Senate"),
@@ -313,7 +329,7 @@ def lab_pages() -> dict[str, str]:
 def _labs_table(rows: list[tuple[str, int, int]], links: dict[str, str]) -> str:
     def name(lab):
         return f'<a href="{escape(links[lab])}"{_ext(links[lab])}>{escape(lab)}</a>' if lab in links else escape(lab)
-    return ('<div class="fd-scroll"><table class="mt fd-rows bn-labs"><thead><tr><th>Lab</th><th>Major releases</th>'
+    return ('<div class="fd-scroll"><table class="mt fd-rows bn-labs"><thead><tr><th>Lab</th><th>Model releases</th>'
             '<th>With a safety document</th></tr></thead><tbody>'
             + "".join(f"<tr><td>{name(lab)}</td><td>{n}</td><td>{k}</td></tr>" for lab, n, k in rows)
             + "</tbody></table></div>")
