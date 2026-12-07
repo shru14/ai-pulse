@@ -33,6 +33,9 @@ BEFORE: dict[str, str | tuple[str, str, str]] = {
 }
 # priced releases checked and left out of Launch prices, with why
 LEFT_OUT = {
+    "Gemini 3.6 Flash": "Earlier model (Gemini 3.5 Flash) is a Release cards row; pairing held for approval",
+    "Gemini 3.5 Flash-Lite": "Earlier model's launch price not found",
+    "GPT-Image-2.6 Flare and Sunburst": "Earlier model's launch price not found",
     "Gemini 4 Hydrogen": "No earlier model in its line",
     "Gemini 4 Neon": "No earlier model in its line",
     "MiniMax M3.1 Flash": "Earlier model's launch price not found",

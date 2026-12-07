@@ -571,6 +571,7 @@ SAFETY = {
 }
 # release stories checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT = {
+    "https://huggingface.co/blog/qwen4": "same as Qwen4-35B-A3B",
     "https://techcrunch.com/2026/06/30/google-introduces-a-faster-cheaper-image-generator-with-nano-banana-2-lite/":
         "same as Nano Banana 2 Lite",
     "https://deepmind.google/blog/fluid-natural-voice-translation-with-gemini-35-live-translate/":
@@ -1019,7 +1020,7 @@ LEFT_OUT = {
 }
 # the newest day every story was read for RELEASES and LEFT_OUT; the candidates start after it. The daily job moves
 # it on to the last day it checked, so stories that aren't model releases need no entry
-CHECKED_TO = "2026-12-03"
+CHECKED_TO = "2026-12-04"
 WINDOW = 3  # days a release has to be reported by a second outlet; a story is checked once they are over
 # a headline from another stream that may be a model release: a release word and a model (the word, weights, or a
 # name with a version number: "Grok 4.7", "Kimi K3", "GLM-5.3"), and not hardware, a product plan or a platform
