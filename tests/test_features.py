@@ -178,7 +178,7 @@ def test_lab_timelines_grid_by_month_collapses_one_release_labs_and_drafts_chang
     assert "1 shut down (scheduled)" in page and "gpt-4<" not in page and "o1-2024-12-17" in page
     assert "↓ GPT-5.6 Luna 80% cheaper" in page and "+ Grok 4.5 now in the EU" in page
     grid, few = page.split('<tbody class="lt-few" hidden>')
-    assert 'data-lab="Cisco"' in few and 'data-lab="Cisco"' not in grid.split("</tbody>")[0]  # one release: collapsed
+    assert 'data-lab="Writer"' in few and 'data-lab="Writer"' not in grid.split("</tbody>")[0]  # one release: collapsed
     assert 'data-lab="Google"' in grid and "Google released the most models" in page
     story = {"url": "https://x.example/p", "title": "Mistral cuts API prices for Large 4", "date": "2026-10-20T08:00",
              "source": "Outlet", "category": "news"}

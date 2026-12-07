@@ -156,8 +156,8 @@ def test_insights_release_trends_count_each_country_by_month_from_the_release_ca
     assert [m for m, _ in t] == ["2026-07", "2026-08", "2026-09"]
     assert t[-1][1] == {"US": (2, 2, 0), "China": (1, 0, 0)}  # France isn't counted
     say, chart = insights._trend("2026-09", t, 1, "came with a safety document", "x.")
-    assert say.startswith("US labs: 2 of 2 major releases in September came with a safety document (100%), against 50% (1 of 2) from July to August.")
-    assert "Chinese labs: none of 3 major releases since July came with a safety document." in say and "2 of 2" in chart and "0 of 1" in chart
+    assert say.startswith("US labs: 2 of 2 model releases in September came with a safety document (100%), against 50% (1 of 2) from July to August.")
+    assert "Chinese labs: none of 3 model releases since July came with a safety document." in say and "2 of 2" in chart and "0 of 1" in chart
     assert insights._trend("2026-08", t[:2], 1, "x", "x.") is None  # two months are too few for a trend
 
 

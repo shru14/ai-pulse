@@ -20,7 +20,7 @@ def test_safety_by_country_counts_its_own_month_only():
                 rel("2026-07-03", "D", "China"), rel("2026-08-04", "E", "China", doc=False),
                 rel("2026-08-05", "F", "China", doc=False)])
     f = findings._safety_by_country("2026-08", t)
-    assert f["big"] == "1 of 2" and f["small"] == "major US model releases in August came with a safety document"
+    assert f["big"] == "1 of 2" and f["small"] == "US model releases in August came with a safety document"
     assert f["head"] == "From <mark>C</mark>." and "none" not in f["head"]
     assert len(f["rows"]) == 4 and "July" not in f["chart"] and ">1 of 2<" in f["chart"]
     assert findings._safety_by_country("2026-07", t) is None  # one Chinese release that month: no comparison
@@ -60,7 +60,7 @@ def test_record_counts_what_happened():
     t = tables([rel("2026-08-01", "A", "US", "Open"), rel("2026-08-02", "A", "China")], [doc("2026-08-03")],
                [{"key": "k", "place": "US", "title": "t", "url": "u", "stage": "introduced", "date": "2026-08-04"}])
     boxes = findings.record("2026-08", t)
-    assert [b["title"] for b in boxes] == ["Major model releases", "Bill and law stages", "Safety documents"]
+    assert [b["title"] for b in boxes] == ["Model releases", "Bill and law stages", "Safety documents"]
     assert boxes[0]["sub"] == "1 from US labs, 1 from Chinese labs" and ("Most releases", "A, 2") in boxes[0]["rows"]
     assert boxes[1]["rows"] == [("Introduced", "US 1")]
     assert findings.record("2026-06", t) == []

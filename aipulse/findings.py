@@ -1,11 +1,11 @@
 """Findings (findings/<YYYY-MM>/<slug>/): what our hand-checked tables show each month, a page each to link to and
 cite, and the monthly issue's first two sections (monthly.py): What our records show and The month's record.
 
-A finding is a number from Release cards (release_cards.py, major releases since 1 July 2026) or the AI safety hub
+A finding is a number from Release cards (release_cards.py, every new model from the labs we follow since 1 July 2026) or the AI safety hub
 (safety.py, 2026), about its own month only (owner, 7 Dec 2026: no figures from other months), never a count of our own stories (those depend on the sources we
 read, so they stay in the issue's news section). Each finding is made only when its counts are there; a month gets up
 to MAX of them, in the order of KINDS, and none rather than a weak one. The record counts what happened that month:
-major releases, safety documents and the stages laws passed on the Regulation tracker (bills/).
+model releases, safety documents and the stages laws passed on the Regulation tracker (bills/).
 
 Every finding page holds its number, one sentence to quote, a chart, how it was counted, a citation and every row
 behind the number with its source. findings/ lists them all.
@@ -42,7 +42,7 @@ def _place(code: str) -> str:
 # ---------- The tables ----------
 
 def tables(conn) -> dict:
-    """What findings read: the major releases (with whether each has a safety document), the safety documents and
+    """What findings read: the model releases (with whether each has a safety document), the safety documents and
     every stage a tracked bill passed, with its date."""
     stages = []
     for key, j, title, short, url, hist in conn.execute(
@@ -83,7 +83,7 @@ def _mine(month: str, t: dict) -> list[dict]:
 
 
 def _safety_by_country(month: str, t: dict) -> dict | None:
-    """US and Chinese labs: how many of their major releases that month came with a safety document."""
+    """US and Chinese labs: how many of their model releases that month came with a safety document."""
     rs = [r for r in _mine(month, t) if r["country"] in COL]
     tot = {c: (sum(_has_doc(r) for r in rs if r["country"] == c), sum(r["country"] == c for r in rs)) for c in COL}
     if min(n for _, n in tot.values()) < 2:
@@ -99,14 +99,14 @@ def _safety_by_country(month: str, t: dict) -> dict | None:
             < (date.fromisoformat(r["day"]) + timedelta(days=release_cards.RECHECK)).isoformat()]
     return {
         "slug": "safety-documents-by-country", "area": "Releases and safety",
-        "big": _of(kh, nh), "small": f"major {ADJ[high]} model releases in {_mon(month)} came with a safety document",
+        "big": _of(kh, nh), "small": f"{ADJ[high]} model releases in {_mon(month)} came with a safety document",
         "head": f"From <mark>{who}</mark>.", "why": "",
-        "title": f"Safety documents for major AI releases by US and Chinese labs, {monthly.name(month)}",
+        "title": f"Safety documents for AI model releases by US and Chinese labs, {monthly.name(month)}",
         "chart": _dots([(f"{ADJ[c]} labs", *tot[c], COL[c]) for c in COL]),
-        "read": "Each line is all of that country's major releases this month; the filled part came with a safety document.",
-        "method": [("Major release", "Two or more news outlets reported it within three days of launch."),
+        "read": "Each line is all of that country's model releases this month; the filled part came with a safety document.",
+        "method": [("Model release", "A new AI model of any kind from the labs we follow, the same list for US and Chinese labs, found on the lab's own pages, Hugging Face or GitHub, or in a story."),
                    ("Safety document", "A system card, a model card with safety results or a technical report on the lab's own pages, read by hand, on launch day or later."),
-                   ("Small counts", f"Chinese labs had {tot['China'][1]} major releases this month, so one release moves the share a lot.")]
+                   ("Small counts", f"Chinese labs had {tot['China'][1]} model releases this month, so one release moves the share a lot.")]
                   + ([("Still checked", f"{len(late)} of these releases are under {release_cards.RECHECK} days old; we look for their safety documents until then.")] if late else []),
         "cols": ("Day", "Lab", "Model", "Safety document"),
         "rows": [(release_cards._day(r["day"]), f'{escape(r["lab"])} ({ADJ[r["country"]]})',
@@ -118,7 +118,7 @@ def _safety_by_country(month: str, t: dict) -> dict | None:
 
 
 def _open_weights(month: str, t: dict) -> dict | None:
-    """How many of the month's major releases can be downloaded, and from US and Chinese labs."""
+    """How many of the month's model releases can be downloaded, and from US and Chinese labs."""
     rs = _mine(month, t)
     if len(rs) < 3:
         return None
@@ -127,13 +127,13 @@ def _open_weights(month: str, t: dict) -> dict | None:
     parts = [f"{ADJ[c]} labs {_of(sum(map(_open, by[c])), len(by[c]))}" for c in COL if len(by[c]) >= 2 and any(map(_open, by[c]))]
     return {
         "slug": "open-weights", "area": "Releases",
-        "big": _of(k, n), "small": f"major releases in {_mon(month)} can be downloaded",
+        "big": _of(k, n), "small": f"model releases in {_mon(month)} can be downloaded",
         "head": (", ".join(parts) + ".") if parts else "", "why": "",
-        "title": f"Major AI releases whose weights can be downloaded, {monthly.name(month)}",
+        "title": f"AI model releases whose weights can be downloaded, {monthly.name(month)}",
         "chart": _dots([("All labs", k, n, "var(--fd-focus)")]
                        + [(f"{ADJ[c]} labs", sum(map(_open, by[c])), len(by[c]), COL[c]) for c in COL if by[c] and any(map(_open, by[c]))]),
-        "read": "Each line is all of that group's major releases this month; the filled part can be downloaded (open, or weights only).",
-        "method": [("Major release", "Two or more news outlets reported it within three days of launch."),
+        "read": "Each line is all of that group's model releases this month; the filled part can be downloaded (open, or weights only).",
+        "method": [("Model release", "A new AI model of any kind from the labs we follow, the same list for US and Chinese labs, found on the lab's own pages, Hugging Face or GitHub, or in a story."),
                    ("Downloadable", "Its weights are on Hugging Face: open (commercial use allowed) or weights only (it isn't). Checked on each model's page and licence.")],
         "cols": ("Day", "Lab", "Model", "Weights"),
         "rows": [(release_cards._day(r["day"]), escape(r["lab"]), f'<a href="{escape(r["url"])}" rel="noopener">{escape(r["model"])}</a>',
@@ -230,7 +230,7 @@ def record(month: str, t: dict) -> list[dict]:
         where = Counter(r["country"] or "Other" for r in rs).most_common()
         labs = Counter(r["lab"] for r in rs).most_common()
         top = [lab for lab, n in labs if n == labs[0][1]]
-        out.append({"title": "Major model releases", "n": len(rs),
+        out.append({"title": "Model releases", "n": len(rs),
                     "sub": ", ".join(f"{n} from {ADJ.get(c, c)} labs" for c, n in where),
                     "rows": [("Weights", f"{sum(map(_open, rs))} downloadable · {sum(not _open(r) for r in rs)} closed"),
                              ("With a safety document", _of(sum(map(_has_doc, rs)), len(rs)))]

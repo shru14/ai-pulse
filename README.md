@@ -44,7 +44,7 @@ Four per stream, each answering one question. Rows checked by hand are drafted d
 | Industry | [AI money](https://projectaipulse.com/who-owns-a-piece-of-whom/) | Rounds, compute deals and stakes of $1B or more | Daily, checked by hand |
 | Industry | [AI buyouts](https://projectaipulse.com/ai-buyouts/) | AI companies bought, merged or hired away whole | Daily, checked by hand |
 | Releases | [Models being retired](https://projectaipulse.com/models-being-retired/) | Shut-down dates and each lab's recommended replacement | Every 6 h |
-| Releases | [Release cards](https://projectaipulse.com/release-cards/) | Each major model's openness, licence, places, price and safety report | Daily, checked by hand |
+| Releases | [Release cards](https://projectaipulse.com/release-cards/) | Each new model's openness (every model from the labs we follow), licence, places, price and safety report | Daily, checked by hand |
 | Releases | [Lab timelines](https://projectaipulse.com/lab-timelines/) | Each lab's releases, price changes and shutdowns by month | Every 6 h and daily |
 | Releases | [The model economy](https://projectaipulse.com/model-economy/) | Launch prices against the last model, and warning before shutdowns | Every 6 h and daily |
 | Policy | [AI safety hub](https://projectaipulse.com/ai-safety-hub/) | System cards, evaluations, red-teaming and safety frameworks | Daily, checked by hand |

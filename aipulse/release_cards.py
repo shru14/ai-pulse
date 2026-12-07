@@ -1,7 +1,9 @@
-"""Release cards (release-cards/): every major AI model release since 1 July 2026, newest first, with whether its
-weights can be downloaded, under what licence, where it can be used and its price at launch. A release counts as
-major when at least two news outlets reported it within three days of launch (the lab itself, its partners' blogs
-and hosting services don't count). Every row was checked by hand: weights and licence on the model's Hugging Face
+"""Release cards (release-cards/): every new AI model from the labs we follow (COUNTRY, the same list for US and
+Chinese labs) since 1 July 2026, newest first, with whether its weights can be downloaded, under what licence, where it
+can be used and its price at launch. Any kind of model counts, found on the lab's own pages, its Hugging Face or GitHub,
+or in a story; no count of news outlets (until 7 Dec 2026 a release needed two outlets within three days, which our
+mostly English sources met far less often for Chinese labs). Tools, quantised copies and fine-tunes of another lab's
+model don't count. Every row was checked by hand: weights and licence on the model's Hugging Face
 page and its licence text, the rest against the story or lab page it links to. Linked from Releases' strip.
 """
 from __future__ import annotations
@@ -85,9 +87,6 @@ RELEASES = [
      "https://docs.x.ai/developers/release-notes", ""),
     ("2026-07-09", "Meta", "Muse Spark 1.1", "Closed", "", "", "", "API preview in the US only at launch", True,
      "$1.25 / $4.25", "https://www.marktechpost.com/2026/07/09/meta-superintelligence-labs-releases-muse-spark-1-1/", ""),
-    ("2026-07-14", "PrismML", "Bonsai 27B", "Open", "", "Apache-2.0", "", "", False, "",
-     "https://the-decoder.com/bonsai-27b-is-a-full-open-reasoning-model-that-fits-on-an-iphone/",
-     "https://huggingface.co/prism-ml/Bonsai-27B-gguf"),
     ("2026-07-15", "Thinking Machines", "Inkling", "Open", "", "Apache-2.0", "", "", False, "",
      "https://www.marktechpost.com/2026/07/15/thinking-machines-lab-releases-inkling-a-975b-parameter-open-weights-multimodal-moe-with-41b-active-parameters-and-controllable-thinking-effort/",
      "https://huggingface.co/thinkingmachines/Inkling"),
@@ -95,9 +94,6 @@ RELEASES = [
      "API businesses over $20M a year need a deal with Moonshot", "", False, "$3 / $15",
      "https://www.marktechpost.com/2026/07/16/moonshot-ai-releases-kimi-k3-a-2-8-trillion-parameter-open-moe-model-with-kimi-delta-attention-and-1m-context/",
      "https://huggingface.co/moonshotai/Kimi-K3"),
-    ("2026-07-21", "Cisco", "Antares", "Open", "", "Apache-2.0", "", "", False, "",
-     "https://siliconangle.com/2026/07/21/cisco-releases-antares-open-weight-small-models-locating-code-vulnerabilities/",
-     "https://huggingface.co/fdtn-ai/antares-1b"),
     ("2026-07-21", "Poolside", "Laguna S 2.1", "Open", "", "OpenMDW-1.1", "", "", False, "",
      "https://the-decoder.com/poolsides-laguna-s-2-1-is-a-small-open-weight-coding-model-that-punches-well-above-its-size/",
      "https://huggingface.co/poolside/Laguna-S-2.1"),
@@ -186,8 +182,6 @@ RELEASES = [
     ("2026-09-30", "Google", "Gemini 4 Argon", "Closed", "Everyone from 13 Oct", "", "",
      "Worldwide from 13 Oct, says Google", False, "$2 / $10|introductory, until 30 Nov",
      "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/", ""),
-    ("2026-10-01", "Cloudflare", "Clef", "Open", "", "Apache-2.0", "", "", False, "",
-     "https://blog.cloudflare.com/clef-decision-models/", ""),
     ("2026-10-02", "Microsoft", "MAI-Transcribe-2", "Closed", "Public preview", "", "", "", False,
      "$0.54|an hour of streaming audio",
      "https://www.marktechpost.com/2026/10/02/microsoft-ai-releases-mai-transcribe-2-streaming-1-real-time-speech-to-text-model-on-artificial-analysis/", ""),
@@ -221,13 +215,10 @@ RELEASES = [
     ("2026-10-15", "Nvidia", "Nemotron 3.5 Bolt 74B-A9B 24GB", "Open", "", "OpenMDW-1.1", "", "", False, "",
      "https://the-decoder.com/nvidias-nemotron-3-5-super-vl-is-an-open-model-built-to-run-enterprise-ai-agents-nonstop/",
      "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB"),
-    ("2026-10-19", "Cloudflare", "Clairic", "Closed", "Preview on Workers AI; weights promised soon", "", "", "", False, "",
-     "https://blog.cloudflare.com/clairic-extraction-model/", ""),
-    ("2026-10-19", "MiniMax", "MiniMax M3.1 Flash", "Closed", "Weights promised later", "", "", "", False, "$0.15 / $0.60",
-     "https://www.minimax.io/blog/minimax-m31f", ""),
-    ("2026-10-23", "Moonshot", "Kimi K3.1 Pro", "Closed", "Weights promised by 4 Nov", "", "", "", False,
-     "$2 / $10|highspeed version $4 / $20",
-     "https://the-decoder.com/chinese-ai-model-kimi-k3-1-pro-is-closing-in-on-anthropics-claude-opus-5-5/", ""),
+    ("2026-10-19", "MiniMax", "MiniMax M3.1 Flash", "Open", "Weights from 23 Oct", "MINIMAX COMMUNITY LICENSE", "Companies over $20M a year need MiniMax's permission", "", False, "$0.15 / $0.60",
+     "https://www.minimax.io/blog/minimax-m31f", "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash"),
+    ("2026-10-23", "Moonshot", "Kimi K3.1 Pro", "Open", "Weights from 2 Nov", "Kimi K3.1-Pro License", "API businesses over $20M a year need a deal with Moonshot", "", False, "$2 / $10|highspeed version $4 / $20",
+     "https://the-decoder.com/chinese-ai-model-kimi-k3-1-pro-is-closing-in-on-anthropics-claude-opus-5-5/", "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"),
     ("2026-10-26", "OpenAI", "GPT-6.1 Terra", "Closed", "", "", "", "", False, "$1 / $5",
      "https://the-decoder.com/gpt-6-1-terra-halves-openais-api-prices-and-still-gains-ground-on-its-larger-models/", ""),
     ("2026-10-27", "Google", "Genie 4", "Closed", "Research preview for trusted testers", "", "", "", False, "",
@@ -238,8 +229,8 @@ RELEASES = [
     ("2026-10-28", "Nvidia", "Nemotron 3.5 Transcribe", "Open", "", "OpenMDW-1.1", "", "", False, "",
      "https://the-decoder.com/nvidias-open-nemotron-3-5-transcribe-combines-transcription-translation-and-speaker-recognition/",
      "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B"),
-    ("2026-11-04", "Tencent", "Hy4", "Closed", "Weights promised later", "", "", "", False, "",
-     "https://siliconangle.com/2026/11/04/tencent-releases-hy4-powerful-frontier-llm-introducing-visual-understanding-and-computer-use/", ""),
+    ("2026-11-04", "Tencent", "Hy4", "Open", "Weights from 18 Nov", "Tencent Hy License, Version 1.0", "API businesses over $50M a year, or products over 100M monthly users, need a separate licence", "", False, "",
+     "https://siliconangle.com/2026/11/04/tencent-releases-hy4-powerful-frontier-llm-introducing-visual-understanding-and-computer-use/", "https://huggingface.co/tencent/Hy4"),
     ("2026-11-04", "Ricursive Intelligence", "Ripple-65B Preview", "Open", "", "Apache-2.0", "", "", False, "",
      "https://the-decoder.com/ripple-65b-preview-delivers-strong-agentic-coding-results-as-a-fully-apache-2-0-open-us-model/",
      "https://huggingface.co/ricursiveAI/Ripple-65B-Preview"),
@@ -287,21 +278,144 @@ RELEASES = [
      "https://huggingface.co/Qwen/Qwen4-35B-A3B", "https://huggingface.co/Qwen/Qwen4-35B-A3B"),
     ("2026-12-03", "MiniMax", "MiniMax M4", "Closed", "Weights promised within a few weeks", "", "", "", False, "$0.80 / $3.10",
      "https://www.minimax.io/blog/m4", ""),
+    # every model from the labs we follow (7 Dec 2026): found on the labs' own pages, Hugging Face or GitHub, checked by hand
+    ("2026-07-02", "Tencent", "Hy3", "Open", "", "Apache-2.0", "", "", False, "",
+     "https://github.com/Tencent-Hunyuan/Hy3", "https://huggingface.co/tencent/Hy3"),
+    ("2026-07-15", "Nvidia", "Cosmos 3 Edge", "Open", "Weights from 20 Jul", "OpenMDW-1.1", "", "", False, "",
+     "https://siliconangle.com/2026/07/16/nvidia-launches-cosmos-3-edge-model-expands-physical-ai-push-japan/", "https://huggingface.co/nvidia/Cosmos3-Edge"),
+    ("2026-07-21", "Google", "Gemini 3.5 Flash Cyber", "Closed", "Governments and trusted partners only, through CodeMender", "", "", "", False, "",
+     "https://deepmind.google/blog/introducing-gemini-3-5-flash-cyber/", ""),
+    ("2026-07-21", "Google", "Gemini 3.6 Flash", "Closed", "", "", "", "", False, "$1.50 / $7.50",
+     "https://deepmind.google/blog/introducing-gemini-3-6-flash-3-5-flash-lite-and-3-5-flash-cyber/", ""),
+    ("2026-07-21", "Google", "Gemini 3.5 Flash-Lite", "Closed", "", "", "", "", False, "$0.30 / $2.50",
+     "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-6-flash-3-5-flash-lite-3-5-flash-cyber/", ""),
+    ("2026-07-27", "Nvidia", "StormScope-Meteosat", "Open", "", "OpenMDW-1.1", "", "", False, "",
+     "https://huggingface.co/nvidia/stormscope-meteosat", "https://huggingface.co/nvidia/stormscope-meteosat"),
+    ("2026-07-29", "Google", "Lyria 3.5", "Closed", "Only in Google Flow Music at launch", "", "", "", False, "",
+     "https://deepmind.google/blog/were-launching-lyria-35-in-google-flow-music-with-advances-across-musicality-lyrics-vocals-and-creative-control/", ""),
+    ("2026-07-29", "xAI", "Grok Voice 2.0", "Closed", "", "", "", "", False, "$0.08|a minute",
+     "https://x.ai/news/grok-voice-think-fast-2", ""),
+    ("2026-07-31", "DeepSeek", "DeepSeek V4 Flash 0731", "Open", "", "MIT", "", "", False, "",
+     "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731", "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731"),
+    ("2026-08-03", "Nvidia", "NemotronLabs VoiceChat 11B", "Open", "", "OpenMDW-1.1", "", "", False, "",
+     "https://huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B", "https://huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B"),
+    ("2026-08-04", "Mistral", "Shieldstral", "Open", "", "Apache-2.0", "", "", False, "",
+     "https://mistral.ai/news/shieldstral/", "https://huggingface.co/mistralai/Shieldstral-1.0-3B"),
+    ("2026-08-04", "Nvidia", "Alpamayo 2 Super", "Open", "", "OpenMDW-1.1", "", "", False, "",
+     "https://huggingface.co/nvidia/Alpamayo2-Super", "https://huggingface.co/nvidia/Alpamayo2-Super"),
+    ("2026-08-05", "Alibaba", "Qwen3.8-27B", "Open", "", "Apache-2.0", "", "", False, "",
+     "https://the-decoder.com/alibabas-qwen-team-releases-qwen-3-8-models-with-open-weights-under-the-apache-2-0-license/", "https://huggingface.co/Qwen/Qwen3.8-27B"),
+    ("2026-08-06", "Google", "WeatherNext Cyclones and WeatherNext 2-mini", "Open", "No licence named for the weights", "", "", "", False, "",
+     "https://deepmind.google/blog/weathernext-ai-model-achieves-breakthrough-in-forecasting-cyclones/", ""),
+    ("2026-08-07", "Alibaba", "Wan-Animate-2", "Open", "", "Apache-2.0", "", "", False, "",
+     "https://huggingface.co/Wan-AI/Wan2.2-Animate-2-14B", "https://huggingface.co/Wan-AI/Wan2.2-Animate-2-14B"),
+    ("2026-08-07", "MiniMax", "MiniMax Music 3", "Open", "", "MiniMax-Music3 COMMUNITY LICENSE", "Companies over $20M a year need MiniMax's permission", "", False, "",
+     "https://github.com/MiniMax-AI/MiniMax-Music3", "https://huggingface.co/MiniMaxAI/MiniMax-Music3"),
+    ("2026-08-13", "DeepSeek", "DeepSeek V4 Pro 0813", "Open", "", "MIT", "", "", False, "",
+     "https://api-docs.deepseek.com/news/news260813", "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813"),
+    ("2026-08-21", "DeepSeek", "DeepSeek V4 Flash Vision Exp", "Open", "Weights from 31 Aug", "MIT", "", "", False, "",
+     "https://api-docs.deepseek.com/news/news260821", "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp"),
+    ("2026-08-25", "Alibaba", "Qwen-Drive-1.0", "Open", "", "Apache-2.0", "", "", False, "",
+     "https://github.com/QwenLM/Qwen-Drive-1.0", "https://huggingface.co/Qwen/Qwen-Drive-1.0-4B"),
+    ("2026-08-27", "Tencent", "Hy4 preview", "Open", "", "Apache-2.0", "", "", False, "",
+     "https://github.com/Tencent-Hunyuan/Hy4-preview", "https://huggingface.co/tencent/Hy4-preview"),
+    ("2026-08-27", "Google", "Gemini Omni 1.1 Flash", "Closed", "", "", "", "", False, "",
+     "https://deepmind.google/blog/gemini-omni-1-1-flash-lets-you-build-with-more-control/", ""),
+    ("2026-08-31", "Google", "TimesFM-3", "Weights only", "Commercial use through BigQuery", "TimesFM Non-Commercial License v1.0", "Non-commercial use only", "", False, "",
+     "https://research.google/blog/timesfm-3-a-zero-shot-foundation-model-for-multivariate-forecasting/", "https://huggingface.co/google/timesfm-3.0-pytorch"),
+    ("2026-09-03", "Google", "WeatherNext 3", "Closed", "Forecast data in BigQuery and Earth Engine", "", "", "", False, "",
+     "https://deepmind.google/blog/introducing-weathernext-3-our-most-advanced-and-accurate-global-weather-ai-model/", ""),
+    ("2026-09-08", "OpenAI", "GPT-Image-2.5 Flare and Sunburst", "Closed", "", "", "", "", False, "",
+     "https://the-decoder.com/chatgpt-images-2-5-faster-more-precise-but-not-the-same-for-everyone/", ""),
+    ("2026-09-09", "Tencent", "AuK", "Open", "", "MIT", "", "", False, "",
+     "https://github.com/Tencent-Hunyuan/AuK", "https://huggingface.co/tencent/AuK"),
+    ("2026-09-14", "Alibaba", "Qwen-Image-2.1", "Weights only", "", "Qwen RESEARCH LICENSE AGREEMENT", "Non-commercial use only", "", False, "",
+     "https://huggingface.co/Qwen/Qwen-Image-2.1", "https://huggingface.co/Qwen/Qwen-Image-2.1"),
+    ("2026-09-17", "xAI", "Grok Voice Transcribe 2.0", "Closed", "", "", "", "", False, "",
+     "https://docs.x.ai/developers/release-notes?entry=grok-voice-transcribe-20#grok-voice-transcribe-20", ""),
+    ("2026-09-23", "Alibaba", "Qwen-Audio-3.1", "Closed", "", "", "", "", False, "",
+     "https://the-decoder.com/alibaba-launches-qwen-audio-3-1-with-five-new-models-and-slashes-ai-audio-prices-by-up-to-95-percent/", ""),
+    ("2026-09-23", "Google", "Gemini 3.8 Flash TTS and Flash-Lite TTS", "Closed", "", "", "", "Voice replication not in the EEA, UK, Switzerland, India, Illinois or Texas", True, "",
+     "https://deepmind.google/blog/say-hello-to-gemini-38-text-to-speech/", ""),
+    ("2026-09-23", "Nvidia", "Nemotron 3 Diarization", "Open", "", "OpenMDW-1.1", "", "", False, "",
+     "https://huggingface.co/nvidia/Nemotron-3-Diarization", "https://huggingface.co/nvidia/Nemotron-3-Diarization"),
+    ("2026-09-24", "Nvidia", "Nemotron-Labs-Image-30B-A3B", "Weights only", "", "NVIDIA License", "Non-commercial research and evaluation only", "", False, "",
+     "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B", "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B"),
+    ("2026-10-06", "Google", "EmbeddingGemma 2", "Open", "", "Apache-2.0", "", "", False, "",
+     "https://deepmind.google/blog/embeddinggemma-2-an-open-lightweight-multimodal-embedding-model/", "https://huggingface.co/google/embeddinggemma-2"),
+    ("2026-10-09", "Alibaba", "Qwen-Image-2.1-Turbo", "Weights only", "", "Qwen RESEARCH LICENSE AGREEMENT", "Non-commercial use only", "", False, "",
+     "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo", "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo"),
+    ("2026-10-15", "Tencent", "Hy-Memory-30B-A3B", "Open", "", "Apache-2.0", "", "", False, "",
+     "https://huggingface.co/tencent/Hy-Memory-30B-A3B", "https://huggingface.co/tencent/Hy-Memory-30B-A3B"),
+    ("2026-10-15", "Black Forest Labs", "FLUX 3 Image Klein", "Open", "", "FLUX Kommunity License", "Non-commercial use, plus commercial output for firms under $5M revenue a year; others need a commercial licence", "", False, "$0.009|per 1K image, starting price",
+     "https://bfl.ai/blog/flux-3-image-klein", "https://huggingface.co/black-forest-labs/flux-3-image-klein-base"),
+    ("2026-10-15", "Mistral", "Timestral", "Open", "", "Modified MIT License", "Companies with over $20M monthly revenue need a commercial licence from Mistral", "", False, "",
+     "https://mistral.ai/news/timestral/", "https://huggingface.co/mistralai/Timestral-209M"),
+    ("2026-10-15", "OpenAI", "GPT-Live-1.1", "Closed", "In the API by 21 Nov", "", "", "", False, "",
+     "https://www.marktechpost.com/2026/11/21/openai-gpt-live-1-1-api-standby-mode/", ""),
+    ("2026-10-17", "DeepSeek", "DeepSeek V4.1 Flash 1017", "Open", "", "MIT", "", "", False, "",
+     "https://api-docs.deepseek.com/news/news261017", "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"),
+    ("2026-10-20", "IBM", "Granite Speech 5.0", "Open", "", "Apache-2.0", "", "", False, "",
+     "https://huggingface.co/ibm-granite/granite-speech-5.0-2b", "https://huggingface.co/ibm-granite/granite-speech-5.0-2b"),
+    ("2026-10-21", "Tencent", "Hy-Nomas", "Open", "", "Apache-2.0", "", "", False, "",
+     "https://github.com/Tencent-Hunyuan/Hy-Nomas", "https://huggingface.co/tencent/Hy-Nomas"),
+    ("2026-10-21", "Nvidia", "Nemotron 3.5 Parse", "Open", "", "OpenMDW-1.1", "", "", False, "",
+     "https://huggingface.co/blog/nvidia/nemotron-retriever-world-class-agentic-retrieval", "https://huggingface.co/nvidia/Nemotron-3.5-Parse"),
+    ("2026-10-26", "Tencent", "Hy-SimulMT", "Open", "", "Apache-2.0", "", "", False, "",
+     "https://github.com/Tencent-Hunyuan/Hy-SimulMT", "https://huggingface.co/tencent/Hy-SimulMT-30B-A3B"),
+    ("2026-10-26", "Baidu", "Unlimited OCR 2", "Open", "", "MIT", "", "", False, "",
+     "https://huggingface.co/baidu/Unlimited-OCR-2", "https://huggingface.co/baidu/Unlimited-OCR-2"),
+    ("2026-11-04", "OpenAI", "GPT-Image-2.6 Flare and Sunburst", "Closed", "", "", "", "", False, "$8 / $30|image tokens; text input $5",
+     "https://openai.com/index/introducing-images-2-6", ""),
+    ("2026-11-09", "Google", "Gemini Robotics 2.5", "Closed", "Robotics partners only", "", "", "", False, "",
+     "https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/", ""),
+    ("2026-11-10", "MiniMax", "MiniMax-H3-Image", "Open", "", "MiniMax-H3-Image Community License Agreement", "Companies over $1M a year, or hosting it for others, need MiniMax's written authorization", "Not licensed in the EU, UK, South Korea or US", True, "",
+     "https://github.com/MiniMax-AI/MiniMax-H3-Image", "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image"),
+    ("2026-11-10", "Nvidia", "Alpamayo 2 Edge", "Open", "", "OpenMDW-1.1", "", "", False, "",
+     "https://www.marktechpost.com/2026/11/22/nvidia-alpamayo-2-edge-2b-reasoning-vla-drive-thor/", "https://huggingface.co/nvidia/Alpamayo2-Edge"),
+    ("2026-11-12", "Nvidia", "Nemotron-Labs-Sigma", "Open", "", "NVIDIA Nemotron Open Model License", "Licence ends if you sue alleging the model infringes patents or copyright", "", False, "",
+     "https://www.marktechpost.com/2026/11/20/nvidia-nemotron-labs-sigma-continuous-diffusion-language-model/", "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-8B"),
+    ("2026-11-17", "Tencent", "Hy4 flash", "Open", "", "Tencent Hy License, Version 1.0", "API businesses over $50M a year, or products over 100M monthly users, need a separate licence", "", False, "",
+     "https://huggingface.co/tencent/Hy4-flash", "https://huggingface.co/tencent/Hy4-flash"),
+    ("2026-11-17", "Microsoft", "MAI-Code-2 and MAI-Code-2-Flash", "Closed", "On GitHub; Flash in private preview in Foundry", "", "", "", False, "",
+     "https://siliconangle.com/2026/11/17/microsoft-rolls-out-new-first-party-models-and-updates-to-agentic-ai-continuous-improvement/", ""),
+    ("2026-11-17", "Microsoft", "MAI-Image-2.7 and MAI-Image-2.7-Flash", "Closed", "Preview", "", "", "", False, "",
+     "https://siliconangle.com/2026/11/17/microsoft-rolls-out-new-first-party-models-and-updates-to-agentic-ai-continuous-improvement/", ""),
+    ("2026-11-17", "Microsoft", "MAI-Cyber-2-Flash", "Closed", "Preview for eligible organizations", "", "", "", False, "",
+     "https://siliconangle.com/2026/11/17/microsoft-rolls-out-new-first-party-models-and-updates-to-agentic-ai-continuous-improvement/", ""),
+    ("2026-11-18", "Microsoft", "Aion-1.0-Instruct-2.3B", "Open", "", "MIT", "", "", False, "",
+     "https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B", "https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B"),
+    ("2026-11-23", "IBM", "Granite Docling V2", "Open", "", "Apache-2.0", "", "", False, "",
+     "https://huggingface.co/ibm-granite/granite-docling-v2-2b", "https://huggingface.co/ibm-granite/granite-docling-v2-2b"),
+    ("2026-11-24", "Tencent", "Hy-MT3", "Open", "", "Apache-2.0", "", "", False, "",
+     "https://huggingface.co/tencent/Hy-MT3-30B-A3B", "https://huggingface.co/tencent/Hy-MT3-30B-A3B"),
+    ("2026-11-30", "Reflection AI", "Iris Content Guard and Iris Cyber Probe", "Open", "", "Apache-2.0", "", "", False, "",
+     "https://reflection.ai/blog/iris-safety-release", "https://huggingface.co/reflection/Iris-Content-Guard"),
+    ("2026-11-30", "Mistral", "Mistral Multimodal Embed", "Open", "", "Apache-2.0", "", "", False, "",
+     "https://mistral.ai/news/mistral-multimodal-embed/", "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B"),
+    ("2026-12-01", "Google", "CellGemma", "Open", "", "Apache-2.0", "", "", False, "",
+     "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/", "https://huggingface.co/google/cellgemma-e4b"),
+    ("2026-12-03", "Black Forest Labs", "FLUX 3.1 Image", "Closed", "", "", "", "", False, "$0.015|an image at 1 MP in fast mode; quality mode $0.030",
+     "https://bfl.ai/blog/flux-3-1", ""),
+    ("2026-12-03", "Google", "MedGemma 2", "Open", "Gated access", "Health AI Developer Foundations Terms of Use", "Patient care needs health regulators' approval; no use that would make Google a medical device maker", "", False, "",
+     "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/", "https://huggingface.co/google/medgemma-2-26B-A4B-it"),
+    ("2026-12-04", "Black Forest Labs", "FLUNG 8B", "Weights only", "", "CC BY-NC 4.0", "No commercial use", "", False, "",
+     "https://huggingface.co/black-forest-labs/flung-8b", "https://huggingface.co/black-forest-labs/flung-8b"),
 ]
 # what each release is for, from its story: "General" reads and writes text (images or audio too, for some);
 # the rest do one job. The adoption planner lists a model only for the jobs its kind can do
 KINDS = ("General", "Extraction", "Classification", "Code", "Maths proofs", "Cyber", "Voice", "Image", "Video",
-         "Robots and world models")
+         "Robots and world models", "Search and embeddings", "Science and health", "Music", "Forecasting", "Translation")
 KIND = {
     "Qwen3.6-35B-A3B": "General", "Kimi K2.6": "General", "GPT-5.5": "General", "DeepSeek V4 Preview": "General",
     "Nemotron 3 Nano Omni": "General", "GPT-5.5 Instant": "General", "Gemini 3.5 Flash": "General",
     "Gemini Omni Flash": "Video", "Claude Opus 4.8": "General", "Cosmos 3": "Robots and world models",
     "MiniMax M3": "General", "Nemotron 3 Ultra": "General", "Gemini 3.5 Live Translate": "Voice",
     "DiffusionGemma": "General", "GLM-5.2": "General", "Nano Banana 2 Lite": "Image", "Leanstral 1.5": "Maths proofs",
-    "GPT-Live": "Voice", "Grok 4.5": "General", "Muse Spark 1.1": "General", "Bonsai 27B": "General",
+    "GPT-Live": "Voice", "Grok 4.5": "General", "Muse Spark 1.1": "General",
     "GPT-6.1 Terra": "General", "Gemini 4 Carbon": "General", "Genie 4": "Robots and world models",
     "Nemotron 3.5 Transcribe": "Voice",
-    "Inkling": "General", "Kimi K3": "General", "Kimi K3.1 Pro": "General", "Antares": "Cyber", "Laguna S 2.1": "Code", "Claude Opus 5": "General",
+    "Inkling": "General", "Kimi K3": "General", "Kimi K3.1 Pro": "General", "Laguna S 2.1": "Code", "Claude Opus 5": "General",
     "MAI-Cyber-1-Flash": "Cyber", "Gemini Robotics 2": "Robots and world models", "MiniMax H3": "Video",
     "Dialog-RSN-1": "Voice", "Inkling Small": "General", "Qwen3.8-Max": "General", "Muse Glimmer": "General",
     "GPT-5.6-Cyber": "Cyber", "Nemotron 3.5 Lightning": "General", "Grok 4.6": "General",
@@ -311,11 +425,11 @@ KIND = {
     "GPT-6 Astra": "General", "DeepSeek V4.1 Flash": "General", "Gemini 3.8 Live": "Voice",
     "Qwen3.8-Omni-Flash": "General", "Grok 4.7": "General", "Claude Opus 5.5": "General",
     "GPT-6 Sol and Luna": "General", "FLUX 3 Action": "Robots and world models", "Claude Sonnet 5.5": "General",
-    "GPT-6.1 Sol": "General", "Gemini 4 Argon": "General", "Clef": "Classification", "MAI-Transcribe-2": "Voice",
+    "GPT-6.1 Sol": "General", "Gemini 4 Argon": "General", "MAI-Transcribe-2": "Voice",
     "Kolibri": "General", "Beam": "General", "Mistral Large 4": "General", "Claude Haiku 5.5": "General",
     "Muse Wonder": "General", "Grok Voice 3.0": "Voice", "Muse Spark Open": "General",
     "Nemotron 3.5 Super VL": "General", "Step 5 Preview": "General", "Nemotron 3.5 Bolt 74B-A9B 24GB": "General",
-    "Clairic": "Extraction", "MiniMax M3.1 Flash": "General", "Hy4": "General", "Ripple-65B Preview": "General",
+    "MiniMax M3.1 Flash": "General", "Hy4": "General", "Ripple-65B Preview": "General",
     "ERNIE 5.5 Flash Base": "General", "Gemini Omni 1.2 Flash": "Video", "GPT-6 Cyber": "Cyber",
     "Inkling 2 Small": "General", "Inkling 2 Mini": "General", "Claude Fable 5.2": "General", "Muse Ember": "General",
     "Gemini Decision 1": "Classification", "Gemini 4 Hydrogen": "General",
@@ -327,6 +441,67 @@ KIND = {
     "Gemini 4 Live and Gemini 4 Live Translate": "Voice",
     "Qwen4-35B-A3B": "General",
     "MiniMax M4": "General",
+    "Hy3": "General",
+    "DeepSeek V4 Flash 0731": "General",
+    "Qwen3.8-27B": "General",
+    "Wan-Animate-2": "Video",
+    "DeepSeek V4 Pro 0813": "General",
+    "DeepSeek V4 Flash Vision Exp": "General",
+    "Qwen-Drive-1.0": "Robots and world models",
+    "Hy4 preview": "General",
+    "AuK": "Voice",
+    "Qwen-Image-2.1": "Image",
+    "Qwen-Audio-3.1": "Voice",
+    "Qwen-Image-2.1-Turbo": "Image",
+    "Hy-Memory-30B-A3B": "Extraction",
+    "DeepSeek V4.1 Flash 1017": "General",
+    "Hy-Nomas": "Robots and world models",
+    "Hy-SimulMT": "Voice",
+    "Unlimited OCR 2": "Extraction",
+    "MiniMax-H3-Image": "Image",
+    "Hy4 flash": "General",
+    "MiniMax Music 3": "Music",
+    "Hy-MT3": "Translation",
+    "Gemini 3.5 Flash Cyber": "Cyber",
+    "Gemini 3.6 Flash": "General",
+    "Gemini 3.5 Flash-Lite": "General",
+    "NemotronLabs VoiceChat 11B": "Voice",
+    "Shieldstral": "Classification",
+    "Gemini Omni 1.1 Flash": "Video",
+    "Gemini 3.8 Flash TTS and Flash-Lite TTS": "Voice",
+    "Nemotron 3 Diarization": "Voice",
+    "Nemotron-Labs-Image-30B-A3B": "Image",
+    "Lyria 3.5": "Music",
+    "WeatherNext Cyclones and WeatherNext 2-mini": "Forecasting",
+    "TimesFM-3": "Forecasting",
+    "WeatherNext 3": "Forecasting",
+    "Grok Voice 2.0": "Voice",
+    "FLUX 3 Image Klein": "Image",
+    "StormScope-Meteosat": "Forecasting",
+    "Grok Voice Transcribe 2.0": "Voice",
+    "EmbeddingGemma 2": "Search and embeddings",
+    "Timestral": "Forecasting",
+    "Gemini Robotics 2.5": "Robots and world models",
+    "Granite Docling V2": "Extraction",
+    "Iris Content Guard and Iris Cyber Probe": "Classification",
+    "FLUX 3.1 Image": "Image",
+    "FLUNG 8B": "General",
+    "Mistral Multimodal Embed": "Search and embeddings",
+    "MedGemma 2": "Science and health",
+    "CellGemma": "Science and health",
+    "Cosmos 3 Edge": "Robots and world models",
+    "Alpamayo 2 Super": "Robots and world models",
+    "GPT-Image-2.5 Flare and Sunburst": "Image",
+    "GPT-Live-1.1": "Voice",
+    "Granite Speech 5.0": "Voice",
+    "Nemotron 3.5 Parse": "Extraction",
+    "GPT-Image-2.6 Flare and Sunburst": "Image",
+    "Alpamayo 2 Edge": "Robots and world models",
+    "Nemotron-Labs-Sigma": "General",
+    "MAI-Code-2 and MAI-Code-2-Flash": "Code",
+    "MAI-Image-2.7 and MAI-Image-2.7-Flash": "Image",
+    "MAI-Cyber-2-Flash": "Cyber",
+    "Aion-1.0-Instruct-2.3B": "General",
 }
 # the lab's first document with safety test results for a release (a system card, a safety report, a launch post that
 # gives results, or a model card or technical report with a safety section that gives them): model -> (its day, its link, a note). A model missing
@@ -387,6 +562,12 @@ SAFETY = {
                               "Model card gives no test results for it"),
     "Gemini 4 Live and Gemini 4 Live Translate": ("", "https://deepmind.google/models/model-cards/gemini-4-audio/",
                                                   "Model card gives no test results for it"),
+    "Gemini 3.6 Flash": ("2026-07-21", "https://deepmind.google/models/model-cards/gemini-3-6-flash/", "In its model card"),
+    "Gemini 3.5 Flash-Lite": ("2026-07-21", "https://deepmind.google/models/model-cards/gemini-3-5-flash-lite/", "In its model card"),
+    "Gemini Robotics 2.5": ("2026-11-09", "https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/", "In the launch post"),
+    "GPT-Image-2.5 Flare and Sunburst": ("2026-09-08", "https://deploymentsafety.openai.com/chatgpt-images-2-5", ""),
+    "GPT-Live-1.1": ("2026-10-15", "https://deploymentsafety.openai.com/gpt-live-1-1", ""),
+    "GPT-Image-2.6 Flare and Sunburst": ("2026-11-04", "https://deploymentsafety.openai.com/chatgpt-images-2-6", ""),
 }
 # release stories checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT = {
@@ -416,40 +597,27 @@ LEFT_OUT = {
         "Stable Audio 3.0: some sizes open, the largest closed; its licence terms unclear",
     "https://openai.com/index/advancing-voice-intelligence-with-new-models-in-the-api":
         "GPT-Realtime-2: one news outlet within 3 days",
-    "https://github.com/Tencent-Hunyuan/Hy3": "Hy3: one news outlet within 3 days",
     "https://www.marktechpost.com/2026/07/06/openai-gpt-realtime-2-1-mini-reasoning-realtime-api/":
         "GPT-Realtime-2.1: one news outlet within 3 days",
     "https://mistral.ai/news/robostral-navigate/": "Robostral Navigate: one news outlet within 3 days",
     "https://www.marktechpost.com/2026/07/15/soofi-consortium-releases-soofi-s-30b-a3b-an-open-hybrid-mamba-transformer-moe-foundation-model-for-german-and-english/":
         "Soofi S: one news outlet within 3 days",
-    "https://siliconangle.com/2026/07/16/nvidia-launches-cosmos-3-edge-model-expands-physical-ai-push-japan/":
-        "Cosmos 3 Edge: one news outlet within 3 days",
-    "https://deepmind.google/blog/introducing-gemini-3-6-flash-3-5-flash-lite-and-3-5-flash-cyber/":
-        "Gemini 3.6 Flash: one news outlet within 3 days",
-    "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731": "DeepSeek V4 Flash 0731: one news outlet within 3 days",
     "https://www.marktechpost.com/2026/08/05/nvidia-alpamayo-2-super-open-vla-model-autonomous-driving/":
         "Alpamayo 2 Super: one news outlet within 3 days",
     "https://techcrunch.com/2026/08/05/meta-launches-muse-code-an-ai-agent-for-large-code-bases/":
         "Muse Code is an agent; its model Muse Spark 1.2 named by one outlet",
-    "https://the-decoder.com/alibabas-qwen-team-releases-qwen-3-8-models-with-open-weights-under-the-apache-2-0-license/":
-        "Qwen 3.8 (27B): one news outlet within 3 days",
     "https://the-decoder.com/gen-1-5-generalist-ai-teaches-robots-new-tasks-from-a-single-demo/":
         "GEN-1.5: one news outlet within 3 days",
     "https://the-decoder.com/deepseek-releases-experimental-flash-vision-model-that-rivals-opus-4-8-on-agent-benchmarks/":
         "DeepSeek V4 Flash Vision: one news outlet within 3 days",
-    "https://the-decoder.com/chatgpt-images-2-5-faster-more-precise-but-not-the-same-for-everyone/":
-        "ChatGPT Images 2.5: one news outlet within 3 days",
     "https://www.marktechpost.com/2026/09/06/ifm-releases-k2-horizon-six-apache-2-0-models-from-0-9b-to-375b/":
         "K2 Horizon: one news outlet within 3 days",
-    "https://huggingface.co/Qwen/Qwen-Image-2.1": "Qwen-Image-2.1: one news outlet within 3 days",
     "https://siliconangle.com/2026/09/18/prismml-launches-bonsai-2-27b-a-high-intelligence-ai-model-so-small-it-fits-on-consumer-hardware/":
         "Bonsai 2 27B: one news outlet within 3 days",
     "https://www.marktechpost.com/2026/09/20/stepfun-launches-step-5-preview/":
         "Step 5 Preview's API: one news outlet; counted when its weights came out",
     "https://siliconangle.com/2026/09/22/xiaomi-introduces-mimo-v2-6-series-open-source-ai-model-family/":
         "MiMo-V2.6: one news outlet within 3 days",
-    "https://the-decoder.com/alibaba-launches-qwen-audio-3-1-with-five-new-models-and-slashes-ai-audio-prices-by-up-to-95-percent/":
-        "Qwen Audio 3.1: one news outlet within 3 days",
     "https://pandaily.com/meituan-longcat-2-5-preview-1-6t-moe-multimodal-agent-1m-context":
         "LongCat-2.5-Preview: one news outlet within 3 days",
     "https://the-decoder.com/odyssey-3-is-a-new-generative-world-model-that-you-can-try-for-free/":
@@ -459,7 +627,6 @@ LEFT_OUT = {
     "https://blog.cloudflare.com/clef-faster-cheaper-multimodal/": "Clef-omni: one news outlet within 3 days",
     "https://www.liquid.ai/blog/lfm2-5-24b-a2b": "LFM2.5-24B-A2B: one news outlet (and Hugging Face's blog) within 3 days",
     "https://www.liquid.ai/blog/d1-ultra": "d1-ultra: one news outlet within 3 days",
-    "https://api-docs.deepseek.com/news/news261017": "DeepSeek V4.1 Flash 1017: one news outlet within 3 days",
     "https://pandaily.com/deepseek-v4-1-flash-1017-official-release-mit-weights-terminal-bench-wish-style-programming":
         "same as DeepSeek V4.1 Flash 1017: an update to V4.1 Flash, not a new model",
     "https://siliconangle.com/2026/10/18/deepseek-releases-updated-v4-1-flash-model-it-says-completes-tasks-faster/":
@@ -493,8 +660,6 @@ LEFT_OUT = {
         "Xiaomi-Lens-0: one news outlet within 3 days",
     "https://pandaily.com/sensetime-sensenova-roborsi-open-source-embodied-ai-harness-27b-preview":
         "SenseNova-RoboRSI: one news outlet within 3 days",
-    "https://huggingface.co/blog/nvidia/nemotron-retriever-world-class-agentic-retrieval":
-        "Nemotron 3.5 Embed, Rerank and Parse: no news outlet within 3 days (a hosting blog only)",
     "https://the-decoder.com/elevenlabs-releases-two-new-speech-to-speech-models-designed-for-real-time-ai-conversations/":
         "ElevenLabs speech-to-speech models: one news outlet within 3 days",
     "https://siliconangle.com/2026/10/20/scaled-cognition-targets-customer-service-with-low-cost-voice-model/":
@@ -567,8 +732,6 @@ LEFT_OUT = {
         "d3-ultra: one news outlet within 3 days",
     "https://www.marktechpost.com/2026/10/26/baidu-unlimited-ocr-2-open-source-long-document-ocr/":
         "Unlimited OCR 2: Baidu's home country and licence text are not in the pages read",
-    "https://huggingface.co/baidu/Unlimited-OCR-2":
-        "same as Unlimited OCR 2",
     "https://pandaily.com/rock-matrix-edgerock-4b-open-source-bounded-state-model-qwen3-5-4b-72mib-kv-cache":
         "EdgeRock-4B: one news outlet within 3 days",
     "https://www.marktechpost.com/2026/10/26/nace-ai-releases-drex-for-search-for-ai-agents/":
@@ -612,8 +775,6 @@ LEFT_OUT = {
     "https://www.marktechpost.com/2026/11/03/soniox-stt-v6-agent-text-input-echo-cancellation/":
         "Soniox STT v6: one news outlet within 3 days",
     "https://www.sarvam.ai/blogs/sarvam-prism/": "Sarvam Prism: no news outlet within 3 days (lab post only)",
-    "https://huggingface.co/moonshotai/Kimi-K3.1-Pro":
-        "Kimi K3.1 Pro's weights: no news outlet within 3 days; its row is unchanged",
     "https://www.marktechpost.com/2026/11/02/deep-principle-hydrogen-1-0-open-weight-scientific-model/":
         "Hydrogen-1.0: one news outlet within 3 days",
     "https://pandaily.com/meituan-longcat-2-5-official-release-1-6t-native-multimodal-long-horizon-agentic-coding-w4a4":
@@ -632,8 +793,6 @@ LEFT_OUT = {
         "Agentic-27B: one news outlet within 3 days",
     "https://pandaily.com/china-merchants-lionrock-ai-lab-lion-er-35b-a3b-embodied-reasoning-model-open-source":
         "Lion-ER-35B-A3B: one news outlet within 3 days",
-    "https://openai.com/index/introducing-images-2-6":
-        "Images 2.6: one news outlet within 3 days",
     "https://the-decoder.com/chatgpt-can-now-turn-text-prompts-and-photos-into-animated-gifs-with-openais-images-2-6-model/":
         "same as Images 2.6",
     "https://www.marktechpost.com/2026/11/04/webai-twil-8b-reasoning-model/":
@@ -656,8 +815,6 @@ LEFT_OUT = {
         "same as Kimi K3.1 Pro",
     "https://cohere.com/blog/embed-rerank-5-openrouter":
         "Cohere Embed 5 and Rerank 5 on OpenRouter: hosting news, no news outlet within 3 days",
-    "https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/":
-        "Gemini Robotics 2.5: one news outlet within 3 days",
     "https://the-decoder.com/google-deepminds-gemini-robotics-2-5-scores-96-percent-sorting-metal-parts-in-a-mercedes-benz-assembly-pilot/":
         "same as Gemini Robotics 2.5",
     "https://pandaily.com/tokenrhythm-neohorse-1-5-flash-preview-agent-model-limited-beta":
@@ -695,7 +852,6 @@ LEFT_OUT = {
     "https://elevenlabs.io/blog/scribe-v3": "Scribe v3: one news outlet within 3 days",
     "https://deepmind.google/blog/introducing-alphaproof-code/": "AlphaProof Code: one news outlet within 3 days",
     "https://arxiv.org/abs/2611.10224": "Jais 3: no news outlet within 3 days",
-    "https://github.com/MiniMax-AI/MiniMax-H3-Image": "MiniMax-H3-Image: no news outlet within 3 days",
     "https://www.engadget.com/2311855/gemini-4-carbon-now-available-worldwide/": "same as Gemini 4 Carbon",
     "https://pytorch.org/blog/optimizing-muse-spark-open-on-tpu-v7-with-sglang-torchtpu/": "same as Muse Spark Open",
     "https://runway.com/research/praxis-1-video-pretraining-to-robot-control":
@@ -734,8 +890,6 @@ LEFT_OUT = {
     "https://olhardigital.com.br/2026/11/17/pro/openai-lanca-gpt-6-2-astra-e-sol-com-novas-restricoes-de-seguranca/":
         "same as GPT-6.2 Astra and Sol",
     "https://developers.googleblog.com/gemini-hydrogen-for-robotics/": "same as Gemini 4 Hydrogen",
-    "https://siliconangle.com/2026/11/17/microsoft-rolls-out-new-first-party-models-and-updates-to-agentic-ai-continuous-improvement/":
-        "MAI-Code-2: one news outlet within 3 days",
     "https://the-decoder.com/google-deepminds-project-genie-update-brings-genie-4-chainable-worlds-and-a-community-gallery-for-remixing/":
         "same as Genie 4",
     "https://deepmind.google/blog/genie-4-is-now-available/":
@@ -760,12 +914,9 @@ LEFT_OUT = {
     "https://huggingface.co/blog/inkling2mini": "same as Inkling 2 Mini",
     "https://www.marktechpost.com/2026/11/21/thinking-machines-inkling-2-mini-looped-transformer/":
         "same as Inkling 2 Mini",
-    "https://www.marktechpost.com/2026/11/22/nvidia-alpamayo-2-edge-2b-reasoning-vla-drive-thor/":
-        "Alpamayo 2 Edge: one news outlet within 3 days",
     "https://www.sarvam.ai/blogs/sarvam-105b-1711/": "Sarvam-105B-1711: one news outlet within 3 days",
     "https://pandaily.com/zoellent-gr-sac-gated-residual-controller-frozen-vla":
         "GR-SAC: one news outlet within 3 days",
-    "https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B": "Aion-1.0-Instruct-2.3B: no news outlet within 3 days",
     "https://www.liquid.ai/blog/d1-2": "d1.2: one news outlet within 3 days",
     "https://www.marktechpost.com/2026/11/17/liquid-ai-d1-2-omnimodal-decision-models/":
         "d1.2: one news outlet within 3 days",
@@ -801,12 +952,8 @@ LEFT_OUT = {
         "SRE-1: one news outlet within 3 days",
     "https://the-decoder.com/googles-latest-ai-model-is-faster-cheaper-and-smarter-than-its-flagship-predecessor-from-just-weeks-ago/":
         "same as Gemini 4 Neon",
-    "https://www.marktechpost.com/2026/11/20/nvidia-nemotron-labs-sigma-continuous-diffusion-language-model/":
-        "Nemotron-Labs-Sigma: one news outlet within 3 days",
     "https://aws.amazon.com/blogs/machine-learning/polyai-dialog-rsn-1-is-now-on-amazon-sagemaker-jumpstart/":
         "same as Dialog-RSN-1",
-    "https://www.marktechpost.com/2026/11/21/openai-gpt-live-1-1-api-standby-mode/":
-        "GPT-Live-1.1: one news outlet within 3 days",
     "https://www.marktechpost.com/2026/11/20/baseten-bison-1-groundhog-1-gemma-4-decision-models/":
         "Bison-1 and Groundhog-1: one news outlet within 3 days",
     "https://the-decoder.com/bytedance-argues-most-ai-training-phases-are-unnecessary-and-backs-it-up-with-a-competitive-open-model/":
@@ -827,7 +974,6 @@ LEFT_OUT = {
         "WorldScape Policy 2.5-Preview: one news outlet within 3 days",
     "https://pandaily.com/qwen-audio-jev-decision-head-model-code-weights-release":
         "Qwen-Audio-Jev: one news outlet within 3 days",
-    "https://mistral.ai/news/mistral-multimodal-embed/": "Mistral Multimodal Embed: Kind unclear",
     "https://www.marktechpost.com/2026/12/01/mistral-ai-releases-mistral-multimodal-embed-clipstral/":
         "Mistral Multimodal Embed: Kind unclear",
     "https://the-decoder.com/mistral-releases-its-first-open-multimodal-embedding-model-and-it-rivals-systems-six-times-its-size/":
@@ -861,13 +1007,15 @@ LEFT_OUT = {
         "0GM-2.0: one news outlet within 3 days",
     "https://www.marktechpost.com/2026/12/03/nvidia-codonfm-5b-rna-foundation-model/":
         "CodonFM 5B: one news outlet within 3 days",
-    "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/":
-        "MedGemma 2: Kind unclear",
     "https://huggingface.co/blog/allenai/molmo3": "Molmo 3: no news outlet within 3 days",
     "https://mistral.ai/news/mistral-crash-dynamics/": "Mistral Crash Dynamics: no news outlet within 3 days",
     "https://huggingface.co/blog/qvac/visionpsy2-blog": "VisionPsy2: no news outlet within 3 days",
     "https://www.marktechpost.com/2026/12/02/prior-labs-tabpfn-4-tabular-foundation-model-10-million-rows/":
         "TabPFN-4: one news outlet within 3 days",
+    "https://the-decoder.com/bonsai-27b-is-a-full-open-reasoning-model-that-fits-on-an-iphone/": "Bonsai 27B: built on another lab's model (taken out 7 Dec 2026)",
+    "https://siliconangle.com/2026/07/21/cisco-releases-antares-open-weight-small-models-locating-code-vulnerabilities/": "Antares: built on another lab's model (taken out 7 Dec 2026)",
+    "https://blog.cloudflare.com/clef-decision-models/": "Clef: built on another lab's model (taken out 7 Dec 2026)",
+    "https://blog.cloudflare.com/clairic-extraction-model/": "Clairic: built on another lab's model (taken out 7 Dec 2026)",
 }
 # the newest day every story was read for RELEASES and LEFT_OUT; the candidates start after it. The daily job moves
 # it on to the last day it checked, so stories that aren't model releases need no entry
@@ -1018,8 +1166,9 @@ def body(rs: list[dict]) -> str:
              f"Safety test results: {when['day']} out on launch day, {when['later']} later, {when['none']} none found.",
              f"{out} left some places out at launch."]
     limits = [
-        ("What counts", "A new AI model at least two outlets reported within three days of launch, not counting the "
-         "lab, its partners or hosts."),
+        ("What counts", "Every new AI model, of any kind, from the labs we follow, the same list for US and Chinese "
+         "labs, found on the lab's own pages, Hugging Face or GitHub, or in a story. Tools and fine-tunes of others' "
+         "models don't count."),
         ("Weights", "Open: download and use commercially (some licences ask big firms for a deal). Weights only: "
          "download, no commercial use. Closed: nothing to download."),
         ("Licence", "As the lab names it, linked to Hugging Face, with its main limit under it."),
@@ -1034,7 +1183,7 @@ def body(rs: list[dict]) -> str:
     ]
     return ('<div class="ft jb rm rc">\n'
             + pages.feature_head(PATH, "Release cards", "What came out and can I use it?",
-                                 f"Every major AI model release since {since}, checked by hand: can you download it, "
+                                 f"Every new AI model from the labs we follow since {since}, checked by hand: can you download it, "
                                  "under what licence, where, at what price, and with safety results?")
             + '<section class="rc-sum"><h2>In short</h2>' + "".join(f"<p>{escape(t)}</p>" for t in short)
             + "</section>\n"
@@ -1053,7 +1202,7 @@ def build(conn, cards: list[dict], out: Path, today) -> list[str]:
     rs = rows()
     if not rs:
         return []
-    what = ("What came out and can I use it? Every major AI model release since July 2026: whether you can download "
+    what = ("What came out and can I use it? Every new AI model from the labs we follow since July 2026: whether you can download "
             "it, under what licence, where you can use it and its price at launch, each checked by hand.")
     data = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Release cards", "description": what,
             "url": f"{rss.SITE}{PATH}"}

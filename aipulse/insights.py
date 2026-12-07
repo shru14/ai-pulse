@@ -1,7 +1,7 @@
 """The month in numbers (monthly/<YYYY-MM>/insights/): a page of charts for each monthly issue, linked from the issue.
 
 Most numbers are counts of our own stories (a story many outlets carried counts once). Two come from the release cards
-we check by hand instead (release_cards.py): month by month since July 2026, the share of US and of Chinese major
+we check by hand instead (release_cards.py): month by month since July 2026, the share of US and of Chinese model
 releases that came with a safety document, and the share whose weights can be downloaded. Then the companies and the places the stories named most (against the month before), and the themes that
 rose or faded against the three months before. Companies, places and themes are the tags each story already carries
 (classify.py). The IPO stories' headlines load in the reader's browser from insights.json, and the page itself holds
@@ -210,7 +210,7 @@ def ipos(month: str, by_month: dict[str, list[dict]]) -> dict:
 
 
 def releases(month: str, rows: list[dict] | None = None) -> list[tuple[str, dict[str, tuple[int, int, int]]]]:
-    """From the release cards, each month from RELEASES_SINCE to this one: for US and for Chinese labs, (major releases,
+    """From the release cards, each month from RELEASES_SINCE to this one: for US and for Chinese labs, (model releases,
     how many came with a safety document, how many can be downloaded)."""
     rows = release_cards.rows() if rows is None else rows
     out = []
@@ -541,7 +541,7 @@ def _of(k: int, n: int) -> str:
 def _trend(month: str, rows: list[tuple[str, dict[str, tuple[int, int, int]]]], idx: int, what: str,
            read: str) -> tuple[str, str] | None:
     """A release-card trend (idx 1: safety document, 2: downloadable): the sentence and a thin line a country, its share
-    each month, with "x of n" at the end; months a country had no major release are left out of its line's points."""
+    each month, with "x of n" at the end; months a country had no model release are left out of its line's points."""
     if len(rows) < 3 or not any(v[c][0] for _, v in rows for c in LAB_HOMES):
         return None
     name = monthly.name(month).split()[0]
@@ -553,12 +553,12 @@ def _trend(month: str, rows: list[tuple[str, dict[str, tuple[int, int, int]]]], 
         now = rows[-1][1][c]
         n0, k0 = sum(v[c][0] for _, v in rows[:-1]), sum(v[c][idx] for _, v in rows[:-1])
         if now[0]:
-            say = f"{label}: {_of(now[idx], now[0])} major releases in {name} {what} ({_pct(now[idx] / now[0])})"
+            say = f"{label}: {_of(now[idx], now[0])} model releases in {name} {what} ({_pct(now[idx] / now[0])})"
             say += (f", against {_pct(k0 / n0)} ({_of(k0, n0)}) from {first} to {before}." if n0 else ".")
         else:
-            say = f"{label}: no major release in {name}."
+            say = f"{label}: no model release in {name}."
         if not now[idx] and not k0 and n0:
-            say = f"{label}: none of {now[0] + n0} major releases since {first} {what}."
+            say = f"{label}: none of {now[0] + n0} model releases since {first} {what}."
         points.append(say)
         vals = [v[c][idx] / v[c][0] if v[c][0] else None for _, v in rows]
         if any(v is not None for v in vals):
@@ -569,7 +569,7 @@ def _trend(month: str, rows: list[tuple[str, dict[str, tuple[int, int, int]]]], 
                            "note": _of(now[idx], now[0]) if now[0] else "no release"})
     key = "".join(f'<span><i class="sw" style="background:{r["colour"]}"></i>{escape(r["name"])}</span>' for r in series)
     chart = (f'<p class="ins-key">{key}</p>' + _lines([m for m, _ in rows], series, _pct, 1, ticks=(.25, .5, .75, 1))
-             + f'<p class="ins-note">How to read: {read} At the end, {name}\'s count. Chinese labs have a few major '
+             + f'<p class="ins-note">How to read: {read} At the end, {name}\'s count. Chinese labs have a few '
              'releases a month, so one release moves their line a lot. Source: our release cards, checked by hand.</p>')
     return " ".join(points), chart
 
@@ -580,10 +580,10 @@ def body(month: str, x: dict) -> str:
     # the release cards, month by month: safety documents, then downloadable weights
     for k, title, idx, what, read in (
             ("safety", "Safety documents, month by month", 1, "came with a safety document",
-             "a line each for US and Chinese labs: the share of their major releases each month that came with a safety "
+             "a line each for US and Chinese labs: the share of their model releases each month that came with a safety "
              "document (a system card, a model card with safety results or a technical report)."),
             ("weights", "Open weights, month by month", 2, "can be downloaded",
-             "a line each for US and Chinese labs: the share of their major releases each month whose weights can be "
+             "a line each for US and Chinese labs: the share of their model releases each month whose weights can be "
              "downloaded (open, or weights only).")):
         sec = _trend(month, x["releases"], idx, what, read)
         if sec:
@@ -760,7 +760,7 @@ def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:
         prev = f'<a href="/{path(issues[i - 1])}">{monthly.name(issues[i - 1])}</a>' if i else "<span></span>"
         nxt = f'<a href="/{path(issues[i + 1])}">{monthly.name(issues[i + 1])}</a>' if i + 1 < len(issues) else "<span></span>"
         what = (f"What the AI news of {monthly.name(m)} adds up to: the money, the companies, themes and places in the news, "
-                "and month by month how many major releases came with a safety document or open weights.")
+                "and month by month how many model releases came with a safety document or open weights.")
         html = ('<div class="mi ins">\n<div class="ins-top"><div class="topic-hero ins-hero">'
                 '<img class="photo" src="/photos/cartoons/pages/monthly.svg" alt="">'
                 '<div class="over"><span class="kind">Pulse Central · The month in numbers</span>'
