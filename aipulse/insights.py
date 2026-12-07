@@ -1,11 +1,10 @@
 """The month in numbers (monthly/<YYYY-MM>/insights/): a page of charts for each monthly issue, linked from the issue.
 
-Every number is a count of our own stories (a story many outlets carried counts once). How this month compares: each
-stream's share of the month's stories against the 11 months before (a share, as raw counts grow with our sources).
-What made the busiest days: the days that stood out against a normal day that month, each with the stories most outlets
-carried. Then the companies and the places the stories named most (against the month before), and the themes that
+Most numbers are counts of our own stories (a story many outlets carried counts once). Two come from the release cards
+we check by hand instead (release_cards.py): month by month since July 2026, the share of US and of Chinese major
+releases that came with a safety document, and the share whose weights can be downloaded. Then the companies and the places the stories named most (against the month before), and the themes that
 rose or faded against the three months before. Companies, places and themes are the tags each story already carries
-(classify.py). The busiest days' headlines load in the reader's browser from insights.json, and the page itself holds
+(classify.py). The IPO stories' headlines load in the reader's browser from insights.json, and the page itself holds
 its headlines too, for search engines (seo.py). Rebuilt with the site.
 """
 from __future__ import annotations
@@ -19,7 +18,7 @@ from html import escape
 from pathlib import Path
 from statistics import median
 
-from . import classify, jurisdictions, money, monthly, pages, rss, seo
+from . import classify, jurisdictions, money, monthly, pages, release_cards, rss, seo
 
 TOP = 10    # companies and places shown
 FUND_THEMES = 6  # Money moves: themes shown,
@@ -57,9 +56,9 @@ LAB_HOME = {"Qwen": "China", "Ant Group": "China", "inclusionAI": "China", "Zhip
 NOT_THEMES = {"Funding", "M&A", "IPO", "Study Report", "Benchmarks", "Law", "Regulation", "Governance"}  # not what's funded
 THEMES = 5  # themes rising, and fading
 MIN = 10    # a theme rises or fades only with this many stories a month (now, or before)
-YEAR = 12   # How this month compares: this month and the 11 before
-PEAKS = 3   # busiest days explained
-STOOD_OUT = 1.3  # ...each at least this many times a normal day
+YEAR = 12   # trends over a year: this month and the 11 before
+RELEASES_SINCE = "2026-07"  # the release cards' first month: the two release trends start here
+LAB_HOMES = {"US": "US labs", "China": "Chinese labs"}
 FEW = 5     # fewer stories the month before: the change is shown as "was 3", not "+133%"
 COMPANIES = set(classify.COMPANY_TERMS)
 PLACES = {v[0] for k, v in jurisdictions.JURISDICTIONS.items() if k != "INTL"}  # international bodies aren't a place
@@ -90,36 +89,6 @@ def change(now: int, before: int) -> str:
         return f"was {before}"
     p = round((now - before) / before * 100)
     return "same" if p == 0 else f"+{p}%" if p > 0 else f"−{-p}%"
-
-
-def shares(month: str, by_month: dict[str, list[dict]]) -> list[tuple[str, list[tuple[str, float]]]]:
-    """Each stream's share of all stories, month by month (oldest first, this month last), for the YEAR months to this
-    one that have stories. Streams with too few stories in the year to say anything are left out."""
-    ms = [m for m in (_prev(month, k) for k in range(YEAR - 1, -1, -1)) if by_month.get(m)]
-    out = []
-    for s in monthly.STREAMS:
-        n = {m: sum(c["category"] == s for c in by_month[m]) for m in ms}
-        if sum(n.values()) >= 30:
-            out.append((s, [(m, n[m] / len(by_month[m])) for m in ms]))
-    return out
-
-
-def peaks(mine: list[dict], daily: list[tuple[date, int]]) -> list[dict]:
-    """The days that stood out (most stories against the month's median day of the same kind, weekday or weekend),
-    by date, each with the stories most outlets carried that day (Research left out: a paper is one outlet). A day
-    with no story two outlets carried is only a busy feed, with nothing to explain it, so it's passed over."""
-    usual = {k: median([n for d, n in daily if (d.weekday() >= 5) == k] or [1]) or 1 for k in (False, True)}
-    out: list[dict] = []
-    for d, n in sorted(daily, key=lambda x: -x[1] / usual[x[0].weekday() >= 5]):
-        x = n / usual[d.weekday() >= 5]
-        if x < STOOD_OUT or len(out) == PEAKS:
-            break
-        day = monthly.ranked([c for c in mine if c["date"][:10] == d.isoformat() and c["category"] != "research"])
-        picks = [c for c in day if monthly.outlets(c) > 1][:2]
-        if picks:
-            out.append({"day": d.isoformat(), "n": n, "x": round(x, 1), "weekend": d.weekday() >= 5,
-                        "stories": [monthly._story(c) for c in picks]})
-    return sorted(out, key=lambda p: p["day"])
 
 
 def funds(month: str, ledger: dict[str, list[dict]]) -> dict:
@@ -240,17 +209,26 @@ def ipos(month: str, by_month: dict[str, list[dict]]) -> dict:
     return {"trend": trend, "stories": [monthly._story(c) for c in monthly.ranked(_ipo(by_month.get(month, [])))][:IPO_SHOWN]}
 
 
+def releases(month: str, rows: list[dict] | None = None) -> list[tuple[str, dict[str, tuple[int, int, int]]]]:
+    """From the release cards, each month from RELEASES_SINCE to this one: for US and for Chinese labs, (major releases,
+    how many came with a safety document, how many can be downloaded)."""
+    rows = release_cards.rows() if rows is None else rows
+    out = []
+    m = RELEASES_SINCE
+    while m <= month:
+        mine = [r for r in rows if r["day"][:7] == m]
+        out.append((m, {c: (sum(r["country"] == c for r in mine),
+                            sum(r["country"] == c and r["safety"]["when"] != "none" for r in mine),
+                            sum(r["country"] == c and r["weights"] != "Closed" for r in mine)) for c in LAB_HOMES}))
+        m = (date.fromisoformat(m + "-01") + timedelta(days=32)).strftime("%Y-%m")
+    return out
+
+
 def numbers(month: str, by_month: dict[str, list[dict]], ledger: dict[str, list[dict]] | None = None) -> dict:
     """The month's counts, each with last month's beside it. `ledger` is each month's money stories (money.month)."""
     if ledger is None:
         ledger = {m: money.month(cs) for m, cs in by_month.items()}
     mine, last = by_month.get(month, []), by_month.get(_prev(month), [])
-    days = Counter(c["date"][:10] for c in mine)
-    d, end = date.fromisoformat(month + "-01"), monthly._last_day(month)
-    daily = []
-    while d <= end:
-        daily.append((d, days[d.isoformat()]))
-        d += timedelta(days=1)
     comp, comp0 = _tags(mine, COMPANIES), _tags(last, COMPANIES)
     place, place0 = _tags(mine, PLACES), _tags(last, PLACES)
     theme = _tags(mine, TOPICS)
@@ -261,7 +239,7 @@ def numbers(month: str, by_month: dict[str, list[dict]], ledger: dict[str, list[
     moves = [(t, theme[t], usual.get(t, 0)) for t in TOPICS if max(theme[t], usual.get(t, 0)) >= MIN]
     rise = sorted([m for m in moves if m[1] > m[2]], key=lambda m: -(m[1] - m[2]) / (m[2] + 5))[:THEMES]
     fade = sorted([m for m in moves if m[1] < m[2]], key=lambda m: (m[1] - m[2]) / (m[2] + 5))[:THEMES]
-    return {"shares": shares(month, by_month), "daily": daily, "peaks": peaks(mine, daily),
+    return {"releases": releases(month),
             "companies": [(t, n, comp0[t]) for t, n in comp.most_common(TOP)],
             "places": [(t, n, place0[t]) for t, n in place.most_common(TOP)], "nplaces": len(place),
             "rise": rise, "fade": fade, "money": funds(month, ledger), "opens": Counter(x["lab"] for x in open_models(mine)),
@@ -304,7 +282,7 @@ def _tiles(rows: list[tuple]) -> str:
 
 
 def _pct(v: float) -> str:
-    return f"{v * 100:.1f}%" if v < .1 else f"{v * 100:.0f}%"
+    return "0%" if not v else f"{v * 100:.1f}%" if v < .1 else f"{v * 100:.0f}%"
 
 
 def _pts(d: float) -> str:
@@ -328,7 +306,7 @@ def _lines(months: list[str], series: list[dict], fmt, top: float, ref: tuple[fl
                     f'style="stroke:{r["colour"]}" vector-effect="non-scaling-stroke"/>' for r in series)
     pts = "".join(f'<i class="pt{" now" if i == n - 1 else ""}" style="left:{x(i):.2f}%;top:{y(v):.2f}%;--c:{r["colour"]}" '
                   f'title="{escape(r["name"])}, {monthly.name(months[i])}: {fmt(v)}"></i>'
-                  for r in series for i, v in enumerate(r["values"]))
+                  for r in series for i, v in enumerate(r["values"]) if not (r.get("gaps") or [False] * n)[i])
     # the end labels, top to bottom, each at least GAP px below the one above, kept inside the plot
     at, last = [], -GAP
     tags = [(y(r["values"][-1]) / 100 * H, r) for r in series] + ([(y(ref[0]) / 100 * H, {"ref": ref[1]})] if ref else [])
@@ -355,67 +333,6 @@ def _ticks(top: float) -> tuple[float, list[float]]:
     step = next(k * mag for k in (.5, 1, 2, 2.5, 5, 10) if top / (k * mag) <= 5)
     top = math.ceil(top / step) * step
     return top, [k * step for k in range(1, round(top / step) + 1)]
-
-
-def _compare(rows: list[tuple[str, list[tuple[str, float]]]]) -> str:
-    """A thin line per stream: its share of each month's stories, on one scale; at the line's end this month's share
-    and how far it moved from its usual (the months before). The stream that moved most gets a yellow tag."""
-    stats = []
-    for s, ms in rows:
-        now, before = ms[-1][1], [v for _, v in ms[:-1]]
-        stats.append((s, ms, now, sum(before) / len(before) if before else None, before))
-    moved = max((t for t in stats if t[3]), key=lambda t: abs(t[2] / (t[3] or 1) - 1), default=None)  # t[3] is set: the filter
-    series: list[dict] = []
-    for s, ms, now, usual, before in stats:
-        n = len(ms)
-        note = (f"biggest in {n} months" if len(before) >= 3 and now > max(before) else
-                f"smallest in {n} months" if len(before) >= 3 and now < min(before) else "")
-        series.append({"name": monthly.STREAMS[s], "colour": f"var(--f-{COL[s]})", "values": [v for _, v in ms],
-                       "note": " · ".join(t for t in (_pts(now - usual) if usual is not None else "", note) if t)})
-    top, ticks = _ticks(max(v for r in series for v in r["values"]))
-    key = "".join(f'<span><i class="sw" style="background:{r["colour"]}"></i>{escape(r["name"])}</span>' for r in series)
-    return (f'<p class="ins-key">{key}</p>'
-            + _lines([m for m, _ in rows[0][1]], series, _pct, top, ticks=ticks,
-                     call=monthly.STREAMS[moved[0]] if moved else None))
-
-
-def _days(daily: list[tuple[date, int]], peaks: list[dict], src: str) -> str:
-    """Stories a day as grey columns (weekends lighter), the days that stood out in the accent with a numbered tag and
-    a line at a normal weekday, then a table of what drove each of those days."""
-    top = max((n for _, n in daily), default=1) or 1
-    marks = {p["day"]: k + 1 for k, p in enumerate(peaks)}
-    normal = round(median([n for d, n in daily if d.weekday() < 5] or [0]))
-    cols = "".join(
-        f'<li class="{"we" if d.weekday() >= 5 else ""}{" pk" if d.isoformat() in marks else ""}" title="{d.strftime("%a")} {d.day} {d.strftime("%b")}: {n} {"story" if n == 1 else "stories"}">'
-        + (f'<b class="mk" style="bottom:calc({n / top * 100:.1f}% + 5px)">{marks[d.isoformat()]}</b>' if d.isoformat() in marks else "")
-        + f'<i style="height:{max(n / top * 100, 1):.1f}%"></i><span>{d.day if d.day in (1, 8, 15, 22, 29) else ""}</span></li>'
-        for d, n in daily)
-    ref = (f'<span class="ref" style="bottom:{normal / top * 100:.1f}%"><em>Normal weekday ≈ {normal}</em></span>'
-           if normal else "")
-    rows = "".join(
-        f'<tr data-day="{p["day"]}"><td class="dt"><b class="mk">{k + 1}</b>{_day(date.fromisoformat(p["day"]))}</td>'
-        f'<td><ol>{seo.items(p["stories"]) or "<li class=meta>Loading…</li>"}</ol></td>'
-        f'<td class="n">{p["x"]:g}×<small>{p["n"]} stories</small></td></tr>' for k, p in enumerate(peaks))
-    return (f'<div class="ins-plot"><ol class="ins-days" style="--n:{len(daily)}">{cols}</ol>{ref}</div>'
-            '<p class="ins-note">How to read: one column a day, its height the stories that day (weekends lighter). '
-            'The numbered columns stood out against a normal day; the table says what drove them.</p>'
-            + (f'<table class="mt ins-drv" id="peaks" data-src="{src}" data-ssr="1"><thead><tr><th>Day</th><th>What drove it</th>'
-               f'<th>vs a normal day</th></tr></thead><tbody>{rows}</tbody></table>{PEAKS_JS}' if peaks else ""))
-
-
-PEAKS_JS = r"""<script>
-(() => {
-  const box = document.getElementById("peaks");
-  const NAMES = {tool: "Releases", news: "Industry", research: "Research", regulation: "Regulation", policy: "Policy", infra: "Infra"};
-  const el = (tag, cls, text) => { const e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; };
-  fetch(box.dataset.src, {cache: "no-cache"}).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => d.peaks.forEach(p => {
-    box.querySelector(`[data-day="${p.day}"] ol`).replaceChildren(...p.stories.map(e => {
-      const li = el("li"), a = el("a", null, e.title); a.href = e.url; a.rel = "noopener";
-      li.append(a, el("div", "meta", NAMES[e.stream] + " · " + e.source + (e.outlets > 1 ? " · " + e.outlets + " outlets" : "")));
-      return li; }));
-  })).catch(() => box.dataset.ssr || box.querySelectorAll("ol").forEach(o => o.replaceChildren(el("li", "meta", "Couldn't load the stories. Try reloading the page."))));
-})();
-</script>"""
 
 
 def _pace(rows: list[tuple]) -> str:
@@ -483,7 +400,7 @@ def _since(m: str, month: str) -> str:
 
 
 # each exhibit's colour: the site's stream fills (Okabe-Ito), full for what matters and a pale mix for the rest
-HUE = {"compare": "all", "days": "news", "money": "tool", "pace": "tool", "ipo": "research", "rivals": "policy",
+HUE = {"safety": "research", "weights": "tool", "money": "tool", "pace": "tool", "ipo": "research", "rivals": "policy",
        "risk": "reg", "companies": "news", "themes": "infra", "places": "policy"}
 THEME_NAMES = {"Compute & Data Centers": "Data centres", "Image & Video Generation": "Image & video"}  # short labels
 
@@ -580,7 +497,7 @@ def _and(words: list[str]) -> str:
 
 
 # The exhibits' order: by importance, but one whose finding is far from usual this month moves to the top
-ORDER = ["money", "pace", "companies", "days", "risk", "rivals", "ipo", "themes", "compare", "places"]
+ORDER = ["money", "pace", "companies", "safety", "weights", "risk", "rivals", "ipo", "themes", "places"]
 STANDS_OUT = 2.0  # this many times its usual (or a fraction as small) stands out,
 PROMOTED = 3      # and at most this many move up
 
@@ -598,10 +515,6 @@ def surprise(x: dict) -> dict[str, tuple[float, int]]:
     """For each exhibit that has a usual to measure against: how far this month's finding is from it (1 = as usual),
     and which of the exhibit's sentences says so (0 = its first), to lead with when it stands out."""
     out = {}
-    if x["shares"] and len(x["shares"][0][1]) > 1:
-        out["compare"] = (max((_either(ms[-1][1], sum(v for _, v in ms[:-1]) / (len(ms) - 1)) for _, ms in x["shares"]),
-                              default=0), 0)
-    out["days"] = (max((p["x"] for p in x["peaks"]), default=0), 0)
     pc = x["pace"]
     if len(pc) >= 3:
         out["pace"] = (_either(pc[-1][2], median(r[2] for r in pc[:-1])), 0)
@@ -621,36 +534,60 @@ def surprise(x: dict) -> dict[str, tuple[float, int]]:
     return out
 
 
+def _of(k: int, n: int) -> str:
+    return f"{k} of {n}"
+
+
+def _trend(month: str, rows: list[tuple[str, dict[str, tuple[int, int, int]]]], idx: int, what: str,
+           read: str) -> tuple[str, str] | None:
+    """A release-card trend (idx 1: safety document, 2: downloadable): the sentence and a thin line a country, its share
+    each month, with "x of n" at the end; months a country had no major release are left out of its line's points."""
+    if len(rows) < 3 or not any(v[c][0] for _, v in rows for c in LAB_HOMES):
+        return None
+    name = monthly.name(month).split()[0]
+    first = date.fromisoformat(rows[0][0] + "-01").strftime("%B")
+    before = date.fromisoformat(rows[-2][0] + "-01").strftime("%B")
+    points: list[str] = []
+    series: list[dict] = []
+    for c, label in LAB_HOMES.items():
+        now = rows[-1][1][c]
+        n0, k0 = sum(v[c][0] for _, v in rows[:-1]), sum(v[c][idx] for _, v in rows[:-1])
+        if now[0]:
+            say = f"{label}: {_of(now[idx], now[0])} major releases in {name} {what} ({_pct(now[idx] / now[0])})"
+            say += (f", against {_pct(k0 / n0)} ({_of(k0, n0)}) from {first} to {before}." if n0 else ".")
+        else:
+            say = f"{label}: no major release in {name}."
+        if not now[idx] and not k0 and n0:
+            say = f"{label}: none of {now[0] + n0} major releases since {first} {what}."
+        points.append(say)
+        vals = [v[c][idx] / v[c][0] if v[c][0] else None for _, v in rows]
+        if any(v is not None for v in vals):
+            last = next(v for v in reversed(vals) if v is not None)
+            fill = [v if v is not None else last for v in vals]  # the line runs on; the gap months have no point
+            series.append({"name": label, "colour": "var(--fd-us)" if c == "US" else "var(--fd-cn)", "values": fill,
+                           "gaps": [v is None for v in vals],
+                           "note": _of(now[idx], now[0]) if now[0] else "no release"})
+    key = "".join(f'<span><i class="sw" style="background:{r["colour"]}"></i>{escape(r["name"])}</span>' for r in series)
+    chart = (f'<p class="ins-key">{key}</p>' + _lines([m for m, _ in rows], series, _pct, 1, ticks=(.25, .5, .75, 1))
+             + f'<p class="ins-note">How to read: {read} At the end, {name}\'s count. Chinese labs have a few major '
+             'releases a month, so one release moves their line a lot. Source: our release cards, checked by hand.</p>')
+    return " ".join(points), chart
+
+
 def body(month: str, x: dict) -> str:
     last = monthly.name(_prev(month)).split()[0]
     sections = []
-    # how this month compares: each stream's share of the news against the months before
-    rows = x["shares"]
-    if rows:
-        n = len(rows[0][1])
-        big = [monthly.STREAMS[s] for s, ms in rows if n >= 4 and ms[-1][1] > max(v for _, v in ms[:-1])]
-        small = [monthly.STREAMS[s] for s, ms in rows if n >= 4 and ms[-1][1] < min(v for _, v in ms[:-1])]
-        points = []
-        if big:
-            points.append(f"{_and(big)} took a bigger share of the news than in any of the {n - 1} months before.")
-        if small:
-            points.append(f"{_and(small)} took {'its' if len(small) == 1 else 'their'} smallest share.")
-        if not points and n > 1:
-            s, ms = max(rows, key=lambda r: abs(r[1][-1][1] / (sum(v for _, v in r[1][:-1]) / (n - 1) or 1) - 1))
-            usual = sum(v for _, v in ms[:-1]) / (n - 1)
-            points.append(f"{monthly.STREAMS[s]} moved most: {_pct(ms[-1][1])} of the month's stories, against a usual {_pct(usual)}.")
-        sections.append(("compare", "How this month compares", " ".join(points) or "Each stream's share of the month's stories.",
-                         _compare(rows) + f'<p class="ins-note">How to read: a line a stream, its share of each month\'s stories; at '
-                         f'the end, {monthly.name(month)}\'s share and how far it moved from its average over the {n - 1} months before. '
-                         'A share, not a count, as the count grows with our sources.</p>'))
-    # what made the busiest days
-    pk = x["peaks"]
-    if pk:
-        days = [f"{date.fromisoformat(p['day']).day} {date.fromisoformat(p['day']).strftime('%B')}" for p in pk]
-        say = f"{['One day', 'Two days', 'Three days'][len(pk) - 1]} stood out: {_and(days)}."
-    else:
-        say = "No day stood out: the news ran evenly all month."
-    sections.append(("days", "What made the busiest days", say, _days(x["daily"], pk, f"/{path(month)}insights.json")))
+    # the release cards, month by month: safety documents, then downloadable weights
+    for k, title, idx, what, read in (
+            ("safety", "Safety documents, month by month", 1, "came with a safety document",
+             "a line each for US and Chinese labs: the share of their major releases each month that came with a safety "
+             "document (a system card, a model card with safety results or a technical report)."),
+            ("weights", "Open weights, month by month", 2, "can be downloaded",
+             "a line each for US and Chinese labs: the share of their major releases each month whose weights can be "
+             "downloaded (open, or weights only).")):
+        sec = _trend(month, x["releases"], idx, what, read)
+        if sec:
+            sections.append((k, title, *sec))
     # money moves
     f = x["money"]
     if f["rounds"] or f["deals"]:
@@ -792,7 +729,8 @@ CAR_JS = r"""<script>
   };
   car.classList.add("on");
   car.addEventListener("click", e => { const b = e.target.closest("[data-step]"); if(b) show(at + +b.dataset.step, true); });
-  document.addEventListener("click", e => { const a = e.target.closest("a[data-go]"); if(a) { e.preventDefault(); show(+a.dataset.go, true); } });
+  // only the contents and the findings: the site header's links carry data-go too
+  document.addEventListener("click", e => { const a = e.target.closest(".ins-tabs a[data-go], .ins-fds a[data-go]"); if(a) { e.preventDefault(); show(+a.dataset.go, true); } });
   let x0 = null;
   car.addEventListener("touchstart", e => x0 = e.touches[0].clientX, {passive: true});
   car.addEventListener("touchend", e => { if(x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
@@ -817,12 +755,12 @@ def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:
         x = numbers(m, by_month, ledger)
         p = path(m)
         (out / p).mkdir(parents=True, exist_ok=True)
-        (out / p / "insights.json").write_text(json.dumps({"peaks": x["peaks"], "ipo": x["ipo"]["stories"]}, separators=(",", ":"), ensure_ascii=False),
+        (out / p / "insights.json").write_text(json.dumps({"ipo": x["ipo"]["stories"]}, separators=(",", ":"), ensure_ascii=False),
                                                encoding="utf-8")
         prev = f'<a href="/{path(issues[i - 1])}">{monthly.name(issues[i - 1])}</a>' if i else "<span></span>"
         nxt = f'<a href="/{path(issues[i + 1])}">{monthly.name(issues[i + 1])}</a>' if i + 1 < len(issues) else "<span></span>"
-        what = (f"What the AI news of {monthly.name(m)} adds up to: how it compares with the months before, what made the "
-                "busiest days, and the companies, themes and places in the news.")
+        what = (f"What the AI news of {monthly.name(m)} adds up to: the money, the companies, themes and places in the news, "
+                "and month by month how many major releases came with a safety document or open weights.")
         html = ('<div class="mi ins">\n<div class="ins-top"><div class="topic-hero ins-hero">'
                 '<img class="photo" src="/photos/cartoons/pages/monthly.svg" alt="">'
                 '<div class="over"><span class="kind">Pulse Central · The month in numbers</span>'
