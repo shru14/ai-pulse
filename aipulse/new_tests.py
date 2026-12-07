@@ -28,7 +28,7 @@ from . import code_links, kind_pages, pages, rss
 
 PATH = "new-tests-for-ai/"
 SINCE = "2026-07-17"
-CHECKED_TO = "2026-12-05"
+CHECKED_TO = "2026-12-07"
 QUESTION = "What are researchers testing AI on, and how far short do the best models fall?"
 # the Research stream's subjects (kind_pages.SUBJECTS), without "Benchmarks and evaluation": every row is one
 SUBJECTS = {k: label for k, (label, _, _) in kind_pages.SUBJECTS.items() if k != "benchmarks"}
@@ -60,6 +60,12 @@ TESTS: dict[str, tuple[str, str, str, str, str, float | None]] = {
         "CyberArena", "safety",
         "AI agents attacking and defending live computer systems against each other, round after round.",
         "No single score: it ranks 12 agents over 466 matches", "", None),
+    "https://arxiv.org/abs/2612.06370": (
+        "WiREBench", "safety",
+        "Whether AI agents can reverse-engineer real mobile apps and find and exploit security holes in their "
+        "network encryption without seeing the source code.",
+        "No model score in the abstract: it has 22 protocols and 61 subtasks, and run on 228 protocols in 628 real "
+        "apps it confirmed 63 protocol vulnerabilities", "", None),
     "https://arxiv.org/abs/2610.19159": (
         "Into the Unknown", "science",
         "Whether AI agents can write a follow-up paper on an open science problem set by national-lab scientists.",
@@ -706,7 +712,7 @@ BEATEN: dict[str, tuple[str, str, str, str]] = {
         "https://arxiv.org/abs/2611.25543", "2026-11-19", "55.9% of the same 213 tasks",
         "the authors' own auditor, a swarm of small explorers with a frontier model reviewing their reports"),
 }
-BEATS_CHECKED_TO = "2026-12-03"
+BEATS_CHECKED_TO = "2026-12-04"
 _ATOM = {"a": "http://www.w3.org/2005/Atom"}
 _MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
