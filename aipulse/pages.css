@@ -433,8 +433,9 @@ a.subscribe-btn{text-decoration:none}
 @media (max-width:600px){.cp .mt.pv thead{display:none}.cp .mt.pv tr{display:block;border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent);padding:8px 0}
   .cp .mt.pv td{display:block;border:0;padding:2px 0}}
 /* the monthly issues (monthly.py): the shelf of covers and each issue's sheets */
-.cp:has(> .mi) > .back{margin-left:calc(50% - min(560px,50vw - 16px))}
-.cp .mi{width:min(1120px,calc(100vw - 32px));margin-left:calc(50% - min(560px,50vw - 16px))}
+/* a reading column, not the full page (owner, 7 Dec 2026: "the sections are too wide") */
+.cp:has(> .mi) > .back{margin-left:calc(50% - min(440px,50vw - 16px))}
+.cp .mi{width:min(880px,calc(100vw - 32px));margin-left:calc(50% - min(440px,50vw - 16px))}
 .cp .mi .topic-hero .kind{font-size:12.5px}
 .cp .mi .topic-hero h1{max-width:none}
 .cp .mi .topic-hero{background:#1b1f27;height:clamp(150px,18vw,220px)}
