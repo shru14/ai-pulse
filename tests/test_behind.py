@@ -32,3 +32,11 @@ def test_a_piece_counts_its_own_month_only():
     assert f["us"] == (2, 5) and f["china"] == (0, 1) and f["launch day"] == (2, 2) and "A" not in f
     svg = behind.chart("2026-08", t)
     assert svg.count("<circle") == 2 and ">2 of 5</text>" in svg and ">0 of 1</text>" in svg and "July" not in svg
+
+
+
+def test_the_top_shows_the_pieces_shares_as_rings_in_one_row():
+    t = tables([rel("2026-08-01", "A", "US"), rel("2026-08-02", "B", "US", doc=False), rel("2026-08-03", "C", "China", doc=False)])
+    top = behind.glance("2026-08", t)
+    assert "August at a glance" in top and "1 of 2" in top and "0 of" not in top and top.count('class="bn-rb"') == 3
+    assert behind.glance("2026-08", tables([])) == ""

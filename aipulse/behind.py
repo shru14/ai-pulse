@@ -10,6 +10,7 @@ corrected rather than left wrong.
 """
 from __future__ import annotations
 
+import math
 import re
 from collections import Counter
 from html import escape
@@ -283,6 +284,40 @@ def checked(month: str, t: dict) -> str:
     return release_cards._day(max(days)) if days else ""
 
 
+# ---------- The piece at a glance (the page's top) ----------
+# The piece's figures as one row of rings, so a reader who only looks at the top still gets the answer.
+
+GLANCE = [  # (facts() name, what it counts, colour)
+    ("us", "US releases with a safety document", "var(--fd-us)"),
+    ("china", "Chinese releases with one", "var(--fd-cn)"),
+    ("general", "US general-purpose models with one", "var(--fd-us)"),
+    ("specialist", "US models built for one job with one", "var(--fd-us)"),
+    ("launch day", "of those documents out on launch day", "var(--fd-us)"),
+]
+
+
+def _ring(k: int, n: int, colour: str) -> str:
+    r, w = 26, 5
+    arc = 2 * math.pi * r * k / n
+    return (f'<svg class="bn-ring" viewBox="0 0 64 64" aria-hidden="true">'
+            f'<circle cx="32" cy="32" r="{r}" fill="none" stroke="var(--fd-box)" stroke-width="{w}"/>'
+            + (f'<circle cx="32" cy="32" r="{r}" fill="none" stroke="{colour}" stroke-width="{w}" '
+               f'stroke-dasharray="{arc:.2f} 999" transform="rotate(-90 32 32)"/>' if k else "")
+            + "</svg>")
+
+
+def glance(month: str, t: dict) -> str:
+    """The page's top: each of the piece's shares as a ring with its count, in one row."""
+    f = facts(month, t)
+    boxes = [(f[k], what, colour) for k, what, colour in GLANCE if f.get(k) and f[k][0]]  # a 0 says nothing: left out
+    if not boxes:
+        return ""
+    return (f'<section class="fd-box bn-glance"><h2>{escape(monthly.name(month)[:-5])} at a glance</h2><div class="bn-rec">'
+            + "".join(f'<div class="bn-rb" role="img" aria-label="{k} of {n} {escape(what)}">{_ring(k, n, colour)}'
+                      f'<b>{k} of {n}</b><span>{escape(what)}</span></div>' for (k, n), what, colour in boxes)
+            + "</div></section>\n")
+
+
 # ---------- HTML ----------
 
 def lab_pages() -> dict[str, str]:
@@ -334,7 +369,8 @@ def _page(month: str, f: dict, t: dict, parts) -> str:
     body = (f'<div class="mi fdp bnp">\n<div class="topic-hero ins-hero"><img class="photo" src="/photos/cartoons/pages/monthly.svg" alt="">'
             f'<div class="over"><span class="kind">Pulse Central · {NAME}</span>'
             f'<span class="num">{monthly.name(month)}</span><h1>{escape(p["question"])}</h1></div></div>\n'
-            f'<section class="fd-box"><h2>What we studied</h2>{_paras(p["studied"], table, links, used)}</section>\n'
+            + glance(month, t)
+            + f'<section class="fd-box"><h2>What we studied</h2>{_paras(p["studied"], table, links, used)}</section>\n'
             f'<section class="fd fd-lead"><div class="fd-in"><div><h2 class="bn-h">The short answer</h2>{_paras(p["answer"], table, links, used)}</div>'
             f'<div class="fd-fig">{chart(month, t)}<p class="fd-read">How to read: {escape(READ)}</p></div></div></section>\n'
             + "".join(f'<section class="fd-box"><h2>{escape(h)}</h2>{_paras(ps, table, links, used)}</section>\n' for h, ps in p["parts"])
