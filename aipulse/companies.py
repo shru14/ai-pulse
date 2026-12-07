@@ -22,7 +22,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from . import classify, money
 
-CHECKED_TO = "2026-12-04"  # stories up to this day are checked
+CHECKED_TO = "2026-12-06"  # stories up to this day are checked
 GAP = 30  # days before a company can be featured again
 REASONS = ("Concept", "Revenue", "Business model")  # why it's here
 
@@ -123,6 +123,8 @@ LEFT_OUT: list[str] = [
     "https://siliconangle.com/2026/12/03/voice-ai-agent-orchestration-closer-customers-awsreinvent/",
     # Big tech's product, not a startup: ByteDance's Doubao
     "https://pandaily.com/doubao-work-ai-coworker-formal-opening-enterprise",
+    # Title only: a vendor's blog post on a model API (StepFun Step 5), not a round or revenue story; not read in full
+    "https://www.together.ai/blog/step-5-api",
 ]
 
 _REVENUE = re.compile(r"\b(revenue|ARR|annuali[sz]ed|run[- ]rate|profitab\w*|customers|subscribers|paying users)\b", re.I)
