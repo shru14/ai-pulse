@@ -22,7 +22,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from . import classify, money
 
-CHECKED_TO = "2026-12-04"  # stories up to this day are checked
+CHECKED_TO = "2026-12-07"  # stories up to this day are checked
 GAP = 30  # days before a company can be featured again
 REASONS = ("Concept", "Revenue", "Business model")  # why it's here
 
@@ -74,6 +74,12 @@ PROFILES: list[tuple[str, str, str, str, str, str, str, str, str]] = [
      "Its brands earn from advertising, licensing and merchandise; the story gives no prices.", "$10M raised",
      "Business model", "Its characters' audience data guides how new characters are developed; the money moves it to Miami.",
      "https://latamlist.com/fly-media-raises-10m-to-expand-in-the-us/", "LatamList"),
+    ("2026-12-07", "Hoid", "An AI agent that tunes AI models to run fast on chips that aren't Nvidia's.",
+     "Built for companies that run models on non-Nvidia chips; the story gives no prices.", "$7.8M raised",
+     "Concept", "The agent tries changes to a model and keeps only those that measurably speed it up on the target chip.",
+     "https://siliconangle.com/2026/12/07/"
+     "no-more-manual-tuning-hoid-raises-7-8m-to-automate-ai-model-optimization-for-non-nvidia-chips/",
+     "SiliconANGLE"),
 ]
 
 # A company's official website, checked by hand, for the front page's tile and the email's company box
@@ -123,6 +129,10 @@ LEFT_OUT: list[str] = [
     "https://siliconangle.com/2026/12/03/voice-ai-agent-orchestration-closer-customers-awsreinvent/",
     # Big tech's product, not a startup: ByteDance's Doubao
     "https://pandaily.com/doubao-work-ai-coworker-formal-opening-enterprise",
+    # Not an AI startup: Blue Origin, a space company's raise
+    "https://www.siliconrepublic.com/business/openai-nvidia-back-blue-origins-10bn-raise-at-140bn-valuation",
+    # Not one company's news: an article on India's AI startups and corporate captive centres
+    "https://yourstory.com/2026/12/will-captive-gccs-become-the-next-big-customers-for-indias-ai-startups",
 ]
 
 _REVENUE = re.compile(r"\b(revenue|ARR|annuali[sz]ed|run[- ]rate|profitab\w*|customers|subscribers|paying users)\b", re.I)
