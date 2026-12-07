@@ -569,8 +569,8 @@ def _trend(month: str, rows: list[tuple[str, dict[str, tuple[int, int, int]]]], 
                            "note": _of(now[idx], now[0]) if now[0] else "no release"})
     key = "".join(f'<span><i class="sw" style="background:{r["colour"]}"></i>{escape(r["name"])}</span>' for r in series)
     chart = (f'<p class="ins-key">{key}</p>' + _lines([m for m, _ in rows], series, _pct, 1, ticks=(.25, .5, .75, 1))
-             + f'<p class="ins-note">How to read: {read} At the end, {name}\'s count. Chinese labs have a few '
-             'releases a month, so one release moves their line a lot. Source: our release cards, checked by hand.</p>')
+             + f'<p class="ins-note">How to read: {read} At the end, {name}\'s count. A month has at most a '
+             'few dozen releases from each country, so a handful moves a line a lot. Source: our release cards, checked by hand.</p>')
     return " ".join(points), chart
 
 
