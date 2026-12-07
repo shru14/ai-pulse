@@ -66,6 +66,10 @@ DEALS = [
 ]
 # stories checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT = {
+    "https://www.dawn.com/news/2049638/anthropic-boss-backs-global-ai-pause-if-china-included":
+        "Amodei on a global AI pause; no investment or stake",
+    "https://www.xataka.com/robotica-e-ia/anthropic-openai-aseguran-haber-levantado-pie-acelerador-ia-china-no-quiere-seguirles":
+        "Slowdown calls vs China; no investment or stake",
     "https://www.thelec.net/news/articleView.html?idxno=15795":
         "$26B placement among seven companies, no amount per company; Nvidia, Microsoft, Google, Micron, TSMC already in Anthropic; one source",
     "https://siliconangle.com/2026/10/22/report-openai-closing-on-30b-bridge-funding-round-to-tide-it-over-before-ipo/":
