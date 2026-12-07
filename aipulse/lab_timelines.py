@@ -40,6 +40,8 @@ PLACES = [
 PULLED: list[tuple[str, str, str, str, str]] = []
 # stories checked and left out, with why
 LEFT_OUT = {
+    "https://www.itweb.co.za/article/xiaomi-18-pro-max-launches-in-sa-new-era-of-smartphone-innovation-with-dual-200mp-leica-cameras-ai-powered-back-display/xnklOvz1Xaoq4Ymz":
+        "A smartphone launch, not an AI model reaching new places",
     "https://techcentral.co.za/honeylog-ai-licensing-first-party-data/288450/":
         "Opinion on AI content licensing, not a model price or place change",
     "https://pandaily.com/huawei-cloud-maas-openpangu-2-1-pro-api-agents-arkts-ascend-operators":
