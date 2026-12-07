@@ -754,6 +754,7 @@ a.subscribe-btn{text-decoration:none}
 .cp #issue .mt.sl td{vertical-align:top}.cp #issue .mt.sl td:not(:nth-child(2)){padding-top:17px}
 .cp #issue .mt.sl a.name{display:inline-block;padding:6px 10px;border:1px solid var(--rule);border-radius:8px;font-weight:500!important}
 .cp #issue .issue-nav{align-items:center;flex-wrap:wrap}
+.cp #issue #rule-groups .chip{border-radius:10px;cursor:auto}  /* rules that moved: rounded boxes, not pills, as they hold two lines */
 .cp #issue .issue-nav a{display:inline-block;padding:8px 14px;border:1px solid var(--ink);border-radius:8px;color:var(--ink);background:var(--bg);text-decoration:none;font-weight:500}
 @media (max-width:640px){
   .cp #issue .contents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}  /* phones: two even columns, numbers lined up */
@@ -763,7 +764,10 @@ a.subscribe-btn{text-decoration:none}
   .cp #issue .issue-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .cp #issue .issue-nav > *{text-align:center}
   .cp #issue .issue-nav > a[href="/monthly/"]{grid-column:1/-1;order:3}
-  .cp #issue .issue-nav > span:empty{display:none}}
+  .cp #issue .issue-nav > span:empty{display:none}
+  .cp #issue .contents li:last-child:nth-child(odd){grid-column:1/-1}  /* an odd last section button takes the whole row */
+  .cp #issue .issue-nav:has(> span:empty) > a[href="/monthly/"]{grid-column:auto;order:0}  /* one arrow: it and All issues share the row */
+  .cp #issue #rule-groups .chip{display:flex;width:100%;box-sizing:border-box}}
 .cp .mi .chapter .yr span,.cp .mi .chapter:nth-child(odd) .yr span{color:var(--ink);-webkit-text-stroke:0}
 .cp .mi .chapter.wk .yr small{font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase}
 @media (min-width:701px){
@@ -2888,6 +2892,13 @@ a.subscribe-btn{text-decoration:none}
 .cp .fd-ch .mo.now{fill:var(--ink)}
 .cp .fd-ch .gl{stroke:color-mix(in srgb,var(--ink) 12%,transparent)}
 .cp .fd-ch .ax{stroke:var(--ink)}
+/* findings chart (findings._dots): name, a thin line that is the whole filled to the share, then "7 of 11 · 64%", all on one line */
+.cp .fd-sh{display:grid;grid-template-columns:minmax(0,max-content) minmax(70px,1fr) max-content;align-items:center;gap:12px 14px;margin:4px 0 12px;font:400 14.5px/1.3 var(--body);color:var(--ink)}
+.cp .fd-sh .tr{display:block;height:8px;border-radius:4px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden}
+.cp .fd-sh .tr i{display:block;height:100%;border-radius:4px}
+.cp .fd-sh .v{white-space:nowrap;font-variant-numeric:tabular-nums}
+.cp .fd-sh .v small{margin-left:8px;font-size:13px;color:var(--muted)}
+.cp .fd-two .fd-fig,.cp .fd-lead .fd-fig{padding-top:8px}
 .cp .fd-read{font-size:13.5px;color:var(--muted);margin:6px 0 0}
 .cp .fd-cite{font:12.5px/1.5 var(--mono);background:color-mix(in srgb,var(--ink) 5%,var(--bg));border-radius:8px;padding:8px 10px;margin:14px 0 0;overflow-wrap:anywhere}
 .cp .fd-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
@@ -2925,7 +2936,7 @@ a.subscribe-btn{text-decoration:none}
 .cp .fd-rows{width:100%;font-size:14px}
 .cp .fdp .issue-nav{margin-top:22px}
 @media (max-width:860px){.cp .fd-in,.cp .fd-two{grid-template-columns:1fr}}
-@media (max-width:640px){.cp .fd-ch text,.cp .fd-ch .vl{font-size:19px}.cp .fd-ch .key{font-size:20px}.cp .fd,.cp .fd-box{padding:16px}.cp .fd-scroll{max-height:72vh;overflow:auto}.cp .fdp .fd-t th{width:auto}}
+@media (max-width:640px){.cp .fd-ch text,.cp .fd-ch .vl{font-size:19px}.cp .fd-ch .key{font-size:20px}.cp .fd,.cp .fd-box{padding:16px}.cp .fd-sh{gap:10px;font-size:13.5px}.cp .fd-sh .v small{margin-left:6px;font-size:12px}.cp .fd-big{font-size:40px}.cp .fd.fd-lead .fd-big{font-size:46px}.cp .fd-big small{font-size:16px}.cp .fd-head{font-size:17px}.cp .fd-cite{font-size:11.5px}.cp .fd-scroll{max-height:72vh;overflow:auto}.cp .fdp .fd-t th{width:auto}}
 @media print{.cp .fd-acts,.cp .fd-btn{display:none!important}.cp .fd-fold{display:block}.cp .fd,.cp .fd-box{break-inside:avoid}}
 /* Behind the Numbers (behind.py): the finding's page, with the words in boxed parts and the sources in small print */
 .cp .bnp .fd-box p,.cp .bnp .fd p{margin:0 0 12px;line-height:1.6}
