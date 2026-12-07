@@ -15,45 +15,41 @@ def tables(releases=(), docs=(), stages=()):
     return {"releases": list(releases), "docs": list(docs), "stages": list(stages)}
 
 
-def test_safety_by_country_needs_both_countries_and_says_none():
-    t = tables([rel("2026-07-02", "A", "US"), rel("2026-07-09", "B", "US", doc=False), rel("2026-08-01", "C", "US"),
-                rel("2026-07-03", "D", "China", doc=False), rel("2026-08-04", "E", "China", doc=False)])
+def test_safety_by_country_counts_its_own_month_only():
+    t = tables([rel("2026-07-02", "A", "US"), rel("2026-08-09", "B", "US", doc=False), rel("2026-08-01", "C", "US"),
+                rel("2026-07-03", "D", "China"), rel("2026-08-04", "E", "China", doc=False),
+                rel("2026-08-05", "F", "China", doc=False)])
     f = findings._safety_by_country("2026-08", t)
-    assert f["big"] == "2 of 3" and f["small"].startswith("major US model releases")  # what is there leads
-    assert f["head"] == "In August, <mark>1 of 1</mark> US releases came with one, from C."
-    assert "none" not in f["head"]
-    assert len(f["rows"]) == 5
-    assert findings._safety_by_country("2026-06", t) is None  # before Release cards start
-    assert findings._safety_by_country("2026-07", tables(t["releases"][:2])) is None  # no Chinese release: no comparison
+    assert f["big"] == "1 of 2" and f["small"] == "major US model releases in August came with a safety document"
+    assert f["head"] == "From <mark>C</mark>." and "none" not in f["head"]
+    assert len(f["rows"]) == 4 and "July" not in f["chart"] and ">1 of 2<" in f["chart"]
+    assert findings._safety_by_country("2026-07", t) is None  # one Chinese release that month: no comparison
 
 
-def test_open_weights_compares_with_the_month_before():
-    t = tables([rel("2026-07-01", "A", "US", "Open"), rel("2026-07-02", "B", "US", "Open"), rel("2026-07-03", "C", "US"),
-                rel("2026-08-01", "D", "US", "Weights only"), rel("2026-08-02", "E", "US"), rel("2026-08-03", "F", "US"),
-                rel("2026-08-04", "G", "US")])
+def test_open_weights_counts_its_own_month_only():
+    t = tables([rel("2026-07-01", "A", "US", "Open"), rel("2026-08-01", "D", "US", "Weights only"), rel("2026-08-02", "E", "US"),
+                rel("2026-08-03", "F", "China", "Open"), rel("2026-08-04", "G", "China")])
     f = findings._open_weights("2026-08", t)
-    assert f["big"] == "1 of 4" and f["head"].startswith("Down from <mark>2 of 3 in July</mark>")
-    assert findings._open_weights("2026-07", t) is None  # nothing before it to compare with
+    assert f["big"] == "2 of 4" and f["head"] == "US labs 1 of 2, Chinese labs 1 of 2." and len(f["rows"]) == 4
+    assert findings._open_weights("2026-07", t) is None  # too few releases that month
 
 
-def test_safety_count_ranks_the_month_and_names_the_kind_that_led():
-    t = tables(docs=[doc("2026-01-05")] * 2 + [doc("2026-02-05")] * 5 + [doc("2026-03-05", "eval")] * 3)
+def test_safety_count_names_the_kind_that_led_and_who_published():
+    t = tables(docs=[doc("2026-02-05")] * 5 + [doc("2026-03-05", "eval")] * 3 + [doc("2026-03-06")])
     f = findings._safety_count("2026-03", t)
-    assert f["big"] == "3" and "second-busiest month of 2026" in f["head"] and "February’s 5" in f["head"]
-    assert "Evaluations led, with 3." in f["head"]
-    assert findings._safety_count("2026-01", t) is None  # one month: nothing to compare
+    assert f["big"] == "4" and f["head"].startswith("<mark>Evaluations</mark> led, with 3.") and "February" not in f["head"]
+    assert findings._safety_count("2026-04", t) is None  # nothing that month
 
 
-def test_risk_finding_needs_enough_documents_and_a_rise():
-    before = [doc("2026-01-05", risks=("cyber",))] * 5
+def test_risk_finding_names_the_risk_looked_at_most():
     now = [doc("2026-02-05", risks=("cbrn",))] * 4 + [doc("2026-02-06", risks=("cyber",))]
-    f = findings._risk("2026-02", tables(docs=before + now))
-    assert f["slug"] == "risk-cbrn" and f["big"] == "4 of 5" and "<mark>0 of 5</mark>" in f["head"]
-    assert findings._risk("2026-02", tables(docs=before + now[:3])) is None  # too few documents that month
+    f = findings._risk("2026-02", tables(docs=now))
+    assert f["slug"] == "risk-cbrn" and f["big"] == "4 of 5" and f["head"].startswith("<mark>The risk they looked at most</mark>")
+    assert findings._risk("2026-02", tables(docs=now[:3])) is None  # too few documents that month
 
 
 def test_month_findings_keep_the_order_and_a_citation():
-    t = tables(docs=[doc("2026-01-05")] * 2 + [doc("2026-02-05")] * 5)
+    t = tables(docs=[doc("2026-02-05")] * 2)
     fs = findings.month_findings("2026-02", t)
     assert [f["slug"] for f in fs] == ["safety-documents"]
     assert fs[0]["cite"].startswith('Pulse Central (2026). "AI safety documents') and fs[0]["path"] == "findings/2026-02/safety-documents/"
