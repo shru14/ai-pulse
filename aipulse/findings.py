@@ -2,7 +2,7 @@
 cite, and the monthly issue's first two sections (monthly.py): What our records show and The month's record.
 
 A finding is a number from Release cards (release_cards.py, major releases since 1 July 2026) or the AI safety hub
-(safety.py, 2026), compared with the months before, never a count of our own stories (those depend on the sources we
+(safety.py, 2026), about its own month only (owner, 7 Dec 2026: no figures from other months), never a count of our own stories (those depend on the sources we
 read, so they stay in the issue's news section). Each finding is made only when its counts are there; a month gets up
 to MAX of them, in the order of KINDS, and none rather than a weak one. The record counts what happened that month:
 major releases, safety documents and the stages laws passed on the Regulation tracker (bills/).
@@ -29,18 +29,6 @@ ADJ = {"US": "US", "China": "Chinese"}
 
 def _mon(m: str) -> str:
     return date.fromisoformat(m + "-01").strftime("%B")
-
-
-def _short(m: str) -> str:
-    return date.fromisoformat(m + "-01").strftime("%b")
-
-
-def _range(first: str, last: str) -> list[str]:
-    out, y, mo = [], *map(int, first.split("-"))
-    while f"{y:04d}-{mo:02d}" <= last:
-        out.append(f"{y:04d}-{mo:02d}")
-        y, mo = (y + 1, 1) if mo == 12 else (y, mo + 1)
-    return out
 
 
 def _of(k: int, n: int) -> str:
@@ -74,115 +62,62 @@ def _open(r: dict) -> bool:
     return r["weights"] != "Closed"
 
 
-# ---------- Charts: thin lines and stems, a value on every mark ----------
+# ---------- Chart: a thin dot plot of the month's shares, the count on every dot ----------
 
-W, H, L, R, T, B = 560, 230, 48, 24, 34, 30  # size and margins
-
-
-def _lines(months: list[str], series: list[dict], top: float = 1.0, ticks=(0, .5, 1), pct: bool = True) -> str:
-    """A line a series over the months, a dot and its label ("7 of 10") on every month, this month's dot larger.
-    `series`: name, colour, values (shares or counts), labels."""
-    n = len(months)
-    def x(i):
-        return L + (i + .5) * (W - L - R) / n
-    def y(v):
-        return T + (1 - v / top) * (H - T - B)
-    out = [f'<svg class="fd-ch" viewBox="0 0 {W} {H}" role="img" aria-label="{escape(", ".join(s["name"] for s in series))}, by month">']
-    for t in ticks:
-        out.append(f'<line class="{"ax" if t == 0 else "gl"}" x1="{L}" x2="{W - R}" y1="{y(t):.1f}" y2="{y(t):.1f}"/>'
-                   f'<text class="tk" x="{L - 8}" y="{y(t) + 4:.1f}" text-anchor="end">{f"{t:.0%}" if pct else t}</text>')
-    for i, m in enumerate(months):
-        out.append(f'<text class="mo{" now" if i == n - 1 else ""}" x="{x(i):.1f}" y="{H - 8}" text-anchor="middle">{_short(m)}</text>')
-    # labels go above the line's dot, or below it when another series sits just above
-    for k, s in enumerate(series):
-        pts = [(x(i), y(v)) for i, v in enumerate(s["values"]) if v is not None]
-        if len(pts) > 1:
-            out.append(f'<polyline fill="none" stroke="{s["colour"]}" stroke-width="2" points="{" ".join(f"{a:.1f},{b:.1f}" for a, b in pts)}"/>')
-        for i, v in enumerate(s["values"]):
-            if v is None:
-                continue
-            others = [o["values"][i] for j, o in enumerate(series) if j != k and o["values"][i] is not None]
-            below = any(0 <= o - v <= top * .15 for o in others) and v > 0
-            ly = y(v) + (18 if below else -10)
-            out.append(f'<circle cx="{x(i):.1f}" cy="{y(v):.1f}" r="{6 if i == n - 1 else 4.5}" fill="{s["colour"]}">'
-                       f'<title>{escape(s["name"])}, {_mon(months[i])}: {escape(s["labels"][i])}</title></circle>'
-                       f'<text class="vl" x="{x(i):.1f}" y="{ly:.1f}" text-anchor="middle" fill="{s["colour"]}">{escape(s["labels"][i])}</text>')
-    if len(series) > 1:
-        kx = L
-        for s in series:
-            out.append(f'<circle cx="{kx + 5}" cy="12" r="5" fill="{s["colour"]}"/><text class="key" x="{kx + 15}" y="16">{escape(s["name"])}</text>')
-            kx += 36 + 12 * len(s["name"])  # room for the phone's larger key
-    return "".join(out) + "</svg>"
+W = 560
 
 
-def _stems(months: list[str], values: list[int]) -> str:
-    """A thin stem a month, the last (this month) in the accent with its value; the busiest month's value too."""
-    n, top = len(months), max(values) or 1
-    def x(i):
-        return L - 20 + (i + .5) * (W - L + 20 - R) / n
-    def y(v):
-        return T + (1 - v / top) * (H - T - B)
-    peak = values.index(top)
-    out = [f'<svg class="fd-ch" viewBox="0 0 {W} {H}" role="img" aria-label="By month">',
-           f'<line class="ax" x1="{L - 20}" x2="{W - R}" y1="{y(0):.1f}" y2="{y(0):.1f}"/>']
-    for i, (m, v) in enumerate(zip(months, values)):
-        now = i == n - 1
-        c = "var(--fd-focus)" if now else "var(--fd-ctx)"
-        out.append(f'<line x1="{x(i):.1f}" x2="{x(i):.1f}" y1="{y(0):.1f}" y2="{y(v):.1f}" stroke="{c}" stroke-width="3"/>'
-                   f'<circle cx="{x(i):.1f}" cy="{y(v):.1f}" r="{6 if now else 4}" fill="{c}"><title>{_mon(m)}: {v}</title></circle>'
-                   f'<text class="mo{" now" if now else ""}" x="{x(i):.1f}" y="{H - 8}" text-anchor="middle">{_short(m)}</text>')
-        if now or i == peak or n <= 6:
-            out.append(f'<text class="vl" x="{x(i):.1f}" y="{y(v) - 11:.1f}" text-anchor="middle" fill="{c if now else "var(--ink)"}">{v}</text>')
+def _dots(rows: list[tuple[str, int, int, str]]) -> str:
+    """A line from 0 to 100% for each row (name, with, of, colour), its share as a dot labelled "7 of 11"."""
+    L, R, step, top = 24, 40, 52, 30
+    H = top + step * len(rows) + 10
+    def x(v):
+        return L + v * (W - L - R)
+    out = [f'<svg class="fd-ch" viewBox="0 0 {W} {H + 18}" role="img" aria-label="{escape(", ".join(r[0] for r in rows))}">']
+    for v in (0, .5, 1):
+        out.append(f'<line class="{"ax" if v == 0 else "gl"}" x1="{x(v):.1f}" x2="{x(v):.1f}" y1="12" y2="{H}"/>'
+                   f'<text class="tk" x="{x(v):.1f}" y="{H + 16}" text-anchor="middle">{v:.0%}</text>')
+    for i, (name, k, n, colour) in enumerate(rows):
+        y, v = top + 14 + i * step, k / n if n else 0
+        out.append(f'<text class="key" x="{L + 8}" y="{y - 14}">{escape(name)}</text>'
+                   f'<line class="gl" x1="{L}" x2="{W - R}" y1="{y}" y2="{y}"/>'
+                   f'<circle cx="{x(v):.1f}" cy="{y}" r="7" fill="{colour}"><title>{escape(name)}: {_of(k, n)}</title></circle>'
+                   f'<text class="vl" x="{x(v) + (-12 if v > .8 else 12):.1f}" y="{y + 5}" '
+                   f'text-anchor="{"end" if v > .8 else "start"}" fill="{colour}">{_of(k, n)}</text>')
     return "".join(out) + "</svg>"
 
 
 # ---------- The findings ----------
 
+def _mine(month: str, t: dict) -> list[dict]:
+    return [r for r in t["releases"] if r["day"][:7] == month]
+
+
 def _safety_by_country(month: str, t: dict) -> dict | None:
-    """US and Chinese labs: how many of their major releases since July came with a safety document."""
-    first = release_cards.SINCE[:7]
-    if month < first:
-        return None
-    ms = _range(first, month)
-    rs = [r for r in t["releases"] if r["day"][:7] in ms and r["country"] in COL]
+    """US and Chinese labs: how many of their major releases that month came with a safety document."""
+    rs = [r for r in _mine(month, t) if r["country"] in COL]
     tot = {c: (sum(_has_doc(r) for r in rs if r["country"] == c), sum(r["country"] == c for r in rs)) for c in COL}
     if min(n for _, n in tot.values()) < 2:
         return None
     low, high = sorted(COL, key=lambda c: tot[c][0] / tot[c][1])
     if tot[low][0] / tot[low][1] == tot[high][0] / tot[high][1]:
         return None
-    series = []
-    for c in COL:
-        vals, labels = [], []
-        for m in ms:
-            mine = [r for r in rs if r["country"] == c and r["day"][:7] == m]
-            vals.append(sum(map(_has_doc, mine)) / len(mine) if mine else None)
-            labels.append(_of(sum(map(_has_doc, mine)), len(mine)) if mine else "")
-        series.append({"name": f"{ADJ[c]} labs", "colour": COL[c], "values": vals, "labels": labels})
-    since = _mon(first)
     kh, nh = tot[high]
     # what is there, not what isn't (owner, 6 Dec 2026): it leads with the labs that published, and who they are
-    mine = [r for r in rs if r["country"] == high and r["day"][:7] == month]
-    def who(xs):
-        return _and(sorted({r["lab"] for r in xs if _has_doc(r)}))
-    if mine and any(map(_has_doc, mine)):
-        head = (f"In {_mon(month)}, <mark>{_of(sum(map(_has_doc, mine)), len(mine))}</mark> {ADJ[high]} releases came "
-                f"with one, from {who(mine)}.")
-    else:
-        head = f"Published by <mark>{who([r for r in rs if r['country'] == high])}</mark>."
-    why = ""
+    who = _and(sorted({r["lab"] for r in rs if r["country"] == high and _has_doc(r)}))
     # a release is looked for a safety document until RECHECK days after launch
     late = [r for r in rs if not _has_doc(r) and r["safety"]["checked"]
             < (date.fromisoformat(r["day"]) + timedelta(days=release_cards.RECHECK)).isoformat()]
     return {
         "slug": "safety-documents-by-country", "area": "Releases and safety",
-        "big": _of(kh, nh), "small": f"major {ADJ[high]} model releases since {since} came with a safety document",
-        "head": head, "why": why,
-        "title": f"Safety documents for major AI releases by US and Chinese labs, {since} to {monthly.name(month)}",
-        "chart": _lines(ms, series), "read": "Each dot is one month's major releases from that country's labs; the label says how many came with a safety document.",
+        "big": _of(kh, nh), "small": f"major {ADJ[high]} model releases in {_mon(month)} came with a safety document",
+        "head": f"From <mark>{who}</mark>.", "why": "",
+        "title": f"Safety documents for major AI releases by US and Chinese labs, {monthly.name(month)}",
+        "chart": _dots([(f"{ADJ[c]} labs", *tot[c], COL[c]) for c in COL]),
+        "read": "Each dot is the share of that country's major releases this month that came with a safety document; the label gives the count.",
         "method": [("Major release", "Two or more news outlets reported it within three days of launch."),
                    ("Safety document", "A system card, a model card with safety results or a technical report on the lab's own pages, read by hand, on launch day or later."),
-                   ("Small counts", f"Chinese labs had {tot['China'][1]} major releases in these months, so one release moves the share a lot.")]
+                   ("Small counts", f"Chinese labs had {tot['China'][1]} major releases this month, so one release moves the share a lot.")]
                   + ([("Still checked", f"{len(late)} of these releases are under {release_cards.RECHECK} days old; we look for their safety documents until then.")] if late else []),
         "cols": ("Day", "Lab", "Model", "Safety document"),
         "rows": [(release_cards._day(r["day"]), f'{escape(r["lab"])} ({ADJ[r["country"]]})',
@@ -194,116 +129,81 @@ def _safety_by_country(month: str, t: dict) -> dict | None:
 
 
 def _open_weights(month: str, t: dict) -> dict | None:
-    """How many of the month's major releases can be downloaded, against the month before."""
-    first = release_cards.SINCE[:7]
-    if month <= first:
+    """How many of the month's major releases can be downloaded, and from US and Chinese labs."""
+    rs = _mine(month, t)
+    if len(rs) < 3:
         return None
-    ms = _range(first, month)
-    by = {m: [r for r in t["releases"] if r["day"][:7] == m] for m in ms}
-    prev = ms[-2]
-    if len(by[month]) < 3 or not by[prev]:
-        return None
-    k, n = sum(map(_open, by[month])), len(by[month])
-    kp, np_ = sum(map(_open, by[prev])), len(by[prev])
-    s, sp = k / n, kp / np_
-    head = ("The same share as in " if abs(s - sp) < .005 else "Down from " if s < sp else "Up from ") + f"<mark>{_of(kp, np_)} in {_mon(prev)}</mark>."
-    cn = [r for r in by[month] if r["country"] == "China"]
-    if len(cn) >= 2:
-        before = [r for m in ms[:-1] for r in by[m] if r["country"] == "China"]
-        head += (f" Chinese labs opened {_of(sum(map(_open, cn)), len(cn))}"
-                 + (f", against {_of(sum(map(_open, before)), len(before))} from {_mon(first)} to {_mon(prev)}." if before else "."))
-    vals = [sum(map(_open, by[m])) / len(by[m]) if by[m] else None for m in ms]
-    top = max(.6, max(v for v in vals if v is not None))
-    top = round(top * 10 + .49) / 10
-    series = [{"name": "Downloadable", "colour": "var(--fd-focus)", "values": vals,
-               "labels": [_of(sum(map(_open, by[m])), len(by[m])) if by[m] else "" for m in ms]}]
+    k, n = sum(map(_open, rs)), len(rs)
+    by = {c: [r for r in rs if r["country"] == c] for c in COL}
+    parts = [f"{ADJ[c]} labs {_of(sum(map(_open, by[c])), len(by[c]))}" for c in COL if len(by[c]) >= 2 and any(map(_open, by[c]))]
     return {
         "slug": "open-weights", "area": "Releases",
         "big": _of(k, n), "small": f"major releases in {_mon(month)} can be downloaded",
-        "head": head, "why": "",
+        "head": (", ".join(parts) + ".") if parts else "", "why": "",
         "title": f"Major AI releases whose weights can be downloaded, {monthly.name(month)}",
-        "chart": _lines(ms, series, top=top, ticks=(0, top / 2, top)),
-        "read": "Share of each month's major releases whose weights can be downloaded (open, or weights only); the label says how many.",
+        "chart": _dots([("All labs", k, n, "var(--fd-focus)")]
+                       + [(f"{ADJ[c]} labs", sum(map(_open, by[c])), len(by[c]), COL[c]) for c in COL if by[c] and any(map(_open, by[c]))]),
+        "read": "Share of the month's major releases whose weights can be downloaded (open, or weights only); the label gives the count.",
         "method": [("Major release", "Two or more news outlets reported it within three days of launch."),
                    ("Downloadable", "Its weights are on Hugging Face: open (commercial use allowed) or weights only (it isn't). Checked on each model's page and licence.")],
         "cols": ("Day", "Lab", "Model", "Weights"),
         "rows": [(release_cards._day(r["day"]), escape(r["lab"]), f'<a href="{escape(r["url"])}" rel="noopener">{escape(r["model"])}</a>',
-                  escape(r["weights"])) for r in sorted(by[month] + by[prev], key=lambda r: r["day"], reverse=True)],
+                  escape(r["weights"])) for r in sorted(rs, key=lambda r: r["day"], reverse=True)],
         "more": ("/release-cards/", "Release cards"),
     }
 
 
-def _ordinal(k: int) -> str:
-    return {1: "", 2: "second-", 3: "third-"}.get(k, "")
-
-
 def _safety_count(month: str, t: dict) -> dict | None:
-    """The month's safety documents against every month of the year so far."""
-    first = month[:4] + "-01"
-    ms = _range(max(first, safety.SINCE[:7]), month)
-    if len(ms) < 2:
-        return None
-    by = {m: [d for d in t["docs"] if d["date"][:7] == m] for m in ms}
-    n = len(by[month])
+    """The month's safety documents: how many, of which kind, and who published them."""
+    ds = [d for d in t["docs"] if d["date"][:7] == month]
+    n = len(ds)
     if not n:
         return None
-    vals = [len(by[m]) for m in ms]
-    rank = 1 + sum(v > n for v in vals)
-    if rank <= 3:
-        above = [m for m in ms if len(by[m]) > n]
-        head = (f"The <mark>{_ordinal(rank)}busiest month of {month[:4]}</mark> so far"
-                + (f", after {_and([f'{_mon(m)}’s {len(by[m])}' for m in above])}." if above else "."))
-    else:
-        avg = sum(vals[:-1]) / len(vals[:-1])
-        head = f"{'Fewer' if n < avg else 'More'} than <mark>the {month[:4]} average of {avg:.0f} a month</mark> before it."
-    kinds = Counter(d["kind"] for d in by[month])
-    (k, c), = kinds.most_common(1)
-    head += f" {safety.KINDS[k][3][0].upper() + safety.KINDS[k][3][1:]} led, with {c}."
+    kinds = Counter(d["kind"] for d in ds).most_common()
+    k, c = kinds[0]
+    who = Counter(safety.PUBLISHERS.get(d["by"], "other") for d in ds)
+    head = (f"<mark>{safety.KINDS[k][3][0].upper() + safety.KINDS[k][3][1:]}</mark> led, with {c}."
+            + (" From " + _and([f"{who[w]} {name if who[w] != 1 else ONE[w]}" for w, name in PUBLISHED_BY.items() if who[w]]) + "."
+               if len(who) > 1 else ""))
     return {
         "slug": "safety-documents", "area": "Safety",
         "big": str(n), "small": f"safety document{'s' * (n != 1)} published in {_mon(month)}",
         "head": head, "why": "",
-        "title": f"AI safety documents published each month of {month[:4]}, to {monthly.name(month)}",
-        "chart": _stems(ms, vals),
-        "read": "Safety documents published each month: system cards, evaluations, red-teaming reports and safety frameworks.",
+        "title": f"AI safety documents published in {monthly.name(month)}",
+        "chart": _dots([(safety.KINDS[kk][0], cc, n, "var(--fd-focus)") for kk, cc in kinds]),
+        "read": "Share of the month's safety documents of each kind; the label gives the count.",
         "method": [("Safety document", "A system card, evaluation, red-teaming report or safety framework from an AI lab, a government safety institute, an independent evaluator or an industry body."),
                    ("Checked", "Each was read by hand on its publisher's own pages and dated by when it was published.")],
         "cols": ("Day", "Publisher", "Document", "Kind"),
         "rows": [(safety._day(d["date"]), escape(d["by"]), f'<a href="{escape(d["url"])}" rel="noopener">{escape(d["title"])}</a>',
-                  safety.KINDS[d["kind"]][0]) for d in sorted(by[month], key=lambda d: d["date"], reverse=True)],
+                  safety.KINDS[d["kind"]][0]) for d in sorted(ds, key=lambda d: d["date"], reverse=True)],
         "more": ("/ai-safety-hub/", "AI safety hub"),
     }
 
 
 def _risk(month: str, t: dict) -> dict | None:
-    """The risk whose share of safety documents rose most against the months of the year before."""
-    ms = _range(max(month[:4] + "-01", safety.SINCE[:7]), month)
-    if len(ms) < 2:
+    """The risk most of the month's safety documents looked at."""
+    now = [d for d in t["docs"] if d["date"][:7] == month]
+    if len(now) < RISK_MIN_DOCS:
         return None
-    by = {m: [d for d in t["docs"] if d["date"][:7] == m] for m in ms}
-    now, before = by[month], [d for m in ms[:-1] for d in by[m]]
-    if len(now) < RISK_MIN_DOCS or len(before) < RISK_MIN_DOCS:
+    count = {r: sum(r in (d.get("risks") or ()) for d in now) for r in safety.RISKS}
+    ranked = sorted((r for r in count if count[r]), key=lambda r: (-count[r], safety.RISKS[r][0]))
+    if not ranked or count[ranked[0]] < RISK_MIN:
         return None
-    def share(ds, r):
-        return sum(r in (d.get("risks") or ()) for d in ds) / len(ds)
-    best = max(safety.RISKS, key=lambda r: (share(now, r) - share(before, r), share(now, r)))
-    k = sum(best in (d.get("risks") or ()) for d in now)
-    if k < RISK_MIN or share(now, best) <= share(before, best):
-        return None
-    kb = sum(best in (d.get("risks") or ()) for d in before)
+    best, k = ranked[0], count[ranked[0]]
     name = safety.RISKS[best][0]
-    vals = [share(by[m], best) if by[m] else None for m in ms]
-    labels = [_of(sum(best in (d.get("risks") or ()) for d in by[m]), len(by[m])) if by[m] else "" for m in ms]
+    then = ranked[1:3]
     return {
         "slug": "risk-" + best, "area": "Safety",
         "big": _of(k, len(now)), "small": f"safety documents in {_mon(month)} looked at {name.lower()}",
-        "head": f"Up from <mark>{_of(kb, len(before))}</mark> earlier in {month[:4]}: the risk that rose most.",
+        "head": "<mark>The risk they looked at most</mark>"
+                + (f", then {_and([f'{safety.RISKS[r][0].lower()} ({count[r]})' for r in then])}." if then else "."),
         "why": f"{name}: {safety.RISKS[best][1][0].lower()}{safety.RISKS[best][1][1:]}",
         "title": f"{name} in AI safety documents, {monthly.name(month)}",
-        "chart": _lines(ms, [{"name": name, "colour": "var(--fd-focus)", "values": vals, "labels": labels}]),
-        "read": f"Share of each month's safety documents that look at {name.lower()}; the label says how many.",
+        "chart": _dots([(safety.RISKS[r][0], count[r], len(now), "var(--fd-focus)") for r in ranked[:5]]),
+        "read": "Share of the month's safety documents that look at each risk, the five most looked at; the label gives the count.",
         "method": [("Risk", "The risks a document covers are read from the document itself, by hand."),
-                   ("Rose most", f"Of the {len(safety.RISKS)} risks we tag, the one whose share grew most against the months of {month[:4]} before.")],
+                   ("Looked at most", f"Of the {len(safety.RISKS)} risks we tag, the one most of the month's documents cover.")],
         "cols": ("Day", "Publisher", "Document", "Kind"),
         "rows": [(safety._day(d["date"]), escape(d["by"]), f'<a href="{escape(d["url"])}" rel="noopener">{escape(d["title"])}</a>',
                   safety.KINDS[d["kind"]][0]) for d in sorted(now, key=lambda d: d["date"], reverse=True) if best in (d.get("risks") or ())],
@@ -370,6 +270,8 @@ def record(month: str, t: dict) -> list[dict]:
     return out
 
 
+ONE = {"lab": "AI lab", "institute": "safety institute", "evaluator": "evaluator", "industry": "industry body",
+       "panel": "expert panel", "other": "other"}
 PUBLISHED_BY = {"lab": "AI labs", "institute": "safety institutes", "evaluator": "evaluators", "industry": "industry bodies",
                 "panel": "expert panels", "other": "others"}
 
