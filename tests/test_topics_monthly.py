@@ -142,6 +142,9 @@ def test_insights_counts_against_the_month_before():
           "2026-09": [card("2026-09-01", "news", ["OpenAI", "United States"])] * 12 + [card("2026-09-06", "tool", ["Anthropic"])]}
     x = insights.numbers("2026-09", by)
     assert x["companies"][0] == ("OpenAI", 12, 10) and x["places"] == [("United States", 12, 0)]
+    # the Data API (Pulse Pro, private repo) reads these from numbers(), even the ones no longer on the page
+    assert {"daily", "peaks", "shares", "money", "companies", "places", "nplaces", "rise", "fade", "opens", "rivals",
+            "exposure", "pace", "ipo"} <= set(x) and len(x["daily"]) == 30
     assert "Companies in the news" in insights.body("2026-09", x)
 
 

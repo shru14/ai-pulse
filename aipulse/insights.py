@@ -57,6 +57,8 @@ NOT_THEMES = {"Funding", "M&A", "IPO", "Study Report", "Benchmarks", "Law", "Reg
 THEMES = 5  # themes rising, and fading
 MIN = 10    # a theme rises or fades only with this many stories a month (now, or before)
 YEAR = 12   # trends over a year: this month and the 11 before
+PEAKS = 3   # the busiest days, for the Data API
+STOOD_OUT = 1.3  # ...each at least this many times a normal day
 RELEASES_SINCE = "2026-07"  # the release cards' first month: the two release trends start here
 LAB_HOMES = {"US": "US labs", "China": "Chinese labs"}
 FEW = 5     # fewer stories the month before: the change is shown as "was 3", not "+133%"
@@ -89,6 +91,37 @@ def change(now: int, before: int) -> str:
         return f"was {before}"
     p = round((now - before) / before * 100)
     return "same" if p == 0 else f"+{p}%" if p > 0 else f"−{-p}%"
+
+
+# shares, peaks and the daily counts are no longer on the page (7 Dec 2026), but the Data API (Pulse Pro) still serves them
+def shares(month: str, by_month: dict[str, list[dict]]) -> list[tuple[str, list[tuple[str, float]]]]:
+    """Each stream's share of all stories, month by month (oldest first, this month last), for the YEAR months to this
+    one that have stories. Streams with too few stories in the year to say anything are left out."""
+    ms = [m for m in (_prev(month, k) for k in range(YEAR - 1, -1, -1)) if by_month.get(m)]
+    out = []
+    for s in monthly.STREAMS:
+        n = {m: sum(c["category"] == s for c in by_month[m]) for m in ms}
+        if sum(n.values()) >= 30:
+            out.append((s, [(m, n[m] / len(by_month[m])) for m in ms]))
+    return out
+
+
+def peaks(mine: list[dict], daily: list[tuple[date, int]]) -> list[dict]:
+    """The days that stood out (most stories against the month's median day of the same kind, weekday or weekend),
+    by date, each with the stories most outlets carried that day (Research left out: a paper is one outlet). A day
+    with no story two outlets carried is only a busy feed, with nothing to explain it, so it's passed over."""
+    usual = {k: median([n for d, n in daily if (d.weekday() >= 5) == k] or [1]) or 1 for k in (False, True)}
+    out: list[dict] = []
+    for d, n in sorted(daily, key=lambda x: -x[1] / usual[x[0].weekday() >= 5]):
+        x = n / usual[d.weekday() >= 5]
+        if x < STOOD_OUT or len(out) == PEAKS:
+            break
+        day = monthly.ranked([c for c in mine if c["date"][:10] == d.isoformat() and c["category"] != "research"])
+        picks = [c for c in day if monthly.outlets(c) > 1][:2]
+        if picks:
+            out.append({"day": d.isoformat(), "n": n, "x": round(x, 1), "weekend": d.weekday() >= 5,
+                        "stories": [monthly._story(c) for c in picks]})
+    return sorted(out, key=lambda p: p["day"])
 
 
 def funds(month: str, ledger: dict[str, list[dict]]) -> dict:
@@ -229,6 +262,12 @@ def numbers(month: str, by_month: dict[str, list[dict]], ledger: dict[str, list[
     if ledger is None:
         ledger = {m: money.month(cs) for m, cs in by_month.items()}
     mine, last = by_month.get(month, []), by_month.get(_prev(month), [])
+    days = Counter(c["date"][:10] for c in mine)
+    d, end = date.fromisoformat(month + "-01"), monthly._last_day(month)
+    daily = []
+    while d <= end:
+        daily.append((d, days[d.isoformat()]))
+        d += timedelta(days=1)
     comp, comp0 = _tags(mine, COMPANIES), _tags(last, COMPANIES)
     place, place0 = _tags(mine, PLACES), _tags(last, PLACES)
     theme = _tags(mine, TOPICS)
@@ -239,7 +278,7 @@ def numbers(month: str, by_month: dict[str, list[dict]], ledger: dict[str, list[
     moves = [(t, theme[t], usual.get(t, 0)) for t in TOPICS if max(theme[t], usual.get(t, 0)) >= MIN]
     rise = sorted([m for m in moves if m[1] > m[2]], key=lambda m: -(m[1] - m[2]) / (m[2] + 5))[:THEMES]
     fade = sorted([m for m in moves if m[1] < m[2]], key=lambda m: (m[1] - m[2]) / (m[2] + 5))[:THEMES]
-    return {"releases": releases(month),
+    return {"releases": releases(month), "shares": shares(month, by_month), "daily": daily, "peaks": peaks(mine, daily),
             "companies": [(t, n, comp0[t]) for t, n in comp.most_common(TOP)],
             "places": [(t, n, place0[t]) for t, n in place.most_common(TOP)], "nplaces": len(place),
             "rise": rise, "fade": fade, "money": funds(month, ledger), "opens": Counter(x["lab"] for x in open_models(mine)),
