@@ -26,13 +26,11 @@ def path(month: str) -> str:
 
 
 # ---------- The figures the words use ----------
+# Each piece is about its own month only: every figure, the chart and the lab table count that month's releases.
 
-TOP = 4  # a lab with this many major releases gets its own row in the lab table; the rest share one
 
-
-def _us(month: str, t: dict) -> list[dict]:
-    ms = findings._range(release_cards.SINCE[:7], month)
-    return [r for r in t["releases"] if r["day"][:7] in ms and r["country"] == "US"]
+def _mine(month: str, t: dict, country: str) -> list[dict]:
+    return [r for r in t["releases"] if r["day"][:7] == month and r["country"] == country]
 
 
 def _of(rs: list[dict]) -> tuple[int, int]:
@@ -40,31 +38,49 @@ def _of(rs: list[dict]) -> tuple[int, int]:
 
 
 def labs(month: str, t: dict) -> list[tuple[str, int, int]]:
-    """(lab, releases, with a safety document) for US labs, most often with one first; small labs share a row."""
-    rs = _us(month, t)
+    """(lab, releases, with a safety document) for each US lab that month, most often with one first."""
+    rs = _mine(month, t, "US")
     n = Counter(r["lab"] for r in rs)
-    big = sorted((lab for lab in n if n[lab] >= TOP), key=lambda lab: (-_of([r for r in rs if r["lab"] == lab])[0] / n[lab], -n[lab], lab))
-    out = [(lab, n[lab], _of([r for r in rs if r["lab"] == lab])[0]) for lab in big]
-    rest = [r for r in rs if n[r["lab"]] < TOP]
-    if rest:
-        k = len({r["lab"] for r in rest})
-        out.append((f"{k} other US labs", len(rest), _of(rest)[0]))
-    return out
+    k = {lab: _of([r for r in rs if r["lab"] == lab])[0] for lab in n}
+    return [(lab, n[lab], k[lab]) for lab in sorted(n, key=lambda lab: (-k[lab] / n[lab], -n[lab], lab))]
 
 
 def facts(month: str, t: dict) -> dict[str, tuple[int, int]]:
-    """Every figure a piece's words can use, as (with a safety document, releases), from the tables."""
-    ms = findings._range(release_cards.SINCE[:7], month)
-    us = _us(month, t)
-    cn = [r for r in t["releases"] if r["day"][:7] in ms and r["country"] == "China"]
-    out = {"us": _of(us), "month": _of([r for r in us if r["day"][:7] == month]), "china": _of(cn),
+    """Every figure a piece's words can use, as (with a safety document, releases), from that month's rows."""
+    us = _mine(month, t, "US")
+    general = [r for r in us if release_cards.KIND.get(r["model"]) == "General"]
+    out = {"us": _of(us), "china": _of(_mine(month, t, "China")),
            "closed": _of([r for r in us if not findings._open(r)]), "open": _of([r for r in us if findings._open(r)]),
+           "general": _of(general), "specialist": _of([r for r in us if r not in general]),
            "launch day": (sum(r["safety"]["when"] == "day" for r in us), _of(us)[0])}
-    for m in ms:
-        out[findings._mon(m)] = _of([r for r in us if r["day"][:7] == m])
     for lab, n, k in labs(month, t):
         out[lab] = (k, n)
     return out
+
+
+def chart(month: str, t: dict) -> str:
+    """A dot plot: for US and for Chinese labs, the share of the month's major releases with a safety document."""
+    W, L, R = findings.W, 24, 40
+    def x(v):
+        return L + v * (W - L - R)
+    out = [f'<svg class="fd-ch" viewBox="0 0 {W} 170" role="img" aria-label="Share of major releases in '
+           f'{monthly.name(month)} that came with a safety document, US and Chinese labs">']
+    for v in (0, .5, 1):
+        out.append(f'<line class="{"ax" if v == 0 else "gl"}" x1="{x(v):.1f}" x2="{x(v):.1f}" y1="22" y2="140"/>'
+                   f'<text class="tk" x="{x(v):.1f}" y="162" text-anchor="middle">{v:.0%}</text>')
+    for i, c in enumerate(findings.COL):
+        k, n = _of(_mine(month, t, c))
+        y, v = 52 + i * 62, k / n if n else 0
+        out.append(f'<text class="key" x="{L + 8}" y="{y - 14}">{findings.ADJ[c]} labs</text>'
+                   f'<line class="gl" x1="{L}" x2="{W - R}" y1="{y}" y2="{y}"/>'
+                   f'<circle cx="{x(v):.1f}" cy="{y}" r="7" fill="{findings.COL[c]}"><title>{findings.ADJ[c]} labs: '
+                   f'{findings._of(k, n)}</title></circle>'
+                   f'<text class="vl" x="{x(v) + (-12 if v > .8 else 12):.1f}" y="{y + 5}" '
+                   f'text-anchor="{"end" if v > .8 else "start"}" fill="{findings.COL[c]}">{findings._of(k, n)}</text>')
+    return "".join(out) + "</svg>"
+
+
+READ = "Each dot is the share of that country's major releases this month that came with a safety document; the label gives the count."
 
 
 # ---------- The pieces, one a month, as approved ----------
@@ -73,90 +89,200 @@ def facts(month: str, t: dict) -> dict[str, tuple[int, int]]:
 
 LABS = "{labs}"
 
-PIECES: dict[str, dict] = {
-    "2026-11": {
-        "finding": "safety-documents-by-country",
-        "question": "Which AI releases come with a safety document?",
-        "checked": "6 December 2026",
-        "said": {"us": (32, 54), "month": (7, 11), "china": (0, 15), "closed": (26, 39), "open": (6, 15),
-                 "launch day": (29, 32), "August": (3, 8), "September": (9, 11), "October": (6, 14),
-                 "Anthropic": (6, 6), "Thinking Machines": (4, 4), "OpenAI": (7, 8), "Nvidia": (0, 4)},
-        "studied": [
-            "Every major AI model release by a US or Chinese lab from 1 July to 30 November 2026: 69 releases in all, "
-            "54 from US labs and 15 from Chinese labs. For each one we looked on the lab's own pages for a safety "
+
+def _studied(month: str, us: int, cn: int) -> list[str]:
+    return [f"Every major AI model release by a US or Chinese lab in {monthly.name(month)}: {us + cn} releases, "
+            f"{us} from US labs and {cn} from Chinese labs. For each one we looked on the lab's own pages for a safety "
             "document: a system card, a model card with safety test results, or a technical report with them. We "
-            "read each one by hand, on launch day and again for up to 30 days after."],
-        "answer": [
-            "<mark>32 of the 54 US releases</mark> came with a safety document. In November it was 7 of 11, from "
-            "Anthropic, Google, OpenAI and Thinking Machines.",
-            "Most of those documents come from a small group of labs. Five labs made 36 of the 54 US releases and "
-            "published a document for 28 of them. The other ten US labs made 18 releases and published one for 4."],
-        "parts": [
-            ("What the record shows", [
-                "The share moves a lot from month to month: 3 of 8 in August, 9 of 11 in September. The months with "
-                "the highest shares are the months when the large labs released their main models. In September, "
-                "Anthropic, Google and OpenAI between them launched nine models, and eight came with a document.",
-                "Each lab tends to do the same thing every time:",
-                LABS,
-                "Anthropic and Thinking Machines published one for every release. OpenAI did so for all but one "
-                "(GPT-5.6-Cyber, in August). Nvidia released four models in the Nemotron 3.5 family and none came "
-                "with one.",
-                "Almost all of them came out on launch day: 29 of the 32. The other three came 1, 4 and 11 days later "
-                "(Gemini Robotics 2, Writer's Palmyra X6 and Reflection AI's Beam).",
-                "The 15 Chinese releases in these months, from Alibaba, Baidu, DeepSeek, MiniMax, Moonshot, StepFun, "
-                "Tencent and Z.ai, had no safety document on the labs' pages when we checked."]),
-            ("What explains it", [
-                "The records point to three things.",
-                "The lab matters more than the month. Most of the change from month to month comes from which labs "
-                "released something. October had 14 US releases, the most of any month, and 6 had a document. Seven "
-                "of the eight without one came from labs that published one for few or none of their releases: "
-                "Nvidia, Cloudflare, xAI and Microsoft.",
-                "Closed models had one more often than open ones. 26 of the 39 US models you can only use through "
-                "the lab's own app or service came with a safety document. 6 of the 15 whose weights you can "
-                "download did. Five of those six came from Meta and Thinking Machines, which published them for open "
-                "models as well as closed ones.",
-                "At Google, a model card isn't always a safety document. Google published a model card for most of "
-                "its releases. For four of the five without a safety document in our count (Gemini 3.5 Transcribe, "
-                "Gemini 3.8 Live, Genie 4 and Gemini Omni 1.2 Flash), the model card was there but gave no safety "
-                "test results. We count a document only when it includes results."]),
-            ("What it doesn't tell us", [
-                "A safety document shows that a lab published its testing. It doesn't show that a model is safe, and "
-                "a missing one doesn't show that it isn't. We don't grade what the documents say.",
-                "The count covers major releases only: models that two or more news outlets reported within three "
-                "days of launch. Smaller releases aren't in it.",
-                "We look on the lab's own pages. A document published somewhere else, or given only to a "
-                "government, isn't counted.",
-                "We read the pages in English: the lab's English-language posts and its model pages on Hugging Face. "
-                "A document that a Chinese lab published only in Chinese would not be in this count."]),
-            ("What to watch", [
-                "Four November releases are still inside our 30-day window: Meta's Muse Ember, Google's Gemini "
-                "Decision 1, Alibaba's Qwen4-Max and Z.ai's GLM-5.4. If a document appears for any of them within "
-                "30 days of its launch, the November figure will change, and the finding page will show it.",
-                "On 1 January 2027, New York's RAISE Act, as amended, takes effect, with safety and transparency "
-                "rules for frontier AI developers. We'll count releases after that date in the same way."]),
-        ],
-        # the pages the words name, linked where first named (labs link to their releases page on their own)
-        # labs with no page of their own here: their own site, or their Hugging Face organisation, as Release cards shows
-        "links": {"RAISE Act": "https://www.nysenate.gov/legislation/bills/2025/S8828",
-                  "finding page": "/findings/2026-11/safety-documents-by-country/",
-                  "Thinking Machines": "https://thinkingmachines.ai/", "Cloudflare": "https://www.cloudflare.com/",
-                  "MiniMax": "https://www.minimax.io/", "Reflection AI": "https://reflection.ai/",
-                  "Writer": "https://writer.com/", "Tencent": "https://www.tencent.com/",
-                  "Baidu": "https://huggingface.co/baidu", "Moonshot": "https://huggingface.co/moonshotai",
-                  "StepFun": "https://huggingface.co/stepfun-ai", "Z.ai": "https://huggingface.co/zai-org"},
-        "sources": [
-            ("Release cards", "/release-cards/", "Every release and its safety document"),
-            ("The finding", "/findings/2026-11/safety-documents-by-country/", "Every row behind the number"),
-            ("RAISE Act (S8828)", "https://www.nysenate.gov/legislation/bills/2025/S8828", "The law, New York State Senate"),
-            ("Dates ahead", "/tracker/", "When it takes effect"),
-        ],
-        "method": [
-            ("Major release", "Two or more outlets within three days of launch"),
-            ("Safety document", "Safety test results in a system card, model card or technical report, on the lab's own pages"),
-            ("Labs", "By home country"),
-        ],
-    },
+            "read each one by hand, on launch day and again for up to 30 days after."]
+
+
+# the same limits hold every month
+LIMITS = ("What it doesn't tell us", [
+    "A safety document shows that a lab published its testing. It doesn't show that a model is safe, and a missing "
+    "one doesn't show that it isn't. We don't grade what the documents say.",
+    "A month is a small count. One release more or less moves the share a lot, so this piece reads the month on its "
+    "own and doesn't compare it with other months.",
+    "The count covers major releases only: models that two or more news outlets reported within three days of "
+    "launch. Smaller releases aren't in it.",
+    "We look on the lab's own pages. A document published somewhere else, or given only to a government, isn't "
+    "counted.",
+    "We read the pages in English: the lab's English-language posts and its model pages on Hugging Face. A document "
+    "that a Chinese lab published only in Chinese would not be in this count."])
+
+# labs with no page of their own here: their own site, or their Hugging Face organisation
+LINKS = {"Thinking Machines": "https://thinkingmachines.ai/", "Cloudflare": "https://www.cloudflare.com/",
+         "MiniMax": "https://www.minimax.io/", "Reflection AI": "https://reflection.ai/", "Writer": "https://writer.com/",
+         "Tencent": "https://www.tencent.com/", "Baidu": "https://huggingface.co/baidu",
+         "Moonshot": "https://huggingface.co/moonshotai", "StepFun": "https://huggingface.co/stepfun-ai",
+         "Z.ai": "https://huggingface.co/zai-org"}
+
+METHOD = [("Major release", "Two or more outlets within three days of launch"),
+          ("Safety document", "Safety test results in a system card, model card or technical report, on the lab's own pages"),
+          ("General or one job", "As Release cards sorts each model: general-purpose, or built for one job such as voice"),
+          ("Labs", "By home country")]
+
+
+def _finding(month: str) -> str:
+    return f"/findings/{month}/safety-documents-by-country/"
+
+
+def _sources(month: str, more=()) -> list[tuple[str, str, str]]:
+    return [("Release cards", "/release-cards/", "Every release and its safety document"),
+            ("The finding", _finding(month), "Every row behind the number"), *more]
+
+
+def _piece(month: str, said: dict, answer: list[str], parts: list, links: dict | None = None, more=()) -> dict:
+    return {"finding": "safety-documents-by-country",
+            "question": f"Which AI releases came with a safety document in {monthly.name(month)[:-5]}?",
+            "said": said, "studied": _studied(month, said["us"][1], said["china"][1]), "answer": answer,
+            "parts": [*parts, LIMITS] if not more else [*parts, LIMITS, more[0]],
+            "links": {**LINKS, "finding page": _finding(month), **(links or {})},
+            "sources": _sources(month, more[1] if more else ()), "method": METHOD}
+
+
+# ---------- The pieces, one a month, each on that month's releases only ----------
+# `said`: each figure the words use, as facts() names it. Paragraphs may hold <mark> and links; LABS marks where the
+# lab table goes.
+
+PIECES: dict[str, dict] = {
+    "2026-07": _piece("2026-07",
+        {"us": (7, 10), "china": (0, 2), "closed": (5, 6), "open": (2, 4), "general": (4, 6), "specialist": (3, 4),
+         "launch day": (6, 7), "Thinking Machines": (2, 2), "OpenAI": (1, 1), "Anthropic": (1, 1), "Google": (1, 1),
+         "Meta": (1, 1), "Microsoft": (1, 1), "xAI": (0, 1), "PrismML": (0, 1), "Cisco": (0, 1)},
+        ["<mark>7 of the 10 US releases</mark> in July came with a safety document, from Anthropic, Google, Meta, "
+         "Microsoft, OpenAI and Thinking Machines.",
+         "Each of those six labs published one for every release it made in July."],
+        [("What the record shows", [
+            "Each lab's July releases:",
+            LABS,
+            "Thinking Machines released two models, Inkling and Inkling Small, and published a safety document for "
+            "both. Anyone can download their weights.",
+            "Six of the seven came out on launch day. Google's came a day later, for Gemini Robotics 2.",
+            "xAI's Grok 4.5, PrismML's Bonsai 27B and Cisco's Antares had no safety document when we checked.",
+            "The two Chinese releases, Moonshot's Kimi K3 and MiniMax H3, had no safety document on the labs' pages "
+            "when we checked."]),
+         ("What explains it", [
+            "The records point to two things.",
+            "Closed models had one more often than open ones. 5 of the 6 US models you can only use through the "
+            "lab's own app or service came with a safety document. 2 of the 4 whose weights you can download did, "
+            "both from Thinking Machines.",
+            "Models built for one job had them too. 3 of the 4 came with one: OpenAI's GPT-Live for voice, "
+            "Microsoft's MAI-Cyber-1-Flash for cybersecurity and Google's Gemini Robotics 2 for robots. 4 of the 6 "
+            "general-purpose models did."])]),
+    "2026-08": _piece("2026-08",
+        {"us": (3, 8), "china": (0, 4), "open": (1, 3), "general": (3, 6), "specialist": (0, 2), "launch day": (2, 3),
+         "Google": (1, 2), "Meta": (1, 1), "Writer": (1, 1), "OpenAI": (0, 1), "Nvidia": (0, 1), "xAI": (0, 1),
+         "IBM": (0, 1)},
+        ["<mark>3 of the 8 US releases</mark> in August came with a safety document: Meta's Muse Glimmer, Google's "
+         "Gemini 3.7 Flash and Writer's Palmyra X6.",
+         "All three were general-purpose models: 3 of the 6 released that month."],
+        [("What the record shows", [
+            "Each lab's August releases:",
+            LABS,
+            "Two came out on launch day. Writer's came 4 days later, in Palmyra X6's technical report.",
+            "Muse Glimmer was the one model you can download that came with a safety document: 1 of 3. Nvidia's "
+            "Nemotron 3.5 Lightning and IBM's Granite 4.2 had none when we checked.",
+            "OpenAI's GPT-5.6-Cyber, xAI's Grok 4.6 and Google's Gemini 3.5 Transcribe had no safety document when "
+            "we checked.",
+            "The four Chinese releases, two from Alibaba and two from Z.ai, had no safety document on the labs' "
+            "pages when we checked."]),
+         ("What explains it", [
+            "The records point to two things.",
+            "Models built for one job came without one. August had two: OpenAI's GPT-5.6-Cyber for cybersecurity and "
+            "Google's Gemini 3.5 Transcribe for speech.",
+            "At Google, a model card isn't always a safety document. Gemini 3.5 Transcribe had a model card, but it "
+            "gave no safety test results. We count a document only when it includes results."])]),
+    "2026-09": _piece("2026-09",
+        {"us": (9, 11), "china": (0, 2), "closed": (9, 11), "general": (9, 10), "specialist": (0, 1),
+         "launch day": (9, 9), "Anthropic": (3, 3), "OpenAI": (3, 3), "xAI": (1, 1), "Google": (2, 3), "Meta": (0, 1)},
+        ["<mark>9 of the 11 US releases</mark> in September came with a safety document, from Anthropic, Google, "
+         "OpenAI and xAI.",
+         "Anthropic, Google and OpenAI made 9 of the 11 releases and published a document for 8 of them."],
+        [("What the record shows", [
+            "Each lab's September releases:",
+            LABS,
+            "Anthropic (Claude Fable 5.1, Claude Opus 5.5 and Claude Sonnet 5.5) and OpenAI (GPT-6 Astra, GPT-6 Sol "
+            "and Luna, and GPT-6.1 Sol) published one for all three of their releases. xAI published one for Grok "
+            "4.7.",
+            "All nine came out on launch day.",
+            "Meta's Muse Spark 1.3 and Google's Gemini 3.8 Live had no safety document when we checked.",
+            "The two Chinese releases, DeepSeek V4.1 Flash and Alibaba's Qwen3.8-Omni-Flash, had no safety document "
+            "on the labs' pages when we checked."]),
+         ("What explains it", [
+            "The records point to two things.",
+            "Most of the month's releases were general-purpose models from the labs that published documents. 9 of "
+            "the 10 general-purpose US models came with one. Every US release in September was closed: used only "
+            "through the lab's own app or service.",
+            "The one model built for a single job, Gemini 3.8 Live for voice, had a model card, but it gave no "
+            "safety test results. We count a document only when it includes results."])]),
+    "2026-10": _piece("2026-10",
+        {"us": (6, 14), "china": (0, 3), "general": (6, 8), "specialist": (0, 6), "launch day": (5, 6),
+         "Meta": (2, 2), "Anthropic": (1, 1), "OpenAI": (1, 1), "Reflection AI": (1, 1), "Google": (1, 2),
+         "Nvidia": (0, 3), "Cloudflare": (0, 2), "Microsoft": (0, 1), "xAI": (0, 1)},
+        ["<mark>6 of the 14 US releases</mark> in October came with a safety document, from Anthropic, Google, Meta, "
+         "OpenAI and Reflection AI.",
+         "All six were general-purpose models: 6 of the 8 released that month."],
+        [("What the record shows", [
+            "Each lab's October releases:",
+            LABS,
+            "Meta published one for both of its releases: Muse Wonder, used through Meta's own service, and Muse "
+            "Spark Open, which anyone can download.",
+            "Five of the six came out on launch day. Reflection AI's came 11 days later, with Beam's downloadable "
+            "weights.",
+            "Nvidia released three Nemotron 3.5 models, Cloudflare two, and Microsoft and xAI one each. None of "
+            "these came with a safety document when we checked.",
+            "The three Chinese releases, from MiniMax, Moonshot and StepFun, had no safety document on the labs' "
+            "pages when we checked."]),
+         ("What explains it", [
+            "The records point to two things.",
+            "The kind of model matters. October had six US models built for one job: three for speech (Microsoft's "
+            "MAI-Transcribe-2, xAI's Grok Voice 3.0 and Nvidia's Nemotron 3.5 Transcribe), Cloudflare's Clef for "
+            "classification and Clairic for extraction, and Google's world model Genie 4. None came with a safety "
+            "document. The two general-purpose models without one were Nvidia's Nemotron 3.5 Super VL and Bolt.",
+            "At Google, a model card isn't always a safety document. Genie 4 had a model card, but it gave no safety "
+            "test results. We count a document only when it includes results."])]),
+    "2026-11": _piece("2026-11",
+        {"us": (7, 11), "china": (0, 4), "general": (6, 8), "specialist": (1, 3), "launch day": (7, 7),
+         "OpenAI": (2, 2), "Thinking Machines": (2, 2), "Anthropic": (1, 1), "Google": (2, 4), "Meta": (0, 1),
+         "Ricursive Intelligence": (0, 1)},
+        ["<mark>7 of the 11 US releases</mark> in November came with a safety document, from Anthropic, Google, "
+         "OpenAI and Thinking Machines.",
+         "Three of those labs published one for every release they made in November: OpenAI and Thinking Machines "
+         "for both of theirs, Anthropic for its one."],
+        [("What the record shows", [
+            "Each lab's November releases:",
+            LABS,
+            "Google released four models and two came with a document: Gemini 4 Neon and Gemini 4 Hydrogen. The "
+            "other two were built for one job: Gemini Omni 1.2 Flash for video and Gemini Decision 1 for "
+            "classification.",
+            "All seven came out on launch day.",
+            "Meta's Muse Ember and Ricursive Intelligence's Ripple-65B Preview had no safety document when we "
+            "checked.",
+            "The four Chinese releases, from Alibaba, Baidu, Tencent and Z.ai, had no safety document on the labs' "
+            "pages when we checked."]),
+         ("What explains it", [
+            "The records point to two things.",
+            "General-purpose models had one more often. 6 of the 8 general-purpose US models came with a safety "
+            "document. Of the 3 built for one job, OpenAI's GPT-6 Cyber, for cybersecurity, did.",
+            "At Google, a model card isn't always a safety document. Gemini Omni 1.2 Flash had a model card, but it "
+            "gave no safety test results. We count a document only when it includes results."])],
+        links={"RAISE Act": "https://www.nysenate.gov/legislation/bills/2025/S8828"},
+        more=(("What to watch", [
+            "Four November releases are still inside our 30-day window: Meta's Muse Ember, Google's Gemini Decision "
+            "1, Alibaba's Qwen4-Max and Z.ai's GLM-5.4. If a document appears for any of them within 30 days of its "
+            "launch, the November figure will change, and the finding page will show it.",
+            "On 1 January 2027, New York's RAISE Act, as amended, takes effect, with safety and transparency rules "
+            "for frontier AI developers. We'll count releases after that date in the same way."]),
+            (("RAISE Act (S8828)", "https://www.nysenate.gov/legislation/bills/2025/S8828", "The law, New York State Senate"),
+             ("Dates ahead", "/tracker/", "When it takes effect")))),
 }
+
+
+def checked(month: str, t: dict) -> str:
+    """The last day we looked at the month's releases by hand."""
+    days = [r["safety"]["checked"] for r in t["releases"] if r["day"][:7] == month and r["safety"].get("checked")]
+    return release_cards._day(max(days)) if days else ""
 
 
 # ---------- HTML ----------
@@ -212,7 +338,7 @@ def _page(month: str, f: dict, t: dict, parts) -> str:
             f'<span class="num">{monthly.name(month)}</span><h1>{escape(p["question"])}</h1></div></div>\n'
             f'<section class="fd-box"><h2>What we studied</h2>{_paras(p["studied"], table, links, used)}</section>\n'
             f'<section class="fd fd-lead"><div class="fd-in"><div><h2 class="bn-h">The short answer</h2>{_paras(p["answer"], table, links, used)}</div>'
-            f'<div class="fd-fig">{f["chart"]}<p class="fd-read">How to read: {escape(f["read"])}</p></div></div></section>\n'
+            f'<div class="fd-fig">{chart(month, t)}<p class="fd-read">How to read: {escape(READ)}</p></div></div></section>\n'
             + "".join(f'<section class="fd-box"><h2>{escape(h)}</h2>{_paras(ps, table, links, used)}</section>\n' for h, ps in p["parts"])
             + f'<section class="fd-box fd-cite-box"><h2>Cite this piece</h2><p class="fd-cite">{escape(cite(month))}</p>'
             f'<div class="fd-acts"><button class="fd-btn p" type="button" data-cite="{escape(cite(month))}">Copy citation</button>'
@@ -224,7 +350,7 @@ def _page(month: str, f: dict, t: dict, parts) -> str:
             + '</tbody></table></details><details class="bn-fold"><summary><span class="bn-k">How we counted</span></summary>'
             '<table class="bn-st"><tbody>'
             + "".join(f"<tr><th>{escape(k)}</th><td>{escape(v)}</td></tr>" for k, v in p["method"])
-            + f'<tr><th>Checked</th><td>By hand, last on {escape(p["checked"])}</td></tr></tbody></table></details></section>\n'
+            + f'<tr><th>Checked</th><td>By hand, last on {escape(checked(month, t))}</td></tr></tbody></table></details></section>\n'
             f'<nav class="issue-nav ins-nav"><a href="/{monthly.path(month)}">The {monthly.name(month)} issue</a>'
             f'<a href="/{f["path"]}">The finding</a></nav>\n</div>\n{findings.CITE_JS}')
     plain = " ".join(p["answer"]).replace("<mark>", "").replace("</mark>", "")

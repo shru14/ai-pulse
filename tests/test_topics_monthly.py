@@ -56,7 +56,8 @@ def test_monthly_issue_pages(tmp_path):
              card("c", "Funding round", 3, "2026-08-25"), card("d", "September story", 2, "2026-09-02")]
     paths = monthly.build(conn, cards, tmp_path, date(2026, 10, 11))
     assert paths[:3] == ["monthly/", "monthly/2026-08/", "monthly/2026-09/"]  # October isn't over
-    assert "findings/" in paths and all(p.startswith("findings/") for p in paths[3:])  # then the findings' pages
+    assert "findings/" in paths and all(p.startswith("findings/") or p.endswith("/behind-the-numbers/") for p in paths[3:])
+    assert "monthly/2026-08/behind-the-numbers/" in paths  # then the findings' pages and each month's piece
     page = (tmp_path / "monthly" / "2026-08" / "index.html").read_text(encoding="utf-8")
     assert "<h1>August 2026</h1>" in page and "No. 8" in page and "August in brief." in page
     # the top headlines are in the HTML for search engines (seo.py, owner 6 Nov 2026), the full view from issue.json
