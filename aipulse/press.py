@@ -252,6 +252,7 @@ CHECKED: dict[str, dict] = {
 # Stories from SINCE checked and left out, so `python -m aipulse press` doesn't list them again: not about one paper,
 # or about a company page, blog post, poll or report, or the paper couldn't be found or checked.
 LEFT_OUT = {
+    "https://www.xataka.com/robotica-e-ia/richard-socher-ceo-recursive-experto-automejora-recursiva-no-hay-camino-ia-termine-humanidad",  # a write-up of a conference talk (Web Summit); the one study it mentions is a blog post (rikiyat.github.io), on no preprint server or journal
     "https://pandaily.com/alibaba-qwen-research-model-system-opens-scientists",  # can't read to check (the page shows only its headline); a company product launch (Alibaba), no paper found
     "https://theconversation.com/ai-breakthroughs-in-maths-and-science-are-posing-existential-questions-for-scientists-298030",  # a write-up of a podcast episode, no paper named (only company announcements and news links)
     "https://africadca.org/en/artificial-intelligence-data-centre-aidc-infrastructure-design-and-construction-white-paper-africa",  # an industry white paper (Africa Data Centres Association), not a research paper
