@@ -1016,10 +1016,16 @@ LEFT_OUT = {
     "https://siliconangle.com/2026/07/21/cisco-releases-antares-open-weight-small-models-locating-code-vulnerabilities/": "Antares: built on another lab's model (taken out 7 Dec 2026)",
     "https://blog.cloudflare.com/clef-decision-models/": "Clef: built on another lab's model (taken out 7 Dec 2026)",
     "https://blog.cloudflare.com/clairic-extraction-model/": "Clairic: built on another lab's model (taken out 7 Dec 2026)",
+    "https://www.together.ai/blog/step-5-api": "Step 5: weights, licence and StepFun's own launch price not confirmed",
+    "https://the-decoder.com/minimax-m4-ties-kimi-k3-1-pro-as-the-top-open-chinese-ai-model-while-cutting-task-costs-by-more-than-half/":
+        "same as MiniMax M4",
+    "https://pandaily.com/modelbest-openbmb-minicpm5-15b-a2-5b-on-device":
+        "MiniCPM5-15B-A2.5B: lab not on the watchlist",
+    "https://huggingface.co/CohereLabs/cohere-transcribe-2.0": "cohere-transcribe-2.0: lab not on the watchlist",
 }
 # the newest day every story was read for RELEASES and LEFT_OUT; the candidates start after it. The daily job moves
 # it on to the last day it checked, so stories that aren't model releases need no entry
-CHECKED_TO = "2026-12-03"
+CHECKED_TO = "2026-12-05"
 WINDOW = 3  # days a release has to be reported by a second outlet; a story is checked once they are over
 # a headline from another stream that may be a model release: a release word and a model (the word, weights, or a
 # name with a version number: "Grok 4.7", "Kimi K3", "GLM-5.3"), and not hardware, a product plan or a platform
