@@ -47,8 +47,8 @@ PLACES = {
 # observatory and Chile's by a university: LEFT_OUT). Lists that couldn't be opened wait in RECHECK.
 # (place, flag, the list's name, its page, what it holds, who keeps it, tag, checked on)
 OTHERS = [
-    ("Norway", "no", "Offentlige KI-tiltak", "https://ki.norge.no/ki-tiltak", "164 initiatives",
-     "KI Norge (Digdir)", "Reported by choice", "2026-12-02"),
+    ("Norway", "no", "Offentlige KI-tiltak", "https://ki.norge.no/ki-tiltak", "176 initiatives",
+     "KI Norge (Digdir)", "Reported by choice", "2026-12-08"),
     ("Estonia", "ee", "Kratid: AI use stories", "https://www.kratid.ee/kasutuslood-kratid", "about 200 uses",
      "Ministry of Justice and Digital Affairs", "Selected stories", "2026-10-20"),
     ("Brazil", "br", "AI in the federal executive",
