@@ -206,6 +206,9 @@ def test_the_glossary_has_a_page_per_word_like_a_dictionary(tmp_path):
     page = (tmp_path / "glossary" / "mixture-of-experts" / "index.html").read_text(encoding="utf-8")
     # the site's masthead and footer, the meaning with the other words in it linked, related terms, the stories
     assert '<header class="top home">' in page and '<footer class="site-foot">' in page and 'href="site.css"' in page
+    # the menu opens on the page itself (it used to send readers to the front page with nothing open)
+    assert 'id="menu-open"' in page and 'href="/#menu"' not in page and '<dialog class="side-menu"' in page
+    assert 'href="/#subscribe"' in page and "AI bills, laws, bodies and standards" in page
     assert '<h1>Mixture of Experts</h1>' in page and '<a href="/glossary/parameters/">parameters</a>' in page
     assert "<h2>Related terms</h2>" in page and page.count('<li><div><a href="/glossary/') == glossary_pages.RELATED
     assert '<span class="kind"><i>AI glossary</i><i>Models</i></span>' in page and "Added to the glossary" not in page

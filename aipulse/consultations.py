@@ -339,11 +339,13 @@ def _row(r: dict, when: str, today: date, same: bool) -> str:
     outcome = f'<br><a class="cs-out" href="{escape(r["outcome"], quote=True)}" rel="noopener">Outcome published</a>' \
         if r.get("outcome") else ""
     who = r["who"] or "–"
+    # a title with no web address stays plain text: Canada's list has carried a title in the address column (8 Dec 2026)
+    link = f'<a href="{escape(r["url"], quote=True)}" rel="noopener">{escape(title)}</a>'         if r.get("url", "").startswith("http") else escape(title)
     mark = ' class="rm-soon"' if when == "open" and days <= SOON else ""
     text = escape(f"{title} {who}".lower(), quote=True)
     return (f'<tr{mark} data-place="{r["place"]}" data-when="{when}" data-day="{r["closes"]}" data-text="{text}">'
             f'<td class="rm-d{" rm-same" if same else ""}">{_when(r["closes"])}{left}</td>'
-            f'<td><a href="{escape(r["url"], quote=True)}" rel="noopener">{escape(title)}</a>{outcome}</td>'
+            f'<td>{link}{outcome}</td>'
             f'<td>{escape(who)}</td><td class="rm-lab cs-{_slug(r["place"])}">{_place(r["place"])}</td></tr>')
 
 
