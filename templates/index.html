@@ -885,7 +885,7 @@ header.top:has(.secnav){border-bottom:0}  /* the strip ends the masthead itself 
 .ab-hero h2{position:relative;margin:0;max-width:20ch;font:800 clamp(26px,2.8vw,36px)/1.15 var(--body);letter-spacing:-.01em}
 .ab-hero .ab-sub{position:relative;margin:14px 0 0;max-width:46ch;font:400 17px/1.5 var(--body);color:#D0D4DB}
 .about-page .ab-hero .ab-cta{margin-top:24px;background:#fff;color:#0F1115}
-.ab-hero>svg{position:absolute;left:0;top:calc(50% - 70px);width:100%;height:140px;z-index:0;fill:none;stroke-linejoin:round;opacity:.45}  /* the pulse runs behind the headline */
+.ab-hero>svg{display:block;width:calc(100% + 96px);height:64px;margin:36px -48px -20px;fill:none;stroke-linejoin:round;opacity:.6}  /* the pulse runs under the text, never through it */
 .ab-pro{display:grid;grid-template-columns:1fr 1fr;gap:16px 48px;margin-top:40px;padding:32px;background:#0B1F33;color:#fff}
 .ab-pro h3{margin:0;font:800 26px/1.15 var(--body)}
 .ab-pro p{margin:6px 0 0;font:600 16px/1.4 var(--body);color:#B8C7D9}
@@ -895,7 +895,7 @@ header.top:has(.secnav){border-bottom:0}  /* the strip ends the masthead itself 
   background:var(--ink);color:var(--bg);font:600 15px var(--body);text-decoration:none;cursor:pointer}
 .about-page .ab-pro a.ab-btn{background:#fff;color:#0B1F33}
 .ab-btn:hover{opacity:.88}
-@media (max-width:760px){.ab-hero{padding:36px 22px}.ab-top{grid-template-columns:1fr}.ab-hero>svg{top:60px;height:110px;opacity:.3}
+@media (max-width:760px){.ab-hero{padding:36px 22px}.ab-top{grid-template-columns:1fr}.ab-hero>svg{width:calc(100% + 44px);height:48px;margin:28px -22px -12px}
     .ab-pro{grid-template-columns:1fr;padding:24px 20px}}
 .about-page a{color:var(--accent)}
 .about-by{margin:22px 0 0;font:400 15px/1.45 var(--body);color:var(--muted);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
