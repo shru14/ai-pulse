@@ -40,6 +40,14 @@ PLACES = [
 PULLED: list[tuple[str, str, str, str, str]] = []
 # stories checked and left out, with why
 LEFT_OUT = {
+    "https://www.microsoft.com/en-us/research/publication/the-price-of-local-stopping-in-distributed-mean-estimation/":
+        "A research paper; 'price' isn't an API price",
+    "https://datacenterpost.com/before-residents-come-to-the-hearing-they-ask-ai/?utm_source=rss&utm_medium=rss&utm_campaign=before-residents-come-to-the-hearing-they-ask-ai":
+        "Not about a model's price, places or withdrawal",
+    "https://www.together.ai/blog/kimi-k3-1-pro-api":
+        "A host's pricing page for a model, not a change to the lab's own API price",
+    "https://www.marktechpost.com/2026/11/23/anthropic-claude-ship-pull-request-agents/":
+        "A new product launch, not a model price or place change",
     "https://techcentral.co.za/honeylog-ai-licensing-first-party-data/288450/":
         "Opinion on AI content licensing, not a model price or place change",
     "https://pandaily.com/huawei-cloud-maas-openpangu-2-1-pro-api-agents-arkts-ascend-operators":
