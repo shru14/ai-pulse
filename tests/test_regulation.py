@@ -1080,7 +1080,7 @@ def test_chip_export_rules_grid_lists_and_notes(tmp_path):
     assert "Every chip Nvidia and AMD made for China was caught by a later rule." in page
     # each list row links its official notice, or carries a footnote naming the outlet that reported it
     rows = cr.TOOLS + cr.BUYERS + cr.CHINA
-    assert page.count("<li class=") == len(rows) and page.count(">notice</a>") == sum(cr.official(r[4]) for r in rows)
+    assert page.count('<tr class="ce-r">') == len(rows) and page.count(">notice</a>") == sum(cr.official(r[4]) for r in rows)
     assert all(r[4] in cr.REPORTS for r in rows if not cr.official(r[4])) and all(u in cr.REPORTS for u in cr.CHINA_SIDE)
     assert page.count("<li>Reported by ") == len(cr.CHINA_SIDE) + sum(not cr.official(r[4]) for r in rows)
     assert "<sup>1, 2</sup>" in page and ">Paused to 9 Nov 2026<" in page and ">update</a>" in page

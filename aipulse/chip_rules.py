@@ -270,22 +270,23 @@ def _grid(notes: list[str]) -> str:
     lead = ("Every chip Nvidia and AMD made for China was caught by a later rule. Since January 2026, the H200 and "
             "every weaker chip can be sold to China again, case by case." if caught() else
             "What the US required for each chip sold to China, decision by decision.")
-    return (f'<section class="ce-hero"><h2>What Nvidia and AMD could sell to China, rule by rule</h2>'
-            f'<p class="ce-big">{lead}</p><div class="ce-gw"><table class="ce-grid"><thead><tr><th class="ce-chip">Chip'
-            f'<span>most powerful at top</span></th>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
-            f'<p class="ce-key">{key}</p>'
-            f'<p class="ce-cn">Case by case in practice: the first H200 licence, in February 2026, let Nvidia ship small '
-            f'amounts to specific customers, each chip inspected in the US and charged a 25% tariff '
-            f'(<a href="{H200_LICENCE}" rel="noopener">Nvidia\'s annual report</a>). China decides for itself who may '
-            f'buy: it first held H200 orders to special cases, then let big tech firms import them.'
-            + foot(*CHINA_SIDE) + '</p>'
-            f'<p class="ce-hw"><b>Huawei\'s own AI chips:</b> since 13 May 2025 the US says using Huawei\'s Ascend '
-            f'910B, 910C or 910D anywhere in the world risks breaking US export rules '
-            f'(<a href="{HUAWEI}" rel="noopener">US guidance</a>).</p></section>')
+    short = (f'<section class="ce-box ce-short"><h2>In short</h2><p>{lead}</p>'
+             f'<p>Case by case in practice: the first H200 licence, in February 2026, let Nvidia ship small '
+             f'amounts to specific customers, each chip inspected in the US and charged a 25% tariff '
+             f'(<a href="{H200_LICENCE}" rel="noopener">Nvidia&#39;s annual report</a>). China decides for itself who may '
+             f'buy: it first held H200 orders to special cases, then let big tech firms import them.'
+             + foot(*CHINA_SIDE) + '</p>'
+             f'<p>Huawei&#39;s own AI chips: since 13 May 2025 the US says using Huawei&#39;s Ascend 910B, 910C or 910D '
+             f'anywhere in the world risks breaking US export rules (<a href="{HUAWEI}" rel="noopener">US guidance'
+             f'</a>).</p></section>')
+    return (short + f'<section class="ce-box ce-hero"><h2>What Nvidia and AMD could sell to China, rule by rule</h2>'
+            f'<p class="ce-sub">Each row is a chip, most powerful at the top; each column a US decision.</p>'
+            f'<div class="ce-gw"><table class="ce-grid"><thead><tr><th class="ce-chip">Chip</th>{head}</tr></thead>'
+            f'<tbody>{rows}</tbody></table></div><p class="ce-key">{key}</p></section>')
 
 
-def _list(cls: str, title: str, sub: str, rows: list, notes: list[str]) -> str:
-    items = ""
+def _list(title: str, sub: str, rows: list, notes: list[str]) -> str:
+    trs = ""
     for d, who, what, line, url, st, change, curl in sorted(rows, key=lambda r: r[0], reverse=True):
         tag, tc = STATUSES[st]
         if change:
@@ -294,22 +295,25 @@ def _list(cls: str, title: str, sub: str, rows: list, notes: list[str]) -> str:
             src = f'<a href="{escape(url)}" rel="noopener">notice</a>'
         else:
             notes.append(url)
-            src = f"<sup>{len(notes)}</sup>"
-        link = (f' <a class="ce-ch" href="{escape(curl)}" rel="noopener">update</a>'
-                if curl and curl != url and official(curl) else "")
-        items += (f'<li class="{"ot" * (who != "US")}{" eased" * (st in ("paused", "delayed", "dropped"))}">'
-                  f'<time>{_short(d)}{"" if who == "US" else " · " + escape(who)}</time><b>{escape(what)}</b>'
-                  + (f'<span class="ce-l">{escape(line)}</span>' if line else "")
-                  + f'<span class="ce-f"><span class="pc-k {tc}">{escape(tag)}</span>{link}{src}</span></li>')
-    return f'<section class="ce-th {cls}"><h3>{title}</h3><p class="ce-sub">{sub}</p><ol>{items}</ol></section>'
+            src = f"report <sup>{len(notes)}</sup>"
+        if curl and curl != url and official(curl):
+            src += f' · <a href="{escape(curl)}" rel="noopener">update</a>'
+        trs += (f'<tr class="ce-r"><td data-l="Date">{_short(d)}</td><td data-l="Who">{escape(who)}</td>'
+                f'<td data-l="What changed">{escape(what)}'
+                + (f'<span class="ce-l">{escape(line)}</span>' if line else "")
+                + f'</td><td data-l="Where it stands"><span class="pc-k {tc}">{escape(tag)}</span></td>'
+                f'<td data-l="Source">{src}</td></tr>')
+    return (f'<section class="ce-box ce-th"><h2>{title}</h2><p class="ce-sub">{sub}</p><table class="ce-tb"><thead>'
+            f'<tr><th>Date</th><th>Who</th><th>What changed</th><th>Where it stands</th><th>Source</th></tr></thead>'
+            f'<tbody>{trs}</tbody></table></section>')
 
 
 def body(today: date) -> str:
     notes: list[str] = []
     grid = _grid(notes)
-    lists = (_list("us", "Tools and memory", "Limits on the machines and parts that make chips", TOOLS, notes)
-             + _list("us", "Who else may buy", "Rules for the rest of the world", BUYERS, notes)
-             + _list("cnh", "China hits back", "Limits on the metals and tech others need", CHINA, notes))
+    lists = (_list("Tools and memory", "Limits on the machines and parts that make chips", TOOLS, notes)
+             + _list("Who else may buy", "Rules for the rest of the world", BUYERS, notes)
+             + _list("China hits back", "Limits on the metals and tech others need", CHINA, notes))
     n, cn, big, day, url = ENTITY
     feet = "".join(f'<li>Reported by <a href="{escape(u)}" rel="noopener">{escape(REPORTS[u][0])}</a>, '
                    f'{_short(REPORTS[u][1])}</li>' for u in notes)
@@ -327,11 +331,11 @@ def body(today: date) -> str:
                                  "Every US rule limiting exports of AI chips, chipmaking tools and AI model weights "
                                  "since October 2022, and how other governments answered. Each rule links to its "
                                  "official notice and says whether it still stands.")
-            + grid + '<h2 class="ce-sec">The other moves</h2><div class="ce-themes">' + lists + "</div>"
-            f'<p class="ce-el">Not shown one by one: {n} US rules since Oct 2022 adding or changing names on the Entity '
-            f'List (the US trade blacklist), {cn} of them mentioning China; the largest added {big} on '
-            f'<a href="{url}" rel="noopener">{_short(day)}</a>.</p>'
-            + (f'<ol class="ce-notes">{feet}</ol>' if feet else "")
+            + grid + lists
+            + f'<section class="ce-box ce-notes"><h2>Notes and sources</h2><p>Not shown one by one: {n} US rules since '
+            f'Oct 2022 adding or changing names on the Entity List (the US trade blacklist), {cn} of them mentioning '
+            f'China; the largest added {big} on <a href="{url}" rel="noopener">{_short(day)}</a>.</p>'
+            + (f'<ol>{feet}</ol>' if feet else "") + "</section>"
             + '<section class="jb-lim am-about"><h2>About these rows</h2>\n'
             + "".join(f"<details><summary>{escape(a)}</summary><p>{escape(b)}</p></details>" for a, b in limits)
             + "</section></div>\n")
