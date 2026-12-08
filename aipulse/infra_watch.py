@@ -156,6 +156,7 @@ BUILDS: list[tuple[str, ...]] = [
     ("https://w.media/prime-data-centers-breaks-ground-on-20-mw-facility-in-germany/", "Prime Data Centers, with Süwag Energie", "Germany", "Hofheim-Marxheim, Frankfurt-Rhine-Main", "20 MW", "", "building"),
     ("https://w.media/skylab-upsizes-south-australia-data-centre-to-1-2gw-adds-up-to-840mw-gas-plant/", "Skylab Australia", "Australia", "Cooke Plains, near Tailem Bend, South Australia", "1.2 GW", "", "announced"),
     ("https://w.media/bharti-airtel-to-invest-us-129-million-to-build-three-data-centers-in-assam/", "Bharti Airtel", "India", "Guwahati, Jorhat and Silchar, Assam", "15 MW, 10 MW and 15 MW", "US$ 129m (₹ 1,200 crore) under an MoU with the state", "announced"),
+    ("https://w.media/cdc-moves-to-take-over-hyperdcs-480mw-moorabool-data-centre-proposal/", "CDC Data Centres, taking over from HyperDC", "Australia", "Moorabool, near Geelong, Victoria", "480 MW", "", "announced"),
 ]
 
 # Power: a deal or plan to power data centres. (story, who, power from, what it powers, size, status)
@@ -235,6 +236,7 @@ DECISIONS: list[tuple[str, ...]] = [
     ("https://w.media/wa-planning-panel-rejects-cdcs-proposed-hazelmere-data-centre/", "Australia", "Hazelmere, Western Australia", "Metro Outer Development Assessment Panel", "Rejected CDC's proposed data centre, 4-1", "blocked"),
     ("https://w.media/google-halts-construction-of-ai-data-center-in-belgium/", "Belgium", "Farciennes, near Charleroi, Wallonia", "Regional authorities", "Ordered work stopped on Google's data centre over building without the required planning permission; Google halted it", "paused"),
     ("https://www.gov.uk/government/publications/sl0-9ee-amazon-data-services-uk-limited-environmental-permit-issued-eprmp3824mga001", "UK", "Iver, Buckinghamshire", "Environment Agency", "Issued Amazon's environmental permit for the emergency back-up generators at its Thorney Lane data centre", "approved"),
+    ("https://w.media/queenslands-data-centre-rules-leave-key-questions-over-power-water-and-approvals/", "Australia", "Western Downs, Queensland", "Queensland Government", "Directed the council not to decide the 1.44 GW Western Downs data-centre application for 60 business days, while its new data-centre planning framework is finished", "paused"),
 ]
 
 # Infra stories from after CHECKED_TO checked and left out of all three tables
@@ -357,6 +359,9 @@ LEFT_OUT: set[str] = {
     "https://the-decoder.com/more-than-half-the-electricity-feeding-americas-largest-data-centers-comes-from-gas-and-coal/",  # a study report, no single deal, plant or decision
     "https://w.media/airtrunk-plans-us-20-billion-investment-in-japan-data-center-expansion/",  # a company-wide plan across Osaka, Greater Tokyo and an unnamed regional site, no single project
     "https://www.telesemana.com/blog/2026/12/03/bancos-revisan-prestamo-de-us1-200-millones-para-el-centro-de-datos-de-bytedance-en-brasil/",  # banks reviewing a loan for a campus already under construction
+    "https://www.foodandwaterwatch.org/press/2026/12/07/180-groups-to-congress-reject-egregious-data-center-loophole-amendment-to-baaja/",  # a campaign letter from groups; no decision by a government on a data centre
+    "https://www.datacenterknowledge.com/edge-data-centers/spacex-approval-boosts-the-push-for-orbital-data-centers",  # FCC approval for satellites in orbit, not a data centre on the ground
+    "http://www.bernama.com/en/news.php?id=2645175",  # a ministry's written reply with a running total of approved projects (RM 368bn, 60); who approved is unclear and it overlaps the 27-project row
 }
 
 # a headline that may be a build (a size or an amount beside a data centre), a power deal, or a decision
