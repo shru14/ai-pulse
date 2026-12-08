@@ -77,8 +77,17 @@ def frame(conn=None, total: int = 0) -> tuple[str, str]:
     # about, so the site name is a heading only on the front page (owner, 24 Nov 2026)
     header = header.replace("<h1>Pulse Central</h1>", '<span class="np-name">Pulse Central</span>')
     header = re.sub(r"\s*<!-- Each stream.*?</nav>", "", header, flags=re.S)
-    header = re.sub(r'<button class="(subscribe-btn[^"]*)" id="(\w+)-open" type="button" aria-haspopup="dialog"',
-                    r'<a class="\1" href="/#\2"', header).replace("</button>", "</a>")
+    # Subscribe and Glossary open on the front page; the menu opens here, in the front page's side menu (owner, 8 Dec
+    # 2026: on inner pages it used to send readers to the front page with nothing open)
+    header = re.sub(r'<button class="(subscribe-btn[^"]*)" id="(?!menu-)(\w+)-open" type="button" '
+                    r'aria-haspopup="dialog"(.*?)</button>', r'<a class="\1" href="/#\2"\3</a>', header, flags=re.S)
+    menu = _part(r'<dialog class="side-menu" id="side-menu".*?</dialog>', t)[0]
+    desc = dict(re.findall(r'(\w+): "([^"]+)"', _part(r"const SECTION_DESC = \{(.*?)\};", t)[1]))
+    menu = re.sub(r'(data-go="(\w+)" class="sm-tab[^"]*"><b>[^<]*</b><span>)(</span>)',
+                  lambda m: m[1] + escape(desc.get(m[2], "")) + m[3], menu)
+    header += ("\n" + menu + '\n<script>{const d=document.getElementById("side-menu");'
+               'document.getElementById("menu-open").addEventListener("click",()=>d.showModal());'
+               'd.addEventListener("click",e=>{if(e.target===d||e.target.closest("a"))d.close()})}</script>')
     # one line, as on the front page: when it last updated and how often (pages.yml)
     when = (f'<div>Updated <time datetime="{escape(last)}">{escape(last[:16].replace("T", " "))} UTC</time>'
             ' · every 6 hours</div>' if last else "")

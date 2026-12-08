@@ -976,6 +976,9 @@ def test_ai_consultations_daily_job_finds_unchecked_ones_and_shows_rows_checked_
     assert "An AI strategy" not in coming  # said over 90 days ago: gone until said again
     assert 'data-v="soon" aria-pressed="false">Coming soon <b>1</b>' in coming
     assert "<b>1</b><span>places asked" in coming  # Australia's row: a promise isn't a place asking
+    row = consultations._row({"place": "Canada", "title": "Algorithmic pricing", "url": "Algorithmic pricing: paper",
+                              "who": "", "closes": "2026-11-30"}, "open", date(2026, 10, 31), False)
+    assert "<td>Algorithmic pricing</td>" in row and "Algorithmic pricing:" not in row  # a title in the address column: no dead link
 
 
 def test_promises_approval_note_lists_new_promises_and_found_launches():
