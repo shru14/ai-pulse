@@ -343,6 +343,8 @@ LEFT_OUT = {
     "https://arstechnica.com/tech-policy/2026/05/authors-fight-for-higher-payouts-from-anthropics-1-5b-copyright-settlement/",  # can't read to check
     "https://epic.org/the-mecrury-news-does-ai-belong-in-the-exam-room-lawsuit-alleges-california-health-care-group-violated-patient-privacy/",
     "https://techcrunch.com/2023/07/14/designers-sue-shein-over-ai-ripoffs-of-their-work/",  # not an AI maker
+    "https://www.channelnewsasia.com/business/new-york-times-sues-musks-spacexsi-copyright-infringement-over-ai-training-6630101",  # can't read to check
+    "https://the-decoder.com/burj-khalifa-builder-bets-on-ai-agents-and-warns-labs-theyll-face-lawsuits-if-they-cant-keep-their-models-in-check/",  # threat to sue, over security
     "https://the-decoder.com/us-court-denies-ai-image-copyright-but-this-ruling-means-little/",  # who owns AI-made work
     "https://the-decoder.com/ai-copyright-debate-continues-as-uk-supreme-court-rules-against-ai-inventor/",
     "https://siliconangle.com/2025/03/19/court-rules-copyrighting-ai-generated-art-no-go-even-invented-software/",
