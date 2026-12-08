@@ -22,7 +22,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from . import classify, money
 
-CHECKED_TO = "2026-12-07"  # stories up to this day are checked
+CHECKED_TO = "2026-12-08"  # stories up to this day are checked
 GAP = 30  # days before a company can be featured again
 REASONS = ("Concept", "Revenue", "Business model")  # why it's here
 
@@ -80,6 +80,12 @@ PROFILES: list[tuple[str, str, str, str, str, str, str, str, str]] = [
      "https://siliconangle.com/2026/12/07/"
      "no-more-manual-tuning-hoid-raises-7-8m-to-automate-ai-model-optimization-for-non-nvidia-chips/",
      "SiliconANGLE"),
+    ("2026-12-08", "Bites", "An AI-native food ordering app that connects diners to restaurants directly, also through ChatGPT.",
+     "Charges diners and restaurants $1 each per order, against third-party commissions of up to 30%.",
+     "$6 million raised", "Business model",
+     "It replaces the delivery marketplace with a flat $1 fee on each side of an order, placed through restaurants' own systems.",
+     "https://techcrunch.com/2026/12/08/grubhub-co-founders-ai-native-food-ordering-startup-bites-raises-6-million/",
+     "TechCrunch"),
 ]
 
 # A company's official website, checked by hand, for the front page's tile and the email's company box
@@ -133,6 +139,14 @@ LEFT_OUT: list[str] = [
     "https://www.siliconrepublic.com/business/openai-nvidia-back-blue-origins-10bn-raise-at-140bn-valuation",
     # Not one company's news: an article on India's AI startups and corporate captive centres
     "https://yourstory.com/2026/12/will-captive-gccs-become-the-next-big-customers-for-indias-ai-startups",
+    # Picked another today
+    "https://siliconangle.com/2026/12/08/crystil-raises-6m-to-tie-enterprise-ai-spend-to-the-teams-and-customers-behind-it/",
+    # Not a startup's news: US charges over diverting Nvidia GPUs to Megaspeed
+    "https://www.dawn.com/news/2049902/us-charges-person-working-on-behalf-of-megaspeed-with-diverting-nvidia-technology-to-china",
+    # Not a startup's news: US charges over diverting Nvidia GPUs to Megaspeed
+    "https://techcrunch.com/2026/12/08/us-charges-three-men-with-diverting-nvidia-gpus-to-sell-to-megaspeed/",
+    # Not one company's news: Taiwan's top 100 business groups
+    "https://focustaiwan.tw/business/202612080021",
 ]
 
 _REVENUE = re.compile(r"\b(revenue|ARR|annuali[sz]ed|run[- ]rate|profitab\w*|customers|subscribers|paying users)\b", re.I)
