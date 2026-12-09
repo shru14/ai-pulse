@@ -156,6 +156,9 @@ BUILDS: list[tuple[str, ...]] = [
     ("https://w.media/prime-data-centers-breaks-ground-on-20-mw-facility-in-germany/", "Prime Data Centers, with Süwag Energie", "Germany", "Hofheim-Marxheim, Frankfurt-Rhine-Main", "20 MW", "", "building"),
     ("https://w.media/skylab-upsizes-south-australia-data-centre-to-1-2gw-adds-up-to-840mw-gas-plant/", "Skylab Australia", "Australia", "Cooke Plains, near Tailem Bend, South Australia", "1.2 GW", "", "announced"),
     ("https://w.media/bharti-airtel-to-invest-us-129-million-to-build-three-data-centers-in-assam/", "Bharti Airtel", "India", "Guwahati, Jorhat and Silchar, Assam", "15 MW, 10 MW and 15 MW", "US$ 129m (₹ 1,200 crore) under an MoU with the state", "announced"),
+    ("https://w.media/reech-corporations-group-signs-heads-of-terms-for-us-2-8-billion-260-mw-ai-data-center-in-vietnam/", "Reech Corporations Group (Nodelis Global Data Centers), with KN Industrial City", "Vietnam", "KNIC Nam Long Thanh Industrial City, Dong Nai", "260 MW", "US$ 2.8bn planned", "announced"),
+    ("https://w.media/digital-realty-plans-264-mw-data-center-campus-in-neuss-germany/", "Digital Realty", "Germany", "Neuss, near Düsseldorf", "Up to 264 MW", "", "announced"),
+    ("https://w.media/dayone-enters-portugal-with-us-5-42-billion-pego-data-center-campus/", "DayOne Data Centers", "Portugal", "Pego, Abrantes", "Up to 440 MW", "US$ 5.42bn (€5bn)", "announced"),
 ]
 
 # Power: a deal or plan to power data centres. (story, who, power from, what it powers, size, status)
@@ -191,6 +194,7 @@ POWER: list[tuple[str, ...]] = [
     ("https://w.media/vistra-diamondback-and-helix-target-us-2-3-billion-investment-in-west-texas-ai-campus/", "Vistra, for Diamondback Energy and Helix", "gas", "A data-centre campus near Midland, Texas, US, on a 15-year power purchase agreement with Diamondback's gas as fuel", "486 MW", "signed"),
     ("https://w.media/skylab-upsizes-south-australia-data-centre-to-1-2gw-adds-up-to-840mw-gas-plant/", "Skylab Australia", "gas", "An on-site gas plant for its planned data centre at Cooke Plains, South Australia", "Up to 840 MW", "planned"),
     ("https://w.media/amazon-secures-114-mw-renewable-energy-supply-for-malaysian-data-centers/", "Solarvest, for Amazon Data Services Malaysia", "renewable", "Amazon's data centre in Negeri Sembilan, Malaysia; solar with batteries on a 20-year power purchase agreement, some conditions still to be met", "114 MW", "signed"),
+    ("https://w.media/datagrid-signs-transpower-agreement-for-360mva-grid-connection/", "Transpower, for Datagrid", "notstated", "A new grid substation for Datagrid's planned 300 MW campus at Makarewa, Southland, New Zealand; a signed development agreement, substation still to be built", "360 MVA", "signed"),
 ]
 
 # Decisions on data centres by governments, councils, courts and grid operators; calls, protests and proposals aren't
@@ -357,6 +361,13 @@ LEFT_OUT: set[str] = {
     "https://the-decoder.com/more-than-half-the-electricity-feeding-americas-largest-data-centers-comes-from-gas-and-coal/",  # a study report, no single deal, plant or decision
     "https://w.media/airtrunk-plans-us-20-billion-investment-in-japan-data-center-expansion/",  # a company-wide plan across Osaka, Greater Tokyo and an unnamed regional site, no single project
     "https://www.telesemana.com/blog/2026/12/03/bancos-revisan-prestamo-de-us1-200-millones-para-el-centro-de-datos-de-bytedance-en-brasil/",  # banks reviewing a loan for a campus already under construction
+    "https://w.media/45983-2/",  # a government plan to ease rules, not yet a decision; its dollar figures are wrong on the page
+    "https://w.media/malaysia-to-reject-new-data-center-applications-if-water-supply-is-insufficient/",  # a deputy minister's statement in Parliament, not a formal rule or decision
+    "https://www.businesskorea.co.kr/news/articleView.html?idxno=283270",  # an equipment (bus duct) order, parts
+    "https://www.foodandwaterwatch.org/press/2026/12/08/100-washington-groups-call-for-statewide-data-center-pause/",  # a call for a pause, no decision
+    "https://www.foodandwaterwatch.org/press/2026/12/08/md-sen-washington-announces-intent-to-file-3-year-ban-on-data-centers/",  # an intent to file a bill, not decided
+    "https://w.media/khazna-finishes-constructing-the-first-200-mw-of-5gw-uae-us-ai-campus/",  # construction finished, not yet opened, and the story names no place
+    "https://w.media/meeza-signs-us-121-million-agreement-with-global-hyperscaler/",  # a lease of capacity in an existing data centre
 }
 
 # a headline that may be a build (a size or an amount beside a data centre), a power deal, or a decision
