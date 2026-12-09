@@ -186,6 +186,18 @@ ORDERS = [
 ]
 # stories checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT = {
+    "https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-"
+    "encryption/":
+        "Anthropic's own ban on its users; no government action",
+    "https://www.xataka.com/seguridad/han-prohibido-matematicas-anthropic-prohibe-usar-claude-para-investigar-como-"
+    "romper-cifrado-internet":
+        "Anthropic's own ban on its users; no government action",
+    "https://www.xataka.com/robotica-e-ia/microsoft-pide-prohibir-ley-usos-peligrosos-ia-alerta-riesgo-esperar-a-"
+    "crisis":
+        "Microsoft only asks Congress for laws; no government action",
+    "https://techcrunch.com/2026/12/08/the-new-york-times-sues-spacexai-for-allegedly-training-grok-on-its-"
+    "copyrighted-work/":
+        "private lawsuit (belongs to AI in court)",
     "https://focustaiwan.tw/business/202611090006":
         "Nvidia's own board probe of its CEO; no government action on a company",
     "https://www.dawn.com/news/2043245/nvidia-probes-whether-ceo-huang-was-target-of-foreign-spying-as-he-admits-"
