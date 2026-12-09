@@ -28,7 +28,7 @@ from . import code_links, kind_pages, pages, rss
 
 PATH = "new-tests-for-ai/"
 SINCE = "2026-07-17"
-CHECKED_TO = "2026-12-05"
+CHECKED_TO = "2026-12-09"
 QUESTION = "What are researchers testing AI on, and how far short do the best models fall?"
 # the Research stream's subjects (kind_pages.SUBJECTS), without "Benchmarks and evaluation": every row is one
 SUBJECTS = {k: label for k, (label, _, _) in kind_pages.SUBJECTS.items() if k != "benchmarks"}
@@ -626,6 +626,18 @@ TESTS: dict[str, tuple[str, str, str, str, str, float | None]] = {
         "fail.",
         "Reliable, safe action remains challenging for precise contact control and continuous dynamic stabilization",
         "", None),
+    "https://arxiv.org/abs/2612.12320": (
+        "EconSecBench", "safety",
+        "Whether AI agents running business tasks, such as purchases and refunds, lose money to mistakes or to "
+        "manipulation, in 48 scenarios.",
+        "All ten models lose money under adversarial business requests, with loss rates from 5.6% to 74.3%; nine "
+        "also lose money in genuine settings", "", None),
+    "https://arxiv.org/abs/2612.12838": (
+        "RSI-Exam 1.0", "agents",
+        "Whether AI agents can improve a working method in up to 12 hours so that the gain holds on hidden inputs, "
+        "across 80 research tasks.",
+        "A mean score of 48.7 out of 100 for the strongest of 19 model-harness systems", "GPT-6.2 Astra with Codex",
+        48.7),
 }
 # papers checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT: dict[str, str] = {
@@ -706,7 +718,7 @@ BEATEN: dict[str, tuple[str, str, str, str]] = {
         "https://arxiv.org/abs/2611.25543", "2026-11-19", "55.9% of the same 213 tasks",
         "the authors' own auditor, a swarm of small explorers with a frontier model reviewing their reports"),
 }
-BEATS_CHECKED_TO = "2026-12-03"
+BEATS_CHECKED_TO = "2026-12-08"
 _ATOM = {"a": "http://www.w3.org/2005/Atom"}
 _MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
