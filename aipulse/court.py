@@ -326,6 +326,8 @@ CASES: list[dict] = [
 # copyright, privacy or likeness (antitrust, contracts, trade secrets, harm from chatbots, defamation, the government),
 # cases over who owns AI-made work rather than against an AI maker, and stories we couldn't read to check.
 LEFT_OUT = {
+    "https://techcrunch.com/2026/12/08/the-new-york-times-sues-spacexai-for-allegedly-training-grok-on-its-copyrighted-work/",  # court not named, can't check where
+    "https://www.fayerwayer.com/internet/2026/12/08/entrenar-o-piratear-el-fallo-que-marca-los-litigios-de-derechos-de-autor-en-la-ia/",  # no change to Authors (Bartz) v Anthropic: a payment, no new step
     "https://techcrunch.com/2025/02/24/chegg-sues-google-over-ai-search-summaries/",  # antitrust
     "https://techcrunch.com/2025/09/14/rolling-stone-owner-penske-media-sues-google-over-ai-summaries/",  # antitrust
     "https://the-decoder.com/google-defends-its-ai-generated-search-summaries-as-publishers-sue-over-lost-ad-revenue/",
