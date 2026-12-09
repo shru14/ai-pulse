@@ -71,6 +71,8 @@ ROUNDS = [
      "https://siliconangle.com/2026/11/13/mirendil-raises-1b-in-funding-to-speed-up-ai-model-development/"),
     ("2026-11-17", "Isomorphic Labs", "$5B", 5, "Series C; valuation not disclosed",
      "https://techcrunch.com/2026/11/17/isomorphic-labs-raises-5b-as-it-looks-to-take-drug-candidates-to-clinical-trials/"),
+    ("2026-12-04", "Cognition", "$3B", 3, "At a $78B valuation; AI coding startup",
+     "https://www.siliconrepublic.com/start-ups/ai-coding-start-up-cognition-valued-at-78bn-after-3bn-raise-devin"),
 ]
 
 # Compute deals of $1B or more, signed: (day, buyer, seller, amount as the story gives it, billions for the dot,
@@ -234,6 +236,12 @@ SKIPPED: dict[str, str] = {
         "loan",
     "https://www.channelnewsasia.com/business/amds-openai-meta-chip-deals-trigger-1-billion-quarterly-charge-6519501":
         "public company's results",
+    "https://w.media/reech-corporations-group-signs-heads-of-terms-for-us-2-8-billion-260-mw-ai-data-center-in-vietnam/":
+        "heads of terms, not a signed deal; a data-centre build the company announces itself",
+    "https://w.media/dayone-enters-portugal-with-us-5-42-billion-pego-data-center-campus/":
+        "data-centre build a company announces on its own",
+    "https://www.siliconrepublic.com/business/openai-nvidia-back-blue-origins-10bn-raise-at-140bn-valuation":
+        "Blue Origin is a space company, not AI; story doesn't say the money bought shares",
 }
 # the newest day every story was read for the lists above; the daily candidates start after it
 CHECKED_TO = "2026-10-20"

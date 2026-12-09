@@ -287,6 +287,14 @@ LEFT_OUT = {
         "ChatGPT usage limits story; no investment or stake",
     "https://the-decoder.com/openai-struggles-to-close-20-billion-funding-round-as-investors-balk-at-its-valuation-and-13-5-billion-loss/":
         "Round not closed; reportedly struggling, no investor named",
+    "https://www.siliconrepublic.com/business/openai-nvidia-back-blue-origins-10bn-raise-at-140bn-valuation":
+        "Blue Origin is a space company, not an AI lab",
+    "https://www.dawn.com/news/2049638/anthropic-boss-backs-global-ai-pause-if-china-included":
+        "Opinion on an AI pause; no investment or stake",
+    "https://www.xataka.com/robotica-e-ia/anthropic-openai-aseguran-haber-levantado-pie-acelerador-ia-china-no-quiere-seguirles":
+        "Story on AI development pace; no investment or stake",
+    "https://www.siliconrepublic.com/start-ups/ai-coding-start-up-cognition-valued-at-78bn-after-3bn-raise-devin":
+        "Cognition is not one of the labs; venture funds only (Founders Fund, General Catalyst, Lightspeed, Khosla, Avenir)",
 }
 
 
