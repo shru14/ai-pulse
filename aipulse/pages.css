@@ -2978,14 +2978,14 @@ a.subscribe-btn{text-decoration:none}
 
 /* the monthly issue page (owner, 9 Dec 2026): the top keeps its colours and boxes with lighter text (Archivo 500, not Archivo Black);
    the news section in the same font, calmer: normal weight, hairlines, soft paper boxes */
-/* top of the issue: today's colours and boxes, lighter text */
+/* top of the issue: today's colours and boxes, lighter text, counts at a medium size */
 .cp #issue .topic-hero h1{font:500 clamp(32px,4.4vw,50px)/1.05 var(--body);letter-spacing:-.01em}
 .cp #issue .sheet > h2{font:500 clamp(22px,2.4vw,28px)/1.15 var(--body)}
 .cp #issue .sheet > h2::before{font:500 15px var(--body)}
-.cp #issue .fd-big{font:500 clamp(44px,5vw,58px)/1 var(--body);letter-spacing:-.01em}
-.cp #issue .fd.fd-lead .fd-big{font-size:clamp(54px,6.2vw,74px)}
+.cp #issue .fd-big{font:500 clamp(32px,3.4vw,38px)/1.1 var(--body);letter-spacing:-.01em}
+.cp #issue .fd.fd-lead .fd-big{font-size:clamp(36px,4vw,44px)}
 .cp #issue .fd-big small{font-weight:400}
-.cp #issue .fd-n{font:500 42px/1.1 var(--body)}
+.cp #issue .fd-n{font:500 32px/1.1 var(--body)}
 .cp #issue .fd-rec h3{font-weight:500}
 .cp #issue .ins-link b{font:500 26px/1.15 var(--body)}
 .cp #issue .ins-link .label{font-weight:500}
