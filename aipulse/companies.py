@@ -22,7 +22,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from . import classify, money
 
-CHECKED_TO = "2026-12-08"  # stories up to this day are checked
+CHECKED_TO = "2026-12-09"  # stories up to this day are checked
 GAP = 30  # days before a company can be featured again
 REASONS = ("Concept", "Revenue", "Business model")  # why it's here
 
@@ -86,6 +86,12 @@ PROFILES: list[tuple[str, str, str, str, str, str, str, str, str]] = [
      "It replaces the delivery marketplace with a flat $1 fee on each side of an order, placed through restaurants' own systems.",
      "https://techcrunch.com/2026/12/08/grubhub-co-founders-ai-native-food-ordering-startup-bites-raises-6-million/",
      "TechCrunch"),
+    ("2026-12-09", "AgentPhone", "Phone numbers and messaging for AI agents to call and text people without a human in the loop.",
+     "Charges per message and per minute on calls, paid by topping up credits; the story gives no prices.",
+     "$4.5M raised", "Business model",
+     "It bills agents' calls and texts by usage, and says a few products are already on subscriptions.",
+     "https://techcrunch.com/2026/12/09/agentphone-raises-4-5m-to-give-ai-agents-their-own-phone-numbers/",
+     "TechCrunch"),
 ]
 
 # A company's official website, checked by hand, for the front page's tile and the email's company box
@@ -147,6 +153,10 @@ LEFT_OUT: list[str] = [
     "https://techcrunch.com/2026/12/08/us-charges-three-men-with-diverting-nvidia-gpus-to-sell-to-megaspeed/",
     # Not one company's news: Taiwan's top 100 business groups
     "https://focustaiwan.tw/business/202612080021",
+    # Picked another today
+    "https://yourstory.com/2026/12/geo-ai-startup-curium-funding-general-catalyst-nexus-venture-partners",
+    # Picked another today
+    "https://siliconangle.com/2026/12/09/ai-sales-agent-startup-gojiberry-raises-4m-after-hitting-5m-in-recurring-revenue/",
 ]
 
 _REVENUE = re.compile(r"\b(revenue|ARR|annuali[sz]ed|run[- ]rate|profitab\w*|customers|subscribers|paying users)\b", re.I)
