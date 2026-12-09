@@ -401,6 +401,9 @@ RELEASES = [
      "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/", "https://huggingface.co/google/medgemma-2-26B-A4B-it"),
     ("2026-12-04", "Black Forest Labs", "FLUNG 8B", "Weights only", "", "CC BY-NC 4.0", "No commercial use", "", False, "",
      "https://huggingface.co/black-forest-labs/flung-8b", "https://huggingface.co/black-forest-labs/flung-8b"),
+    ("2026-12-04", "Amazon", "Chronos-3", "Open", "", "Apache-2.0", "", "", False, "",
+     "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language",
+     "https://huggingface.co/amazon/chronos-3-base"),
 ]
 # what each release is for, from its story: "General" reads and writes text (images or audio too, for some);
 # the rest do one job. The adoption planner lists a model only for the jobs its kind can do
@@ -502,6 +505,7 @@ KIND = {
     "MAI-Image-2.7 and MAI-Image-2.7-Flash": "Image",
     "MAI-Cyber-2-Flash": "Cyber",
     "Aion-1.0-Instruct-2.3B": "General",
+    "Chronos-3": "Forecasting",
 }
 # the lab's first document with safety test results for a release (a system card, a safety report, a launch post that
 # gives results, or a model card or technical report with a safety section that gives them): model -> (its day, its link, a note). A model missing
@@ -1016,10 +1020,14 @@ LEFT_OUT = {
     "https://siliconangle.com/2026/07/21/cisco-releases-antares-open-weight-small-models-locating-code-vulnerabilities/": "Antares: built on another lab's model (taken out 7 Dec 2026)",
     "https://blog.cloudflare.com/clef-decision-models/": "Clef: built on another lab's model (taken out 7 Dec 2026)",
     "https://blog.cloudflare.com/clairic-extraction-model/": "Clairic: built on another lab's model (taken out 7 Dec 2026)",
+    "https://pandaily.com/migu-music-mgc-music-chinese-style-model-china-ai-conference":
+        "MGC: lab not on the watchlist",
+    "https://www.marktechpost.com/2026/12/05/sakana-ai-hilbnets-geometric-deep-learning-framework/":
+        "HilbNets: lab not on the watchlist",
 }
 # the newest day every story was read for RELEASES and LEFT_OUT; the candidates start after it. The daily job moves
 # it on to the last day it checked, so stories that aren't model releases need no entry
-CHECKED_TO = "2026-12-03"
+CHECKED_TO = "2026-12-06"
 WINDOW = 3  # days a release has to be reported by a second outlet; a story is checked once they are over
 # a headline from another stream that may be a model release: a release word and a model (the word, weights, or a
 # name with a version number: "Grok 4.7", "Kimi K3", "GLM-5.3"), and not hardware, a product plan or a platform
