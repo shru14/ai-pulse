@@ -276,8 +276,8 @@ RELEASES = [
      "https://the-decoder.com/google-launches-real-time-audio-models-gemini-4-live-and-gemini-4-live-translate/", ""),
     ("2026-12-03", "Alibaba", "Qwen4-35B-A3B", "Open", "", "Apache-2.0", "", "", False, "",
      "https://huggingface.co/Qwen/Qwen4-35B-A3B", "https://huggingface.co/Qwen/Qwen4-35B-A3B"),
-    ("2026-12-03", "MiniMax", "MiniMax M4", "Closed", "Weights promised within a few weeks", "", "", "", False, "$0.80 / $3.10",
-     "https://www.minimax.io/blog/m4", ""),
+    ("2026-12-03", "MiniMax", "MiniMax M4", "Open", "Reported open-weight", "", "Licence not yet checked", "", False, "$0.80 / $3.10",
+     "https://www.marktechpost.com/2026/12/03/minimax-m4-open-weight-2-74t-moe-model/", ""),
     # every model from the labs we follow (7 Dec 2026): found on the labs' own pages, Hugging Face or GitHub, checked by hand
     ("2026-07-02", "Tencent", "Hy3", "Open", "", "Apache-2.0", "", "", False, "",
      "https://github.com/Tencent-Hunyuan/Hy3", "https://huggingface.co/tencent/Hy3"),
