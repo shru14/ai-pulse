@@ -396,11 +396,8 @@ ISSUE_JS = r"""<script>
   const pill = s => { const p = el("span", "st", NAMES[s]); p.style.setProperty("--st", "var(--f-" + COL[s] + ")"); return p; };
   const row = cells => { const tr = el("tr"); cells.forEach(c => { const td = el("td"); if(c != null) td.append(...[].concat(c)); tr.append(td); }); return tr; };
   fetch(root.dataset.src, {cache: "no-cache"}).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => {
-    const sq = s => { const q = el("i", "sq"); q.style.setProperty("--st", "var(--f-" + COL[s] + ")"); return q; };
-    document.getElementById("top-key").replaceChildren(...[...new Set(d.top.map(e => e.stream))].map(s => {
-      const k = el("span"); k.append(sq(s), NAMES[s]); return k; }));
     document.getElementById("top-rows").replaceChildren(...d.top.map((e, i) => {
-      const li = el("li");  // a tile edged in its stream's colour: rank, headline, the outlets that carried it
+      const li = el("li");  // rank, headline, the outlets that carried it
       li.style.setProperty("--st", "var(--f-" + COL[e.stream] + ")");
       li.title = NAMES[e.stream] + " · " + e.source + " · " + day(e.date);
       li.append(el("b", "r", String(i + 1)), link(e), el("span", "out", e.outlets + (e.outlets > 1 ? " outlets" : " outlet")));
@@ -563,11 +560,10 @@ def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:
                 # 3. the news: counts of our own stories, so where the news looked, not how much happened
                 + '<section class="sheet" id="news"><h2>What the news talked about</h2><p class="fd-intro">This part counts '
                   'the stories in our sources, so it shows where the news looked, not how much happened.</p>'
-                + '<div id="top"><h3 class="fd-h">Most reported</h3><p class="key" id="top-key"></p>'
+                + '<div id="top"><h3 class="fd-h">Most reported</h3>'
                   + (f'<ol class="tiles" id="top-rows" data-ssr="1">{seo.items(data["top"])}</ol>' if data["top"] else
                      '<ol class="tiles" id="top-rows"><li class="meta">Loading…</li></ol>')  # headlines in the HTML (seo.py)
-                  + '<p class="meta">How to read: ranked by how many outlets carried each story; '
-                  'each tile is in the colour of its stream.</p></div>\n'
+                  + '<p class="meta">How to read: ranked by how many outlets carried each story.</p></div>\n'
                 + (f'<details class="fd-fold" id="brief"><summary>The month in brief</summary><p class="brief">{marked(summary, mine)}</p></details>\n'
                    if summary else "")
                 + '<details class="fd-fold" id="streams"><summary>Stream by stream</summary><div class="sgrid" id="stream-rows">'
