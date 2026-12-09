@@ -234,6 +234,8 @@ DEALS = [
 
 # stories checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT = {
+    "https://www.thelec.net/news/articleView.html?idxno=16262":
+        "Robotec.ai makes robotics simulation tools, not AI, and AMD isn't an AI lab",
     "https://the-decoder.com/china-investigates-metas-manus-acquisition-for-export-control-violations/":
         "same as Meta buying Manus (blocked)",
     "https://the-decoder.com/beijing-brands-metas-manus-acquisition-as-conspiratorial-and-bars-founders-from-leaving-china/":
