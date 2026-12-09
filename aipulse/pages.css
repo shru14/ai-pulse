@@ -2977,7 +2977,7 @@ a.subscribe-btn{text-decoration:none}
 .cp .bnp .bn-a:hover,.cp .bnp .bn-labs a:hover{background:var(--mark);color:#000}
 
 /* the monthly issue page (owner, 9 Dec 2026): the top keeps its colours and boxes with lighter text (Archivo 500, not Archivo Black);
-   the news section reads like a printed report: serif headlines at normal weight, hairlines, soft paper boxes */
+   the news section in the same font, calmer: normal weight, hairlines, soft paper boxes */
 /* top of the issue: today's colours and boxes, lighter text */
 .cp #issue .topic-hero h1{font:500 clamp(32px,4.4vw,50px)/1.05 var(--body);letter-spacing:-.01em}
 .cp #issue .sheet > h2{font:500 clamp(22px,2.4vw,28px)/1.15 var(--body)}
@@ -2992,40 +2992,36 @@ a.subscribe-btn{text-decoration:none}
 .cp #issue .ins-link .ins-go{font-weight:500}
 .cp #issue .fd-fold > summary{font:500 19px/1.3 var(--body)}
 .cp #issue .contents a{font-weight:400}
-.cp #issue{--serif:Georgia,"Times New Roman",Times,serif;--paper:color-mix(in srgb,#F4EFE4 55%,var(--bg));--hair:color-mix(in srgb,var(--ink) 18%,transparent);font-variant-numeric:lining-nums}
+.cp #issue{--paper:color-mix(in srgb,#F4EFE4 55%,var(--bg));--hair:color-mix(in srgb,var(--ink) 18%,transparent);font-variant-numeric:lining-nums}
 :root[data-theme="dark"] .cp #issue{--paper:color-mix(in srgb,#F4EFE4 5%,var(--bg))}
-/* most reported: a ranked list with hairlines, not loud tiles; the stream colour is a small square by the outlets */
+/* most reported: a ranked list with hairlines, not loud tiles; the outlets in plain grey */
 .cp #issue #news .tiles{gap:0 26px}
 @media (min-width:900px){.cp #issue #news .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.cp #issue #news .tiles li{display:grid;grid-template-columns:30px 1fr;gap:4px 8px;padding:12px 0;border:0;border-bottom:1px solid var(--hair)}
-.cp #issue #news .tiles .r{grid-row:1/3;font:400 22px/1.1 var(--serif);color:var(--muted)}
-.cp #issue #news .tiles a{font:400 16.5px/1.35 var(--serif)}
+.cp #issue #news .tiles li{display:grid;grid-template-columns:30px 1fr;align-content:start;gap:4px 8px;padding:12px 0;border:0;border-bottom:1px solid var(--hair)}
+.cp #issue #news .tiles .r{grid-row:1/3;font:400 22px/1.1 var(--body);color:var(--muted)}
+.cp #issue #news .tiles a{font:500 15.5px/1.35 var(--body)}
 .cp #issue #news .tiles .out,.cp #issue #news .tiles .meta{grid-column:2;justify-self:start;background:none;border:0;padding:0;font:400 12.5px var(--body);color:var(--muted)}
-.cp #issue #news .tiles .out::before{content:"";display:inline-block;width:9px;height:9px;margin-right:7px;background:var(--st);border-radius:2px}
-.cp #issue #news .key{font:400 12.5px var(--body)}
 /* the month in brief reads like a column; names marked softly, not in bold */
-.cp #issue #news .brief{border-left:0;padding-left:0;font:400 18px/1.7 var(--serif)}
+.cp #issue #news .brief{border-left:0;padding-left:0;font:400 17px/1.7 var(--body)}
 .cp #issue #news .brief mark{font-weight:400;background:linear-gradient(transparent 62%,color-mix(in srgb,#F0E442 55%,transparent) 62%)}
-/* stream by stream: paper cards with a thin colour line and a serif name */
+/* stream by stream: paper cards, the stream's colour kept on the name strip, lighter text */
 .cp #issue #news .scard{border:1px solid var(--hair);border-radius:6px;background:var(--paper);overflow:hidden}
-.cp #issue #news .scard h3{background:none;color:var(--ink);border-bottom:1px solid var(--hair);border-top:4px solid var(--st);font:400 18px/1.2 var(--serif);padding:10px 14px}
+.cp #issue #news .scard h3{border-bottom:1px solid var(--hair);font:500 16px/1.2 var(--body)}
 .cp #issue #news .scard a{font-weight:400}
 /* rules that moved (in the record) and storylines: hairlines and plain weights */
 .cp #issue .groups{border-top:1px solid var(--hair)}
-.cp #issue .groups .badge{border:0;border-radius:3px;font:500 11px var(--body);letter-spacing:.08em}
-.cp #issue .grp .n{font:400 22px var(--serif)}
+.cp #issue .groups .badge{border:0;border-radius:4px;font:500 12px var(--body);letter-spacing:0;text-transform:none}
+.cp #issue .grp .n{font:400 22px var(--body)}
 .cp #issue .chip{border:1px solid var(--hair)}
 .cp #issue .chip a{font-weight:400}
-.cp #issue #news .mt th{font:500 11px var(--body);letter-spacing:.1em}
-.cp #issue #news .mt .n{font:400 22px var(--serif);color:var(--focus)}
+.cp #issue #news .mt th{font:500 13px var(--body);letter-spacing:0;text-transform:none}
+.cp #issue #news .mt .n{font:400 22px var(--body);color:var(--focus)}
 .cp #issue #news .mt.sl a:not(.name){text-decoration-color:var(--hair);text-underline-offset:3px}
-.cp #issue #news .mt.sl a.name{font-family:var(--serif)}
 /* words: quiet boxes */
 .cp #issue #news .blk{border:1px solid var(--hair);border-radius:6px;background:var(--paper)}
-.cp #issue #news .blk b{font:400 17px/1.2 var(--serif)}
-.cp #issue #news .blk .new{border:0;border-radius:3px;font:500 9.5px var(--body);letter-spacing:.08em}
+.cp #issue #news .blk b{font:500 16px/1.2 var(--body)}
+.cp #issue #news .blk .new{border:0;border-radius:4px;font:500 11px var(--body);letter-spacing:0;text-transform:none}
 .cp #issue #news .blk .n{font:400 12px var(--body)}
-.cp #issue #news .fd-h{font:400 22px/1.2 var(--serif)}
-.cp #issue #news .fd-fold > summary{font:400 19px/1.3 var(--serif)}
-.cp #issue #news .fd-intro{font:italic 400 16px/1.5 var(--serif)}
+.cp #issue #news .fd-h{font:500 22px/1.2 var(--body)}
+.cp #issue #news .fd-fold > summary{font:500 19px/1.3 var(--body)}
 :root[data-theme="dark"] .cp #issue .brief mark{background:linear-gradient(transparent 82%,color-mix(in srgb,#F0E442 70%,transparent) 82%)}
