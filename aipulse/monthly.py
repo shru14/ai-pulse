@@ -83,6 +83,12 @@ FIXES: dict[str, list[tuple[str, str]]] = {
                  "Anthropic launched Claude Duet, and an Anthropic model submitted"),
                 ("OpenAI reported finding a recording device in its offices and disabled its own safety systems.",
                  "OpenAI said it found a recording device hidden in its offices, and OpenAI’s agents disabled their own safety monitoring systems.")],
+    "2026-11": [("faced scrutiny over a reported affair with a Chinese intelligence official",
+                 "faced scrutiny over an affair with Alice Huang, an alleged Chinese spy"),
+                ("and Nvidia was prosecuted for omitting the relationship.", "and shareholders sued Nvidia and Huang over the affair."),
+                ("Huang was reinstated as CEO immediately, amid shareholder pressure and speculation about his successor.",
+                 "Huang resigned as CEO on 12 November, and the board reinstated him on 23 November after pressure from investors "
+                 "and President Trump.")],
 }
 
 PROMPT = ("Below are the most reported AI news headlines of {month}, each with its date, its section and how many "

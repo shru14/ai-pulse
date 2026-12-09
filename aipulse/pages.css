@@ -3015,7 +3015,7 @@ a.subscribe-btn{text-decoration:none}
 .cp #issue .chip{border:1px solid var(--hair)}
 .cp #issue .chip a{font-weight:400}
 .cp #issue #news .mt th{font:500 13px var(--body);letter-spacing:0;text-transform:none}
-.cp #issue #news .mt .n{font:400 22px var(--body);color:var(--focus)}
+.cp #issue #news .mt .n{font:500 17px var(--body);color:var(--focus)}
 .cp #issue #news .mt.sl a:not(.name){text-decoration-color:var(--hair);text-underline-offset:3px}
 /* words: quiet boxes */
 .cp #issue #news .blk{border:1px solid var(--hair);border-radius:6px;background:var(--paper)}
