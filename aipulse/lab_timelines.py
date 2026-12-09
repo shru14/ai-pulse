@@ -40,6 +40,22 @@ PLACES = [
 PULLED: list[tuple[str, str, str, str, str]] = []
 # stories checked and left out, with why
 LEFT_OUT = {
+    "https://www.businesskorea.co.kr/news/articleView.html?idxno=283242":
+        "Bitcoin market story, not a model price or place change",
+    "https://siliconangle.com/2026/12/08/meta-launches-muse-ember-1-1-with-major-efficiency-improvements/":
+        "A new model release, not a price change to an existing model",
+    "https://the-decoder.com/ai-is-turning-the-search-for-anti-aging-pills-into-a-faster-cheaper-race-though-proof-remains-elusive/":
+        "Drug research, not a model price or place change",
+    "https://www.microsoft.com/en-us/research/publication/the-price-of-local-stopping-in-distributed-mean-estimation/":
+        "A research paper, not a model price change",
+    "https://datacenterpost.com/before-residents-come-to-the-hearing-they-ask-ai/?utm_source=rss&utm_medium=rss&utm_campaign=before-residents-come-to-the-hearing-they-ask-ai":
+        "Data centre planning story, not a model price or place change",
+    "https://www.itweb.co.za/article/xiaomi-18-pro-max-launches-in-sa-new-era-of-smartphone-innovation-with-dual-200mp-leica-cameras-ai-powered-back-display/xnklOvz1Xaoq4Ymz":
+        "A phone launch, not an AI model reaching new places",
+    "https://siliconangle.com/2026/12/03/three-holes-and-a-truck-what-the-pga-tours-ai-playbook-can-teach-enterprise-it/":
+        "Opinion on enterprise AI use, not a model price or place change",
+    "https://elevenlabs.io/blog/nerdwallet":
+        "A customer story, not a model price or place change",
     "https://techcentral.co.za/honeylog-ai-licensing-first-party-data/288450/":
         "Opinion on AI content licensing, not a model price or place change",
     "https://pandaily.com/huawei-cloud-maas-openpangu-2-1-pro-api-agents-arkts-ascend-operators":
