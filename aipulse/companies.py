@@ -22,7 +22,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from . import classify, money
 
-CHECKED_TO = "2026-12-08"  # stories up to this day are checked
+CHECKED_TO = "2026-12-10"  # stories up to this day are checked
 GAP = 30  # days before a company can be featured again
 REASONS = ("Concept", "Revenue", "Business model")  # why it's here
 
@@ -86,6 +86,12 @@ PROFILES: list[tuple[str, str, str, str, str, str, str, str, str]] = [
      "It replaces the delivery marketplace with a flat $1 fee on each side of an order, placed through restaurants' own systems.",
      "https://techcrunch.com/2026/12/08/grubhub-co-founders-ai-native-food-ordering-startup-bites-raises-6-million/",
      "TechCrunch"),
+    ("2026-12-10", "Gojiberry", "An AI agent that finds buyers and writes the outreach for small B2B sales teams.",
+     "Built for small business-to-business sales teams (more than 4,000 customers); the story gives no prices.",
+     "$5 million in annual recurring revenue", "Revenue",
+     "It says it reached that revenue within its first 12 months, and has now raised a $4M seed round.",
+     "https://siliconangle.com/2026/12/09/ai-sales-agent-startup-gojiberry-raises-4m-after-hitting-5m-in-recurring-revenue/",
+     "SiliconANGLE"),
 ]
 
 # A company's official website, checked by hand, for the front page's tile and the email's company box
@@ -147,6 +153,12 @@ LEFT_OUT: list[str] = [
     "https://techcrunch.com/2026/12/08/us-charges-three-men-with-diverting-nvidia-gpus-to-sell-to-megaspeed/",
     # Not one company's news: Taiwan's top 100 business groups
     "https://focustaiwan.tw/business/202612080021",
+    # Not a startup: Broadcom, a listed company's results
+    "https://www.fayerwayer.com/moviles/2026/12/10/broadcom-duplica-ingresos-y-eleva-su-meta-de-ia-a-125000-millones-adobe-cae-en-bolsa-por-una-proyeccion-debil/",
+    # Picked another today
+    "https://siliconangle.com/2026/12/09/exa-raises-500m-more-to-help-ai-applications-search-the-web/",
+    # Picked another today (story not read in full)
+    "https://yourstory.com/2026/12/geo-ai-startup-curium-funding-general-catalyst-nexus-venture-partners",
 ]
 
 _REVENUE = re.compile(r"\b(revenue|ARR|annuali[sz]ed|run[- ]rate|profitab\w*|customers|subscribers|paying users)\b", re.I)
