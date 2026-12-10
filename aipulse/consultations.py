@@ -86,6 +86,10 @@ ADDED: list[tuple[str, str, str, str, str, str]] = [
      "European Commission", "2027-01-08",
      "https://digital-strategy.ec.europa.eu/en/consultations/consultation-draft-guidelines-prohibited-practices-ai-systems-generating-non-consensual-intimate",
      "https://digital-strategy.ec.europa.eu/en/consultations/consultation-draft-guidelines-prohibited-practices-ai-systems-generating-non-consensual-intimate"),
+    ("US", "Super Intelligence Risk Management Framework (SI RMF 2.0)",
+     "National Institute of Standards and Technology, Department of Commerce", "2027-02-08",
+     "https://www.nist.gov/news-events/news/2026/12/nist-drafts-updated-super-intelligence-risk-management-framework-seeks",
+     "https://www.nist.gov/news-events/news/2026/12/nist-drafts-updated-super-intelligence-risk-management-framework-seeks"),
 ]
 # consultations a government has said it will open, not open yet: (place, what it said it will ask about, who is
 # asking, when it said it will open, the report of what it said, the day it said so (YYYY-MM-DD)). When one opens it
@@ -142,6 +146,8 @@ LEFT_OUT: dict[str, str] = {
         "AI only in passing (an export-control rule on chips and overseas data centres; AI models are its background, not what it asks about)",
     "https://www.itweb.co.za/article/ai-governance-framework-aims-to-strengthen-business-security/WnpNgM21EeV7VrGd":
         "a company's own framework, no government asking the public",
+    "https://www.gov.uk/government/consultations/ai-chatbots-closing-gaps-and-updating-the-online-safety-acts-illegal-content-duties":
+        "on the UK list",
 }
 # a headline that may report a consultation: the words governments use for asking the public
 _ASKS = re.compile(r"\b(consult(s|ed|ing|ation|ations)?|public comments?|call for (evidence|views|input|comments?)|"
