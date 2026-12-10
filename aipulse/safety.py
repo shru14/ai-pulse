@@ -82,6 +82,21 @@ def maker(model: str) -> tuple[str, str]:
 
 # Every document the page shows, read by hand on the publisher's own pages. Checked 15 Oct 2026.
 DOCS: list[dict] = [
+    dict(date='2026-12-09', by='Apollo Research', kind='framework',
+         title="Scheming Assessments: Apollo Research's Embedded Evaluations Program",
+         url='https://www.apolloresearch.ai/blog/scheming-assessments',
+         original="",
+         models=(), risks=('control', 'misalign'),
+         abstract=('In this post, we describe two things: Scheming assessments. This is our program for embedded '
+                   'evaluations. It includes five components: Part 1: Training run assessments. We try to understand '
+                   'the dynamics of the training process and whether they reinforce scheming cognition. Part 2: '
+                   "Evaluation assessments. We check whether the developer's evaluations and red teaming would have "
+                   'caught a scheming model. Part 3: Oversight assessments. We check whether a scheming model acting '
+                   "inside the AI developer would be detected by the developer's monitoring. Method assessments. We "
+                   'proactively red-team the methods that the other three parts rely on, e.g. running monitorability '
+                   'evals to understand whether the chain-of-thought is sufficiently monitorable. Incident '
+                   'investigations. Incidents can either be investigated as evidence for any of the three parts or '
+                   'as a standalone investigation that focuses on a single incident or phenomenon. …')),
     dict(date='2026-12-02', by='UK AI Security Institute', kind='eval',
          title='Evidence & Trends in AI Monitorability',
          url='https://www.aisi.gov.uk/research/evidence-trends-in-ai-monitorability',
@@ -1845,6 +1860,8 @@ LEFT_OUT: set[str] = {
     'https://www.anthropic.com/claude-fable-and-mythos-5-2',  # product launch of Claude Fable 5.2 and Mythos 5.2; its system card is already in DOCS
     'https://www.anthropic.com/research/claude-electronics-design',  # capability showcase (Claude designing electronics), not a safety evaluation
     'https://www.anthropic.com/research/claude-black-hole-physics',  # science results (Claude on black-hole physics), not a safety document
+    'https://the-decoder.com/anthropic-refuses-to-give-the-uk-parliament-an-unredacted-metr-safety-report/',  # news about METR's 5 November report on Anthropic's AI R&D acceleration, already in DOCS
+    'https://www.frontiermodelforum.org/updates/frontier-model-forum-establishes-technical-committee-to-advance-white-house-voluntary-commitments',  # organisation news: FMF sets up a committee, no evaluation or framework yet
 }
 
 # a story that may be a safety document: from a publisher the hub reads, or a headline naming one
