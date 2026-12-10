@@ -230,6 +230,8 @@ DEALS = [
      "Expected to close before the end of 2027", ""),
     ("2026-12-03", "Automattic", "Miles", "AI design agent for WordPress sites", "Not disclosed", None, "bought",
      "https://techcrunch.com/2026/12/03/amid-reorganization-automattic-buys-an-ai-design-tool-for-wordpress/", "", ""),
+    ("2026-12-10", "Black Forest Labs", "mimic robotics", "Robot learning: AI models and hands for robots",
+     "Not disclosed", None, "bought", "https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics", "", ""),
 ]
 
 # stories checked by hand and left out, with why, so they aren't checked again
@@ -405,6 +407,8 @@ LEFT_OUT = {
         "no company being bought",
     "https://www.xataka.com/robotica-e-ia/anthropic-no-ha-conseguido-comprar-datos-biotech-asi-que-ha-escogido-otra-via-sentarse-a-su-lado-trabajan":
         "no new deal, only past ones mentioned",
+    "https://www.xataka.com/robotica-e-ia/meta-lanza-espana-muse-su-agente-ia-gratuito-capaz-realizar-compras-gestionar-correos-reservar-viajes":
+        "no company being bought",
 }
 
 # the newest day every story was read for the list above; the candidates start after it
