@@ -141,6 +141,10 @@ BANS = [
 
 # Orders, investigations and court cases a government brought: (day, government, company, kind, what, its story)
 ORDERS = [
+    ("2026-12-09", "UK (CMA)", "Meta", "Investigation", "Whether it broke competition law by preventing people from "
+     "using third-party AI agents via WhatsApp",
+     "https://www.engadget.com/2341499/meta-faces-uk-antitrust-investigation-over-blocking-third-party-ai-agents-"
+     "from-whatsapp/"),
     ("2026-11-19", "California (Attorney General)", "Nvidia", "Investigation", "Serves an investigative subpoena to "
      "learn whether advanced chips or confidential information reached China and whether Nvidia deceived investors",
      "https://www.fayerwayer.com/internet/2026/11/20/california-cito-a-nvidia-para-investigar-chips-y-engano/"),
@@ -186,6 +190,12 @@ ORDERS = [
 ]
 # stories checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT = {
+    "https://olhardigital.com.br/2026/12/10/inteligencia-artificial/chatgpt-podera-bloquear-conversas-e-suspender-"
+    "contas-por-violencia/":
+        "A company acting on its own: OpenAI's own safeguards, no government action",
+    "https://siliconangle.com/2026/12/09/nvidias-delayed-10-q-probes-potential-fines-jensen-huangs-pay-cut/":
+        "Nvidia's filing lists SEC, Justice, Commerce and state probes with no opening dates; not a new government "
+        "action to date",
     "https://focustaiwan.tw/business/202611090006":
         "Nvidia's own board probe of its CEO; no government action on a company",
     "https://www.dawn.com/news/2043245/nvidia-probes-whether-ceo-huang-was-target-of-foreign-spying-as-he-admits-"
