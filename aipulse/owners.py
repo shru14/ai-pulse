@@ -66,6 +66,8 @@ DEALS = [
 ]
 # stories checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT = {
+    "https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics":
+        "Black Forest Labs buying a robotics company, not a company's stake in a lab; no terms given",
     "https://www.thelec.net/news/articleView.html?idxno=15795":
         "$26B placement among seven companies, no amount per company; Nvidia, Microsoft, Google, Micron, TSMC already in Anthropic; one source",
     "https://siliconangle.com/2026/10/22/report-openai-closing-on-30b-bridge-funding-round-to-tide-it-over-before-ipo/":
