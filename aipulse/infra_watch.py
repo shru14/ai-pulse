@@ -138,6 +138,8 @@ BUILDS: list[tuple[str, ...]] = [
     ("https://w.media/drax-group-and-brookfield-plan-20-billion-data-center-development-in-north-yorkshire/", "Drax Group, Brookfield and Radiant", "UK", "Drax Power Station, North Yorkshire", "100 MW first, options for 500 MW more", "Over £20bn possible, £2.5bn for the first phase", "announced"),
     ("https://w.media/ntt-data-opens-12mw-new-jakarta-2-annex-data-center/", "NTT Data", "Indonesia", "Jakarta", "12 MW", "", "open"),
     ("https://dcnnmagazine.com/projects-and-infrastructure/3flash-plans-480mw-data-centre-in-finland/", "3Flash Finland", "Finland", "Huuhansuo, Lappeenranta", "480 MW", "", "announced"),
+    ("https://w.media/resolven-targets-1-05-gw-with-first-data-center-in-telangana/", "Resolven, with an MoU with the Government of Telangana", "India", "Telangana", "1.05 GW", "", "announced"),
+    ("https://w.media/edgeconnex-commits-e3-billion-to-data-center-project-in-vaasa-finland/", "EdgeConneX", "Finland", "Vaasa", "", "€3bn", "building"),
     ("https://dplnews.com/eletronet-anuncia-novo-data-center-em-sao-paulo-com-investimento-de-r-25-milhoes/", "Eletronet", "Brazil", "São Paulo", "0.5 MW first, up to 1 MW", "R$ 25m", "building"),
     ("https://dplnews.com/astella-inaugura-data-center-curitiba/", "Astella (Grupo ABL)", "Brazil", "Curitiba", "3.5 MW, up to 5 MW", "R$ 60m", "open"),
     ("https://w.media/syntys-breaks-ground-on-new-20-mw-data-center-in-qatar/", "Syntys", "Qatar", "", "20 MW", "", "building"),
@@ -368,6 +370,10 @@ LEFT_OUT: set[str] = {
     "https://www.foodandwaterwatch.org/press/2026/12/08/md-sen-washington-announces-intent-to-file-3-year-ban-on-data-centers/",  # an intent to file a bill, not decided
     "https://w.media/khazna-finishes-constructing-the-first-200-mw-of-5gw-uae-us-ai-campus/",  # construction finished, not yet opened, and the story names no place
     "https://w.media/meeza-signs-us-121-million-agreement-with-global-hyperscaler/",  # a lease of capacity in an existing data centre
+    "https://w.media/raya-buys-cairo-2-data-center-operator-gpx-egypt-in-us-145-million-deal/",  # a sale of an existing data-centre operator
+    "https://www.siliconrepublic.com/business/nscale-halts-data-centre-build-for-anthropic-amid-cash-troubles",  # Nscale's own pause of its West Virginia campus over cash, not a decision by a government or regulator; no row for the campus yet
+    "https://www.channelnewsasia.com/singapore/sea-ai-data-centre-jurong-island-6689991",  # can't read to check
+    "https://www.engadget.com/2341643/missouri-senator-proposes-a-one-year-moratorium-on-ai-data-center-construction/",  # a senator's proposal, not decided
 }
 
 # a headline that may be a build (a size or an amount beside a data centre), a power deal, or a decision
