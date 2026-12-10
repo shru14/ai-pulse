@@ -513,7 +513,7 @@ KIND = {
 # The daily job looks again for each release still without one until RECHECK days after its launch, and moves
 # SAFETY_CHECKED on; every release was first checked on FIRST_CHECKED
 FIRST_CHECKED = "2026-10-20"
-SAFETY_CHECKED = "2026-12-06"
+SAFETY_CHECKED = "2026-12-10"
 RECHECK = 30
 SAFETY = {
     "GPT-Live": ("2026-07-08", "https://deploymentsafety.openai.com/gpt-live", ""),
@@ -1024,10 +1024,12 @@ LEFT_OUT = {
         "MGC: lab not on the watchlist",
     "https://www.marktechpost.com/2026/12/05/sakana-ai-hilbnets-geometric-deep-learning-framework/":
         "HilbNets: lab not on the watchlist",
+    "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy": "Ideogram-4.6-dev-Comfy: lab not on the watchlist",
+    "https://cohere.com/blog/transcribe-2": "Cohere Transcribe 2: lab not on the watchlist",
 }
 # the newest day every story was read for RELEASES and LEFT_OUT; the candidates start after it. The daily job moves
 # it on to the last day it checked, so stories that aren't model releases need no entry
-CHECKED_TO = "2026-12-06"
+CHECKED_TO = "2026-12-07"
 WINDOW = 3  # days a release has to be reported by a second outlet; a story is checked once they are over
 # a headline from another stream that may be a model release: a release word and a model (the word, weights, or a
 # name with a version number: "Grok 4.7", "Kimi K3", "GLM-5.3"), and not hardware, a product plan or a platform
