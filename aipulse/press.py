@@ -247,11 +247,24 @@ CHECKED: dict[str, dict] = {
              link="https://doi.org/10.1038/s41467-026-78908-9", subject="science",
              about="Introduces GlioTrace, which uses microscopy and machine learning to track how brain cancer cells "
                    "spread in living brain tissue from six patients, finding that the pattern differs between patients."),
+    "https://news.mit.edu/2026/data-centers-can-produce-pollution-detectable-from-space-1208":
+        dict(paper="Quantifying AI data center nitrogen oxide (NOx) emissions from space",
+             link="https://doi.org/10.1073/pnas.2629795123", subject="people",
+             about="Finds that satellites can detect nitrogen oxide pollution from the gas turbines powering the Colossus 2 "
+                   "AI data center in Mississippi, averaging about 870 kg an hour after February 2026, roughly 19 times "
+                   "the level its permit would lead to expect."),
 }
 
 # Stories from SINCE checked and left out, so `python -m aipulse press` doesn't list them again: not about one paper,
 # or about a company page, blog post, poll or report, or the paper couldn't be found or checked.
 LEFT_OUT = {
+    "https://www.sciencedaily.com/releases/2026/12/261202080923.htm",  # more than one paper (the story covers two Nature studies and cites only one)
+    "https://dplnews.com/centros-de-datos-brasil-concentracion-sudeste/",  # a data report (NIC.br / Cetic.br study on data centers in Brazil), not a paper on a preprint server or in a journal
+    "https://tecnoblog.net/noticias/brasil-tem-535-data-centers-instalados-por-128-municipios/",  # can't read to check (the site refuses us); by its headline the same NIC.br data report as the DPL News story, not a paper
+    "https://tecnoblog.net/noticias/google-revela-os-usos-de-ia-mais-buscados-no-brasil-em-2026/",  # a company search-trends report (Google), not a research paper
+    "https://theconversation.com/what-does-it-mean-for-ai-to-be-conscious-a-philosopher-who-studies-ai-ethics-explains-294642",  # an explainer by a philosopher, no one paper reported on
+    "https://elevenlabs.io/blog/knowmad-institut-verbatim-audiopapers",  # a company blog post (ElevenLabs), not a paper
+    "https://huggingface.co/blog/allenai/specter3",  # a company blog post (Hugging Face / Ai2), not a paper
     "https://pandaily.com/alibaba-qwen-research-model-system-opens-scientists",  # can't read to check (the page shows only its headline); a company product launch (Alibaba), no paper found
     "https://theconversation.com/ai-breakthroughs-in-maths-and-science-are-posing-existential-questions-for-scientists-298030",  # a write-up of a podcast episode, no paper named (only company announcements and news links)
     "https://africadca.org/en/artificial-intelligence-data-centre-aidc-infrastructure-design-and-construction-white-paper-africa",  # an industry white paper (Africa Data Centres Association), not a research paper
