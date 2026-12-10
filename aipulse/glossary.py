@@ -155,6 +155,9 @@ _ENTRIES = [
      "product or API.", [r"SDKs?"], True),
     ("Inference", "Agents & products", "Running a trained model to get answers (as opposed to training it). Most of "
      "the everyday cost of AI is inference.", [r"inference"], False),
+    ("AI gateway", "Agents & products", "Software that sits between a company's apps and AI model providers. It sends "
+     "each request to a chosen model and tracks spending, limits use and keeps logs in one place.",
+     [r"(?:AI|LLM) gateways?"], False),
     ("Latency", "Agents & products", "The delay between asking and getting an answer.", [r"latency"], False),
     ("On-device AI", "Agents & products", "AI that runs on your own phone, laptop or car instead of in a company's "
      "data center: faster and more private. Also called edge AI.", [r"on-device", r"edge AI", r"at the edge"], False),
@@ -235,6 +238,9 @@ _ENTRIES = [
      "made mainly by SK Hynix, Samsung and Micron.", [r"HBM\d?e?"], True),
     ("CUDA", "Chips & compute", "Nvidia's software for programming its GPUs; a big reason developers stay with Nvidia.",
      [r"CUDA"], True),
+    ("GPU kernel", "Chips & compute", "A small program that runs on a graphics chip, with thousands of copies working "
+     "in parallel on pieces of the data. Faster kernels for steps like attention make models cheaper to train and run.",
+     [r"(?:GPU |CUDA |TPU |compute |attention |fused |custom )?kernels?"], False),
     ("JAX", "Chips & compute", "An open-source Python library for fast number-crunching that runs on GPUs and TPUs "
      "and works out gradients automatically; widely used to build and train AI models.", [r"JAX"], True),
     ("Data center", "Chips & compute", "A building full of servers. AI data centers hold tens of thousands of chips "
@@ -381,7 +387,7 @@ SEARCH = {"AI agent": "agent", "Open-weight model": "open-weight", "Parameters":
           "Funding rounds": "Series", "Preemption": "preemption", "AI Safety Institute": "AISI", "Evals": "evals",
           "Watermarking": "watermark", "Humanoid robot": "humanoid", "On-device AI": "on-device",
           "Algorithmic bias": "bias", "High-risk AI": "high-risk", "Test-time compute": "test-time",
-          "Computer-use agent": "computer use", "Time-series foundation model": "time series", "Chain of thought": "chain of thought", "State of the art": "state-of-the-art"}
+          "Computer-use agent": "computer use", "Time-series foundation model": "time series", "GPU kernel": "kernel", "Chain of thought": "chain of thought", "State of the art": "state-of-the-art"}
 
 # The day each entry went live: the first 123 on 29 Sep 2026 (LAUNCH), later ones as listed. Words added in the last
 # NEW_DAYS days are "New" on the site.
@@ -395,7 +401,8 @@ ADDED = {**dict.fromkeys(["Supervised fine-tuning", "Reward model", "On-policy d
                           "OpenClaw"], date(2026, 10, 10)),
          **dict.fromkeys(["Frozen model"], date(2026, 10, 15)),
          **dict.fromkeys(["JAX", "OSWorld"], date(2026, 11, 2)),
-         **dict.fromkeys(["Time-series foundation model"], date(2026, 11, 26))}
+         **dict.fromkeys(["Time-series foundation model"], date(2026, 11, 26)),
+         **dict.fromkeys(["GPU kernel", "AI gateway"], date(2026, 12, 10))}
 NEW_DAYS = 30
 
 # Technical: the words specialists use (how models are built, trained and run); every other entry is Everyday.
@@ -408,7 +415,7 @@ TECHNICAL = {"VLM", "VLA", "World model", "Diffusion model", "Transformer", "Att
              "KV cache", "Speculative decoding", "BF16 and FP8", "Rack-scale system", "FLOPs", "Test-time compute",
              "SWE-bench", "Zero-shot / few-shot", "JEPA", "Latent", "World action model", "On-policy learning",
              "Self-supervised learning", "In-context learning", "Training-free method", "Frozen model", "JAX", "OSWorld",
-             "Time-series foundation model"}
+             "Time-series foundation model", "GPU kernel", "AI gateway"}
 
 # The words that can be the word of the week, hardest for a general reader first (chosen by hand): the first one in at
 # least WEEK_WORD_STORIES of the week's stories. Words most readers already know (LLM, GPU, data center) are left out.
