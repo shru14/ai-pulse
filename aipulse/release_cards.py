@@ -404,6 +404,10 @@ RELEASES = [
     ("2026-12-04", "Amazon", "Chronos-3", "Open", "", "Apache-2.0", "", "", False, "",
      "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language",
      "https://huggingface.co/amazon/chronos-3-base"),
+    ("2026-12-08", "Meta", "Muse Ember 1.1", "Closed", "", "", "", "", False, "$0.07 / $0.35|free through 15 Dec",
+     "https://research.meta.ai/blog/muse-ember-1-1", ""),
+    ("2026-12-08", "Google", "Nano Banana 3", "Closed", "API from 9 Dec", "", "", "", False, "$0.034|an image at 1K",
+     "https://cloud.google.com/blog/products/ai-machine-learning/announcing-nano-banana-3", ""),
 ]
 # what each release is for, from its story: "General" reads and writes text (images or audio too, for some);
 # the rest do one job. The adoption planner lists a model only for the jobs its kind can do
@@ -506,6 +510,8 @@ KIND = {
     "MAI-Cyber-2-Flash": "Cyber",
     "Aion-1.0-Instruct-2.3B": "General",
     "Chronos-3": "Forecasting",
+    "Muse Ember 1.1": "General",
+    "Nano Banana 3": "Image",
 }
 # the lab's first document with safety test results for a release (a system card, a safety report, a launch post that
 # gives results, or a model card or technical report with a safety section that gives them): model -> (its day, its link, a note). A model missing
@@ -513,7 +519,7 @@ KIND = {
 # The daily job looks again for each release still without one until RECHECK days after its launch, and moves
 # SAFETY_CHECKED on; every release was first checked on FIRST_CHECKED
 FIRST_CHECKED = "2026-10-20"
-SAFETY_CHECKED = "2026-12-06"
+SAFETY_CHECKED = "2026-12-11"
 RECHECK = 30
 SAFETY = {
     "GPT-Live": ("2026-07-08", "https://deploymentsafety.openai.com/gpt-live", ""),
@@ -572,6 +578,10 @@ SAFETY = {
     "GPT-Image-2.5 Flare and Sunburst": ("2026-09-08", "https://deploymentsafety.openai.com/chatgpt-images-2-5", ""),
     "GPT-Live-1.1": ("2026-10-15", "https://deploymentsafety.openai.com/gpt-live-1-1", ""),
     "GPT-Image-2.6 Flare and Sunburst": ("2026-11-04", "https://deploymentsafety.openai.com/chatgpt-images-2-6", ""),
+    "Muse Ember 1.1": ("", "https://research.meta.ai/static/muse-ember-1-1-evaluation-methodology",
+                       "Evaluation report gives no safety test results for it"),
+    "Nano Banana 3": ("", "https://deepmind.google/models/model-cards/nano-banana-3/",
+                      "Model card gives no test results for it"),
 }
 # release stories checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT = {
@@ -1024,10 +1034,20 @@ LEFT_OUT = {
         "MGC: lab not on the watchlist",
     "https://www.marktechpost.com/2026/12/05/sakana-ai-hilbnets-geometric-deep-learning-framework/":
         "HilbNets: lab not on the watchlist",
+    "https://siliconangle.com/2026/12/08/meta-launches-muse-ember-1-1-with-major-efficiency-improvements/":
+        "same as Muse Ember 1.1",
+    "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/": "same as Nano Banana 3",
+    "https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana/":
+        "same as Nano Banana 3",
+    "https://reflection.ai/blog/pretraining-beam2": "Beam 2: pretraining finished, no release yet",
+    "https://pandaily.com/alibaba-launches-happywan-ai-video-model":
+        "HappyWan: page text not readable; date, weights, licence and price not confirmed",
+    "https://huggingface.co/blog/allenai/specter3": "SPECTER3: lab not on the watchlist",
+    "https://pandaily.com/infix-v1-open-weight-moe-pace-training-paradigm": "InfiX-V1: lab not on the watchlist",
 }
 # the newest day every story was read for RELEASES and LEFT_OUT; the candidates start after it. The daily job moves
 # it on to the last day it checked, so stories that aren't model releases need no entry
-CHECKED_TO = "2026-12-06"
+CHECKED_TO = "2026-12-08"
 WINDOW = 3  # days a release has to be reported by a second outlet; a story is checked once they are over
 # a headline from another stream that may be a model release: a release word and a model (the word, weights, or a
 # name with a version number: "Grok 4.7", "Kimi K3", "GLM-5.3"), and not hardware, a product plan or a platform
