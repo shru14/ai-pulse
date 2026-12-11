@@ -56,6 +56,7 @@ LEFT_OUT = {
     "Muse Spark 1.1": "Earlier model's launch price not found",
     "Grok 4.5": "Earlier model's launch price not found",
     "Muse Ember": "No earlier model in its line",
+    "Muse Ember 1.1": "Earlier model (Muse Ember) is a Release cards row; pairing held for approval",
     "Gemini Decision 1": "No earlier model in its line",
     "Claude Fable 5.2": "Earlier model (Claude Fable 5.1) is a Release cards row; pairing held for approval",
     "Qwen4-Max": "Earlier model (Qwen3.8-Max) is a Release cards row; pairing held for approval",
