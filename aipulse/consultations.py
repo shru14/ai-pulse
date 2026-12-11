@@ -104,6 +104,8 @@ COMING: list[tuple[str, str, str, str, str, str]] = [
 ]
 # stories and list entries checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT: dict[str, str] = {
+    "https://www.gov.uk/government/news/mhra-seeks-views-on-software-and-ai-medical-devices-improvements":
+        "on the UK list (MHRA draft guidance on Predetermined Change Control Plans, closes 2027-02-12)",
     "https://www.xataka.com/robotica-e-ia/consultar-voto-ia-que-pesa-respuesta-no-programa-electoral-eres-tu":
         "no government asking the public (a story on chatbots and voting advice)",
     "https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/":
