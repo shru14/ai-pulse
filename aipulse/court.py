@@ -229,7 +229,9 @@ CASES: list[dict] = [
          steps=[("https://techcrunch.com/2025/06/25/getty-drops-key-copyright-claims-against-stability-ai-but-uk-lawsuit-continues/",
                  "early", "Getty dropped its main copyright claims; others went on"),
                 ("https://siliconangle.com/2025/11/04/uk-court-mostly-sides-stability-ai-ai-copyright-lawsuit/",
-                 "lost", "The High Court mostly sided with Stability AI")]),
+                 "lost", "The High Court mostly sided with Stability AI"),
+                ("https://the-decoder.com/uk-court-rules-ai-model-weights-arent-an-infringing-copy/",
+                 "lost", "The Court of Appeal turned down Getty's appeal, ruling the AI model is not an infringing copy")]),
     dict(kind="copyright", by="Getty Images", sued="Stability AI", where="US", filed="2023-02",
          about="More than 12 million photos used to train Stable Diffusion",
          steps=[("https://siliconangle.com/2023/02/06/getty-images-sues-stability-ai-copyright-trademark-infringement/",
@@ -326,6 +328,7 @@ CASES: list[dict] = [
 # copyright, privacy or likeness (antitrust, contracts, trade secrets, harm from chatbots, defamation, the government),
 # cases over who owns AI-made work rather than against an AI maker, and stories we couldn't read to check.
 LEFT_OUT = {
+    "https://nairametrics.com/2026/12/10/inecs-ai-photo-controversy-deepens-as-court-orders-serap-to-pursue-ndpc-probe/",  # against a regulator and an electoral body, no AI maker sued
     "https://techcrunch.com/2025/02/24/chegg-sues-google-over-ai-search-summaries/",  # antitrust
     "https://techcrunch.com/2025/09/14/rolling-stone-owner-penske-media-sues-google-over-ai-summaries/",  # antitrust
     "https://the-decoder.com/google-defends-its-ai-generated-search-summaries-as-publishers-sue-over-lost-ad-revenue/",
