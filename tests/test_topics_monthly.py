@@ -212,7 +212,7 @@ def test_topics_a_story_joins_by_words_or_approval_and_the_net_only_suggests(mon
     assert topics.candidates([card], "2026-10-31") == []
     monkeypatch.setattr(topics, "ADDED", {"ai-ipos": {"https://x.test/b": "Its rating after the IPO"}})  # another outlet's URL
     assert topics.matches("ai-ipos", card)
-    assert topics.part_of(card) == [["ai-ipos", "OpenAI and Anthropic go public"]]
+    assert topics.part_of(card) == [["ai-ipos", "AI labs go public"]]
     assert topics.candidates([card]) == []
     monkeypatch.setattr(topics, "ADDED", {})
     monkeypatch.setattr(topics, "LEFT_OUT", {"https://x.test/a"})
@@ -357,6 +357,7 @@ def test_topics_note_lists_what_the_branch_adds(monkeypatch):
     base = 'ADDED = {"ai-ipos": {"https://x.test/old": "x"}}\nLEFT_OUT = {"https://x.test/gone"}\n'
     monkeypatch.setattr(topics, "ADDED", {"ai-ipos": {"https://x.test/old": "x", "https://x.test/new": "Rating after the IPO"}})
     monkeypatch.setattr(topics, "LEFT_OUT", {"https://x.test/gone", "https://x.test/no"})
+    monkeypatch.setattr(topics, "NEW_STORYLINES", {})
     subject, text, html = topics.note(base, "topics/2026-10-31")
     assert subject == "Pulse Central, Follow the story: 1 new story to approve"
     assert "Rating after the IPO" in html and "https://x.test/old" not in html and "1 story" in text
