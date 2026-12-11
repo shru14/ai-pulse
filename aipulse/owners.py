@@ -287,6 +287,10 @@ LEFT_OUT = {
         "ChatGPT usage limits story; no investment or stake",
     "https://the-decoder.com/openai-struggles-to-close-20-billion-funding-round-as-investors-balk-at-its-valuation-and-13-5-billion-loss/":
         "Round not closed; reportedly struggling, no investor named",
+    "https://www.businesskorea.co.kr/news/articleView.html?idxno=283518":
+        "IPO plan, valuation target; no stake",
+    "https://www.siliconrepublic.com/business/reuters-deepseek-china-250bn-ai-us-2027-february":
+        "IPO plan, valuation target; no stake",
 }
 
 
