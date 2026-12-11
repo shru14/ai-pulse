@@ -82,6 +82,32 @@ def maker(model: str) -> tuple[str, str]:
 
 # Every document the page shows, read by hand on the publisher's own pages. Checked 15 Oct 2026.
 DOCS: list[dict] = [
+    dict(date='2026-12-10', by='Anthropic', kind='eval',
+         title='Alignment Risk Update: December 2026',
+         url='https://www.anthropic.com/dec-2026-alignment-risk-update',
+         original="",
+         models=(), risks=('control', 'misalign'),
+         abstract=('Version 3.4 of Anthropic’s Responsible Scaling Policy (RSP) states: We will publish an analysis of '
+                   'an individual model’s relevant risks … within 30 days of determining that we have an internally '
+                   'deployed model that (1) could pose risks related to high-stakes misalignment or automated R&D that '
+                   '(2) significantly exceed those of all models for which we have publicly analyzed such risks (e.g., '
+                   'in a prior Risk Report, System Card, or other public artifact). Our Responsible Scaling Officer '
+                   '(RSO) recently judged that Anthropic has an internally deployed model (which we refer to as Model 7) '
+                   'that could pose such risks. …')),
+    dict(date='2026-12-10', by='Anthropic', kind='eval',
+         title='AI R&D Risk Update: December 2026',
+         url='https://www.anthropic.com/dec-2026-aird-risk-update',
+         original="",
+         models=(), risks=('control', 'misalign', 'rnd', 'tamper'),
+         abstract=('This report is an update to our August 2026 Risk Report in which we discuss the risk implications of '
+                   'a recently developed internal model (“Model 7”) that crosses our Responsible Scaling Policy’s (RSP) '
+                   'threshold for “Automated R&D in key domains.” This does not mean that we believe our models are '
+                   'capable of fully automating AI R&D—in fact, we believe this is not the case. However, as complements '
+                   'to humans, they are capable of accelerating progress significantly. We expect that the continuation '
+                   'of this trend would likely lead to even greater acceleration, which could greatly increase risk '
+                   'absent deliberate pacing of the rate of AI progress. In our August Risk Report, we said that '
+                   'catastrophic risks from this threat model were low. We now think the best way to describe these '
+                   'catastrophic risks is as “uncertain.” …')),
     dict(date='2026-12-02', by='UK AI Security Institute', kind='eval',
          title='Evidence & Trends in AI Monitorability',
          url='https://www.aisi.gov.uk/research/evidence-trends-in-ai-monitorability',
@@ -1843,6 +1869,8 @@ LEFT_OUT: set[str] = {
     'https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/',  # product launch; its Safety & Security Report is in DOCS
     'https://www.frontiermodelforum.org/updates/introducing-the-fmf-jailbreak-rating-framework-for-frontier-cyber-threats/',  # news about the FMF Jailbreak Rating Framework, already in DOCS
     'https://www.anthropic.com/claude-fable-and-mythos-5-2',  # product launch of Claude Fable 5.2 and Mythos 5.2; its system card is already in DOCS
+    'https://the-decoder.com/anthropic-refuses-to-give-the-uk-parliament-an-unredacted-metr-safety-report/',  # news about METR's 5 November report on Anthropic's AI R&D acceleration, already in DOCS
+    'https://www.anthropic.com/research/honeytokens',  # defensive security technique for containing agents, not a test of models or a safety framework
     'https://www.anthropic.com/research/claude-electronics-design',  # capability showcase (Claude designing electronics), not a safety evaluation
     'https://www.anthropic.com/research/claude-black-hole-physics',  # science results (Claude on black-hole physics), not a safety document
 }
