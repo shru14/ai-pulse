@@ -174,10 +174,11 @@ TOPICS: dict[str, dict] = {
         words=r"\bMythos\b", exclude=r"\bMythos Ventures\b",
         net=({"Anthropic", "Security"},)),
     "ai-ipos": dict(
-        name="OpenAI and Anthropic go public", kind="Markets",
-        what="The two biggest AI labs' road to the stock market: filings, hires and delays.",
-        words=r"\b(OpenAI|Anthropic)\b.{0,40}\bIPO\b|\bIPO\b.{0,40}\b(OpenAI|Anthropic)\b",
-        net=({"IPO", "OpenAI"}, {"IPO", "Anthropic"}),
+        name="AI labs go public", kind="Markets",
+        what="The big AI labs' road to the stock market, from OpenAI and Anthropic to DeepSeek: filings, hires and delays.",
+        words=r"\b(OpenAI|Anthropic)\b.{0,40}\bIPO\b|\bIPO\b.{0,40}\b(OpenAI|Anthropic)\b"
+              r"|\bDeepSeek\b.{0,60}\bIPO\b|\bIPO\b.{0,60}\bDeepSeek\b",
+        net=({"IPO", "OpenAI"}, {"IPO", "Anthropic"}, {"IPO", "DeepSeek"}),
         related=("openai-restructuring",)),
     "deepseek-us": dict(
         name="DeepSeek and the US", kind="Trade",
