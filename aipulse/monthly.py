@@ -539,8 +539,6 @@ def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:
         photo = _cover(data["storylines"], used)
         summary = summaries.get(m)
         fs, boxes = recs[m]
-        sections = ([("findings", "What our records show")] if fs else []) + (
-            [("record", "The month's record")] if boxes or data["rules"] else []) + [("news", "What the news talked about")]
         word_rows = "".join(
             f'<a class="blk" href="/glossary/{w["id"]}/"><b>{escape(w["term"])}'
             + ('<span class="new">New</span>' if w["new"] else "")
@@ -551,7 +549,6 @@ def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:
         body = (f'<div class="mi" id="issue" data-src="/{p}issue.json">\n'
                 f'<div class="topic-hero">{_img(photo)}<div class="over"><span class="kind">Pulse Central · The month in AI</span>'
                 f'<span class="num">No. {number(m)}</span><h1>{name(m)}</h1></div></div>\n'
-                '<ol class="contents">' + "".join(f'<li><a href="/{p}#{k}">{t}</a></li>' for k, t in sections) + "</ol>\n"
                 # 1. what our hand-checked tables show (findings.py): a page each to cite
                 + (f'<section class="sheet" id="findings"><h2>What our records show</h2><p class="fd-intro">'
                    f'{["One finding", "Two findings", "Three findings"][len(fs) - 1]} from tables we check by hand. '
