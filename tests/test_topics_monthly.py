@@ -63,7 +63,7 @@ def test_monthly_issue_pages(tmp_path):
     # the top headlines are in the HTML for search engines (seo.py, owner 6 Nov 2026), the full view from issue.json
     assert 'rel="noopener">Big launch of a reasoning model</a>' in page and "September story" not in page
     assert 'href="/monthly/2026-09/">September 2026 →' in page
-    assert '<a href="/monthly/2026-08/#news">' in page  # the contents: this page's sections (its <base> is "/")
+    assert "class=\"contents\"" not in page  # no section button row
     assert 'id="streams"' in page and 'id="storylines"' in page  # folded under the news, old addresses still land
     issue = json.loads((tmp_path / "monthly" / "2026-08" / "issue.json").read_text(encoding="utf-8"))
     assert [e["title"] for e in issue["top"]] == ["Big launch of a reasoning model", "Funding round", "Small news"]
