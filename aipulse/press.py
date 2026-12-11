@@ -258,6 +258,9 @@ CHECKED: dict[str, dict] = {
 # Stories from SINCE checked and left out, so `python -m aipulse press` doesn't list them again: not about one paper,
 # or about a company page, blog post, poll or report, or the paper couldn't be found or checked.
 LEFT_OUT = {
+    "https://the-decoder.com/anthropics-unreleased-internal-model-reasoned-about-how-its-answers-would-change-future-training-updates-before-post-training-even-started/",  # a company research report on Anthropic's alignment blog, not a paper on a preprint server or in a journal
+    "https://www.itweb.co.za/article/ai-spots-ai-in-financial-regulators-ai-discussion-paper/kYbe9MXbBN4vAWpG",  # a regulator discussion paper (South African Reserve Bank and others) checked by ITWeb's own test, not a research paper
+    "https://olhardigital.com.br/2026/11/28/ciencia-e-espaco/plano-da-spacex-de-lancar-um-milhao-de-satelites-de-ia-preocupa-cientistas/",  # a news item on an FCC decision; names a Columbia study but gives no title or link, so no paper found
     "https://www.sciencedaily.com/releases/2026/12/261202080923.htm",  # more than one paper (the story covers two Nature studies and cites only one)
     "https://dplnews.com/centros-de-datos-brasil-concentracion-sudeste/",  # a data report (NIC.br / Cetic.br study on data centers in Brazil), not a paper on a preprint server or in a journal
     "https://tecnoblog.net/noticias/brasil-tem-535-data-centers-instalados-por-128-municipios/",  # can't read to check (the site refuses us); by its headline the same NIC.br data report as the DPL News story, not a paper
