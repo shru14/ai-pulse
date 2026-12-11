@@ -28,7 +28,7 @@ from . import code_links, kind_pages, pages, rss
 
 PATH = "new-tests-for-ai/"
 SINCE = "2026-07-17"
-CHECKED_TO = "2026-12-09"
+CHECKED_TO = "2026-12-11"
 QUESTION = "What are researchers testing AI on, and how far short do the best models fall?"
 # the Research stream's subjects (kind_pages.SUBJECTS), without "Benchmarks and evaluation": every row is one
 SUBJECTS = {k: label for k, (label, _, _) in kind_pages.SUBJECTS.items() if k != "benchmarks"}
@@ -638,6 +638,12 @@ TESTS: dict[str, tuple[str, str, str, str, str, float | None]] = {
         "across 80 research tasks.",
         "A mean score of 48.7 out of 100 for the strongest of 19 model-harness systems", "GPT-6.2 Astra with Codex",
         48.7),
+    "https://machinelearning.apple.com/research/astra-bench": (
+        "ASTRA-bench", "agents",
+        "Whether AI assistants can use tools and plan multi-step actions for a person's changing personal data, "
+        "across 2,413 scenarios.",
+        "Performance drops sharply on the most complex scenarios; making the tool arguments is the main bottleneck",
+        "", None),
 }
 # papers checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT: dict[str, str] = {
@@ -702,6 +708,8 @@ LEFT_OUT: dict[str, str] = {
     "https://www.amazon.science/publications/benchmarking-continual-learning-in-orchestration-agents":
         "ContinualOrchestrationBench compares memory and in-context learning methods, not AI models, and only a "
         "summary of its abstract could be read",
+    "https://www.amazon.science/publications/does-the-llm-earn-its-place-benchmark-validity-and-a-deployable-cascade-for-llm-based-cve-triage":
+        "mainly a cheap rule-plus-model method for sorting security flaws (a cascade), not a new test",
 }
 # Tests a later paper beat, by the test's address in TESTS: (the later paper's address, the day arXiv announced it, what
 # it reports in its abstract's own numbers and words, and who got it as the abstract names them). A test counts as beaten
@@ -718,7 +726,7 @@ BEATEN: dict[str, tuple[str, str, str, str]] = {
         "https://arxiv.org/abs/2611.25543", "2026-11-19", "55.9% of the same 213 tasks",
         "the authors' own auditor, a swarm of small explorers with a frontier model reviewing their reports"),
 }
-BEATS_CHECKED_TO = "2026-12-08"
+BEATS_CHECKED_TO = "2026-12-10"
 _ATOM = {"a": "http://www.w3.org/2005/Atom"}
 _MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
