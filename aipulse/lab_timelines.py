@@ -40,6 +40,10 @@ PLACES = [
 PULLED: list[tuple[str, str, str, str, str]] = []
 # stories checked and left out, with why
 LEFT_OUT = {
+    "https://the-decoder.com/google-releases-gemini-transcribe-1-and-gemini-transcribe-live-1-with-lower-prices-and-fewer-errors/":
+        "New models' launch prices, not a change to an existing model's price",
+    "https://www.businesskorea.co.kr/news/articleView.html?idxno=283555":
+        "Meta's Muse agent app arriving in South Korea, not a model; the page names no model",
     "https://techcentral.co.za/honeylog-ai-licensing-first-party-data/288450/":
         "Opinion on AI content licensing, not a model price or place change",
     "https://pandaily.com/huawei-cloud-maas-openpangu-2-1-pro-api-agents-arkts-ascend-operators":
