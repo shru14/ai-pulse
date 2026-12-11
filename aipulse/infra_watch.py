@@ -159,6 +159,7 @@ BUILDS: list[tuple[str, ...]] = [
     ("https://w.media/reech-corporations-group-signs-heads-of-terms-for-us-2-8-billion-260-mw-ai-data-center-in-vietnam/", "Reech Corporations Group (Nodelis Global Data Centers), with KN Industrial City", "Vietnam", "KNIC Nam Long Thanh Industrial City, Dong Nai", "260 MW", "US$ 2.8bn planned", "announced"),
     ("https://w.media/digital-realty-plans-264-mw-data-center-campus-in-neuss-germany/", "Digital Realty", "Germany", "Neuss, near Düsseldorf", "Up to 264 MW", "", "announced"),
     ("https://w.media/dayone-enters-portugal-with-us-5-42-billion-pego-data-center-campus/", "DayOne Data Centers", "Portugal", "Pego, Abrantes", "Up to 440 MW", "US$ 5.42bn (€5bn)", "announced"),
+    ("https://w.media/sea-ltd-to-develop-a-40-mw-ai-data-center-in-singapore/", "Sea Limited", "Singapore", "Jurong Island Data Center Park", "40 MW", "S$ 1.2bn (US$ 924m) over 10 years", "announced"),
 ]
 
 # Power: a deal or plan to power data centres. (story, who, power from, what it powers, size, status)
@@ -368,6 +369,9 @@ LEFT_OUT: set[str] = {
     "https://www.foodandwaterwatch.org/press/2026/12/08/md-sen-washington-announces-intent-to-file-3-year-ban-on-data-centers/",  # an intent to file a bill, not decided
     "https://w.media/khazna-finishes-constructing-the-first-200-mw-of-5gw-uae-us-ai-campus/",  # construction finished, not yet opened, and the story names no place
     "https://w.media/meeza-signs-us-121-million-agreement-with-global-hyperscaler/",  # a lease of capacity in an existing data centre
+    "https://www.channelnewsasia.com/business/malaysia-says-us-blacklisted-msfusion-has-no-approval-operate-data-centres-6709731",  # can't read to check
+    "https://dcnnmagazine.com/investment-and-business/30m-investment-backs-new-zealand-hyperscale-data-centre/",  # Meridian buys 11.27% of Datagrid, the developer; the 300 MW project still awaits a final investment decision; no row for it yet
+    "https://w.media/fcc-authorizes-spacex-to-deploy-1-million-orbital-data-centers/",  # computing modules in orbit, not a data centre on the ground
 }
 
 # a headline that may be a build (a size or an amount beside a data centre), a power deal, or a decision
