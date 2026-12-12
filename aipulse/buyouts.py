@@ -236,6 +236,10 @@ DEALS = [
 
 # stories checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT = {
+    ("https://datacenterpost.com/the-changing-b2b-buying-journey-is-forcing-companies-to-rethink-lead-generation/"
+     "?utm_source=rss&utm_medium=rss"
+     "&utm_campaign=the-changing-b2b-buying-journey-is-forcing-companies-to-rethink-lead-generation"):
+        "no company being bought",
     "https://the-decoder.com/china-investigates-metas-manus-acquisition-for-export-control-violations/":
         "same as Meta buying Manus (blocked)",
     "https://the-decoder.com/beijing-brands-metas-manus-acquisition-as-conspiratorial-and-bars-founders-from-leaving-china/":
