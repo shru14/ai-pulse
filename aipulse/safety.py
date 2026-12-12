@@ -82,6 +82,20 @@ def maker(model: str) -> tuple[str, str]:
 
 # Every document the page shows, read by hand on the publisher's own pages. Checked 15 Oct 2026.
 DOCS: list[dict] = [
+    dict(date='2026-12-11', by='OpenAI', kind='card',
+         title='GPT-6.3 Astra System Card',
+         url='https://deploymentsafety.openai.com/gpt-6-3-astra',
+         original='https://deploymentsafety.openai.com/gpt-6-3-astra/gpt-6-3-astra.pdf',
+         models=('GPT-6.3 Astra',),
+         risks=('cbrn', 'control', 'cyber', 'harm', 'injection', 'jailbreak', 'misalign', 'rnd', 'tamper'),
+         abstract=('Today, we are releasing GPT-6.3 Astra, our latest frontier reasoning model. Under our Preparedness '
+                   'Framework, GPT-6.3 Astra meets the Critical threshold for Cybersecurity capabilities and the High '
+                   'thresholds for Biological and Chemical capabilities and AI Self-Improvement. GPT-6.3 Astra is '
+                   'better than GPT-6.2 Astra at turning known software vulnerabilities into working exploits. In '
+                   'tests using recently disclosed Chrome vulnerabilities, GPT-6.3 Astra achieved arbitrary code '
+                   'execution in the Chrome renderer in 90 percent of attempts, compared with 60 percent for GPT-6.2 '
+                   'Astra. In response, we deploy the model with stricter default restrictions on higher-risk '
+                   'cybersecurity assistance.')),
     dict(date='2026-12-10', by='Anthropic', kind='eval',
          title='Alignment Risk Update: December 2026',
          url='https://www.anthropic.com/dec-2026-alignment-risk-update',
