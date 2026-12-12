@@ -138,6 +138,7 @@ BUILDS: list[tuple[str, ...]] = [
     ("https://w.media/drax-group-and-brookfield-plan-20-billion-data-center-development-in-north-yorkshire/", "Drax Group, Brookfield and Radiant", "UK", "Drax Power Station, North Yorkshire", "100 MW first, options for 500 MW more", "Over £20bn possible, £2.5bn for the first phase", "announced"),
     ("https://w.media/ntt-data-opens-12mw-new-jakarta-2-annex-data-center/", "NTT Data", "Indonesia", "Jakarta", "12 MW", "", "open"),
     ("https://dcnnmagazine.com/projects-and-infrastructure/3flash-plans-480mw-data-centre-in-finland/", "3Flash Finland", "Finland", "Huuhansuo, Lappeenranta", "480 MW", "", "announced"),
+    ("https://dcnnmagazine.com/projects-and-infrastructure/centix-secures-50mw-joint-venture-for-uae-ai-campus/", "Centix Global AI, with an unnamed investment partner", "UAE", "Al Ain International Airport", "50 MW first phase, 200 MW planned", "", "announced"),
     ("https://dplnews.com/eletronet-anuncia-novo-data-center-em-sao-paulo-com-investimento-de-r-25-milhoes/", "Eletronet", "Brazil", "São Paulo", "0.5 MW first, up to 1 MW", "R$ 25m", "building"),
     ("https://dplnews.com/astella-inaugura-data-center-curitiba/", "Astella (Grupo ABL)", "Brazil", "Curitiba", "3.5 MW, up to 5 MW", "R$ 60m", "open"),
     ("https://w.media/syntys-breaks-ground-on-new-20-mw-data-center-in-qatar/", "Syntys", "Qatar", "", "20 MW", "", "building"),
@@ -240,6 +241,8 @@ DECISIONS: list[tuple[str, ...]] = [
     ("https://w.media/wa-planning-panel-rejects-cdcs-proposed-hazelmere-data-centre/", "Australia", "Hazelmere, Western Australia", "Metro Outer Development Assessment Panel", "Rejected CDC's proposed data centre, 4-1", "blocked"),
     ("https://w.media/google-halts-construction-of-ai-data-center-in-belgium/", "Belgium", "Farciennes, near Charleroi, Wallonia", "Regional authorities", "Ordered work stopped on Google's data centre over building without the required planning permission; Google halted it", "paused"),
     ("https://www.gov.uk/government/publications/sl0-9ee-amazon-data-services-uk-limited-environmental-permit-issued-eprmp3824mga001", "UK", "Iver, Buckinghamshire", "Environment Agency", "Issued Amazon's environmental permit for the emergency back-up generators at its Thorney Lane data centre", "approved"),
+    ("https://www.xataka.com/empresas-y-economia/belgica-dice-no-a-google-segunda-vez-dos-semanas-centro-datos-que-paso-60-a-160-mw", "Belgium", "Écaussinnes, Wallonia", "Walloon Region", "Refused Google's building permit for a data centre it wanted to grow from 60 MW to 162 MW; Google has 20 days to respond", "blocked"),
+    ("https://www.404media.co/arizona-county-approved-elon-musks-50-billion-data-center-after-9-hour-meeting/", "US", "Cochise County, Arizona", "Cochise County Planning and Zoning board", "Approved, 7-2, a land-use permit for SpaceX's US$ 50bn data centre; a building permit and a final deal with the county are still needed", "approved"),
 ]
 
 # Infra stories from after CHECKED_TO checked and left out of all three tables
@@ -372,6 +375,8 @@ LEFT_OUT: set[str] = {
     "https://www.channelnewsasia.com/business/malaysia-says-us-blacklisted-msfusion-has-no-approval-operate-data-centres-6709731",  # can't read to check
     "https://dcnnmagazine.com/investment-and-business/30m-investment-backs-new-zealand-hyperscale-data-centre/",  # Meridian buys 11.27% of Datagrid, the developer; the 300 MW project still awaits a final investment decision; no row for it yet
     "https://w.media/fcc-authorizes-spacex-to-deploy-1-million-orbital-data-centers/",  # computing modules in orbit, not a data centre on the ground
+    "https://www.techerati.com/news-hub/ofgem-identifies-75-8gw-of-data-centre-power-demand-in-britains-grid-connection-queue/",  # an Ofgem analysis of the connection queue, requests not decisions
+    "https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/",  # fundraising by a cooling-equipment startup
 }
 
 # a headline that may be a build (a size or an amount beside a data centre), a power deal, or a decision
