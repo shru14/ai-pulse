@@ -408,6 +408,8 @@ RELEASES = [
      "https://research.meta.ai/blog/muse-ember-1-1", ""),
     ("2026-12-08", "Google", "Nano Banana 3", "Closed", "API from 9 Dec", "", "", "", False, "$0.034|an image at 1K",
      "https://cloud.google.com/blog/products/ai-machine-learning/announcing-nano-banana-3", ""),
+    ("2026-12-09", "Black Forest Labs", "FLUX 3.1 Video", "Closed", "", "", "", "", False, "$0.05|per second of HD video in fast mode, 50% off until 23 Dec; quality mode $0.06",
+     "https://bfl.ai/blog/flux-3-1-video", ""),
 ]
 # what each release is for, from its story: "General" reads and writes text (images or audio too, for some);
 # the rest do one job. The adoption planner lists a model only for the jobs its kind can do
@@ -512,6 +514,7 @@ KIND = {
     "Chronos-3": "Forecasting",
     "Muse Ember 1.1": "General",
     "Nano Banana 3": "Image",
+    "FLUX 3.1 Video": "Video",
 }
 # the lab's first document with safety test results for a release (a system card, a safety report, a launch post that
 # gives results, or a model card or technical report with a safety section that gives them): model -> (its day, its link, a note). A model missing
@@ -519,7 +522,7 @@ KIND = {
 # The daily job looks again for each release still without one until RECHECK days after its launch, and moves
 # SAFETY_CHECKED on; every release was first checked on FIRST_CHECKED
 FIRST_CHECKED = "2026-10-20"
-SAFETY_CHECKED = "2026-12-11"
+SAFETY_CHECKED = "2026-12-12"
 RECHECK = 30
 SAFETY = {
     "GPT-Live": ("2026-07-08", "https://deploymentsafety.openai.com/gpt-live", ""),
@@ -1042,12 +1045,20 @@ LEFT_OUT = {
     "https://reflection.ai/blog/pretraining-beam2": "Beam 2: pretraining finished, no release yet",
     "https://pandaily.com/alibaba-launches-happywan-ai-video-model":
         "HappyWan: page text not readable; date, weights, licence and price not confirmed",
+    "https://pandaily.com/kunlun-skywork-skyaudio-audio-understanding-generation-editing":
+        "SkyAudio: lab not on the watchlist",
+    "https://techcrunch.com/2026/12/09/reflection-robotics-new-model-aims-to-one-shot-electronics-manufacturing/":
+        "RM-1: lab not on the watchlist",
+    "https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/":
+        "same as Gemini 4 Live and Gemini 4 Live Translate",
+    "https://www.marktechpost.com/2026/12/09/google-gemini-4-live-and-live-translate-release/":
+        "same as Gemini 4 Live and Gemini 4 Live Translate",
     "https://huggingface.co/blog/allenai/specter3": "SPECTER3: lab not on the watchlist",
     "https://pandaily.com/infix-v1-open-weight-moe-pace-training-paradigm": "InfiX-V1: lab not on the watchlist",
 }
 # the newest day every story was read for RELEASES and LEFT_OUT; the candidates start after it. The daily job moves
 # it on to the last day it checked, so stories that aren't model releases need no entry
-CHECKED_TO = "2026-12-08"
+CHECKED_TO = "2026-12-09"
 WINDOW = 3  # days a release has to be reported by a second outlet; a story is checked once they are over
 # a headline from another stream that may be a model release: a release word and a model (the word, weights, or a
 # name with a version number: "Grok 4.7", "Kimi K3", "GLM-5.3"), and not hardware, a product plan or a platform
