@@ -253,11 +253,18 @@ CHECKED: dict[str, dict] = {
              about="Finds that satellites can detect nitrogen oxide pollution from the gas turbines powering the Colossus 2 "
                    "AI data center in Mississippi, averaging about 870 kg an hour after February 2026, roughly 19 times "
                    "the level its permit would lead to expect."),
+    "https://www.sciencedaily.com/releases/2026/12/261209235637.htm":
+        dict(paper="Hybrid human-AI societies balance creativity and diversity", link="https://doi.org/10.1073/pnas.2610278123",
+             subject="people",
+             about="Finds that in story-passing experiments with 1,473 people and 8,590 AI agents, AI-only groups wrote the "
+                   "most creative stories but lost diversity, while mixed human-AI groups kept both."),
 }
 
 # Stories from SINCE checked and left out, so `python -m aipulse press` doesn't list them again: not about one paper,
 # or about a company page, blog post, poll or report, or the paper couldn't be found or checked.
 LEFT_OUT = {
+    "https://the-decoder.com/nearly-every-scenario-in-anthropics-new-paper-ends-in-an-ai-explosion-by-2029/",  # a company page (a working paper on Anthropic's own website, not a preprint server or journal)
+    "https://research.google/blog/10-years-from-a-landmark-paper-to-one-million-ai-eye-screenings/",  # a company blog post (Google Research), not a paper
     "https://www.sciencedaily.com/releases/2026/12/261202080923.htm",  # more than one paper (the story covers two Nature studies and cites only one)
     "https://dplnews.com/centros-de-datos-brasil-concentracion-sudeste/",  # a data report (NIC.br / Cetic.br study on data centers in Brazil), not a paper on a preprint server or in a journal
     "https://tecnoblog.net/noticias/brasil-tem-535-data-centers-instalados-por-128-municipios/",  # can't read to check (the site refuses us); by its headline the same NIC.br data report as the DPL News story, not a paper
