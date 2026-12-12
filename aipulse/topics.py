@@ -455,7 +455,14 @@ LOOK = {
 MOVED = {"riemann-proof": "ai-maths-proofs"}
 # Stories the words miss, checked by hand and approved: slug: {url: why it belongs, in our own words}
 ADDED: dict[str, dict[str, str]] = {
+    "ai-human-control": {
+        "https://www.dawn.com/news/2049638/anthropic-boss-backs-global-ai-pause-if-china-included": "Amodei backs a global, verifiable AI pause if China takes part",
+    },
+    "ai-maths-proofs": {
+        "https://www.quantamagazine.org/the-ai-avalanche-continues-to-sweep-over-math-20261211/": "AI models have resolved major open questions in analysis, topology, algebraic geometry and number theory since early December",
+    },
     "ai-ipos": {
+        "https://www.channelnewsasia.com/business/anthropic-join-tech-heavyweights-in-nasdaq-100-december-21-6711696": "Anthropic is to join the Nasdaq 100 on December 21",
         "https://www.channelnewsasia.com/business/options-anthropic-shares-start-trading-in-brisk-volume-6575636": "Options on Anthropic shares start trading after the IPO",
         "https://www.thelec.net/news/articleView.html?idxno=15795": "Anthropic's shares open 34% above the IPO price on trading debut, briefly valuing it above $2 trillion",
         "https://japantoday.com/category/tech/anthropic-ceo-sells-investors-on-safety-%27no-jerks%27-culture": "Anthropic's chief executive pitches investors on safety and hiring culture days before the stock market debut",
@@ -505,6 +512,7 @@ ADDED: dict[str, dict[str, str]] = {
         "http://www.bernama.com/en/news.php?id=2635825": "Malaysia's government says its rules keep data centres' electricity supply and costs from hurting household consumers",
     },
     "data-centre-backlash": {
+        "https://techcrunch.com/2026/12/11/spacex-is-building-a-64-foot-wall-around-its-data-centers-will-it-stop-complaints/": "SpaceX builds a wall around its data centres after noise nuisance lawsuits",
         "https://www.foodandwaterwatch.org/press/2026/12/10/orangetown-community-leaders-applaud-data-center-environmental-review-decision/": "Planning board denies DataBank's second phase after community uproar",
         "https://dplnews.com/costa-rica-centro-de-datos-en-bagaces-que-se-sabe-hasta-ahora-que-dicen-los-vecinos-la-empresa-impulsora-y-los-diputados/": "Costa Rica's deputies and neighbours give positions on the Bagaces data centre",
         "https://www.channelnewsasia.com/asia/batam-data-centres-protests-water-power-supply-6627176": "Batam draws up a roadmap for data centre growth as residents complain of water shortages",
@@ -523,6 +531,7 @@ ADDED: dict[str, dict[str, str]] = {
         "https://www.foodandwaterwatch.org/press/2026/10/14/allentown-planning-commission-bucks-public-opinion-greenlights-data-center/": "Allentown planning commission approves a data centre against public opinion",
     },
     "nvidia-chips-china": {
+        "https://www.businesskorea.co.kr/news/articleView.html?idxno=283490": "Chinese firms look to rent US data centre computing as export controls expand to remote access",
         "https://focustaiwan.tw/business/202612100010": "Gigabyte says it followed export rules as Nvidia reviews Taiwan chip flows",
         "https://olhardigital.com.br/2026/12/09/pro/nvidia-admite-risco-de-punicoes-dos-eua-por-envio-de-chips-a-taiwan/": "Nvidia admits the risk of US penalties over chips sent to Taiwan",
         "https://techcrunch.com/2026/11/30/nvidia-tightens-chip-controls-with-new-hires-and-tracking-requirements/": "Nvidia tightens chip controls with new hires and tracking requirements",
@@ -560,6 +569,11 @@ ADDED: dict[str, dict[str, str]] = {
         "https://cset.georgetown.edu/article/dutch-resist-unacceptable-us-bid-to-tighten-semiconductor-export-controls/": "The Netherlands opposes proposed US restrictions on semiconductor exports to China",
     },
     "nvidia-huang-scandal": {
+        "https://techcrunch.com/2026/12/10/nvidias-stock-gives-back-its-huang-bump-entirely/": "Nvidia's shares give back the gains that came with Huang's return",
+        "https://olhardigital.com.br/2026/12/03/pro/jensen-huang-saiba-o-que-o-ceo-da-nvidia-revelou-em-depoimento-ao-senado-dos-eua/": "Huang's three-hour Senate hearing was marked by clashes with lawmakers",
+        "https://olhardigital.com.br/2026/11/25/pro/trump-admite-perdoar-ceo-da-nvidia-e-pede-que-ele-nao-fique-em-silencio-no-congresso/": "Trump says he forgives Huang and asks him not to stay silent before Congress",
+        "https://www.businesskorea.co.kr/news/articleView.html?idxno=282006": "Huang returns as Nvidia chief 11 days after stepping down",
+        "https://techcrunch.com/2026/11/25/sp-considers-nvidia-credit-downgrade-over-governance-and-key-man-risks/": "S&P considers lowering Nvidia's credit rating over governance and key man risks",
         "https://olhardigital.com.br/2026/11/30/pro/nvidia-avalia-reformular-conselho-apos-turbulencia-envolvendo-jensen-huang/": "Nvidia weighs reshaping its board after the turbulence around Huang",
         "https://www.xataka.com/empresas-y-economia/consejero-influyente-nvidia-no-forma-parte-su-consejo-vive-casa-blanca": "Trump says pardoning Huang is an option",
         "https://www.dawn.com/news/2050290/nvidia-slashes-huangs-salary-to-1-as-chipmaker-details-mounting-legal-woes": "Nvidia cuts Huang's pay to $1 as its filings detail probes and lawsuits",
@@ -668,6 +682,28 @@ NEW_STORYLINES: dict[str, dict[str, str]] = {
 }
 # Stories a topic's net caught that don't belong, checked by hand
 LEFT_OUT: set[str] = {
+    # Chip forensics on open-weight models, summary only mentions the remote-access curb in passing
+    "https://spectrum.ieee.org/ai-model-forensics-chip-origins",
+    # Former employees lobbying for AI safety laws, shares only tags with these storylines
+    "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/",
+    # Explainer on AI and mathematics, reports no new proof
+    "https://www.channelnewsasia.com/business/ai-upends-mathematics-machines-tackle-problems-once-reserved-humans-6711951",
+    # Funding bill on the Copyright Office, not a court case or settlement
+    "https://www.channelnewsasia.com/business/in-potential-boon-ai-firms-funding-bill-would-give-trump-control-over-us-copyright-office-6711391",
+    # FinOps explainer, not about an agent incident
+    "https://siliconangle.com/2026/12/11/enterprise-ai-spend-pushes-finops-beyond-cloud-bills-toward-automated-guardrails-awsreinvent/",
+    # Permit approval, can't tell from the summary that it met pushback
+    "https://www.404media.co/arizona-county-approved-elon-musks-50-billion-data-center-after-9-hour-meeting/",
+    # Software release, not about US chip rules
+    "https://blog.cloudflare.com/open-sourcing-infire/",
+    # Federal bills on data centres on federal land, not about California laws or state preemption
+    "https://w.media/texas-introduces-bills-to-regulate-data-center-development-on-federal-land/",
+    # Vendor how-to, not about an agent incident
+    "https://elevenlabs.io/blog/build-card-dispute-agent-architect",
+    # Explainer on why data centres go to Latin America, nothing new
+    "https://olhardigital.com.br/2026/12/07/inteligencia-artificial/por-que-a-america-latina-virou-destino-de-grandes-data-centers/",
+    # Campus plan and grid connection, not about who pays for power
+    "https://w.media/iren-details-900mw-wagga-campus-but-transgrid-capacity-not-yet-secured/",
     # Report on Huang's fortune after his return, nothing new in the storyline itself
     "https://olhardigital.com.br/2026/11/23/pro/volta-de-jensen-huang-a-nvidia-acrescentar-219-bilhoes-a-sua-fortuna/",
     # Residents' quote only, can't tell from the summary what happened
