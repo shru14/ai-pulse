@@ -193,6 +193,12 @@ LEFT_OUT: dict[str, str] = {
     "https://w.media/malaysia-to-enforce-us-rules-on-advanced-chips-used-in-data-centers/":
         "ministers' statements that operators must follow US BIS rules; no Malaysian rule or notice published, "
         "no start date, legislation only being considered",
+    "https://www.businesskorea.co.kr/news/articleView.html?idxno=283490":
+        "market story; the Commerce rule on remote computing is only background, no official notice named, "
+        "date not given",
+    "https://cset.georgetown.edu/article/ai-chip-export-controls-added-to-defense-bill-with-days-before-possible-"
+    "shutdown-lawmakers-whack-trump-equity-deals/":
+        "proposed legislation in Congress, not passed",
 }
 
 # the newest day every story was read for the lists above; the candidates start after it
