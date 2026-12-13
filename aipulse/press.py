@@ -258,6 +258,11 @@ CHECKED: dict[str, dict] = {
              subject="people",
              about="Finds that in story-passing experiments with 1,473 people and 8,590 AI agents, AI-only groups wrote the "
                    "most creative stories but lost diversity, while mixed human-AI groups kept both."),
+    "https://the-decoder.com/openai-google-and-anthropic-rely-on-the-same-small-group-of-data-suppliers-study-finds/":
+        dict(paper="Shared roots, national divides: Mapping the commercial data supply network for large language models",
+             link="https://arxiv.org/abs/2612.15301", subject="people",
+             about="Finds that OpenAI, Google and Anthropic share more of their data and labour suppliers than expected, "
+                   "in a map of 1,950 supply relationships among 1,386 companies that splits along US and Chinese lines."),
 }
 
 # Stories from SINCE checked and left out, so `python -m aipulse press` doesn't list them again: not about one paper,
