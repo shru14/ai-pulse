@@ -160,6 +160,9 @@ BUILDS: list[tuple[str, ...]] = [
     ("https://w.media/digital-realty-plans-264-mw-data-center-campus-in-neuss-germany/", "Digital Realty", "Germany", "Neuss, near Düsseldorf", "Up to 264 MW", "", "announced"),
     ("https://w.media/dayone-enters-portugal-with-us-5-42-billion-pego-data-center-campus/", "DayOne Data Centers", "Portugal", "Pego, Abrantes", "Up to 440 MW", "US$ 5.42bn (€5bn)", "announced"),
     ("https://w.media/sea-ltd-to-develop-a-40-mw-ai-data-center-in-singapore/", "Sea Limited", "Singapore", "Jurong Island Data Center Park", "40 MW", "S$ 1.2bn (US$ 924m) over 10 years", "announced"),
+    ("https://dcnnmagazine.com/projects-and-infrastructure/centix-secures-50mw-joint-venture-for-uae-ai-campus/", "Centix Global AI, with an investment partner it doesn't name", "UAE", "Al Ain International Airport", "50 MW first phase, of 200 MW planned", "", "announced"),
+    ("https://w.media/edgeconnex-commits-e3-billion-to-data-center-project-in-vaasa-finland/", "EdgeConneX", "Finland", "Vaasa", "", "€3bn (US$ 3.26bn)", "building"),
+    ("https://w.media/cdc-moves-to-take-over-hyperdcs-480mw-moorabool-data-centre-proposal/", "CDC Data Centres, taking over HyperDC's proposal", "Australia", "Moorabool, near Geelong, Victoria", "480 MW", "", "announced"),
 ]
 
 # Power: a deal or plan to power data centres. (story, who, power from, what it powers, size, status)
@@ -240,6 +243,7 @@ DECISIONS: list[tuple[str, ...]] = [
     ("https://w.media/wa-planning-panel-rejects-cdcs-proposed-hazelmere-data-centre/", "Australia", "Hazelmere, Western Australia", "Metro Outer Development Assessment Panel", "Rejected CDC's proposed data centre, 4-1", "blocked"),
     ("https://w.media/google-halts-construction-of-ai-data-center-in-belgium/", "Belgium", "Farciennes, near Charleroi, Wallonia", "Regional authorities", "Ordered work stopped on Google's data centre over building without the required planning permission; Google halted it", "paused"),
     ("https://www.gov.uk/government/publications/sl0-9ee-amazon-data-services-uk-limited-environmental-permit-issued-eprmp3824mga001", "UK", "Iver, Buckinghamshire", "Environment Agency", "Issued Amazon's environmental permit for the emergency back-up generators at its Thorney Lane data centre", "approved"),
+    ("https://w.media/queenslands-data-centre-rules-leave-key-questions-over-power-water-and-approvals/", "Australia", "Western Downs, Queensland", "Queensland Government (Deputy Premier Jarrod Bleijie)", "Directed Western Downs Regional Council not to decide Zerra DC's 1.44 GW data-centre application for 60 business days", "paused"),
 ]
 
 # Infra stories from after CHECKED_TO checked and left out of all three tables
@@ -372,6 +376,8 @@ LEFT_OUT: set[str] = {
     "https://www.channelnewsasia.com/business/malaysia-says-us-blacklisted-msfusion-has-no-approval-operate-data-centres-6709731",  # can't read to check
     "https://dcnnmagazine.com/investment-and-business/30m-investment-backs-new-zealand-hyperscale-data-centre/",  # Meridian buys 11.27% of Datagrid, the developer; the 300 MW project still awaits a final investment decision; no row for it yet
     "https://w.media/fcc-authorizes-spacex-to-deploy-1-million-orbital-data-centers/",  # computing modules in orbit, not a data centre on the ground
+    "https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/",  # a cooling-equipment startup's fundraising
+    "http://www.bernama.com/en/news.php?id=2645175",  # can't read to check
 }
 
 # a headline that may be a build (a size or an amount beside a data centre), a power deal, or a decision
