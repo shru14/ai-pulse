@@ -410,6 +410,9 @@ RELEASES = [
      "https://cloud.google.com/blog/products/ai-machine-learning/announcing-nano-banana-3", ""),
     ("2026-12-09", "Black Forest Labs", "FLUX 3.1 Video", "Closed", "", "", "", "", False, "$0.05|per second of HD video in fast mode, 50% off until 23 Dec; quality mode $0.06",
      "https://bfl.ai/blog/flux-3-1-video", ""),
+    ("2026-12-10", "Google", "Gemini Transcribe 1 and Gemini Transcribe Live 1", "Closed", "", "", "", "", False,
+     "$3.20|per 1,000 minutes; Transcribe Live 1 $6.40",
+     "https://the-decoder.com/google-releases-gemini-transcribe-1-and-gemini-transcribe-live-1-with-lower-prices-and-fewer-errors/", ""),
 ]
 # what each release is for, from its story: "General" reads and writes text (images or audio too, for some);
 # the rest do one job. The adoption planner lists a model only for the jobs its kind can do
@@ -515,6 +518,7 @@ KIND = {
     "Muse Ember 1.1": "General",
     "Nano Banana 3": "Image",
     "FLUX 3.1 Video": "Video",
+    "Gemini Transcribe 1 and Gemini Transcribe Live 1": "Voice",
 }
 # the lab's first document with safety test results for a release (a system card, a safety report, a launch post that
 # gives results, or a model card or technical report with a safety section that gives them): model -> (its day, its link, a note). A model missing
@@ -522,7 +526,7 @@ KIND = {
 # The daily job looks again for each release still without one until RECHECK days after its launch, and moves
 # SAFETY_CHECKED on; every release was first checked on FIRST_CHECKED
 FIRST_CHECKED = "2026-10-20"
-SAFETY_CHECKED = "2026-12-12"
+SAFETY_CHECKED = "2026-12-13"
 RECHECK = 30
 SAFETY = {
     "GPT-Live": ("2026-07-08", "https://deploymentsafety.openai.com/gpt-live", ""),
@@ -585,6 +589,8 @@ SAFETY = {
                        "Evaluation report gives no safety test results for it"),
     "Nano Banana 3": ("", "https://deepmind.google/models/model-cards/nano-banana-3/",
                       "Model card gives no test results for it"),
+    "Gemini Transcribe 1 and Gemini Transcribe Live 1": ("", "https://deepmind.google/models/model-cards/gemini-transcribe-1/",
+                                                         "Model card gives no test results for it"),
 }
 # release stories checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT = {
@@ -1055,10 +1061,28 @@ LEFT_OUT = {
         "same as Gemini 4 Live and Gemini 4 Live Translate",
     "https://huggingface.co/blog/allenai/specter3": "SPECTER3: lab not on the watchlist",
     "https://pandaily.com/infix-v1-open-weight-moe-pace-training-paradigm": "InfiX-V1: lab not on the watchlist",
+    "https://the-decoder.com/black-forest-labs-releases-flung-8b-its-first-language-model-built-with-its-flux-image-generation-technique/":
+        "same as FLUNG 8B",
+    "https://the-decoder.com/anthropic-officially-launches-claude-duet-in-more-than-150-countries-without-a-waitlist/":
+        "Claude Duet: an app running on Claude Opus 5.5, not a new model",
+    "https://the-decoder.com/meta-brings-the-foundation-model-approach-behind-modern-ai-to-brain-research/":
+        "Universal Brain Model: story is paywalled; release, weights and licence not confirmed",
+    "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/":
+        "AlphaFold Kinome: model not released, only precomputed predictions",
+    "https://openai.com/index/reconstructing-molecular-structures-with-ai": "CryoAnalysisBench: a benchmark, not a model",
+    "https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models": "Nemotron data: not a model",
+    "https://pandaily.com/phanes-ai-touchwam-tactile-dexterous-world-action-model": "TouchWAM: lab not on the watchlist",
+    "https://huggingface.co/blog/phonon-15-languages": "same as Phonon",
+    "https://huggingface.co/blog/qvac/transcribepsy2": "TranscribePsy2: lab not on the watchlist",
+    "https://siliconangle.com/2026/12/10/nextlm-launches-savant-4-0-an-ai-model-that-helps-take-guesswork-out-of-business-prospecting/":
+        "Savant 4.0: lab not on the watchlist",
+    "https://huggingface.co/blog/color-speech": "Color's beta: a product built on open models, not a new model",
+    "https://pandaily.com/kunlun-tech-skyproduction-dubbing-desk": "SkyProduction Dubbing Desk: a tool, not a model",
+    "https://www.marktechpost.com/2026/12/09/minimax-mflashkv-ssd-kv-cache-engine/": "MFlashKV: an inference engine, not a model",
 }
 # the newest day every story was read for RELEASES and LEFT_OUT; the candidates start after it. The daily job moves
 # it on to the last day it checked, so stories that aren't model releases need no entry
-CHECKED_TO = "2026-12-09"
+CHECKED_TO = "2026-12-10"
 WINDOW = 3  # days a release has to be reported by a second outlet; a story is checked once they are over
 # a headline from another stream that may be a model release: a release word and a model (the word, weights, or a
 # name with a version number: "Grok 4.7", "Kimi K3", "GLM-5.3"), and not hardware, a product plan or a platform
