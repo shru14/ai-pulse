@@ -667,6 +667,8 @@ ADDED: dict[str, dict[str, str]] = {
     },
     "always-on-agents": {
         "https://about.fb.com/news/2026/11/muse-is-now-available-in-australia/": "Meta's Muse launches in Australia",
+        "https://techcrunch.com/2026/12/09/as-google-launches-its-ai-agent-minis-metas-muse-comes-to-messenger/": "Meta's Muse agent comes to Messenger as Google launches its agent minis",
+        "https://www.xataka.com/robotica-e-ia/meta-lanza-espana-muse-su-agente-ia-gratuito-capaz-realizar-compras-gestionar-correos-reservar-viajes": "Meta launches its Muse agent in Spain",
     },
 }
 # Running stories no topic follows yet, suggested by the daily topics job for the owner to turn into new topics:
@@ -683,6 +685,29 @@ NEW_STORYLINES: dict[str, dict[str, str]] = {
 }
 # Stories a topic's net caught that don't belong, checked by hand
 LEFT_OUT: set[str] = {
+    # Can't tell from the summary which storyline it adds to, or only shares a company or subject
+    "https://www.businesskorea.co.kr/news/articleView.html?idxno=283555",
+    "https://olhardigital.com.br/2026/12/10/inteligencia-artificial/chatgpt-podera-bloquear-conversas-e-suspender-contas-por-violencia/",
+    "https://www.engadget.com/2334587/characterai-reaches-a-deal-to-sell-whats-left-of-its-brand-and-business/",
+    # Model release or product launch, not a development in a followed storyline
+    "https://openai.com/index/introducing-gpt-6-3-astra",
+    "https://the-decoder.com/google-releases-gemini-transcribe-1-and-gemini-transcribe-live-1-with-lower-prices-and-fewer-errors/",
+    "https://siliconangle.com/2026/12/08/meta-launches-muse-ember-1-1-with-major-efficiency-improvements/",
+    "https://www.together.ai/blog/kimi-k3-1-pro-api",
+    "https://www.together.ai/blog/step-5-api",
+    "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+    "https://www.itweb.co.za/article/xiaomi-18-pro-max-launches-in-sa-new-era-of-smartphone-innovation-with-dual-200mp-leica-cameras-ai-powered-back-display/xnklOvz1Xaoq4Ymz",
+    # Opinion, explainer, research paper or case study reporting nothing new in a storyline
+    "https://techpolicy.press/when-it-comes-to-ai-congress-should-show-its-work",
+    "https://www.channelnewsasia.com/business/apollo-ceo-warns-some-risks-ai-ecosystem-if-dominant-player-pulls-back-6659081",
+    "https://www.businesskorea.co.kr/news/articleView.html?idxno=283242",
+    "https://the-decoder.com/ai-is-turning-the-search-for-anti-aging-pills-into-a-faster-cheaper-race-though-proof-remains-elusive/",
+    "https://www.microsoft.com/en-us/research/publication/the-price-of-local-stopping-in-distributed-mean-estimation/",
+    "https://datacenterpost.com/before-residents-come-to-the-hearing-they-ask-ai/?utm_source=rss&utm_medium=rss&utm_campaign=before-residents-come-to-the-hearing-they-ask-ai",
+    "https://siliconangle.com/2026/12/03/three-holes-and-a-truck-what-the-pga-tours-ai-playbook-can-teach-enterprise-it/",
+    "https://elevenlabs.io/blog/nerdwallet",
+    # Takeover contest over a data centre operator, no pushback from residents or power-bill issue
+    "https://w.media/nextdc-pushes-back-against-goodman-and-digital-realty-as-stake-reaches-19-9/",
     # Report on Huang's fortune after his return, nothing new in the storyline itself
     "https://olhardigital.com.br/2026/11/23/pro/volta-de-jensen-huang-a-nvidia-acrescentar-219-bilhoes-a-sua-fortuna/",
     # Residents' quote only, can't tell from the summary what happened
