@@ -22,7 +22,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from . import classify, money
 
-CHECKED_TO = "2026-12-10"  # stories up to this day are checked
+CHECKED_TO = "2026-12-14"  # stories up to this day are checked
 GAP = 30  # days before a company can be featured again
 REASONS = ("Concept", "Revenue", "Business model")  # why it's here
 
@@ -159,6 +159,22 @@ LEFT_OUT: list[str] = [
     "https://siliconangle.com/2026/12/09/exa-raises-500m-more-to-help-ai-applications-search-the-web/",
     # Picked another today (story not read in full)
     "https://yourstory.com/2026/12/geo-ai-startup-curium-funding-general-catalyst-nexus-venture-partners",
+    # Not an AI maker: a data center network builder, the data center arm of Essar Group
+    "https://w.media/black-box-secures-us-500-million-project-from-large-hyperscaler/",
+    # Title only: Cloudflare's privacy policy and terms update, not a round or revenue story; a listed company
+    "https://blog.cloudflare.com/terms-and-privacy-policy-update/",
+    # Not an AI maker: power chips for AI processors, a university spin-out; the story gives no prices or revenue
+    "https://www.siliconrepublic.com/start-ups/cork-spin-out-pulposemi-raises-10-5m-to-cut-ai-chip-power-losses",
+    # Title only: a model added to MiniMax's subscription plan, an AI lab's product; not read in full
+    "https://pandaily.com/minimax-m-plan-deepseek-v4-1-flash-self-hosted",
+    # Big lab's product, not a startup: OpenAI's ChatGPT plans
+    "https://www.engadget.com/2337907/chatgpt-plus-vs-pro-what-get-with-subscription-plans/",
+    # Not one company's news: Hsinchu Science Park's revenue outlook
+    "https://focustaiwan.tw/business/202612120008",
+    # Not an AI maker: a heat pump startup for cooling data centers
+    "https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/",
+    # Story couldn't be read (403), and its title gives no price or amount, only "20x revenue growth"
+    "https://yourstory.com/2026/12/smallest-ai-sees-20x-revenue-growth-names-anant-singh-third-co-founder-",
 ]
 
 _REVENUE = re.compile(r"\b(revenue|ARR|annuali[sz]ed|run[- ]rate|profitab\w*|customers|subscribers|paying users)\b", re.I)
