@@ -409,6 +409,8 @@ LEFT_OUT = {
         "no new deal, only past ones mentioned",
     "https://www.xataka.com/robotica-e-ia/meta-lanza-espana-muse-su-agente-ia-gratuito-capaz-realizar-compras-gestionar-correos-reservar-viajes":
         "no company being bought",
+    "https://www.404media.co/this-is-how-meta-planned-to-buy-and-destroy-millions-of-books-to-train-ai/":
+        "buying books, not a company",
 }
 
 # the newest day every story was read for the list above; the candidates start after it
