@@ -71,6 +71,8 @@ ROUNDS = [
      "https://siliconangle.com/2026/11/13/mirendil-raises-1b-in-funding-to-speed-up-ai-model-development/"),
     ("2026-11-17", "Isomorphic Labs", "$5B", 5, "Series C; valuation not disclosed",
      "https://techcrunch.com/2026/11/17/isomorphic-labs-raises-5b-as-it-looks-to-take-drug-candidates-to-clinical-trials/"),
+    ("2026-12-04", "Cognition", "$3B", 3, "At a $78B valuation; AI coding start-up",
+     "https://www.siliconrepublic.com/start-ups/ai-coding-start-up-cognition-valued-at-78bn-after-3bn-raise-devin"),
 ]
 
 # Compute deals of $1B or more, signed: (day, buyer, seller, amount as the story gives it, billions for the dot,
@@ -234,6 +236,24 @@ SKIPPED: dict[str, str] = {
         "loan",
     "https://www.channelnewsasia.com/business/amds-openai-meta-chip-deals-trigger-1-billion-quarterly-charge-6519501":
         "public company's results",
+    "https://www.404media.co/arizona-county-approved-elon-musks-50-billion-data-center-after-9-hour-meeting/":
+        "a company's own data-centre build (SpaceX); county permit, not a signed purchase",
+    "https://www.businesskorea.co.kr/news/articleView.html?idxno=283518":
+        "IPO plans; valuation target, no round",
+    "https://www.siliconrepublic.com/business/reuters-deepseek-china-250bn-ai-us-2027-february":
+        "IPO plans; the $15B October round is only 'reportedly' raised",
+    "https://techcrunch.com/2026/12/10/palantir-alums-hit-1-35b-valuation-betting-on-what-ai-coding-tools-miss/":
+        "valuation, no round of $1B or more",
+    "https://w.media/reech-corporations-group-signs-heads-of-terms-for-us-2-8-billion-260-mw-ai-data-center-in-vietnam/":
+        "heads of terms, not signed; a company's own build",
+    "https://w.media/dayone-enters-portugal-with-us-5-42-billion-pego-data-center-campus/":
+        "a company's own data-centre build",
+    "https://siliconangle.com/2026/12/07/datologyai-raises-100m-at-1b-valuation-to-help-enterprises-train-their-own-ai-models/":
+        "$100M round, under $1B; the $1B is a valuation",
+    "https://www.siliconrepublic.com/business/openai-nvidia-back-blue-origins-10bn-raise-at-140bn-valuation":
+        "Blue Origin is a space company, not AI; no instrument stated",
+    "https://yourstory.com/2026/11/meet-the-8-women-powering-indias-deeptech-future-anthropic-ipo":
+        "IPO coverage in a roundup; not a closed round",
 }
 # the newest day every story was read for the lists above; the daily candidates start after it
 CHECKED_TO = "2026-10-20"

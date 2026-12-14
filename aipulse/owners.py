@@ -287,6 +287,22 @@ LEFT_OUT = {
         "ChatGPT usage limits story; no investment or stake",
     "https://the-decoder.com/openai-struggles-to-close-20-billion-funding-round-as-investors-balk-at-its-valuation-and-13-5-billion-loss/":
         "Round not closed; reportedly struggling, no investor named",
+    "https://the-decoder.com/anthropic-raises-automated-ai-research-risk-to-uncertain-after-internal-model-7-crosses-warning-threshold/":
+        "Anthropic safety-risk story; no investment or stake",
+    "https://www.businesskorea.co.kr/news/articleView.html?idxno=283518":
+        "IPO plans; DeepSeek valuation target, no stake",
+    "https://www.siliconrepublic.com/business/reuters-deepseek-china-250bn-ai-us-2027-february":
+        "IPO plans; the $15B October round is only 'reportedly' raised, no amount per backer",
+    "https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics":
+        "Black Forest Labs buying a robot-learning company, not an AI lab; no amount",
+    "https://www.siliconrepublic.com/business/openai-nvidia-back-blue-origins-10bn-raise-at-140bn-valuation":
+        "OpenAI and Nvidia investing in Blue Origin, a space company, not an AI lab; no amounts for them",
+    "https://www.dawn.com/news/2049638/anthropic-boss-backs-global-ai-pause-if-china-included":
+        "AI-pause opinion story; no investment or stake",
+    "https://www.xataka.com/robotica-e-ia/anthropic-openai-aseguran-haber-levantado-pie-acelerador-ia-china-no-quiere-seguirles":
+        "AI-slowdown story; no investment or stake",
+    "https://www.siliconrepublic.com/start-ups/ai-coding-start-up-cognition-valued-at-78bn-after-3bn-raise-devin":
+        "AI coding start-up, not an AI lab; round led by venture funds, no amount per investor",
 }
 
 
