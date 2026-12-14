@@ -372,6 +372,36 @@ LEFT_OUT = {
         "A company's IPO, not a model price change",
     "https://siliconangle.com/2026/11/18/googles-latest-midtier-model-gemini-4-neon-is-three-times-faster-than-carbon-and-wins-on-some-metrics/":
         "A new model's launch, not a change to an existing model's price",
+    "https://theconversation.com/ai-is-making-cyber-crime-cheaper-can-australian-businesses-catch-up-298720":
+        "Opinion on cyber crime, not a model price, place or pulled change",
+    "https://the-decoder.com/openai-details-codexs-persistent-mode-for-keeping-gpt-6-3-astra-working-without-repeated-prompts/":
+        "A product feature, not a model price, place or pulled change",
+    "https://techpolicy.press/when-it-comes-to-ai-congress-should-show-its-work":
+        "Policy opinion, not a model price, place or pulled change",
+    "https://olhardigital.com.br/2026/12/10/inteligencia-artificial/chatgpt-podera-bloquear-conversas-e-suspender-contas-por-violencia/":
+        "An app safety policy, not a model price, place or pulled change",
+    "https://w.media/nextdc-pushes-back-against-goodman-and-digital-realty-as-stake-reaches-19-9/":
+        "Data centre company news, not a model price, place or pulled change",
+    "https://www.channelnewsasia.com/business/apollo-ceo-warns-some-risks-ai-ecosystem-if-dominant-player-pulls-back-6659081":
+        "Investor commentary, not a model price, place or pulled change",
+    "https://www.microsoft.com/en-us/research/publication/the-price-of-local-stopping-in-distributed-mean-estimation/":
+        "A research paper, not a model price, place or pulled change",
+    "https://datacenterpost.com/before-residents-come-to-the-hearing-they-ask-ai/?utm_source=rss&utm_medium=rss&utm_campaign=before-residents-come-to-the-hearing-they-ask-ai":
+        "Data centre commentary, not a model price, place or pulled change",
+    "https://www.itweb.co.za/article/xiaomi-18-pro-max-launches-in-sa-new-era-of-smartphone-innovation-with-dual-200mp-leica-cameras-ai-powered-back-display/xnklOvz1Xaoq4Ymz":
+        "A phone launch, not an AI model reaching regions",
+    "https://siliconangle.com/2026/12/03/three-holes-and-a-truck-what-the-pga-tours-ai-playbook-can-teach-enterprise-it/":
+        "A company case study, not a model price, place or pulled change",
+    "https://huggingface.co/Qwen/Qwen4-35B-A3B":
+        "A new model's release, not a change to an existing model",
+    "https://www.engadget.com/2334587/characterai-reaches-a-deal-to-sell-whats-left-of-its-brand-and-business/":
+        "A company sale, not a model pulled by a lab",
+    "https://elevenlabs.io/blog/nerdwallet":
+        "A customer case study, not a model price, place or pulled change",
+    "https://www.dawn.com/news/2050290/nvidia-slashes-ceo-huangs-salary-to-1-as-chipmaker-details-mounting-legal-woes":
+        "Company pay and legal news, not a model price, place or pulled change",
+    "https://www.dawn.com/news/2050290/nvidia-slashes-huangs-salary-to-1-as-chipmaker-details-mounting-legal-woes":
+        "Company pay and legal news, not a model price, place or pulled change",
 }
 # the newest day every story was read for PRICES, PLACES and LEFT_OUT; the daily job moves it on
 CHECKED_TO = "2026-10-18"
