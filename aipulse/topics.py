@@ -386,6 +386,20 @@ TOPICS: dict[str, dict] = {
         # its IPO filings and a staffing story are other stories
         exclude=r"\bIPO\b|\bS-1\b|\bdata cent(er|re) team\b|\bClaude Code subscription\b",
         related=("ai-ipos", "stargate")),
+    "aws-anthropic-agents": dict(
+        name="AWS and Anthropic: agents in the cloud", kind="Company",
+        what="Amazon Web Services rebuilding its cloud around AI agents, and the Claude models and agents it runs for "
+             "customers, up to Claude inside customers' own data centres.",
+        words=r"\b(AWS|Amazon Web Services|Amazon Bedrock|Bedrock|AWS AI Factor(y|ies))\b.{0,120}\b(Anthropic|Claude)\b"
+              r"|\b(Anthropic|Claude)\b.{0,120}\b(AWS|Amazon Web Services|Bedrock)\b"
+              r"|\b(AWS|Amazon Web Services)\b.{0,100}\b(AI )?agents?\b.{0,80}\b(customers?|platform shift|super users"
+              r"|production|infrastructure)\b|\bre:Invent\b.{0,100}\bagents?\b|\bagents?\b.{0,100}\bre:Invent\b",
+        # Amazon's money, chips and campuses for Anthropic are Anthropic's compute deals; round-ups, event guides and
+        # how-to posts are other stories
+        exclude=r"\b(raises|takes) (another )?\$\d+(\.\d+)?B from Amazon\b|\bTrainium\b|\bProject Rainier\b"
+                r"|\bLLMjacking\b|\bDisrupt 20\d\d\b|Big money chases AI|Nothing wants your money|Cisco shields"
+                r"|^(Build|Accelerating|How \w+ builds)\b|From AI2\b",
+        related=("anthropic-compute-deals", "always-on-agents")),
     "openai-safety-firings": dict(
         name="OpenAI's fired safety researchers", kind="Company",
         what="OpenAI's firing of three safety researchers in October 2026 over alleged leaks to an outside safety "
@@ -425,6 +439,7 @@ LOOK = {
     "korea-ai-basic-act": ("KR",),
     "claude-mythos": (),
     "ai-ipos": (),
+    "aws-anthropic-agents": (),
     "deepseek-us": ("US", "CN"),
     "meta-superintelligence": (),
     "openai-device": (),
