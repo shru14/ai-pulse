@@ -163,6 +163,7 @@ BUILDS: list[tuple[str, ...]] = [
     ("https://dcnnmagazine.com/projects-and-infrastructure/centix-secures-50mw-joint-venture-for-uae-ai-campus/", "Centix Global AI, with an investment partner it doesn't name", "UAE", "Al Ain International Airport", "50 MW first phase, of 200 MW planned", "", "announced"),
     ("https://w.media/edgeconnex-commits-e3-billion-to-data-center-project-in-vaasa-finland/", "EdgeConneX", "Finland", "Vaasa", "", "€3bn (US$ 3.26bn)", "building"),
     ("https://w.media/cdc-moves-to-take-over-hyperdcs-480mw-moorabool-data-centre-proposal/", "CDC Data Centres, taking over HyperDC's proposal", "Australia", "Moorabool, near Geelong, Victoria", "480 MW", "", "announced"),
+    ("https://w.media/resolven-targets-1-05-gw-with-first-data-center-in-telangana/", "Resolven", "India", "Telangana", "1.05 GW", "", "announced"),
 ]
 
 # Power: a deal or plan to power data centres. (story, who, power from, what it powers, size, status)
@@ -244,6 +245,8 @@ DECISIONS: list[tuple[str, ...]] = [
     ("https://w.media/google-halts-construction-of-ai-data-center-in-belgium/", "Belgium", "Farciennes, near Charleroi, Wallonia", "Regional authorities", "Ordered work stopped on Google's data centre over building without the required planning permission; Google halted it", "paused"),
     ("https://www.gov.uk/government/publications/sl0-9ee-amazon-data-services-uk-limited-environmental-permit-issued-eprmp3824mga001", "UK", "Iver, Buckinghamshire", "Environment Agency", "Issued Amazon's environmental permit for the emergency back-up generators at its Thorney Lane data centre", "approved"),
     ("https://w.media/queenslands-data-centre-rules-leave-key-questions-over-power-water-and-approvals/", "Australia", "Western Downs, Queensland", "Queensland Government (Deputy Premier Jarrod Bleijie)", "Directed Western Downs Regional Council not to decide Zerra DC's 1.44 GW data-centre application for 60 business days", "paused"),
+    ("https://www.xataka.com/empresas-y-economia/belgica-dice-no-a-google-segunda-vez-dos-semanas-centro-datos-que-paso-60-a-160-mw", "Belgium", "Écaussinnes, Hainaut", "Walloon Region", "Refused the building permit for Google's data centre, changed from 60 MW to 162 MW", "blocked"),
+    ("https://www.404media.co/arizona-county-approved-elon-musks-50-billion-data-center-after-9-hour-meeting/", "US", "Cochise County, Arizona", "Cochise County Planning and Zoning board", "Approved, 7-2, a land-use permit for SpaceX's US$ 50bn data centre; a building permit is still needed", "approved"),
 ]
 
 # Infra stories from after CHECKED_TO checked and left out of all three tables
@@ -378,6 +381,13 @@ LEFT_OUT: set[str] = {
     "https://w.media/fcc-authorizes-spacex-to-deploy-1-million-orbital-data-centers/",  # computing modules in orbit, not a data centre on the ground
     "https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/",  # a cooling-equipment startup's fundraising
     "http://www.bernama.com/en/news.php?id=2645175",  # can't read to check
+    "https://www.techerati.com/news-hub/ofgem-identifies-75-8gw-of-data-centre-power-demand-in-britains-grid-connection-queue/",  # a regulator's analysis of the grid queue, not a decision
+    "https://w.media/raya-buys-cairo-2-data-center-operator-gpx-egypt-in-us-145-million-deal/",  # sale of an existing data-centre operator
+    "https://www.siliconrepublic.com/business/nscale-halts-data-centre-build-for-anthropic-amid-cash-troubles",  # a company pausing its own build over funding, not a new project or a government decision
+    "https://www.channelnewsasia.com/singapore/sea-ai-data-centre-jurong-island-6689991",  # same as the Sea Limited row
+    "https://www.engadget.com/2341643/missouri-senator-proposes-a-one-year-moratorium-on-ai-data-center-construction/",  # a proposal, not yet decided
+    "https://www.foodandwaterwatch.org/press/2026/12/07/180-groups-to-congress-reject-egregious-data-center-loophole-amendment-to-baaja/",  # groups' call to Congress; no decision
+    "https://www.datacenterknowledge.com/edge-data-centers/spacex-approval-boosts-the-push-for-orbital-data-centers",  # computing in orbit, not a data centre on the ground; same as the FCC story left out
 }
 
 # a headline that may be a build (a size or an amount beside a data centre), a power deal, or a decision
