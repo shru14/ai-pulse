@@ -177,7 +177,13 @@ TOPICS: dict[str, dict] = {
         name="AI labs go public", kind="Markets",
         what="The big AI labs' road to the stock market, from OpenAI and Anthropic to DeepSeek: filings, hires and delays.",
         words=r"\b(OpenAI|Anthropic)\b.{0,40}\bIPO\b|\bIPO\b.{0,40}\b(OpenAI|Anthropic)\b"
-              r"|\bDeepSeek\b.{0,60}\bIPO\b|\bIPO\b.{0,60}\bDeepSeek\b",
+              r"|\bDeepSeek\b.{0,60}\bIPO\b|\bIPO\b.{0,60}\bDeepSeek\b"
+              # market days that name the shares, not the IPO
+              r"|\b(Anthropic|OpenAI)('s)? (shares|stock)\b.{0,60}\b(fall|fell|falls|rise|rose|rises|close[sd]?"
+              r"|open(s|ed)?|drop(s|ped)?|slid(e|es)?|jump(s|ed)?|below|above|debut|price[sd]?|Nasdaq)\b"
+              r"|\bAnthropic\b.{0,40}\bcloses? (higher|lower)\b"
+              r"|\bOpenAI\b.{0,30}\b(earnings|revenue)\b.{0,30}\bsend\w* (tech )?stocks\b"
+              r"|\b(KOSPI|KOSDAQ|Nasdaq|Nikkei|stocks?|shares|markets?)\b.{0,60}\bOpenAI (shock|revenue)\b",
         net=({"IPO", "OpenAI"}, {"IPO", "Anthropic"}, {"IPO", "DeepSeek"}),
         related=("openai-restructuring",)),
     "deepseek-us": dict(
@@ -800,8 +806,6 @@ LEFT_OUT: set[str] = {
     "https://www.channelnewsasia.com/business/nvidia-jensen-huang-accused-willful-blindness-us-congress-6597131",
     # Huang denies sharing secrets with a suspected spy, about the Huang scandal rather than US chip rules
     "https://japantoday.com/category/world/nvidia%27s-huang-denies-sharing-secrets-with-suspected-china-spy-as-trump-comes-to-his-defense1",
-    # Character.AI sale after bankruptcy, can't tell from the summary it concerns children or teenagers
-    "https://www.engadget.com/2334587/characterai-reaches-a-deal-to-sell-whats-left-of-its-brand-and-business/",
     # Grid reliability proposals for large loads, shares only tags with California's AI laws and state preemption
     "https://www.powermag.com/nerc-pjm-advance-computational-load-reliability-requirements-as-large-load-transfers-raise-stability-concerns/",
     # Stock market report, shares only tags with California's AI laws and state preemption
