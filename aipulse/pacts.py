@@ -141,6 +141,9 @@ BANS = [
 
 # Orders, investigations and court cases a government brought: (day, government, company, kind, what, its story)
 ORDERS = [
+    ("2026-12-14", "UK (CMA)", "Meta", "Order", "Interim order to let AI agents other than Muse operate on WhatsApp in "
+     "the UK while it assesses whether Meta broke competition rules",
+     "https://www.engadget.com/2346187/uk-orders-meta-open-whatsapp-third-party-ai-agents/"),
     ("2026-11-19", "California (Attorney General)", "Nvidia", "Investigation", "Serves an investigative subpoena to "
      "learn whether advanced chips or confidential information reached China and whether Nvidia deceived investors",
      "https://www.fayerwayer.com/internet/2026/11/20/california-cito-a-nvidia-para-investigar-chips-y-engano/"),
@@ -186,6 +189,9 @@ ORDERS = [
 ]
 # stories checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT = {
+    "https://www.channelnewsasia.com/business/florida-joins-states-investigating-metas-muse-ai-agent-over-privacy-"
+    "concerns-6716211":
+        "can't read to check",
     "https://focustaiwan.tw/business/202611090006":
         "Nvidia's own board probe of its CEO; no government action on a company",
     "https://www.dawn.com/news/2043245/nvidia-probes-whether-ceo-huang-was-target-of-foreign-spying-as-he-admits-"
