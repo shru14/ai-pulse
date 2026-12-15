@@ -328,6 +328,7 @@ CASES: list[dict] = [
 # copyright, privacy or likeness (antitrust, contracts, trade secrets, harm from chatbots, defamation, the government),
 # cases over who owns AI-made work rather than against an AI maker, and stories we couldn't read to check.
 LEFT_OUT = {
+    "https://www.engadget.com/2345900/court-docs-detail-meta-plan-to-buy-millions-of-dollars-worth-of-books-for-ai-training/",  # unsealed documents only, no new step; case and court not named
     "https://nairametrics.com/2026/12/10/inecs-ai-photo-controversy-deepens-as-court-orders-serap-to-pursue-ndpc-probe/",  # against a regulator and an electoral body, no AI maker sued
     "https://techcrunch.com/2025/02/24/chegg-sues-google-over-ai-search-summaries/",  # antitrust
     "https://techcrunch.com/2025/09/14/rolling-stone-owner-penske-media-sues-google-over-ai-summaries/",  # antitrust
