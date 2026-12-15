@@ -28,9 +28,9 @@ Every category has at least 70 stories, so the sampling plan below can draw 70 f
 |---|---|
 | `news` | Industry and company news: everything that isn't one of the other five, including chip companies and confirmed AI incidents |
 | `tool` | A release: a news story or company post that launches something (a product, model, feature or open-source project) |
-| `research` | Papers from the research sources, and scholars' expert pieces |
+| `research` | Papers from the research sources |
 | `policy` | Governments, courts and politics, including enforcement, fines, investigations and guidance in the news |
-| `regulation` | A **proposal** (bill, draft, consultation) or an **adopted law** (passed, signed, in force, executive order) with a named country or state, plus the official records from bill, law, standards and AI-body sources |
+| `regulation` | A **proposal** (bill, draft, consultation) or an **adopted law** (passed, signed, in force, executive order) with a named country or state (or the source's own country), plus the official records from bill, law, standards and AI-body sources |
 | `infra` | Data centres and other places AI runs (AI factories, compute clusters, supercomputers), AI's footprint (energy, water, emissions), and AI's power supply. Chips on their own are **not** infra |
 
 ## The `not_ai` column
@@ -47,16 +47,15 @@ A story counts as AI if AI, machine learning, or AI's infrastructure is a main s
 
 ### Step 0: Source rules (check these first)
 
-Some sources decide the category by themselves. The labelling sheet shows each story's source, its source group (from `aipulse/sources.py` and `aipulse/bills`) and a `marker` for expert pieces and confirmed incidents (from `items.action`).
+Some sources decide the category by themselves. The labelling sheet shows each story's source, its source group (from `aipulse/sources.py` and `aipulse/bills`) and a `marker` for confirmed incidents (from `items.action`).
 
 | If the source is… | Label | Pipeline rule |
 |---|---|---|
 | An official records source: congress.gov, European Parliament, UK Parliament, Câmara dos Deputados, legislation.gov.au, Cyberspace Administration of China, Parliament of India, e-Gov (Japan), National Legal Database (Vietnam), Swiss Parliament, Parliament of Malaysia, Legislative Yuan (Taiwan), National Law Information Center (Korea), Houses of the Oireachtas, Stortinget, OECD.AI, ISO/IEC, IEEE SA | `regulation` | `bills.OFFICIAL_SOURCES` |
 | A research source: arXiv, Hugging Face Daily Papers, or a lab's papers page (Google, Amazon, Microsoft, NVIDIA, IBM, Apple) | `research` | research source default |
-| Any story with `marker = expert` (a scholar's expert piece) | `research` | expert items set to research |
-| Any story with `marker = incident` (a confirmed AI incident, from any source), or the AI Incident Database itself | `news` | incidents set to news |
-| An infrastructure source: DCNN, Data Center POST, Data Center Knowledge, Techerati, W.Media, POWER Magazine, Canary Media and the others in the infra group | `infra` | infra source default |
-| A government source: GOV.UK, NIST, Federal Register, the EU bodies, and the other ministries and agencies marked `government` | `policy`, or `regulation` if Step 1b applies | government-source override |
+| Any story with `marker = incident` (a confirmed AI incident: a story the pipeline had filed as `news`, `tool` or `policy`, from any source except the AI Incident Database's own cards and official records), or the AI Incident Database itself | `news` | incidents set to news (`store.mark_incident`) |
+| An infrastructure source: DCNN, Data Center POST, Data Center Knowledge, Techerati, W.Media, POWER Magazine, Canary Media, **GOV.UK (data centres)** and the others in the infra group. GOV.UK (data centres) is an infra source, **not** a government one, so its stories are `infra` | `infra` | infra source default |
+| A government source: a source marked `government` in `sources.py`, such as GOV.UK, NIST, the Federal Register, the EU bodies and the other ministries and agencies (not GOV.UK (data centres), which is an infra source) | `policy`, or `regulation` if Step 1b applies | government-source override |
 | A policy group's own feed (a policy source not marked `press_clips` or `government`, such as Tech Policy Press, EFF or the EU AI Act Newsletter) | `policy`, or `regulation` if Step 1b applies | `policy_feed_keeps` |
 
 If none of these applies (news outlets, company blogs, and the `press_clips` groups CSET, AI Now and EPIC), go to Step 1.
@@ -67,6 +66,7 @@ Go down the list and stop at the **first** "yes".
 
 1. **a. Is it about governments, courts or politics?** This includes regulators, enforcement, fines, bans, official investigations, courts and lawsuits, copyright and antitrust cases, guidance, frameworks, elections, export controls and national security. Standards are **not** in this list: see the standards rule in step 2. If yes, go to 1b.
    **b. Does it report a proposal (bill, draft, consultation) or an adopted law (passed, signed, in force, executive order), with a named country or state?** If yes, it's `regulation`. If no, it's `policy`.
+   **A source's own country counts as named.** When the headline names no place, `apply_regulation` falls back to the source's own country (`default_jurisdictions`). Every source marked `government` has one: NIST, Federal Register and Consumer Financial Protection Bureau (US), GOV.UK and UK AI Security Institute (GB), Ministry of Science and ICT (KR), Ministry of Digital (MY), Innovation, Science and Economic Development Canada (CA), the EU bodies (EU), Bundesregierung (DE), DINUM (FR), AESIA (ES) and MCTI (BR). So a proposal from one of these sources is `regulation` even when the headline names no place.
 2. **Does it launch something?** A product, model, feature or open-source release. If yes, it's `tool`. Exceptions, each `news` (unless step 3 applies):
    - a post from a `no_releases` source (Epoch AI, Lil'Log, METR, Simon Willison): commentary on a launch is not the launch;
    - a company blog post that launches nothing (a deal, a person, a programme, a guide, a customer story);
@@ -78,7 +78,8 @@ Go down the list and stop at the **first** "yes".
 
 | Situation | Label | Why |
 |---|---|---|
-| A government's own publication about chips or data centres | `policy` (or `regulation` by step 1b) | Step 0: the government-source rule comes before infra |
+| A publication about chips or data centres from a source marked `government` | `policy` (or `regulation` by step 1b) | Step 0: the government-source rule comes before infra |
+| A story from GOV.UK (data centres) | `infra` | Step 0: it's an infra source, not a government one |
 | A news story about a government stake or subsidy in a chip company | `policy` | Step 1a comes before step 3, and chips alone aren't infra |
 | A chip company's earnings, deal or launch, with no data centre in the headline | `news` or `tool` | Chips on their own are not infra |
 | A data centre company's funding round or loan, from a news outlet | `infra` | Step 3: the headline is about a data centre |
@@ -88,11 +89,10 @@ Go down the list and stop at the **first** "yes".
 | A news story or company post about a standard or standards body, with no government angle | `news` | Standards rule in step 2: never `tool` |
 | A `press_clips` group's repost about a standard | `policy` | Standards rule in step 2 |
 | A consultation on proposed rules, with a named country | `regulation` | Counts as a proposal |
-| A request for information from a government agency | `policy` | Treated as an investigation, not a proposal |
+| A request for information from a government agency | `policy` | Not a proposal or law, so `policy` either way. (The pipeline's pattern catches "requests information" but not "request for information"; the label is the same.) |
 | A news report of a law passed or coming into force, with a named state or country | `regulation` | Step 1b applies to news stories too |
-| A confirmed AI incident (`marker = incident`), whatever the source | `news` | Step 0 |
-| A scholar's expert piece (`marker = expert`) | `research` | Step 0 |
-| A news article about a study or paper | `news` | Only research sources and expert pieces are `research` |
+| A confirmed AI incident (`marker = incident`) | `news` | Step 0 |
+| A news article about a study or paper | `news` | Only research sources are `research` |
 | A company's own investigation, with no government or court | `news` | Not a government |
 | A lawsuit or court case, including one between companies (for example over copyright) | `policy` | Courts are policy; only a public authority's lawsuit also counts as enforcement |
 | A software feature with "governance" or "compliance" in its name | `tool` | It launches a feature; the word alone doesn't make it policy |
@@ -128,7 +128,7 @@ Go down the list and stop at the **first** "yes".
 
 | Question | Answer | Pipeline rule |
 |---|---|---|
-| 1. A news article about one specific paper | `news` | Only research sources and expert pieces are `research` |
+| 1. A news article about one specific paper | `news` | Only research sources are `research` |
 | 2. A news report of a law passed or in force | `regulation`, when a country or state is named | `apply_regulation` |
 | 3. Frameworks, consultations, requests for information | Frameworks and guidance: `policy`. Consultations: `regulation`. Requests for information: `policy` | `regulatory_action` |
 | 4. Data centre business with no clear AI angle | Counts as AI (`not_ai = 0`) | A data-centre story counts as AI's infrastructure |
@@ -146,7 +146,7 @@ Labelling is done **blind**: the sheet doesn't show the stored category, so the 
 | `summary` | Story summary |
 | `source` | Source name |
 | `source_group` | The source's group, for Step 0: official records, research, infra, government, policy feed, `press_clips`, `no_releases`, company blog, news outlet, incident database |
-| `marker` | `expert` or `incident` when `items.action` has one of those values, otherwise blank. Other `action` values (such as `proposal` or `law`) are **not** shown, because they would reveal a `regulation` label |
+| `marker` | `incident` when `items.action` is `incident`, otherwise blank. Other `action` values (such as `proposal` or `law`) are **not** shown, because they would reveal a `regulation` label |
 | `label` | One of the six codes, chosen with this guide |
 | `step` | The step that decided it (0, 1b, 2…) |
 | `not_ai` | `1` if not AI news, otherwise `0` |
@@ -156,7 +156,7 @@ Labelling is done **blind**: the sheet doesn't show the stored category, so the 
 To keep the stored category hidden:
 
 - **Drafted summaries are blanked.** When a publisher gives no summary, the pipeline writes one that starts with the category, such as "A proposal in Nigeria." or "Industry news about …". Any summary where `brief.is_draft(summary)` is true is left blank in the sheet.
-- **Only two `action` values are shown**, in the `marker` column (see above).
+- **Only one `action` value is shown** (`incident`), in the `marker` column (see above).
 - **Rows are shuffled** across categories, so the order gives no clue about the stored category.
 
 **After labelling is finished**, the stored `category` is joined back on `id`, and the comparison runs only then. Each disagreement is tagged with the pipeline path that most likely set the wrong category:
@@ -171,7 +171,6 @@ To keep the stored category hidden:
 - `press_clips`: the check on a policy group's reposted press coverage
 - `apply_regulation`: the move from policy to regulation
 - `official_sources`: an official record sorted by `bills/`
-- `expert`: an expert piece set to research
 - `incident`: an incident set to news
 - `other`: any other pipeline rule, named in the note
 
@@ -181,4 +180,5 @@ To keep the stored category hidden:
 - **What it measures directly:** for each stored category, how often that category is right when the pipeline assigns it (precision).
 - **What it doesn't measure directly:** how many stories that truly belong to a category are filed somewhere else (recall). Recall can only be **estimated**, by re-weighting each stratum to its real size from the table above. Those estimates will be uncertain, especially for small categories such as `regulation`, and the report will show them with that caveat.
 - **Overall accuracy** will be re-weighted to the real category mix, so it reflects what readers actually see.
+- **With and without Step 0 rows:** stories decided by Step 0 (source rules and the incident marker) agree with the pipeline by design. An infra-source story is always `infra`, and an arXiv paper is always `research`. These rows push accuracy up, especially for `research` and `infra`. The report will show every figure **twice**: for all labelled stories, and for the stories decided at Steps 1 to 4 only.
 - **Consistency check:** re-label 50 stories a few days later without looking at the first labels, and report how often the two labels match.
