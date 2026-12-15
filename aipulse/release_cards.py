@@ -415,6 +415,8 @@ RELEASES = [
      "https://the-decoder.com/google-releases-gemini-transcribe-1-and-gemini-transcribe-live-1-with-lower-prices-and-fewer-errors/", ""),
     ("2026-12-11", "OpenAI", "GPT-6.3 Astra", "Closed", "", "", "", "", False, "$8 / $40",
      "https://openai.com/index/introducing-gpt-6-3-astra", ""),
+    ("2026-12-12", "DeepSeek", "DeepSeek V4.1 Flash 1214", "Open", "", "MIT", "", "", False, "",
+     "https://api-docs.deepseek.com/news/news261214", "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"),
 ]
 # what each release is for, from its story: "General" reads and writes text (images or audio too, for some);
 # the rest do one job. The adoption planner lists a model only for the jobs its kind can do
@@ -484,6 +486,7 @@ KIND = {
     "Gemini Omni 1.1 Flash": "Video",
     "Gemini 3.8 Flash TTS and Flash-Lite TTS": "Voice",
     "Nemotron 3 Diarization": "Voice",
+    "DeepSeek V4.1 Flash 1214": "General",
     "Nemotron-Labs-Image-30B-A3B": "Image",
     "Lyria 3.5": "Music",
     "WeatherNext Cyclones and WeatherNext 2-mini": "Forecasting",
@@ -1095,10 +1098,16 @@ LEFT_OUT = {
         "ZAYA1.5-8B-Diffusion: lab not on the watchlist",
     "https://pandaily.com/qwen-svg-pure-code-unified-image-video-text-audio-generation":
         "Qwen-SVG: a research system with a technical report and no model weights, kind unclear",
+    "https://the-decoder.com/molmo-3-brings-open-source-3d-spatial-understanding-to-compact-vision-models/":
+        "Molmo 3: lab not on the watchlist",
+    "https://pandaily.com/aixcoder-aixdecision-4b-open-source-software-engineering-decision-model":
+        "aiXdecision-4B: lab not on the watchlist",
+    "https://pandaily.com/unitree-robotskills-open-source-robot-skill-library":
+        "RobotSkills: lab not on the watchlist, and a skill library, not a model",
 }
 # the newest day every story was read for RELEASES and LEFT_OUT; the candidates start after it. The daily job moves
 # it on to the last day it checked, so stories that aren't model releases need no entry
-CHECKED_TO = "2026-12-11"
+CHECKED_TO = "2026-12-12"
 WINDOW = 3  # days a release has to be reported by a second outlet; a story is checked once they are over
 # a headline from another stream that may be a model release: a release word and a model (the word, weights, or a
 # name with a version number: "Grok 4.7", "Kimi K3", "GLM-5.3"), and not hardware, a product plan or a platform
