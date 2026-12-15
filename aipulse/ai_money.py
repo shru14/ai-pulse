@@ -234,6 +234,8 @@ SKIPPED: dict[str, str] = {
         "loan",
     "https://www.channelnewsasia.com/business/amds-openai-meta-chip-deals-trigger-1-billion-quarterly-charge-6519501":
         "public company's results",
+    "https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia/":
+        "round size not given, only the CEO's word"
 }
 # the newest day every story was read for the lists above; the daily candidates start after it
 CHECKED_TO = "2026-10-20"
