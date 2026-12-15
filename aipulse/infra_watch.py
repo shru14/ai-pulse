@@ -164,6 +164,7 @@ BUILDS: list[tuple[str, ...]] = [
     ("https://w.media/edgeconnex-commits-e3-billion-to-data-center-project-in-vaasa-finland/", "EdgeConneX", "Finland", "Vaasa", "", "€3bn (US$ 3.26bn)", "building"),
     ("https://w.media/cdc-moves-to-take-over-hyperdcs-480mw-moorabool-data-centre-proposal/", "CDC Data Centres, taking over HyperDC's proposal", "Australia", "Moorabool, near Geelong, Victoria", "480 MW", "", "announced"),
     ("https://w.media/resolven-targets-1-05-gw-with-first-data-center-in-telangana/", "Resolven", "India", "Telangana", "1.05 GW", "", "announced"),
+    ("https://dcnnmagazine.com/projects-and-infrastructure/apatura-submits-plans-for-550mw-scotland-data-centre/", "Apatura", "UK", "Ravenscraig, North Lanarkshire, Scotland", "550 MW", "More than £1.3bn", "announced"),
 ]
 
 # Power: a deal or plan to power data centres. (story, who, power from, what it powers, size, status)
@@ -388,6 +389,20 @@ LEFT_OUT: set[str] = {
     "https://www.engadget.com/2341643/missouri-senator-proposes-a-one-year-moratorium-on-ai-data-center-construction/",  # a proposal, not yet decided
     "https://www.foodandwaterwatch.org/press/2026/12/07/180-groups-to-congress-reject-egregious-data-center-loophole-amendment-to-baaja/",  # groups' call to Congress; no decision
     "https://www.datacenterknowledge.com/edge-data-centers/spacex-approval-boosts-the-push-for-orbital-data-centers",  # computing in orbit, not a data centre on the ground; same as the FCC story left out
+    "https://w.media/malaysia-scrutinizes-data-center-phantom-demand-as-planned-capacity-approaches-23-gw/",  # an official's stated intent to claw back power allocations, no formal decision
+    "https://www.channelnewsasia.com/singapore/aws-expand-data-centre-capacity-ai-adoption-mou-6714666",  # can't read to check
+    "https://www.businesskorea.co.kr/news/articleView.html?idxno=283703",  # industry overview of floating data centres; the one project (SHI, unnamed US developer, Texas) has no signing or developer named; MOUs are technology deals
+    "https://www.thelec.net/news/articleView.html?idxno=16440",  # about AI code watermarking, not data centres
+    "https://elevenlabs.io/blog/qida",  # a company's AI interview-agent case study, not data centres
+    "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/",  # AI cyberattack research, not data centres
+    "https://www.itweb.co.za/article/ai-spots-ai-in-financial-regulators-ai-discussion-paper/kYbe9MXbBN4vAWpG",  # AI discussion paper, not data centres
+    "https://the-decoder.com/anthropics-unreleased-internal-model-reasoned-about-how-its-answers-would-change-future-training-updates-before-post-training-even-started/",  # AI model research, not data centres
+    "https://www.xataka.com/robotica-e-ia/richard-socher-ceo-recursive-experto-automejora-recursiva-no-hay-camino-ia-termine-humanidad",  # interview, not data centres
+    "https://www.thelec.net/news/articleView.html?idxno=16417",  # an Ethernet standard, equipment, not a build, power deal or decision
+    "https://olhardigital.com.br/2026/12/14/pro/empresa-de-trump-aposta-em-energia-nuclear-para-abastecer-data-centers-de-ia/",  # Trump Media and TAE fusion merger; no data centre, place or size named
+    "https://datacenterpost.com/five-questions-to-ask-before-you-put-gas-turbines-behind-the-meter/?utm_source=rss&utm_medium=rss&utm_campaign=five-questions-to-ask-before-you-put-gas-turbines-behind-the-meter",  # opinion and explainer
+    "https://datacenterpost.com/data-centers-are-now-on-the-grids-front-line-so-their-backup-batteries-should-be-planned-for-the-worst-day/?utm_source=rss&utm_medium=rss&utm_campaign=data-centers-are-now-on-the-grids-front-line-so-their-backup-batteries-should-be-planned-for-the-worst-day",  # opinion and explainer on backup batteries
+    "https://w.media/black-box-secures-us-500-million-project-from-large-hyperscaler/",  # a fibre and network services contract for a hyperscaler's data centre, not a new build
 }
 
 # a headline that may be a build (a size or an amount beside a data centre), a power deal, or a decision
