@@ -268,6 +268,12 @@ CHECKED: dict[str, dict] = {
 # Stories from SINCE checked and left out, so `python -m aipulse press` doesn't list them again: not about one paper,
 # or about a company page, blog post, poll or report, or the paper couldn't be found or checked.
 LEFT_OUT = {
+    "https://the-decoder.com/chatgpt-and-claude-often-keep-using-personal-details-after-agreeing-to-forget-them/",  # can't read to check (paywalled; the readable opening names no paper), paper not found
+    "https://www.sciencedaily.com/releases/2026/12/261213004652.htm",  # can't read to check (a review article in Nature Reviews Rheumatology; the publisher page refuses us, so its abstract was not read)
+    "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",  # a company blog post (Google DeepMind), several case studies, not one paper
+    "https://cloud.google.com/blog/products/media-entertainment/same-gpus-27x-faster-how-snap-accelerated-recommendation-rl-with-gke/",  # a company blog post (Google Cloud customer case study), no paper
+    "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",  # a company data report (Google / MIT FutureTech PDF on Google's own site, with a survey), not on a preprint server or in a journal
+    "https://the-decoder.com/this-developer-got-a-real-college-diploma-while-an-ai-agent-handled-his-coursework-and-exams/",  # a news item on a personal essay, no paper
     "https://the-decoder.com/nearly-every-scenario-in-anthropics-new-paper-ends-in-an-ai-explosion-by-2029/",  # a company page (a working paper on Anthropic's own website, not a preprint server or journal)
     "https://research.google/blog/10-years-from-a-landmark-paper-to-one-million-ai-eye-screenings/",  # a company blog post (Google Research), not a paper
     "https://www.sciencedaily.com/releases/2026/12/261202080923.htm",  # more than one paper (the story covers two Nature studies and cites only one)
