@@ -82,6 +82,23 @@ def maker(model: str) -> tuple[str, str]:
 
 # Every document the page shows, read by hand on the publisher's own pages. Checked 15 Oct 2026.
 DOCS: list[dict] = [
+    dict(date='2026-12-15', by='METR', kind='eval',
+         title='Measuring AI Abilities to Conceal and Detect Off Task Actions',
+         url='https://metr.org/blog/2026-12-15-monitorability/',
+         original='https://metr.org/monitorability-paper.pdf',
+         models=(), risks=('misalign',),
+         abstract=('Understanding how well AI agents can conceal their actions, and how well AI monitors can detect '
+                   'them, is an important part of assessing the overall risk posed by fron- tier AI development. '
+                   'Although several AI model system cards report evaluations of such capabilities, differences in '
+                   'experimental setups and limited comparable data across model releases make it difficult to track how '
+                   'each capability improves over time and how the offense and defense balance changes. In this work, we '
+                   'evaluate 13 models as agents and 27 as monitors across 491 pairs of main and side tasks from '
+                   'SHUSHCAST and LinuxArena to track progress from August 2024 to July 2026. Agents receive a main task '
+                   'and a side task, while monitors are told only the main task and asked to detect off task actions. We '
+                   'fit a simple statistical model to 1.64 million observations across 367,000 (agent, monitor, task '
+                   'pair) combinations under four conditions in which agent reasoning is disabled, hidden from monitors, '
+                   'shown in summary, or shown in full. In the hidden and no reasoning conditions, agents are explicitly '
+                   'instructed to conceal the side task. …')),
     dict(date='2026-12-11', by='OpenAI', kind='card',
          title='GPT-6.3 Astra System Card',
          url='https://deploymentsafety.openai.com/gpt-6-3-astra',
@@ -1887,6 +1904,7 @@ LEFT_OUT: set[str] = {
     'https://www.anthropic.com/research/honeytokens',  # defensive security technique for containing agents, not a test of models or a safety framework
     'https://www.anthropic.com/research/claude-electronics-design',  # capability showcase (Claude designing electronics), not a safety evaluation
     'https://www.anthropic.com/research/claude-black-hole-physics',  # science results (Claude on black-hole physics), not a safety document
+    'https://the-decoder.com/anthropic-rejects-uk-parliaments-second-request-for-unredacted-ai-safety-report/',  # news about METR's 5 November report on Anthropic's AI R&D acceleration, already in DOCS
 }
 
 # a story that may be a safety document: from a publisher the hub reads, or a headline naming one
