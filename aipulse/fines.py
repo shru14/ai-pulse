@@ -137,6 +137,9 @@ OFFICIAL = ("garanteprivacy.it", "ftc.gov", "sec.gov", "gov.br", "cnil.fr", "dpa
 LEFT_OUT: dict[str, str] = {
     "https://www.businesskorea.co.kr/news/articleView.html?idxno=282367":
         "KFTC → Apple, 2026-11-27: an examiner's report seeks a fine, not yet decided by the commission",
+    "https://www.channelnewsasia.com/business/exclusive-google-pay-1-billion-let-schools-opt-out-ai-mode-in-ftc-"
+    "settlement-6720971":
+        "FTC → Google, 2026-12-16: can't read to check",
 }
 
 # the newest day every story was read for the lists above; the candidates start after it
