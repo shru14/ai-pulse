@@ -28,7 +28,7 @@ from . import code_links, kind_pages, pages, rss
 
 PATH = "new-tests-for-ai/"
 SINCE = "2026-07-17"
-CHECKED_TO = "2026-12-11"
+CHECKED_TO = "2026-12-16"
 QUESTION = "What are researchers testing AI on, and how far short do the best models fall?"
 # the Research stream's subjects (kind_pages.SUBJECTS), without "Benchmarks and evaluation": every row is one
 SUBJECTS = {k: label for k, (label, _, _) in kind_pages.SUBJECTS.items() if k != "benchmarks"}
@@ -644,6 +644,34 @@ TESTS: dict[str, tuple[str, str, str, str, str, float | None]] = {
         "across 2,413 scenarios.",
         "Performance drops sharply on the most complex scenarios; making the tool arguments is the main bottleneck",
         "", None),
+    "https://arxiv.org/abs/2612.25045": (
+        "NavMoments", "robotics",
+        "Whether image-reading AI models can make each step-by-step decision a navigating robot needs: where it can go "
+        "now, where to go next, and whether it is on track.",
+        "In real scenes only six of 16 models beat image-blind baselines on all tasks; the strongest open-weight "
+        "models trail leading proprietary ones by 14 to 38 percentage points", "", None),
+    "https://arxiv.org/abs/2612.11004": (
+        "AV-DuplexBench", "speech",
+        "Whether live audio-and-video assistants know when to change what they are doing, and when to keep going, "
+        "while they speak or stay silent (845 clips, nine tasks).",
+        "Current models struggle to ground their decisions in continuous video, especially while speaking, and fail "
+        "to balance timely change with steady behaviour", "", None),
+    "https://arxiv.org/abs/2612.19826": (
+        "RELEVER", "language-models",
+        "Whether search models can find the passages that actually state a given fact linking two things, not just "
+        "passages on a similar topic (1,100 queries over 1.08M Wikipedia paragraphs).",
+        "The top retriever reaches a Precision@R of only 0.245", "ColBERTv2", None),
+    "https://arxiv.org/abs/2612.22462": (
+        "EarthArena", "agents",
+        "AI agents carrying out long, multi-step Earth-observation science tasks taken from 36 published papers "
+        "(129 tasks).",
+        "The best configuration reaches a case-averaged Rubric score of 43.92", "", None),
+    "https://arxiv.org/abs/2612.22794": (
+        "PreferTripPlan", "agents",
+        "Whether models can plan a multi-day, multi-city trip that follows a person's stated preferences, such as "
+        "priorities and trade-offs.",
+        "The best model gets 20.9% preference-compliant plans by direct planning; 31.1% with a retrieve-and-repair "
+        "loop using verifier feedback", "", 31.1),
 }
 # papers checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT: dict[str, str] = {
@@ -710,6 +738,8 @@ LEFT_OUT: dict[str, str] = {
         "summary of its abstract could be read",
     "https://www.amazon.science/publications/does-the-llm-earn-its-place-benchmark-validity-and-a-deployable-cascade-for-llm-based-cve-triage":
         "mainly a cheap rule-plus-model method for sorting security flaws (a cascade), not a new test",
+    "https://www.amazon.science/publications/beyond-demographic-discrimination-benchmarking-normative-descriptive-calibration-in-llms":
+        "only a summary of the abstract could be read, so what it tests and its best result can't be checked",
 }
 # Tests a later paper beat, by the test's address in TESTS: (the later paper's address, the day arXiv announced it, what
 # it reports in its abstract's own numbers and words, and who got it as the abstract names them). A test counts as beaten
@@ -726,7 +756,7 @@ BEATEN: dict[str, tuple[str, str, str, str]] = {
         "https://arxiv.org/abs/2611.25543", "2026-11-19", "55.9% of the same 213 tasks",
         "the authors' own auditor, a swarm of small explorers with a frontier model reviewing their reports"),
 }
-BEATS_CHECKED_TO = "2026-12-10"
+BEATS_CHECKED_TO = "2026-12-15"
 _ATOM = {"a": "http://www.w3.org/2005/Atom"}
 _MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
