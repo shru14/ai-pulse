@@ -164,6 +164,8 @@ BUILDS: list[tuple[str, ...]] = [
     ("https://w.media/edgeconnex-commits-e3-billion-to-data-center-project-in-vaasa-finland/", "EdgeConneX", "Finland", "Vaasa", "", "€3bn (US$ 3.26bn)", "building"),
     ("https://w.media/cdc-moves-to-take-over-hyperdcs-480mw-moorabool-data-centre-proposal/", "CDC Data Centres, taking over HyperDC's proposal", "Australia", "Moorabool, near Geelong, Victoria", "480 MW", "", "announced"),
     ("https://w.media/resolven-targets-1-05-gw-with-first-data-center-in-telangana/", "Resolven", "India", "Telangana", "1.05 GW", "", "announced"),
+    ("https://w.media/title-formosa-plastics-group-plans-to-invest-us-4-5-billion-in-an-80-mw-ai-data-center/", "Formosa Plastics Group, with Fubon Financial Holdings", "Taiwan", "Longde plant, Yilan County", "80 MW", "30 billion yuan (US$ 4.5 billion)", "announced"),
+    ("https://w.media/equinix-breaks-ground-on-24-mw-il5-data-center-in-istanbul/", "Equinix", "Türkiye", "Istanbul", "24 MW", "", "building"),
 ]
 
 # Power: a deal or plan to power data centres. (story, who, power from, what it powers, size, status)
@@ -247,6 +249,7 @@ DECISIONS: list[tuple[str, ...]] = [
     ("https://w.media/queenslands-data-centre-rules-leave-key-questions-over-power-water-and-approvals/", "Australia", "Western Downs, Queensland", "Queensland Government (Deputy Premier Jarrod Bleijie)", "Directed Western Downs Regional Council not to decide Zerra DC's 1.44 GW data-centre application for 60 business days", "paused"),
     ("https://www.xataka.com/empresas-y-economia/belgica-dice-no-a-google-segunda-vez-dos-semanas-centro-datos-que-paso-60-a-160-mw", "Belgium", "Écaussinnes, Hainaut", "Walloon Region", "Refused the building permit for Google's data centre, changed from 60 MW to 162 MW", "blocked"),
     ("https://www.404media.co/arizona-county-approved-elon-musks-50-billion-data-center-after-9-hour-meeting/", "US", "Cochise County, Arizona", "Cochise County Planning and Zoning board", "Approved, 7-2, a land-use permit for SpaceX's US$ 50bn data centre; a building permit is still needed", "approved"),
+    ("https://dcnnmagazine.com/news/toronto-approves-one-year-data-centre-moratorium/", "Canada", "Toronto", "Toronto City Council", "Voted 22-2 for a one-year moratorium on new hyperscale data centres", "paused"),
 ]
 
 # Infra stories from after CHECKED_TO checked and left out of all three tables
@@ -388,6 +391,11 @@ LEFT_OUT: set[str] = {
     "https://www.engadget.com/2341643/missouri-senator-proposes-a-one-year-moratorium-on-ai-data-center-construction/",  # a proposal, not yet decided
     "https://www.foodandwaterwatch.org/press/2026/12/07/180-groups-to-congress-reject-egregious-data-center-loophole-amendment-to-baaja/",  # groups' call to Congress; no decision
     "https://www.datacenterknowledge.com/edge-data-centers/spacex-approval-boosts-the-push-for-orbital-data-centers",  # computing in orbit, not a data centre on the ground; same as the FCC story left out
+    "https://dcnnmagazine.com/investment-and-business/principal-acquires-polish-data-centre-for-e28-4m/",  # sale of an existing data centre
+    "https://www.foodandwaterwatch.org/press/2026/12/16/food-water-watch-decries-governor-hochuls-effort-to-gut-data-center-moratorium-bill/",  # advocacy group's press release; no decision
+    "https://www.fayerwayer.com/internet/2026/12/15/pampa-y-kaszek-preparan-un-centro-de-datos-de-ia-en-la-patagonia-por-unos-us10000-millones-segun-medios-argentinos/",  # press reports, not an official announcement; its own words: nothing is official
+    "https://w.media/sen-hawley-introduces-bills-to-impose-data-center-moratorium-and-restrict-ai-chip-exports-to-china/",  # a proposal, not yet decided
+    "https://datacenterpost.com/energization-day-is-a-handoff-problem-keeping-lockout-tagout-and-permits-clear-between-gc-trades-and-owner/?utm_source=rss&utm_medium=rss&utm_campaign=energization-day-is-a-handoff-problem-keeping-lockout-tagout-and-permits-clear-between-gc-trades-and-owner",  # explainer, no single project or decision
 }
 
 # a headline that may be a build (a size or an amount beside a data centre), a power deal, or a decision
