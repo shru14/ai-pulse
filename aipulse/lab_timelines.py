@@ -372,6 +372,22 @@ LEFT_OUT = {
         "A company's IPO, not a model price change",
     "https://siliconangle.com/2026/11/18/googles-latest-midtier-model-gemini-4-neon-is-three-times-faster-than-carbon-and-wins-on-some-metrics/":
         "A new model's launch, not a change to an existing model's price",
+    "https://the-decoder.com/deepseeks-newest-model-beat-rivals-on-hacking-performance-and-price/":
+        "A benchmark result with cost per solved task, no API price change stated",
+    "https://the-decoder.com/google-opens-background-computer-use-to-free-gemini-mac-users/":
+        "A consumer app feature, not a model price or place change",
+    "https://www.xataka.com/robotica-e-ia/que-ese-monigote-que-acaba-aparecer-tu-whatsapp-que-puedes-hacer-agente-ia-muse":
+        "An AI agent app in WhatsApp, not a model reaching new places",
+    "https://openai.com/business/customer-stories/meesho-code-review-codex":
+        "A customer story, not a model price or place change",
+    "https://olhardigital.com.br/2026/12/15/pro/nvidia-suspende-envio-de-chips-de-ia-autorizados-pelos-eua-a-china/":
+        "Chip exports, not an AI model price, place or withdrawal",
+    "https://www.engadget.com/2345900/court-docs-detail-meta-plan-to-buy-millions-of-dollars-worth-of-books-for-ai-training/":
+        "Court documents on training data, not a model price or place change",
+    "https://www.microsoft.com/en-us/research/blog/small-model-edits-can-remove-ai-refusal-behavior-but-a-training-based-defense-persists/":
+        "A research post, not a model price or place change",
+    "https://datacenterpost.com/tee-up-for-a-purpose-the-first-annual-nomad-ho%ca%bbohui-invitational-comes-to-o%ca%bbahu/?utm_source=rss&utm_medium=rss&utm_campaign=tee-up-for-a-purpose-the-first-annual-nomad-ho%25ca%25bbohui-invitational-comes-to-o%25ca%25bbahu":
+        "A data centre company's golf event, not a model price or place change",
 }
 # the newest day every story was read for PRICES, PLACES and LEFT_OUT; the daily job moves it on
 CHECKED_TO = "2026-10-18"
