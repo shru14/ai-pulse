@@ -22,7 +22,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from . import classify, money
 
-CHECKED_TO = "2026-12-10"  # stories up to this day are checked
+CHECKED_TO = "2026-12-16"  # stories up to this day are checked
 GAP = 30  # days before a company can be featured again
 REASONS = ("Concept", "Revenue", "Business model")  # why it's here
 
@@ -92,6 +92,11 @@ PROFILES: list[tuple[str, str, str, str, str, str, str, str, str]] = [
      "It says it reached that revenue within its first 12 months, and has now raised a $4M seed round.",
      "https://siliconangle.com/2026/12/09/ai-sales-agent-startup-gojiberry-raises-4m-after-hitting-5m-in-recurring-revenue/",
      "SiliconANGLE"),
+    ("2026-12-16", "Freebuff", "A free AI assistant and coding agent, built on open-source models, that builds apps, games and websites.",
+     "Advertisers pay: text ads above the prompt box cover model usage, instead of subscriptions or API fees; "
+     "the story gives no prices.", "$15 million raised in total, reported", "Business model",
+     "It pays for model usage with ads shown to users instead of charging them, and plans ads an agent can act on.",
+     "https://techcrunch.com/2026/12/15/freebuff-raises-15m-as-it-bets-ads-can-pay-for-free-ai-tools/", "TechCrunch"),
 ]
 
 # A company's official website, checked by hand, for the front page's tile and the email's company box
@@ -159,6 +164,28 @@ LEFT_OUT: list[str] = [
     "https://siliconangle.com/2026/12/09/exa-raises-500m-more-to-help-ai-applications-search-the-web/",
     # Picked another today (story not read in full)
     "https://yourstory.com/2026/12/geo-ai-startup-curium-funding-general-catalyst-nexus-venture-partners",
+    # Picked another today
+    "https://siliconangle.com/2026/12/15/after-almost-folding-freebuff-gets-a-second-lease-on-life-with-13-3m-in-funding/",
+    # Big tech's financing, not a startup's news: Nvidia and Oracle
+    "https://www.channelnewsasia.com/business/nvidia-provided-oracles-157-billion-equipment-financing-semafor-reports-6718741",
+    # Not an AI maker: a fintech's raise (Ramp)
+    "https://techcrunch.com/2026/12/16/ramps-valuation-nearly-doubles-in-six-months-with-3b-raise/",
+    # Not one company's news: what India's AI startups need to grow
+    "https://yourstory.com/2026/12/compute-customers-policy-ai-indias-startups-need-grow",
+    # Not an AI maker: cooling for AI chips
+    "https://techcrunch.com/2026/12/14/kara-raises-8-2m-to-cool-ai-chips-with-lab-grown-diamonds/",
+    # Picked another today (story not read in full)
+    "https://www.wamda.com/2026/12/codebase-technologies-secures-5-million-accelerate-ai-adoption-banking",
+    # Picked another today (story not read in full)
+    "https://siliconangle.com/2026/12/16/superdial-bags-38-5m-in-funding-to-automate-communications-between-healthcare-providers-and-insurers/",
+    # Picked another today (story not read in full)
+    "https://latamlist.com/jumpad-raises-2-6m-in-seed-funding/",
+    # Picked another today (story not read in full)
+    "https://siliconangle.com/2026/12/15/ai-agent-swarm-startup-all-purpose-raises-180m-from-prominent-investors/",
+    # Picked another today (story not read in full)
+    "https://siliconangle.com/2026/12/15/ai-startup-aesona-raises-6-2m-to-try-and-prevent-a-world-where-disagreement-doesnt-exist/",
+    # Picked another today (story not read in full)
+    "https://yourstory.com/2026/12/astrm-intelligence-labs-bags-83m-to-build-ai-powered-battlefield-tech",
 ]
 
 _REVENUE = re.compile(r"\b(revenue|ARR|annuali[sz]ed|run[- ]rate|profitab\w*|customers|subscribers|paying users)\b", re.I)
