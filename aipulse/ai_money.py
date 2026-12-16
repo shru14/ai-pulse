@@ -234,6 +234,16 @@ SKIPPED: dict[str, str] = {
         "loan",
     "https://www.channelnewsasia.com/business/amds-openai-meta-chip-deals-trigger-1-billion-quarterly-charge-6519501":
         "public company's results",
+    "https://w.media/title-formosa-plastics-group-plans-to-invest-us-4-5-billion-in-an-80-mw-ai-data-center/":
+        "plans; a company's own data-centre build",
+    "https://www.channelnewsasia.com/business/nvidia-provided-oracles-157-billion-equipment-financing-semafor-reports-6718741":
+        "can't read to check",
+    "https://www.fayerwayer.com/internet/2026/12/15/pampa-y-kaszek-preparan-un-centro-de-datos-de-ia-en-la-patagonia-por-unos-us10000-millones-segun-medios-argentinos/":
+        "plans from press reports; no signed deal",
+    "https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/":
+        "round of $200M, under $1B",
+    "https://www.siliconrepublic.com/start-ups/perplexity-hits-35bn-valuation-in-latest-round-says-ceo-ai":
+        "can't read to check",
 }
 # the newest day every story was read for the lists above; the daily candidates start after it
 CHECKED_TO = "2026-10-20"

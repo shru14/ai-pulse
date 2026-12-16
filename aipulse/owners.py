@@ -287,6 +287,14 @@ LEFT_OUT = {
         "ChatGPT usage limits story; no investment or stake",
     "https://the-decoder.com/openai-struggles-to-close-20-billion-funding-round-as-investors-balk-at-its-valuation-and-13-5-billion-loss/":
         "Round not closed; reportedly struggling, no investor named",
+    "https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/":
+        "Goodfire is a safety-research startup, not stated to make AI models; no per-investor amounts",
+    "https://techpolicy.press/anthropics-pledge-raises-a-bigger-question-who-defines-the-public-good":
+        "opinion piece; no new company stake in an AI lab",
+    "https://www.fayerwayer.com/internet/2026/12/15/accionistas-de-tesla-demandan-a-musk-mientras-spacex-arrienda-su-capacidad-de-computo-a-anthropic-y-google/":
+        "same as SpaceX in xAI and Tesla in xAI; compute leases, no share",
+    "https://www.siliconrepublic.com/start-ups/perplexity-hits-35bn-valuation-in-latest-round-says-ceo-ai":
+        "can't read to check",
 }
 
 
