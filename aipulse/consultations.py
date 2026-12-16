@@ -148,6 +148,8 @@ LEFT_OUT: dict[str, str] = {
         "a company's own framework, no government asking the public",
     "https://www.gov.uk/government/consultations/ai-chatbots-closing-gaps-and-updating-the-online-safety-acts-illegal-content-duties":
         "on the UK list",
+    "https://www.congress.gov/bill/119th-congress/house-bill/2385":
+        "a bill in Congress, no government body asking the public for views",
 }
 # a headline that may report a consultation: the words governments use for asking the public
 _ASKS = re.compile(r"\b(consult(s|ed|ing|ation|ations)?|public comments?|call for (evidence|views|input|comments?)|"
