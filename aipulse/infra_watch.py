@@ -200,6 +200,7 @@ POWER: list[tuple[str, ...]] = [
     ("https://w.media/skylab-upsizes-south-australia-data-centre-to-1-2gw-adds-up-to-840mw-gas-plant/", "Skylab Australia", "gas", "An on-site gas plant for its planned data centre at Cooke Plains, South Australia", "Up to 840 MW", "planned"),
     ("https://w.media/amazon-secures-114-mw-renewable-energy-supply-for-malaysian-data-centers/", "Solarvest, for Amazon Data Services Malaysia", "renewable", "Amazon's data centre in Negeri Sembilan, Malaysia; solar with batteries on a 20-year power purchase agreement, some conditions still to be met", "114 MW", "signed"),
     ("https://w.media/datagrid-signs-transpower-agreement-for-360mva-grid-connection/", "Transpower, for Datagrid", "notstated", "A new grid substation for Datagrid's planned 300 MW campus at Makarewa, Southland, New Zealand; a signed development agreement, substation still to be built", "360 MVA", "signed"),
+    ("https://w.media/airtrunk-and-european-energy-progress-650-mw-of-proposed-renewables/", "European Energy Australia, for AirTrunk", "renewable", "AirTrunk's planned MEL3 data centre campus in Melbourne, Australia; an exclusivity agreement for renewable generation and batteries in Victoria, final negotiations and approvals still to come", "400 MW of renewables and 250 MW of batteries", "planned"),
 ]
 
 # Decisions on data centres by governments, councils, courts and grid operators; calls, protests and proposals aren't
@@ -247,6 +248,7 @@ DECISIONS: list[tuple[str, ...]] = [
     ("https://w.media/queenslands-data-centre-rules-leave-key-questions-over-power-water-and-approvals/", "Australia", "Western Downs, Queensland", "Queensland Government (Deputy Premier Jarrod Bleijie)", "Directed Western Downs Regional Council not to decide Zerra DC's 1.44 GW data-centre application for 60 business days", "paused"),
     ("https://www.xataka.com/empresas-y-economia/belgica-dice-no-a-google-segunda-vez-dos-semanas-centro-datos-que-paso-60-a-160-mw", "Belgium", "Écaussinnes, Hainaut", "Walloon Region", "Refused the building permit for Google's data centre, changed from 60 MW to 162 MW", "blocked"),
     ("https://www.404media.co/arizona-county-approved-elon-musks-50-billion-data-center-after-9-hour-meeting/", "US", "Cochise County, Arizona", "Cochise County Planning and Zoning board", "Approved, 7-2, a land-use permit for SpaceX's US$ 50bn data centre; a building permit is still needed", "approved"),
+    ("https://www.techerati.com/news-hub/wales-introduces-planning-notification-rule-for-data-centres-above-50mw/", "UK", "Wales", "Welsh Government", "Issued a rule that councils must notify Welsh Ministers before granting permission to data centres above 50 MW of electricity demand, giving ministers 28 days to step in", "review"),
 ]
 
 # Infra stories from after CHECKED_TO checked and left out of all three tables
@@ -388,6 +390,7 @@ LEFT_OUT: set[str] = {
     "https://www.engadget.com/2341643/missouri-senator-proposes-a-one-year-moratorium-on-ai-data-center-construction/",  # a proposal, not yet decided
     "https://www.foodandwaterwatch.org/press/2026/12/07/180-groups-to-congress-reject-egregious-data-center-loophole-amendment-to-baaja/",  # groups' call to Congress; no decision
     "https://www.datacenterknowledge.com/edge-data-centers/spacex-approval-boosts-the-push-for-orbital-data-centers",  # computing in orbit, not a data centre on the ground; same as the FCC story left out
+    "https://www.foodandwaterwatch.org/press/2026/12/16/east-fishkill-community-leaders-call-on-the-planning-board-to-reject-massive-data-center-proposal/",  # protest and call to reject; no decision made
 }
 
 # a headline that may be a build (a size or an amount beside a data centre), a power deal, or a decision
