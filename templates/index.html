@@ -977,14 +977,15 @@ header.top .menu-btn:hover{background:color-mix(in srgb,var(--ink) 8%,var(--bg))
 .sm-head .sm-tag{display:block;text-align:center;font:400 12.5px/1.35 var(--body);color:var(--muted);margin-top:7px}
 .side-menu .sub-close{position:static;flex:none}
 .side-menu nav{display:flex;flex-direction:column;margin:0 18px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
-.side-menu nav a.sm-tab{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;padding:12px 10px 12px 12px;
-  border-left:5px solid transparent;background:none;color:var(--ink);text-decoration:none}
+.side-menu nav a.sm-tab{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;padding:12px 10px 12px 17px;
+  background:none;color:var(--ink);text-decoration:none;transition:background-color .15s}
 .side-menu nav a.sm-tab + a.sm-tab{border-top:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}
 .sm-tab b{font:600 16px/1.2 var(--body)}
 .sm-tab span{grid-column:1;font:400 12.5px/1.35 var(--body);color:var(--muted)}
 .sm-tab img{grid-row:1/3;grid-column:2;width:48px;height:48px;object-fit:contain}
-.side-menu nav a.sm-tab:hover{border-left-color:var(--cat-f)}
-.side-menu nav a.sm-tab[aria-current]{border-left-color:var(--cat-f);background:color-mix(in srgb,var(--cat-f) 16%,var(--bg))}
+/* a tab's selector is a see-through tint over the whole block, no side bar */
+.side-menu nav a.sm-tab:hover{background:color-mix(in srgb,var(--cat-f) 9%,transparent)}
+.side-menu nav a.sm-tab[aria-current]{background:color-mix(in srgb,var(--cat-f) 16%,transparent)}
 .side-menu nav a.sm-tab[aria-current] b::after{content:"you are here";display:block;margin-top:2px;font:600 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .side-menu nav a:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
 .side-menu nav .sm-link{padding:12px 0 12px 17px;color:var(--ink);text-decoration:none;font:600 15px var(--body)}
