@@ -57,6 +57,28 @@
 .cp .terms .short{color:var(--muted);font-size:15px}
 .cp .terms .grp{display:block;color:var(--muted);font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
 @media (max-width:560px){.cp .terms li{grid-template-columns:1fr}}
+/* the glossary (glossary/ and each word): calm and readable, no bold, thin light lines, no spaced capitals (owner, 17 Dec 2026) */
+.cp.gloss-page h2:not(.mi *){font:500 20px var(--body);letter-spacing:0;text-transform:none;margin:34px 0 8px;padding:0 0 8px;border-bottom:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+.cp.gloss-page section h2:not(.mi *){font-size:18px;margin-top:26px}
+.cp.gloss-page .intro{color:var(--muted)}
+.cp.gloss-page li{border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.cp.gloss-page li a{font-weight:500}
+.cp.gloss-page .terms li{padding:14px 0}
+.cp.gloss-page .terms li > div:first-child{border:0}
+.cp.gloss-page .terms li a{font-size:16px}
+.cp.gloss-page .terms .short{color:var(--ink);font-size:15px;line-height:1.55}
+.cp.gloss-page .terms .grp{display:block;padding:0;border:0;font:400 13px var(--body);letter-spacing:0;text-transform:none;margin-top:4px}
+.cp.gloss-page .letters a{width:34px;height:34px;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:8px;font-weight:400}
+.cp.gloss-page .letters a:hover,.cp.gloss-page .letters a:focus-visible{background:#F0E442;border-color:var(--ink)}
+.cp.gloss-page .cloud{border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:10px;padding:16px 18px;gap:4px 14px}
+.cp.gloss-page .cloud a,.cp.gloss-page .cloud a.big{font-family:var(--body);font-weight:400}
+.cp.gloss-page .explain{border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:10px;border-collapse:separate;border-spacing:0;overflow:hidden}
+.cp.gloss-page .explain td{font-size:15.5px}
+.cp.gloss-page #word-stories li a{font-weight:500}
+.cp.gloss-page .more-stories{font:500 15px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--ink);border-radius:8px}
+.cp.gloss-page .more-stories:hover,.cp.gloss-page .more-stories:focus-visible{background:#F0E442;color:#000}
+.cp.gloss-page .explain th,.cp.gloss-page .explain td{border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+@media (max-width:640px){.cp.gloss-page .explain th,.cp.gloss-page .explain td{border-bottom:0}.cp.gloss-page .explain tr+tr th{border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}}
 /* a glossary word's "How it works": label left, text right; on phones the label sits above its text */
 .cp .explain{width:100%;border-collapse:collapse;border:1.5px solid currentColor;margin:8px 0 6px}
 .cp .explain th{width:150px;text-align:left;vertical-align:top;font-weight:400;font-size:13px;color:var(--muted);padding:12px 14px;border-bottom:1px solid var(--line)}

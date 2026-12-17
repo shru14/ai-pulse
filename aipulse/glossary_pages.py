@@ -164,6 +164,11 @@ def _row(e: dict) -> str:
             f'<div class="short">{escape(_first_sentence(e["def"]))}</div></li>')
 
 
+def _page(*args, **kw) -> str:
+    """pages.page, marked gloss-page: the glossary's calm look in pages.css (no bold, thin lines; owner, 17 Dec 2026)."""
+    return pages.page(*args, **kw).replace('<main class="cp">', '<main class="cp gloss-page">', 1)
+
+
 def _day(iso: str) -> str:
     d = date.fromisoformat(iso)
     return f"{d.day} {d:%b %Y}"
@@ -232,7 +237,7 @@ def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:
         image = f"og/glossary/{e['id']}.png"  # the link preview: the question and the meaning (aipulse/og_cards.py)
         og_cards.draw(out / image, "AI glossary", og_cards.GLOSSARY, question(e), _first_sentence(e["def"]),
                       f"projectaipulse.com/{path.rstrip('/')}")
-        (out / path / "index.html").write_text(pages.page(
+        (out / path / "index.html").write_text(_page(
             title(e), description(e),
             path, body, data, parts, ("/glossary/", "Back to the AI glossary (all words)"), note, image), encoding="utf-8")
         paths.append(path)
@@ -254,7 +259,7 @@ def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:
             "hasDefinedTerm": [{"@type": "DefinedTerm", "name": e["term"], "url": f"{rss.SITE}glossary/{e['id']}/"}
                                for e in words]}
     (out / "glossary").mkdir(parents=True, exist_ok=True)
-    (out / "glossary" / "index.html").write_text(pages.page(
+    (out / "glossary" / "index.html").write_text(_page(
         "AI glossary: the hard words in AI news, in plain English · Pulse Central",
         f"{len(words)} AI words explained in plain English, from LLM and tokens to compute, agents and AI law. Written by hand.",
         "glossary/", body, data, parts, ("/", "Back to Pulse Central"), note), encoding="utf-8")
