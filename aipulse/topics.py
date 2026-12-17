@@ -522,10 +522,12 @@ ADDED: dict[str, dict[str, str]] = {
         "https://olhardigital.com.br/2026/10/13/pro/justica-obriga-openai-a-entregar-documentos-de-contratacao-em-processo-da-apple/": "Court orders OpenAI to hand over hiring documents in the Apple trade-secrets dispute over hardware products",
     },
     "data-centre-power-bills": {
+        "https://w.media/nsw-finalises-mandatory-renewable-energy-and-network-cost-rules-for-data-centres/": "New South Wales finalises rules making large data centres contract new renewable energy and cover network costs",
         "https://www.canarymedia.com/articles/data-centers/virginia-new-energy-plan-ai-boom": "Virginia's new energy plan on utility bills and electricity demand from the AI boom",
         "http://www.bernama.com/en/news.php?id=2635825": "Malaysia's government says its rules keep data centres' electricity supply and costs from hurting household consumers",
     },
     "data-centre-backlash": {
+        "https://www.foodandwaterwatch.org/press/2026/12/15/120-groups-to-gov-hochul-sign-the-responsible-data-center-development-act-with-no-weakening-amendments/": "120+ groups urge Gov. Hochul to sign New York's data center bill without weakening amendments",
         "https://www.foodandwaterwatch.org/press/2026/12/10/orangetown-community-leaders-applaud-data-center-environmental-review-decision/": "Planning board denies DataBank's second phase after community uproar",
         "https://dplnews.com/costa-rica-centro-de-datos-en-bagaces-que-se-sabe-hasta-ahora-que-dicen-los-vecinos-la-empresa-impulsora-y-los-diputados/": "Costa Rica's deputies and neighbours give positions on the Bagaces data centre",
         "https://www.channelnewsasia.com/asia/batam-data-centres-protests-water-power-supply-6627176": "Batam draws up a roadmap for data centre growth as residents complain of water shortages",
@@ -544,6 +546,7 @@ ADDED: dict[str, dict[str, str]] = {
         "https://www.foodandwaterwatch.org/press/2026/10/14/allentown-planning-commission-bucks-public-opinion-greenlights-data-center/": "Allentown planning commission approves a data centre against public opinion",
     },
     "nvidia-chips-china": {
+        "https://olhardigital.com.br/2026/12/16/pro/eua-e-china-acertam-cooperacao-no-setor-de-chips-usados-em-ia/": "US and China agree to cooperate on AI chips, without saying which chips can be sold",
         "https://focustaiwan.tw/business/202612100010": "Gigabyte says it followed export rules as Nvidia reviews Taiwan chip flows",
         "https://olhardigital.com.br/2026/12/09/pro/nvidia-admite-risco-de-punicoes-dos-eua-por-envio-de-chips-a-taiwan/": "Nvidia admits the risk of US penalties over chips sent to Taiwan",
         "https://techcrunch.com/2026/11/30/nvidia-tightens-chip-controls-with-new-hires-and-tracking-requirements/": "Nvidia tightens chip controls with new hires and tracking requirements",
@@ -581,6 +584,8 @@ ADDED: dict[str, dict[str, str]] = {
         "https://cset.georgetown.edu/article/dutch-resist-unacceptable-us-bid-to-tighten-semiconductor-export-controls/": "The Netherlands opposes proposed US restrictions on semiconductor exports to China",
     },
     "nvidia-huang-scandal": {
+        "https://yourstory.com/2026/12/jensen-huang-more-affairs-nvidia-comeback-reports": "Huang discloses more affairs, forfeits $189 million in stock awards and lawmakers question his reinstatement",
+        "https://olhardigital.com.br/2026/12/15/pro/nvidia-jensen-huang-admite-outros-relacionamentos-com-estrangeiras-em-depoimento/": "Huang admits other relationships in testimony and lawmakers ask if they exposed him to pressure",
         "https://olhardigital.com.br/2026/11/30/pro/nvidia-avalia-reformular-conselho-apos-turbulencia-envolvendo-jensen-huang/": "Nvidia weighs reshaping its board after the turbulence around Huang",
         "https://www.xataka.com/empresas-y-economia/consejero-influyente-nvidia-no-forma-parte-su-consejo-vive-casa-blanca": "Trump says pardoning Huang is an option",
         "https://www.dawn.com/news/2050290/nvidia-slashes-huangs-salary-to-1-as-chipmaker-details-mounting-legal-woes": "Nvidia cuts Huang's pay to $1 as its filings detail probes and lawsuits",
@@ -675,6 +680,19 @@ ADDED: dict[str, dict[str, str]] = {
         "https://about.fb.com/news/2026/11/muse-is-now-available-in-australia/": "Meta's Muse launches in Australia",
         "https://techcrunch.com/2026/12/09/as-google-launches-its-ai-agent-minis-metas-muse-comes-to-messenger/": "Meta's Muse agent comes to Messenger as Google launches its agent minis",
         "https://www.xataka.com/robotica-e-ia/meta-lanza-espana-muse-su-agente-ia-gratuito-capaz-realizar-compras-gestionar-correos-reservar-viajes": "Meta launches its Muse agent in Spain",
+    },
+    "ai-summits": {
+        "https://www.channelnewsasia.com/world/g20-takeaways-donald-trump-russia-xi-jinping-ai-6718751": "G20 summit ends with little progress on global AI regulation",
+        "https://www.channelnewsasia.com/world/trump-g20-summit-ai-safety-rules-6718726": "Trump tells the G20 the US totally rejects global AI oversight",
+        "https://yourstory.com/2026/12/g20-summit-opens-with-leaders-split-on-ai-governance-trade-and-ukraine": "G20 summit opens with leaders split on AI governance",
+        "https://www.batimes.com.ar/news/argentina/milei-says-argentina-will-not-regulate-artificial-intelligence-pre-emptively.phtml": "Milei tells the G20 Argentina will not regulate AI pre-emptively",
+    },
+    "ai-maths-proofs": {
+        "https://olhardigital.com.br/2026/12/15/ciencia-e-espaco/openai-afirma-ter-resolvido-problema-matematico-que-vale-mais-de-r-5-milhoes/": "OpenAI claims to have solved a maths problem with a 45-page proof from an unreleased internal model",
+    },
+    "aws-anthropic-agents": {
+        "https://dplnews.com/aws-presenta-infraestructura-para-agentes/": "AWS presents new chips, servers and data tools to scale autonomous agents",
+        "https://siliconangle.com/2026/12/01/agents-at-the-center-aws-unveils-technology-structure-for-supporting-its-growing-autonomous-customers/": "AWS declares AI agents a new customer group and builds its architecture around them",
     },
 }
 # Running stories no topic follows yet, suggested by the daily topics job for the owner to turn into new topics:
@@ -1385,6 +1403,26 @@ LEFT_OUT: set[str] = {
     "https://www.businesskorea.co.kr/news/articleView.html?idxno=280681",
     # grid reliability standards, not about who pays for power
     "https://www.datacenterknowledge.com/regulations/reliability-standards-for-ai-data-centers-crypto-miners-move-closer-to-adoption",
+    # Opinion, roundup or summary too thin to tell it adds to the storyline
+    "https://techpolicy.press/eu-faces-quantum-cryptography-wakeup-call-after-us-ai-disclosures",
+    "https://the-decoder.com/blocking-ai-from-cryptography-research-could-backfire-on-cybersecurity-expert-argues/",
+    "https://olhardigital.com.br/2026/12/16/inteligencia-artificial/resumo-do-od-pl-das-ias-g20-e-a-superinteligencia-openai-resolve-enigma-matematico-jensen-huang-admite-outros-relacionamentos/",
+    "https://www.channelnewsasia.com/business/exclusive-google-pay-1-billion-let-schools-opt-out-ai-mode-in-ftc-settlement-6720971",
+    "https://www.datacenterknowledge.com/data-center-construction/why-2026-became-a-turning-point-for-data-center-public-opinion",
+    "https://yourstory.com/2026/12/guardrails-will-build-confidence-around-ai-agents-salesforce-south-asia-ceo",
+    # Shares only a subject or company with the topic
+    "https://www.xataka.com/robotica-e-ia/rompi-factura-112-trozos-gpt-6-3-astra-ha-recuperado-mayoria-sus-datos-a-partir-siete-imagenes",
+    "https://www.marktechpost.com/2026/12/15/alibaba-openguardrail-ai-agent-guardrails/",
+    "https://olhardigital.com.br/2026/12/14/pro/empresa-de-trump-aposta-em-energia-nuclear-para-abastecer-data-centers-de-ia/",
+    "https://w.media/aws-and-att-open-private-on-ramp-to-the-cloud-for-ai-workloads/",
+    "https://olhardigital.com.br/2026/12/14/pro/ia-big-techs-e-chips-colocam-brasil-e-eua-em-lados-opostos-no-g20/",
+    "https://japantoday.com/category/tech/openai%27s-leaders-are-pushing-for-a-new-federal-agency-to-regulate-ai-tech",
+    "https://tecnoblog.net/noticias/apos-falencia-empresa-de-ia-poe-a-venda-chats-de-usuarios/",
+    "https://olhardigital.com.br/2026/12/15/inteligencia-artificial/character-ai-pode-vender-dados-de-milhoes-de-usuarios-entenda/",
+    # G20 stories where the summary doesn't show a development in global AI governance
+    "https://www.channelnewsasia.com/singapore/pm-lawrence-wong-ai-g20-summit-6718801",
+    "https://japantoday.com/category/world/carney-rules-out-a-bad-trade-deal-with-trump-and-warns-of-an-ai-crisis-at-g20-summit",
+    "https://www.telesemana.com/blog/2026/12/15/g20-brasil-critico-el-uso-de-aranceles-como-arma-y-alerto-sobre-la-burbuja-de-la-ia/",
 }
 UPDATED_DAYS = 3  # a topic with a new story this recently shows "Updated" on its card
 SMALL = 25  # a topic with this many events or fewer shows each as a card; a bigger one only its milestones
