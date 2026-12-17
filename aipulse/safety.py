@@ -1884,6 +1884,7 @@ LEFT_OUT: set[str] = {
     'https://www.frontiermodelforum.org/updates/introducing-the-fmf-jailbreak-rating-framework-for-frontier-cyber-threats/',  # news about the FMF Jailbreak Rating Framework, already in DOCS
     'https://www.anthropic.com/claude-fable-and-mythos-5-2',  # product launch of Claude Fable 5.2 and Mythos 5.2; its system card is already in DOCS
     'https://the-decoder.com/anthropic-refuses-to-give-the-uk-parliament-an-unredacted-metr-safety-report/',  # news about METR's 5 November report on Anthropic's AI R&D acceleration, already in DOCS
+    'https://the-decoder.com/anthropic-rejects-uk-parliaments-second-request-for-unredacted-ai-safety-report/',  # news about METR's 5 November report on Anthropic's AI R&D acceleration, already in DOCS
     'https://www.anthropic.com/research/honeytokens',  # defensive security technique for containing agents, not a test of models or a safety framework
     'https://www.anthropic.com/research/claude-electronics-design',  # capability showcase (Claude designing electronics), not a safety evaluation
     'https://www.anthropic.com/research/claude-black-hole-physics',  # science results (Claude on black-hole physics), not a safety document
