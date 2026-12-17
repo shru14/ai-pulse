@@ -138,7 +138,7 @@ LEFT_OUT: dict[str, str] = {
     "https://www.businesskorea.co.kr/news/articleView.html?idxno=282367":
         "KFTC → Apple, 2026-11-27: an examiner's report seeks a fine, not yet decided by the commission",
     "https://techcrunch.com/2026/12/16/google-will-let-schools-switch-off-ai-in-search-after-1b-ftc-settlement/":
-        "FTC → Google, 2026-12-16: amount only second-hand from Reuters, no FTC notice, filing in court not confirmed",
+        "FTC → Google, 2026-12-16: amount only second-hand from Reuters, no FTC notice, court filing unconfirmed",
     "https://japantoday.com/category/tech/google-says-it-will-let-schools-using-its-search-tool-opt-out-of-ai-in-a-"
     "settlement-with-the-federal-trade-commission":
         "FTC → Google, 2026-12-16: can't read to check",
