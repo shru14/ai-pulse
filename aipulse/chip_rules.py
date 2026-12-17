@@ -193,6 +193,12 @@ LEFT_OUT: dict[str, str] = {
     "https://w.media/malaysia-to-enforce-us-rules-on-advanced-chips-used-in-data-centers/":
         "ministers' statements that operators must follow US BIS rules; no Malaysian rule or notice published, "
         "no start date, legislation only being considered",
+    "https://the-decoder.com/"
+    "reports-detail-a-1-2-billion-taiwan-pipeline-funneling-banned-nvidia-blackwell-ultra-chips-to-china/":
+        "smuggling reports and oversight; earlier US rules only as background, no new notice",
+    "https://olhardigital.com.br/2026/12/04/pro/"
+    "nvidia-admite-falhas-em-controles-financeiros-e-atrasa-relatorio-trimestral/":
+        "company filing and internal review, senators' letter; no government rule",
 }
 
 # the newest day every story was read for the lists above; the candidates start after it
