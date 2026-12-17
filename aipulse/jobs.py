@@ -104,6 +104,8 @@ CHECKED: dict[str, dict] = {
 # Job-cut stories checked and left out, so `python -m aipulse jobs` doesn't list them again: unconfirmed reports,
 # forecasts and plans, cuts no one blamed on AI, and stories we can't read to check the company's words.
 LEFT_OUT = {
+    "https://www.channelnewsasia.com/business/ai-anxiety-moves-layoff-worries-existential-fears-6720631",  # can't read to check: the page refuses automated reads (the headline suggests a general piece on AI anxiety, not one company's cut)
+    "https://focustaiwan.tw/society/202612150024",  # a government policy story (Taiwan's workplace AI guidelines), no company cut
     "https://yourstory.com/2026/11/swiggy-instamart-let-go-over-300-employees-ai-led-restructuring-move",  # can't read to check: the page refuses automated reads (Instamart cut of about 340; check Swiggy's own statement)
     "https://siliconangle.com/2026/11/26/sap-reportedly-plans-to-lay-off-10000-employees-amid-ai-push/",  # unconfirmed: a Bloomberg report of a plan citing sources; SAP only said it "continuously reviews its organization"
     "https://www.channelnewsasia.com/commentary/commentary-microsoft-discovers-ai-cant-keep-email-going-6552846",  # a commentary (opinion piece), not a company job cut
