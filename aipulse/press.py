@@ -558,6 +558,9 @@ LEFT_OUT = {
     "https://www.apple.com/newsroom/2026/11/apple-launches-research-study-to-explore-the-use-of-ai-for-health/",  # a company announcement (Apple) of a study launch, no paper
     "https://www.sciencedaily.com/releases/2026/11/261112230456.htm",  # paper found (Nature) but its abstract can't be read to check: nature.com refuses us
     "https://www.itweb.co.za/article/financial-sector-ai-sprints-ahead-of-rules/VgZey7JlDZyqdjX9",  # a regulators' discussion paper (South African financial regulators) drawing on a survey, not a research paper
+    "https://theconversation.com/church-leaders-are-setting-limits-on-ai-use-and-prioritizing-human-connections-study-finds-296561",  # paper found (AI and Ethics, via its DOI) but its abstract can't be read to check: Springer refuses us
+    "https://the-decoder.com/openai-warns-ai-could-erode-human-agency-and-calls-for-slower-progress-to-preserve-understanding/",  # a company page (OpenAI policy paper on its own website), not a preprint server or journal
+    "https://the-decoder.com/blacklight-science-uses-ai-to-flag-500-research-papers-with-random-number-generator-data-presented-as-real-measurements/",  # a company report (Blacklight Science blog post), not a paper on a preprint server or in a journal
 }
 
 # a headline (or the start of its summary) that may report on a paper
