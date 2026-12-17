@@ -71,6 +71,8 @@ ROUNDS = [
      "https://siliconangle.com/2026/11/13/mirendil-raises-1b-in-funding-to-speed-up-ai-model-development/"),
     ("2026-11-17", "Isomorphic Labs", "$5B", 5, "Series C; valuation not disclosed",
      "https://techcrunch.com/2026/11/17/isomorphic-labs-raises-5b-as-it-looks-to-take-drug-candidates-to-clinical-trials/"),
+    ("2026-12-16", "Cyera", "$1B", 1, "At a $20B valuation; led by Cyberstarts; security for AI agents",
+     "https://techcrunch.com/2026/12/16/cyera-a-cybersecurity-startup-focused-on-agent-safety-raises-1b/"),
 ]
 
 # Compute deals of $1B or more, signed: (day, buyer, seller, amount as the story gives it, billions for the dot,
@@ -234,6 +236,12 @@ SKIPPED: dict[str, str] = {
         "loan",
     "https://www.channelnewsasia.com/business/amds-openai-meta-chip-deals-trigger-1-billion-quarterly-charge-6519501":
         "public company's results",
+    "https://techcrunch.com/2026/12/16/ramps-valuation-nearly-doubles-in-six-months-with-3b-raise/":
+        "'is raising' a $3B round; not said to be closed",
+    "https://the-decoder.com/reports-detail-a-1-2-billion-taiwan-pipeline-funneling-banned-nvidia-blackwell-ultra-chips-to-china/":
+        "reported chip smuggling, not a funding round or signed compute deal",
+    "https://www.businesskorea.co.kr/news/articleView.html?idxno=284008":
+        "market value of a public company",
 }
 # the newest day every story was read for the lists above; the daily candidates start after it
 CHECKED_TO = "2026-10-20"
