@@ -22,7 +22,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from . import classify, money
 
-CHECKED_TO = "2026-12-10"  # stories up to this day are checked
+CHECKED_TO = "2026-12-17"  # stories up to this day are checked
 GAP = 30  # days before a company can be featured again
 REASONS = ("Concept", "Revenue", "Business model")  # why it's here
 
@@ -92,6 +92,12 @@ PROFILES: list[tuple[str, str, str, str, str, str, str, str, str]] = [
      "It says it reached that revenue within its first 12 months, and has now raised a $4M seed round.",
      "https://siliconangle.com/2026/12/09/ai-sales-agent-startup-gojiberry-raises-4m-after-hitting-5m-in-recurring-revenue/",
      "SiliconANGLE"),
+    ("2026-12-17", "Solid", "Autonomous AI agents that run company operations, each in its own environment with accounts and a budget.",
+     "Built for enterprises, deployed in Solid's cloud, the customer's own cloud or on-premises; the story gives no prices.",
+     "$6M raised", "Concept",
+     "Each agent gets its own machine, accounts and approved budget, and customers set how much it may do without approval.",
+     "https://siliconangle.com/2026/12/17/business-automation-startup-solid-raises-6m-for-autonomous-ai-agents/",
+     "SiliconANGLE"),
 ]
 
 # A company's official website, checked by hand, for the front page's tile and the email's company box
@@ -159,6 +165,10 @@ LEFT_OUT: list[str] = [
     "https://siliconangle.com/2026/12/09/exa-raises-500m-more-to-help-ai-applications-search-the-web/",
     # Picked another today (story not read in full)
     "https://yourstory.com/2026/12/geo-ai-startup-curium-funding-general-catalyst-nexus-venture-partners",
+    # Not an AI maker, as the story tells it: security software that controls what AI agents may do with data
+    "https://techcrunch.com/2026/12/16/cyera-a-cybersecurity-startup-focused-on-agent-safety-raises-1b/",
+    # Story gives no amount or round status in its text (only in its title), and no prices or revenue
+    "https://siliconangle.com/2026/12/16/ai-filmmaking-startup-koyal-bags-3-35m-in-seed-funding-to-turn-scripts-into-feature-length-films/",
 ]
 
 _REVENUE = re.compile(r"\b(revenue|ARR|annuali[sz]ed|run[- ]rate|profitab\w*|customers|subscribers|paying users)\b", re.I)
