@@ -232,6 +232,8 @@ DEALS = [
      "https://techcrunch.com/2026/12/03/amid-reorganization-automattic-buys-an-ai-design-tool-for-wordpress/", "", ""),
     ("2026-12-10", "Black Forest Labs", "mimic robotics", "Robot learning: AI models and hands for robots",
      "Not disclosed", None, "bought", "https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics", "", ""),
+    ("2026-12-16", "Cognition", "Zellic and V12", "Security research firm and its AI vulnerability-hunting agent",
+     "Not disclosed", None, "agreed", "https://cognition.ai/blog/zellic-joining-cognition", "", ""),
 ]
 
 # stories checked by hand and left out, with why, so they aren't checked again
