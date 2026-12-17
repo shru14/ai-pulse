@@ -541,6 +541,7 @@ ADDED: dict[str, dict[str, str]] = {
         "https://olhardigital.com.br/2026/10/13/pro/justica-obriga-openai-a-entregar-documentos-de-contratacao-em-processo-da-apple/": "Court orders OpenAI to hand over hiring documents in the Apple trade-secrets dispute over hardware products",
     },
     "data-centre-power-bills": {
+        "https://dcnnmagazine.com/industry-insight/avk-report-finds-six-year-waits-for-european-grid-connections/": "AVK report finds data centre developers in Europe wait an average 6.1 years for grid connections",
         "https://w.media/nsw-finalises-mandatory-renewable-energy-and-network-cost-rules-for-data-centres/": "New South Wales finalises rules making large data centres contract new renewable energy and cover network costs",
         "https://www.canarymedia.com/articles/data-centers/virginia-new-energy-plan-ai-boom": "Virginia's new energy plan on utility bills and electricity demand from the AI boom",
         "http://www.bernama.com/en/news.php?id=2635825": "Malaysia's government says its rules keep data centres' electricity supply and costs from hurting household consumers",
@@ -565,6 +566,7 @@ ADDED: dict[str, dict[str, str]] = {
         "https://www.foodandwaterwatch.org/press/2026/10/14/allentown-planning-commission-bucks-public-opinion-greenlights-data-center/": "Allentown planning commission approves a data centre against public opinion",
     },
     "nvidia-chips-china": {
+        "https://www.businesskorea.co.kr/news/articleView.html?idxno=283951": "Trump and Xi reach a consensus on cooperation in semiconductors at the G20 meeting",
         "https://olhardigital.com.br/2026/12/16/pro/eua-e-china-acertam-cooperacao-no-setor-de-chips-usados-em-ia/": "US and China agree to cooperate on AI chips, without saying which chips can be sold",
         "https://focustaiwan.tw/business/202612100010": "Gigabyte says it followed export rules as Nvidia reviews Taiwan chip flows",
         "https://olhardigital.com.br/2026/12/09/pro/nvidia-admite-risco-de-punicoes-dos-eua-por-envio-de-chips-a-taiwan/": "Nvidia admits the risk of US penalties over chips sent to Taiwan",
@@ -603,6 +605,7 @@ ADDED: dict[str, dict[str, str]] = {
         "https://cset.georgetown.edu/article/dutch-resist-unacceptable-us-bid-to-tighten-semiconductor-export-controls/": "The Netherlands opposes proposed US restrictions on semiconductor exports to China",
     },
     "nvidia-huang-scandal": {
+        "https://www.engadget.com/2334274/nvidia-ceo-jensen-huang-senate-testimony-live-blog/": "Live updates from Huang's Senate hearing",
         "https://yourstory.com/2026/12/jensen-huang-more-affairs-nvidia-comeback-reports": "Huang discloses more affairs, forfeits $189 million in stock awards and lawmakers question his reinstatement",
         "https://olhardigital.com.br/2026/12/15/pro/nvidia-jensen-huang-admite-outros-relacionamentos-com-estrangeiras-em-depoimento/": "Huang admits other relationships in testimony and lawmakers ask if they exposed him to pressure",
         "https://olhardigital.com.br/2026/11/30/pro/nvidia-avalia-reformular-conselho-apos-turbulencia-envolvendo-jensen-huang/": "Nvidia weighs reshaping its board after the turbulence around Huang",
@@ -667,6 +670,7 @@ ADDED: dict[str, dict[str, str]] = {
         "https://olhardigital.com.br/2026/11/23/pro/eua-colocam-empresa-ligada-a-escandalo-da-nvidia-em-lista-comercial-restrita/": "US puts a company linked to the Nvidia scandal on a restricted trade list amid the probe into alleged illegal chip shipments to China",
     },
     "ai-encryption": {
+        "https://www.eff.org/deeplinks/2026/12/cryptography-research-ban-openai-and-anthropic-doesnt-make-us-safer": "EFF argues the cryptography research ban from OpenAI and Anthropic does not make us safer",
         "https://www.xataka.com/seguridad/anthropic-actualiza-condiciones-uso-claude-prohibe-utilizarlo-para-vulnerar-criptografia-uso-generalizado": "Anthropic bans using Claude to break widely used cryptography",
         "https://www.xataka.com/seguridad/han-prohibido-matematicas-anthropic-prohibe-usar-claude-para-investigar-como-romper-cifrado-internet": "Researchers react to Anthropic's ban on using Claude to probe internet encryption",
         "https://techcentral.co.za/anthropic-shuts-door-ai-code-breaking/289323/": "Anthropic bars AI code-breaking after reports the NSA wants limits on cryptography research",
@@ -701,6 +705,8 @@ ADDED: dict[str, dict[str, str]] = {
         "https://www.engadget.com/2338858/california-bill-would-place-third-party-safety-auditors-in-major-ai-companies/": "California bill would put third-party safety auditors in major AI companies",
     },
     "google-ai-schools": {
+        "https://japantoday.com/category/tech/google-says-it-will-let-schools-using-its-search-tool-opt-out-of-ai-in-a-settlement-with-the-federal-trade-commission": "Google will let schools opt out of AI in Search after a $1 billion settlement with the FTC",
+        "https://techcrunch.com/2026/12/16/google-will-let-schools-switch-off-ai-in-search-after-1b-ftc-settlement/": "Google will let schools switch off AI in Search after the FTC settlement",
         "https://theconversation.com/no-ai-no-search-googles-announcement-gives-school-districts-a-tough-choice-297990": "School districts push back on Google's AI-and-Search bundle by blocking its AI features",
         "https://www.engadget.com/2329851/la-school-district-blocks-google-ai-search-features/": "Los Angeles school district blocks Google's AI search features",
     },
@@ -730,6 +736,7 @@ ADDED: dict[str, dict[str, str]] = {
         "https://olhardigital.com.br/2026/12/15/ciencia-e-espaco/openai-afirma-ter-resolvido-problema-matematico-que-vale-mais-de-r-5-milhoes/": "OpenAI claims to have solved a maths problem with a 45-page proof from an unreleased internal model",
     },
     "aws-anthropic-agents": {
+        "https://siliconangle.com/2026/12/03/ai-agent-surge-reshaping-aws-custom-silicon-awsreinvent/": "AWS custom silicon, a $25 billion business, is reshaped by the surge in AI agents",
         "https://dplnews.com/aws-presenta-infraestructura-para-agentes/": "AWS presents new chips, servers and data tools to scale autonomous agents",
         "https://siliconangle.com/2026/12/01/agents-at-the-center-aws-unveils-technology-structure-for-supporting-its-growing-autonomous-customers/": "AWS declares AI agents a new customer group and builds its architecture around them",
     },
@@ -737,6 +744,14 @@ ADDED: dict[str, dict[str, str]] = {
 # Running stories no topic follows yet, suggested by the daily topics job for the owner to turn into new topics:
 # proposed topic name: {url: what happened in that storyline, in our own words}. Emptied once built or turned down.
 NEW_STORYLINES: dict[str, dict[str, str]] = {
+    "South Korea's government AI service 'AI for Everyone'": {
+        "https://www.channelnewsasia.com/east-asia/south-korea-public-ai-service-dec-15-6597936": "South Korea says its public AI service, with a chatbot for government services, starts on Dec 15",
+        "https://www.thelec.net/news/articleView.html?idxno=16122": "Korean AI models lag in a global benchmark, casting doubt on the government's 90% claim",
+        "https://e.vnexpress.net/news/news/south-korea-to-launch-public-ai-service-on-dec-15-5151746.html": "The science minister says the government-led AI service launches on Dec 15",
+        "https://www.channelnewsasia.com/east-asia/south-korea-launch-free-ai-service-chatgpt-6714296": "South Korea launches a free homegrown AI service in challenge to foreign rivals",
+        "https://the-decoder.com/south-korea-launches-free-government-backed-ai-service-to-rival-chatgpt/": "South Korea launches a free government-backed AI service as an alternative to ChatGPT",
+        "https://www.thelec.net/news/articleView.html?idxno=16427": "The ministry unveils details of the nationwide service at a launch event in Seoul",
+    },
     "OpenAI and Anthropic propose limits on how fast AI advances": {
         "https://olhardigital.com.br/2026/11/24/inteligencia-artificial/como-a-openai-quer-estabelecer-limites-para-o-avanco-da-ia-no-setor/": "OpenAI plan links limits on AI progress to monitoring and auditing",
         "https://olhardigital.com.br/2026/11/30/inteligencia-artificial/openai-segue-anthropic-e-propoe-limites-para-avanco-da-ia/": "OpenAI follows Anthropic in proposing progressive limits on advanced AI",
@@ -748,6 +763,24 @@ NEW_STORYLINES: dict[str, dict[str, str]] = {
 }
 # Stories a topic's net caught that don't belong, checked by hand
 LEFT_OUT: set[str] = {
+    # Today's checks: other storylines or only a shared company or subject, opinion, or can't tell from the summary
+    "https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/",
+    "https://www.techerati.com/news-hub/wales-introduces-planning-notification-rule-for-data-centres-above-50mw/",
+    "https://www.channelnewsasia.com/business/music-labels-seek-overturn-openais-landmark-court-win-in-india-6722726",
+    "https://e.vnexpress.net/news/news/couple-uses-chatgpt-instead-of-lawyer-to-win-first-round-of-3-600-insurance-fight-5157216.html",
+    "https://w.media/cdc-commits-au2-4m-to-national-community-partnerships/",
+    "https://www.channelnewsasia.com/business/anthropic-halts-work-ai-data-startup-mercor-after-cyberattack-forbes-reports-6722026",
+    "https://olhardigital.com.br/2026/12/16/seguranca/hackers-usam-ia-para-encontrar-fotos-intimas-em-ataque-a-hospital-e-exigir-resgate/",
+    "https://www.channelnewsasia.com/commentary/us-china-ai-race-win-safety-risk-slow-down-6720226",
+    "https://www.xataka.com/robotica-e-ia/se-enfrento-legalmente-a-airbnb-usando-chatgpt-abogado-ahora-afronta-sanciones-usar-codex",
+    "https://www.engadget.com/2348663/the-latest-lawsuit-against-ai-companies-claims-frontier-models-can-cause-ultrahazardous-activity/",
+    "https://techcrunch.com/2026/12/16/cyera-a-cybersecurity-startup-focused-on-agent-safety-raises-1b/",
+    "https://www.together.ai/blog/multi-teacher-on-policy-distillation",
+    "https://www.channelnewsasia.com/singapore/data-centre-sustainable-green-electricity-low-carbon-6604601",
+    "https://siliconangle.com/2026/12/05/cloud-2-builds-ai-primitives-agents-become-developers-awsreinvent/",
+    "https://www.itweb.co.za/article/ai-is-expanding-ambition-says-aws-tech-chief/Gb3BwMWaGDkv2k6V",
+    "https://www.aboutamazon.com/news/aws/aws-madpot-ai-threat-intelligence?utm_source=rss",
+    "https://www.itweb.co.za/article/eskom-courts-data-centre-players/mYZRXv9gKy1MOgA8",
     # Can't tell from the summary which storyline it adds to, or only shares a company or subject
     "https://www.businesskorea.co.kr/news/articleView.html?idxno=283555",
     "https://olhardigital.com.br/2026/12/10/inteligencia-artificial/chatgpt-podera-bloquear-conversas-e-suspender-contas-por-violencia/",
