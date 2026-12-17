@@ -186,6 +186,14 @@ ORDERS = [
 ]
 # stories checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT = {
+    "https://the-decoder.com/reports-detail-a-1-2-billion-taiwan-pipeline-funneling-banned-nvidia-blackwell-ultra-"
+    "chips-to-china/":
+        "Reports of chip smuggling and a standing US export ban, no new government action on a company, no dates given",
+    "https://www.eff.org/deeplinks/2026/12/cryptography-research-ban-openai-and-anthropic-doesnt-make-us-safer":
+        "Companies acting on their own (OpenAI and Anthropic's own safeguards); no government action",
+    "https://epic.org/voco-news-meta-ais-own-terms-ban-erotic-chat-even-as-muse-ai-agent-engages-in-explicit-talk-"
+    "with-adults-in-taiwan/":
+        "can't read to check (403); the headline is about Meta's own terms",
     "https://focustaiwan.tw/business/202611090006":
         "Nvidia's own board probe of its CEO; no government action on a company",
     "https://www.dawn.com/news/2043245/nvidia-probes-whether-ceo-huang-was-target-of-foreign-spying-as-he-admits-"
