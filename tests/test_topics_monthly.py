@@ -307,6 +307,13 @@ def test_topics_rule_fixes():
     assert hit("google-health-models", "Google plans to release new ‘open’ AI models for drug discovery")
     assert hit("google-health-models", "Google Deepmind's new Gemma model helped discover a new cancer treatment pathway.")
     assert not hit("google-health-models", "Google's AMIE is a medical chatbot for expert-level differential diagnosis")
+    assert hit("ai-hacking-tools", "ARTEX AI Hacking Tool Spawns Over 1,000 Derivatives")
+    assert hit("ai-hacking-tools", "Australia calls for global response to wave of AI-fueled hacks")
+    assert hit("ai-hacking-tools", "Video game traps can delay autonomous AI hackers")
+    assert hit("ai-hacking-tools", "Perplexity caught an autonomous AI hacker trying to steal tokens")
+    assert not hit("ai-hacking-tools", "How OpenAI’s human mistake led to the AI-powered hack on Hugging Face")
+    assert not hit("ai-hacking-tools", "Startup raises $40M to fight AI-powered cyberattacks")
+    assert not hit("ai-hacking-tools", "Knovation launches Secure Mobile to combat rise of AI-driven mobile attacks")
 
 
 def test_topics_every_topic_has_its_cartoon_and_look():

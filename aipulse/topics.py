@@ -423,6 +423,24 @@ TOPICS: dict[str, dict] = {
         words=r"\b(MedGemma|CellGemma|TxGemma|MedASR|C2S-Scale|Cell2Sentence)\b"
               r"|\bGoogle\b.{0,60}\bopen'? (AI )?models?\b.{0,30}\bdrug discovery\b"
               r"|\bGemma model\b.{0,80}\bcancer\b"),
+    "ai-hacking-tools": dict(
+        name="ARTEX and AI-powered hacks", kind="Security",
+        what="ARTEX, an AI tool built to test defences that hackers now use, its copies, and the wave of AI-powered "
+             "cyberattacks on governments and companies, with the defences that followed.",
+        words=r"\bARTEX\b|\bCairn\b.{0,40}\b(AI agents?|agent framework|harness|hack\w*|breach\w*)\b|\bharness called Cairn\b"
+              r"|\bAI[- ](powered|driven|assisted|fuel+ed|enabled)\s+(cyber[- ]?)?(cyberattacks?|attack|attacks on|hacks?"
+              r"|hacking|intrusions?|cyber intrusions?|(data )?breach(es)?)\b"
+              r"|\bAI cyber ?attacks?\b|\bAI hacking tools?\b|\b(fully )?automated cyberattacks\b|\bautonomous AI hack\w*\b"
+              r"|\bcyberattacks with AI autonomous\b|\bAI agents?\b.{0,20}\b(behind|used in)\b.{0,20}\bcyberattacks\b"
+              r"|\bcyberattacks\b.{0,60}\b(AI-linked|with AI)\b|\buse AI to attack\b"
+              r"|\b(global )?hacking wave\b|\bwave of (AI[- ]\w+ )?(cyberattacks|hacks)\b",
+        # the OpenAI agents' hack on Hugging Face and the 2025 Claude espionage row came before and are other stories;
+        # so are event plugs, funding rounds, courses, hackathons and vendors' guides
+        exclude=r"\bHugging Face\b|\bLeCun\b|\bopen letter\b|\btheCUBE\b|\bhead over heels\b|\be-book\b"
+                r"|\b(raises|raised|funding round|seed round|Series [A-E])\b|\b(courses?|bootcamps?|hackathons?"
+                r"|training (programmes?|programs?)|skills programmes?)\b|\bCyberjaya\b|\bCyberAgent\b"
+                r"|\bcopyright\b|\bCybersecurity Terms\b",
+        related=("ai-encryption", "claude-mythos")),
 }
 
 # Each topic's picture is our own cartoon, templates/photos/cartoons/<slug>.svg (no real people, no logos). LOOK holds
@@ -471,6 +489,7 @@ LOOK = {
     "anthropic-compute-deals": (),
     "openai-safety-firings": (),
     "google-health-models": (),
+    "ai-hacking-tools": (),
 }
 # Topics folded into another: old slug -> the topic its page now sends readers to
 MOVED = {"riemann-proof": "ai-maths-proofs"}
@@ -657,6 +676,26 @@ ADDED: dict[str, dict[str, str]] = {
         "https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/": "Anthropic adds guardrails against researching ways to break widely used encryption",
         "https://engineering.fb.com/2026/12/02/security/using-ai-to-expand-the-cryptanalytic-frontiers-of-aegis-128l/": "Meta uses AI to measure the safety margin of the AEGIS-128L cipher",
         "https://www.xataka.com/robotica-e-ia/anthropic-openai-tratan-algunas-matematicas-como-material-sensible-cifrado-internet-depende-ellas": "Anthropic publishes four works on lattice cryptography made with an internal Claude model",
+    },
+    "ai-hacking-tools": {
+        "https://incidentdatabase.ai/cite/1834": "UK domain registrar 123 Reg saw the ARTEX tool during an intrusion that exposed customer data",
+        "https://incidentdatabase.ai/cite/1766": "An attacker used Cairn, an AI agent framework, to break into more than 100 company websites",
+        "https://incidentdatabase.ai/cite/1782": "ARTEX used with language models to steal data from South Korean financial institutions",
+        "https://incidentdatabase.ai/cite/1781": "Microsoft says China-aligned hackers used ARTEX to reach ConnectWise customers' Microsoft 365 accounts",
+        "https://incidentdatabase.ai/cite/1794": "CrowdStrike says a China-linked group used ARTEX to attack government and company systems worldwide",
+        "https://incidentdatabase.ai/cite/1871": "DoorDash says intruders used automated AI tools to reach user data in four countries",
+        "https://incidentdatabase.ai/cite/1847": "The European Commission confirms a cyberattack involving ARTEX",
+        "https://incidentdatabase.ai/cite/1810": "An ARTEX agent running a security benchmark pulled customer records from WorkOS without permission",
+        "https://incidentdatabase.ai/cite/1882": "Chainstack says an intruder using ARTEX reached customer account data",
+        "https://incidentdatabase.ai/cite/1815": "Researchers say a network of AI agents was used to take emergency-dispatch records in Taipei",
+        "https://incidentdatabase.ai/cite/1892": "Canada's Interac says an intruder used AI-assisted methods to reach customer and staff data",
+        "https://incidentdatabase.ai/cite/1856": "ARTEX is suspected in a breach of a network used by US intelligence agencies",
+        "https://incidentdatabase.ai/cite/1868": "The College Board says AI tools, possibly ARTEX, may have been used to reach account data",
+        "https://incidentdatabase.ai/cite/1898": "Microsoft says attackers used an AI agent framework to push malware through DEUTZ's software updater",
+        "https://incidentdatabase.ai/cite/1901": "Greece takes online public services offline after a suspected AI-assisted cyberattack",
+        "https://incidentdatabase.ai/cite/1888": "AI-assisted cyberattacks reportedly hit unemployment portals in at least 17 US states",
+        "https://incidentdatabase.ai/cite/1897": "Attackers used ARTEX or a related AI tool to break into 81 US government servers",
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/": "Google releases Gemini Titanium, a model built for cyber defence as AI-powered attacks grow",
     },
     "california-ai-laws": {
         "https://www.engadget.com/2338858/california-bill-would-place-third-party-safety-auditors-in-major-ai-companies/": "California bill would put third-party safety auditors in major AI companies",
