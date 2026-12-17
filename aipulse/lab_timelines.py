@@ -372,6 +372,10 @@ LEFT_OUT = {
         "A company's IPO, not a model price change",
     "https://siliconangle.com/2026/11/18/googles-latest-midtier-model-gemini-4-neon-is-three-times-faster-than-carbon-and-wins-on-some-metrics/":
         "A new model's launch, not a change to an existing model's price",
+    "https://www.engadget.com/2348587/muse-is-starting-to-roll-out-to-meta-smart-glasses/":
+        "An AI agent coming to smart glasses (a beta in the US), not a model reaching new places",
+    "https://arxiv.org/abs/2612.21769":
+        "A research paper, not a model price or place change",
 }
 # the newest day every story was read for PRICES, PLACES and LEFT_OUT; the daily job moves it on
 CHECKED_TO = "2026-10-18"
