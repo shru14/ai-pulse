@@ -139,7 +139,8 @@ def test_static_build_holds_every_card(tmp_path, monkeypatch):
     for old, new in kind_pages.MOVED.items():  # an old address sends readers to the new one
         assert f'url=/{new}"' in (tmp_path / "site" / old / "index.html").read_text(encoding="utf-8")
         assert f"/{old}<" not in sitemap
-    assert sitemap.count("<url>") == 1 + 7 + 12 + len(tracker_pages) + len([p for p in (tmp_path / "site" / "daily").iterdir() if p.name not in ("latest.html", "sample.html") and p.suffix == ".html"]) + (daily_sample := (tmp_path / "site" / "daily" / "sample.html").exists())  # the front page, 7 stream pages, about/, discussing/, today/, release-cards/, ai-pacts-and-orders/, ai-fines-and-bans/, chip-export-rules/, ai-buyouts/, lab-timelines/, model-economy/, terms/, the sections' maps pages (the adoption planner's pages are Pro: none in the sitemap)
+    from aipulse import maps
+    assert sitemap.count("<url>") == 1 + 7 + 11 + len(maps.SECTIONS) + len(tracker_pages) + len([p for p in (tmp_path / "site" / "daily").iterdir() if p.name not in ("latest.html", "sample.html") and p.suffix == ".html"]) + (daily_sample := (tmp_path / "site" / "daily" / "sample.html").exists())  # the front page, 7 stream pages, about/, discussing/, today/, release-cards/, ai-pacts-and-orders/, ai-fines-and-bans/, chip-export-rules/, ai-buyouts/, lab-timelines/, model-economy/, terms/, and a maps page for each section (the adoption planner's pages are Pro: none in the sitemap)
     # each stream has its own address: the same page, with its own title, description, canonical link and heading
     policy = (tmp_path / "site" / "policy" / "index.html").read_text(encoding="utf-8")
     assert "<title>AI policy news: governments, courts and politics · Pulse Central</title>" in policy
