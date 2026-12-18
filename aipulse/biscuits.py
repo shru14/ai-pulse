@@ -1,8 +1,7 @@
-"""Word biscuits: the front page's band of glossary words to play with (owner, 18 Dec 2026). Three jars, Easy, Medium
+"""Word biscuits: glossary words to play with, on a page of their own, glossary/biscuits/ (owner, 18 Dec 2026). Three jars, Easy, Medium
 and Hard, each with its level's most-used words of the last 3 months; a picked jar pours them into a bowl as biscuits to
 drag and throw, and a biscuit put on the plate shows its meaning and the words to have first and to try next (the Learn
-page's hand-picked links). Writes glossary/biscuits.json; templates/biscuits.js draws it, loaded only when the band
-comes into view, so the front page stays light."""
+page's hand-picked links). Writes glossary/biscuits.json; templates/biscuits.js draws it."""
 from __future__ import annotations
 
 import json
@@ -31,6 +30,11 @@ def payload(links: list[tuple[str, str, str]], counts: dict[str, int]) -> dict:
     used = {k for j in jars for k in j}
     used |= {k for j in list(used) for k, _ in words[j]["first"] + words[j]["next"]}
     return {"words": {k: words[k] for k in sorted(used)}, "jars": jars, "count": len(glossary.ENTRIES)}
+
+
+# the page's toy: biscuits.js fills it (and hides it if the data can't load)
+SECTION = ('<div class="biscuits" id="biscuits"><div class="wb" id="wb"><div class="wb-wait"></div></div></div>\n'
+           '<script src="/biscuits.js" defer></script>\n')
 
 
 def write(out: Path, links: list[tuple[str, str, str]], counts: dict[str, int]) -> None:

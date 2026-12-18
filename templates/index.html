@@ -826,9 +826,6 @@ header.top:has(.secnav){border-bottom:0}  /* the strip ends the masthead itself 
 @media (max-width:760px){.ts-cards{grid-template-columns:1fr;gap:12px}}
 /* Monthly issues: a yellow bar like the sign-up strip, the two newest issues inside it */
 .month-strip[hidden]{display:none}
-.biscuits[hidden]{display:none}
-.wb-wait{height:620px;border-radius:18px;background:#FFF7EA;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent)}
-@media (max-width:639px){.wb-wait{height:1080px}}
 .month-bar{display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,2fr);align-items:center;gap:18px 26px;padding:18px 24px;background:#F0E442;color:#000;border:3px solid var(--ink)}
 .month-bar .label{font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .month-bar h2{font:400 26px/1.05 var(--head);margin:6px 0 4px}
@@ -1301,7 +1298,7 @@ header.top .menu-btn:hover{background:color-mix(in srgb,var(--ink) 8%,var(--bg))
     <div class="mag">
       <!-- phones: every section of the front page one tap away (the page is long there) -->
       <nav class="jump" aria-label="On this page"><a href="#today">Today</a><a href="#social">Discussing</a>
-        <a href="#week">Past week</a><a href="#biscuits">Word biscuits</a><a href="#month-strip">Monthly issues</a><a href="#topics-strip">Follow the story</a></nav>
+        <a href="#week">Past week</a><a href="#month-strip">Monthly issues</a><a href="#topics-strip">Follow the story</a></nav>
       <div class="tile sub-tile sub-strip" id="sub-strip">
         <div class="sub-head"><span class="label">Daily email</span><h2>Yesterday in AI, every morning</h2>
           <ul class="sub-inside" aria-label="In every email"><li>Top news that matters</li><li>The rest in brief</li>
@@ -1359,9 +1356,6 @@ header.top .menu-btn:hover{background:color-mix(in srgb,var(--ink) 8%,var(--bg))
           <button class="gl-tile-go" type="button" data-open="subscribe">Get a startup every day →</button>
         </div>
       </div></section>
-      <!-- Word biscuits: glossary words to play with (aipulse/biscuits.py); biscuits.js loads only when the band comes near -->
-      <section class="biscuits" id="biscuits"><div class="band-head"><h2>Word biscuits</h2><span class="kicker">Pick a jar, then put a biscuit on your plate to taste it</span></div>
-        <div class="wb" id="wb"><div class="wb-wait"></div></div></section>
       <!-- Monthly issues: a yellow bar to the shelf, then the two newest issues (aipulse/monthly.py, monthly/front.json) -->
       <section class="month-strip" id="month-strip" hidden>
         <div class="month-bar"><div class="mb-text"><span class="label">Monthly issues</span><h2>Check out our monthly issues</h2>
@@ -2511,15 +2505,6 @@ function drawTagCloud(){
     : "Bigger bubble, more of today's stories. Colour: the section it is most in. Click one to see its stories.";
 }
 addEventListener("resize", () => { const b = $("today-tag-list"); if(TODAY_TAG.tags.length && b.clientWidth && b.clientWidth !== TODAY_TAG.w) drawTagCloud(); });
-// Word biscuits: its script (biscuits.js, with its data glossary/biscuits.json) loads only when the band comes near
-(() => {
-  const band = document.getElementById("biscuits"); if (!band || !("IntersectionObserver" in window)) return;
-  const io = new IntersectionObserver(es => {
-    if (!es.some(e => e.isIntersecting)) return;
-    io.disconnect(); const s = document.createElement("script"); s.src = "/biscuits.js"; document.body.append(s);
-  }, {rootMargin: "400px 0px"});
-  io.observe(band);
-})();
 // Follow the story: the three topics most in the news, each with its newest event (topics/front.json, from the build)
 async function loadTopics(){
   try{

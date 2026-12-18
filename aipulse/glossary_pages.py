@@ -258,7 +258,7 @@ def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:
     body = (pages.band("research", BOOK, "photos/cartoons/pages/glossary.svg", "AI glossary",
                        "What do the hard words in AI news mean?", f"The hard words in AI news, in plain English: "
                        f"{len(words)} words, A to Z. New words are added as new stories use them.")
-            + '<p class="gl-map"><a href="/glossary/learn/">Learn AI words</a></p>\n'
+            + '<p class="gl-map"><a href="/glossary/learn/">Learn AI words</a><a href="/glossary/biscuits/">Word biscuits</a></p>\n'
             + ('<h2>In the news · past 7 days</h2>\n<p class="intro">The glossary words in the last 7 days\' stories; '
                'the bigger the word, the more stories used it.</p>\n'
                + cloud([(by_id[i], n) for i, n in recent.most_common(CLOUD)], "In the news · past 7 days") if recent else "")
@@ -286,5 +286,17 @@ def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:
         {"@context": "https://schema.org", "@type": "WebPage", "name": "Learn AI words", "url": f"{home}learn/"},
         parts, ("/glossary/", "Back to the AI glossary (all words)"), note)
         .replace('<main class="cp gloss-page">', '<main class="cp gloss-page gloss-learn">', 1), encoding="utf-8")
-    biscuits.write(out, glossary_map.links(), {k: len(cs) for k, cs in latest.items()})  # the front page's Word biscuits
-    return ["glossary/", *paths, "glossary/learn/"]
+    # Word biscuits: the words to play with, a page of its own, a button on the glossary (owner, 18 Dec 2026)
+    biscuits.write(out, glossary_map.links(), {k: len(cs) for k, cs in latest.items()})
+    (out / "glossary" / "biscuits").mkdir(parents=True, exist_ok=True)
+    (out / "glossary" / "biscuits" / "index.html").write_text(_page(
+        "Word biscuits: play with AI words · Pulse Central",
+        "Three jars of AI words, Easy, Medium and Hard. Pour them out, put one on your plate and taste its meaning.",
+        "glossary/biscuits/", pages.band("research", BOOK, "photos/cartoons/pages/glossary.svg", "Word biscuits",
+                                         "Which AI word do you fancy?",
+                                         "Pick a jar, then put a biscuit on your plate to taste it.")
+        + biscuits.SECTION,
+        {"@context": "https://schema.org", "@type": "WebPage", "name": "Word biscuits", "url": f"{home}biscuits/"},
+        parts, ("/glossary/", "Back to the AI glossary (all words)"), note)
+        .replace('<main class="cp gloss-page">', '<main class="cp gloss-page gloss-learn">', 1), encoding="utf-8")
+    return ["glossary/", *paths, "glossary/learn/", "glossary/biscuits/"]

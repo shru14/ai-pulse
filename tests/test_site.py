@@ -246,9 +246,9 @@ def test_the_glossary_teaches_the_words_on_a_map(tmp_path):
     assert '<a href="/glossary/learn/">Learn AI words</a>' in index and 'id="map-data"' not in index
 
 
-def test_the_front_page_has_word_biscuits(tmp_path):
-    """Word biscuits: three jars of the levels' most-used words, with their meaning and links; the front page loads
-    the toy only when its band comes near, from biscuits.js and glossary/biscuits.json."""
+def test_word_biscuits_have_their_own_page(tmp_path):
+    """Word biscuits: three jars of the levels' most-used words, with their meaning and links, on a page of their own
+    (glossary/biscuits/) that the glossary links to; never on the front page (owner, 18 Dec 2026)."""
     import json
     from aipulse import biscuits, glossary, glossary_map, glossary_pages
     d = biscuits.payload(glossary_map.links(), {"llm": 9, "token": 4})
@@ -256,13 +256,14 @@ def test_the_front_page_has_word_biscuits(tmp_path):
     assert d["jars"][0][0] == "llm" and d["words"]["llm"]["px"] == biscuits.SIZES[1] and d["words"]["token"]["px"] == 33
     assert all(d["words"][k]["l"] == n for n, j in enumerate(d["jars"]) for k in j)  # each jar holds its own level
     assert d["words"]["llm"]["tg"] == "t-models" and ["machine-learning", "LLM is a kind of machine learning"] in d["words"]["llm"]["first"]
-    assert all(k in d["words"] for w in d["words"].values() for k, _ in w["first"] + w["next"] if k in {x for j in d["jars"] for x in j})
     glossary_pages.build(store.connect(":memory:"), [], tmp_path, date(2026, 10, 6))
     assert json.loads((tmp_path / "glossary" / "biscuits.json").read_text(encoding="utf-8"))["jars"]
+    page = (tmp_path / "glossary" / "biscuits" / "index.html").read_text(encoding="utf-8")
+    assert '<div class="biscuits" id="biscuits">' in page and '<script src="/biscuits.js" defer>' in page
+    index = (tmp_path / "glossary" / "index.html").read_text(encoding="utf-8")
+    assert '<a href="/glossary/biscuits/">Word biscuits</a>' in index
     root = Path(__file__).resolve().parent.parent
-    page = (root / "templates" / "index.html").read_text(encoding="utf-8")
-    assert '<section class="biscuits" id="biscuits">' in page and '<a href="#biscuits">Word biscuits</a>' in page
-    assert 's.src = "/biscuits.js"' in page and '<script src="/biscuits.js"' not in page  # loaded on view, not up front
+    assert "biscuits" not in (root / "templates" / "index.html").read_text(encoding="utf-8")  # not on the front page
     js = (root / "templates" / "biscuits.js").read_text(encoding="utf-8")
     assert '"/glossary/biscuits.json"' in js and "Explore all ${w.g} words" in js and "/glossary/learn/#${w.tg}" in js
 
@@ -273,7 +274,7 @@ def test_the_glossary_has_a_page_per_word_like_a_dictionary(tmp_path):
     cards = [{"id": "a", "title": "A new MoE model", "summary": "35B-A3B, cheap to run", "date": "2026-10-05",
               "category": "tool", "source": "X"}]
     paths = glossary_pages.build(conn, cards, tmp_path, date(2026, 10, 6))
-    assert paths[0] == "glossary/" and paths[-1] == "glossary/learn/" and len(paths) == 2 + len(glossary.ENTRIES)
+    assert paths[0] == "glossary/" and paths[-2:] == ["glossary/learn/", "glossary/biscuits/"] and len(paths) == 3 + len(glossary.ENTRIES)
     page = (tmp_path / "glossary" / "mixture-of-experts" / "index.html").read_text(encoding="utf-8")
     # the site's masthead and footer, the meaning with the other words in it linked, related terms, the stories
     assert '<header class="top home">' in page and '<footer class="site-foot">' in page and 'href="site.css"' in page

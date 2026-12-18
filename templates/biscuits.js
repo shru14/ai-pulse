@@ -1,11 +1,12 @@
 (() => {
-  // Word biscuits on the front page (aipulse/biscuits.py): loaded when its band comes into view
+  // Word biscuits, glossary/biscuits/ (aipulse/biscuits.py)
   const host = document.getElementById("wb"), band = document.getElementById("biscuits"); if (!host || host.dataset.on) return;
   host.dataset.on = "1";
   const st = document.createElement("style"); st.textContent = `.wb{--b0:#F5D58A;--b1:#E3A04A;--b2:#7A4524;--crumb:#4A2A12;--cr:#4A2A12}
 .wb *{box-sizing:border-box}
 .wb .toy{position:relative;height:620px;overflow:hidden;touch-action:none;user-select:none;background:#FFF7EA;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:18px}
-.wb .toy svg.art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wb .toy svg.art{position:absolute;inset:0;width:100%;height:100%;margin:0;pointer-events:none}
+.wb .toy svg,.wb .card svg{padding:0;border:0;box-sizing:content-box}
 .wb .toy svg.back{z-index:0}
 .wb .toy svg.front{z-index:4}
 .wb .jars{position:absolute;z-index:5;top:0;display:flex;justify-content:center;gap:clamp(10px,3vw,34px)}

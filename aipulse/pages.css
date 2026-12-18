@@ -3051,7 +3051,10 @@ a.subscribe-btn{text-decoration:none}
    stories, a level dot before each; a picked word opens in a pop-up with arrows in from what to learn first and out to
    what to learn next, each saying how; thin lines, black text, no bold */
 .cp.gloss-learn{max-width:1132px}  /* the page spans the masthead's width; all its blocks share one left edge */
-.cp .gl-map{margin:18px 0 0}
+.cp .gl-map{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.cp .biscuits{margin-top:18px}.cp .biscuits[hidden]{display:none}
+.cp .wb-wait{height:620px;border-radius:18px;background:#FFF7EA;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent)}
+@media (max-width:639px){.cp .wb-wait{height:1080px}}
 .cp .gl-map a{display:inline-block;font:500 15px/1 var(--body);color:var(--ink);padding:10px 15px;border-radius:8px;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);text-decoration:none}
 .cp .gl-map a:hover,.cp .gl-map a:focus-visible{background:#F0E442;color:#000;border-color:#000}
 /* one boxed stage: the search and Start with on top, the cloud of the most-used words, the key and Show all under it */
