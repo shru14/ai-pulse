@@ -197,7 +197,7 @@ def test_tracker_csv_holds_official_records_only():
 
 
 def test_the_glossary_teaches_the_words_on_a_map(tmp_path):
-    """glossary/learn/: every word in one cloud, sized by stories; a picked word's pop-up reads the hand-picked links
+    """glossary/learn/: every word in a box for its topic, easiest first; a picked word's pop-up reads the hand-picked links
     (learn first, and how) and its newest stories. The glossary links to it."""
     import json, re
     from aipulse import glossary, glossary_map, glossary_pages
@@ -217,19 +217,54 @@ def test_the_glossary_teaches_the_words_on_a_map(tmp_path):
     def loops(k, path=()):
         return k in path or any(loops(f, path + (k,)) for f in first.get(k, []))
     assert not any(loops(k) for k in first)
-    assert page.count('<a class="gw"') == len(glossary.ENTRIES) and 'id="gm-pop"' in page and "Surprise me" in page
-    assert '<a class="gw" href="/glossary/llm/" data-w="llm" style="font-size:14px"><i class="dot l0"></i>LLM</a>' in page
-    # the most-used words in the middle of the cloud, the least at its edges; sizes on a square-root scale
-    order = [e["id"] for e in glossary_map.cloud_order({"token": 9, "llm": 4})]
-    assert order[len(order) // 2] == "token" and abs(order.index("llm") - order.index("token")) == 1
-    assert (glossary_map.size(0, 9), glossary_map.size(9, 9), glossary_map.size(1, 4)) == (14, 34, 24)
+    assert page.count('<a class="gw') == len(glossary.ENTRIES) and 'id="gm-pop"' in page and "Surprise me" in page
+    # a box per topic, Easy to Hard, the most-used first within a level; the rest of a long box under "N more"
+    assert page.count('<section class="gm-box" id="t-') == len({e["group"] for e in glossary.ENTRIES})
+    assert 'id="t-agents-products" data-n="' in page  # the front page's biscuits link to a topic's box
+    # rising: at least 3 stories in the last 7 days and twice its weekly average before; the steepest first
+    assert glossary_map.rise([1] * 12 + [3]) == 3 and glossary_map.rise([1] * 12 + [2]) == 0
+    assert glossary_map.rise([4] * 12 + [7]) == 0 and glossary_map.rise([0] * 12 + [3]) == 3
+    assert page.count('<a class="gw extra"') == sum(max(0, len(es) - glossary_map.SHOW) for es in glossary_map.boxes({}).values())
+    assert re.search(r'<a class="gw( extra)?" href="/glossary/llm/" data-w="llm"><i class="dot l0"></i>LLM</a>', page)
+    models = glossary_map.boxes({"llm": 9})["Models"]
+    assert models[0]["id"] == "llm" and [glossary_map.lv(e) for e in models] == sorted(glossary_map.lv(e) for e in models)
     assert "Which AI word do you want to understand?" in page and '<h1>Learn AI words</h1>' in page
     story = {"title": " Tokens get cheaper ", "url": "https://e.com/a", "source": "X", "date": "2026-10-05"}
     news = re.search(r'id="map-data">(.*?)</script>', glossary_map.body([], {"token": [story] * 5}), re.S).group(1)
     assert json.loads(news)["news"] == {"token": [{"t": "Tokens get cheaper", "u": "https://e.com/a", "s": "X",
                                                    "d": "2026-10-05"}] * glossary_map.STORIES}  # where the word came up
+    # the pop-up's pictures: stories a week (the last week ends today), the streams that used it, the words it travels with
+    viz = json.loads(re.search(r'id="map-data">(.*?)</script>', glossary_map.body(
+        [], {"token": [dict(story, category="research"), dict(story, date="2026-09-01", category="news")]},
+        date(2026, 10, 6), {"token": ["llm", "gpu"]}), re.S).group(1))
+    assert viz["pulse"]["token"] == [0] * 7 + [1] + [0] * 4 + [1] and viz["where"]["token"] == {"research": 1, "news": 1}
+    up = glossary_map.body([], {"token": [dict(story, date="2026-10-05")] * 4}, date(2026, 10, 6))
+    assert 'Rising this week' in up and 'class="gw up"' in up and "4 stories in the last 7 days" in up
+    assert 'Rising this week' not in glossary_map.body([], {"token": [story] * 2}, date(2026, 10, 6))
+    assert viz["with"] == {"token": ["llm", "gpu"]} and viz["streams"]["news"] == ["Industry", "/industry/"]
     index = (tmp_path / "glossary" / "index.html").read_text(encoding="utf-8")
     assert '<a href="/glossary/learn/">Learn AI words</a>' in index and 'id="map-data"' not in index
+
+
+def test_the_front_page_has_word_biscuits(tmp_path):
+    """Word biscuits: three jars of the levels' most-used words, with their meaning and links; the front page loads
+    the toy only when its band comes near, from biscuits.js and glossary/biscuits.json."""
+    import json
+    from aipulse import biscuits, glossary, glossary_map, glossary_pages
+    d = biscuits.payload(glossary_map.links(), {"llm": 9, "token": 4})
+    assert [len(j) for j in d["jars"]] == [biscuits.JAR] * 3 and d["count"] == len(glossary.ENTRIES)
+    assert d["jars"][0][0] == "llm" and d["words"]["llm"]["px"] == biscuits.SIZES[1] and d["words"]["token"]["px"] == 33
+    assert all(d["words"][k]["l"] == n for n, j in enumerate(d["jars"]) for k in j)  # each jar holds its own level
+    assert d["words"]["llm"]["tg"] == "t-models" and ["machine-learning", "LLM is a kind of machine learning"] in d["words"]["llm"]["first"]
+    assert all(k in d["words"] for w in d["words"].values() for k, _ in w["first"] + w["next"] if k in {x for j in d["jars"] for x in j})
+    glossary_pages.build(store.connect(":memory:"), [], tmp_path, date(2026, 10, 6))
+    assert json.loads((tmp_path / "glossary" / "biscuits.json").read_text(encoding="utf-8"))["jars"]
+    root = Path(__file__).resolve().parent.parent
+    page = (root / "templates" / "index.html").read_text(encoding="utf-8")
+    assert '<section class="biscuits" id="biscuits">' in page and '<a href="#biscuits">Word biscuits</a>' in page
+    assert 's.src = "/biscuits.js"' in page and '<script src="/biscuits.js"' not in page  # loaded on view, not up front
+    js = (root / "templates" / "biscuits.js").read_text(encoding="utf-8")
+    assert '"/glossary/biscuits.json"' in js and "Explore all ${w.g} words" in js and "/glossary/learn/#${w.tg}" in js
 
 
 def test_the_glossary_has_a_page_per_word_like_a_dictionary(tmp_path):

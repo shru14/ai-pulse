@@ -12,7 +12,7 @@ from datetime import date, timedelta
 from html import escape
 from pathlib import Path
 
-from . import glossary, glossary_map, og_cards, pages, rss, seo
+from . import biscuits, glossary, glossary_map, og_cards, pages, rss, seo
 
 BOOK = "M4 19.5V5a2 2 0 0 1 2-2h13v16H6.5A2.5 2.5 0 0 0 4 21.5M4 19.5A2.5 2.5 0 0 1 6.5 17H19M9 7h6M9 10.5h4"  # the header band's icon
 
@@ -272,17 +272,19 @@ def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:
         "AI glossary: the hard words in AI news, in plain English · Pulse Central",
         f"{len(words)} AI words explained in plain English, from LLM and tokens to compute, agents and AI law. Written by hand.",
         "glossary/", body, data, parts, ("/", "Back to Pulse Central"), note), encoding="utf-8")
-    # learn the words on a cloud of them (glossary_map.py), a page of its own so the glossary stays short (owner, 18 Dec 2026)
+    # learn the words by topic (glossary_map.py), a page of its own so the glossary stays short (owner, 18 Dec 2026)
     (out / "glossary" / "learn").mkdir(parents=True, exist_ok=True)
     (out / "glossary" / "learn" / "index.html").write_text(_page(
         "Learn AI words: where to start and what comes next · Pulse Central",
-        f"A cloud of {len(words)} AI words: which to learn first, what each builds on, and what to learn next.",
+        f"All {len(words)} AI words by topic: which to learn first, what each builds on, and what to learn next.",
         "glossary/learn/", pages.band("research", BOOK, "photos/cartoons/pages/glossary.svg", "Learn AI words",
                                       "Where do I start, and what comes next?",
-                                      "Every word in one cloud. Pick a word to see what to learn before it and after it, "
+                                      "Every word, by topic. Pick a word to see what to learn before it and after it, "
                                       "and where it came up in the news.")
-        + glossary_map.body(glossary_map.links(), {k: seo.newest(cs, len(cs)) for k, cs in latest.items()}),
+        + glossary_map.body(glossary_map.links(), {k: seo.newest(cs, len(cs)) for k, cs in latest.items()}, today,
+                            {k: [i for i, _ in v.most_common(glossary_map.WITH)] for k, v in together.items() if v}),
         {"@context": "https://schema.org", "@type": "WebPage", "name": "Learn AI words", "url": f"{home}learn/"},
         parts, ("/glossary/", "Back to the AI glossary (all words)"), note)
         .replace('<main class="cp gloss-page">', '<main class="cp gloss-page gloss-learn">', 1), encoding="utf-8")
+    biscuits.write(out, glossary_map.links(), {k: len(cs) for k, cs in latest.items()})  # the front page's Word biscuits
     return ["glossary/", *paths, "glossary/learn/"]

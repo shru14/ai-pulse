@@ -1,14 +1,14 @@
-"""glossary/learn/: learn the glossary's words on a cloud of them (owner, 18 Dec 2026). Every word in one cloud, sized by
-how many stories used it in the last 3 months (the most-used in the middle), a dot before each in its level's shade.
+"""glossary/learn/: learn the glossary's words by topic (owner, 18 Dec 2026; boxes replaced the cloud the same day). One
+box per topic, its words Easy to Hard (the most-used first within a level), a dot before each in its level's shade.
 Pick a word and it opens in a pop-up: its meaning, the words to learn before it (picked by hand, LEARN_FIRST) and after
 it (the words that list it) gathered round it in a row you can click along, its page and its newest stories.
 """
 from __future__ import annotations
 
 import json
-import math
 import re
-from collections import deque
+from collections import Counter
+from datetime import date
 from html import escape
 
 from . import glossary
@@ -16,8 +16,15 @@ from . import glossary
 # New to AI: the words the empty panel offers first (our pick: each makes the next easier to read).
 STARTER = ["Machine learning", "LLM", "Token", "Prompt", "AI agent"]
 STORIES = 3  # the panel's newest stories with the word, from its own page's list (the last 3 months)
-SIZES = (14, 34)  # a word's size in px: no story, the most stories (square-root scale between)
-SHOW_NEXT = 6  # learn-next words in the row before a "more" button, easiest first
+# where a word shows up: the site's streams, as their tabs name them, and their pages
+WHERE = {"news": ("Industry", "/industry/"), "tool": ("Releases", "/releases/"), "research": ("Research", "/research/"),
+         "policy": ("Policy", "/policy/"), "regulation": ("Regulation", "/regulation/"), "infra": ("Infra", "/infra/")}
+SHOW = 12  # the words a topic box opens on (its easiest); the rest unfold under "N more"
+WEEKS = 13  # the story pulse: stories a week, over the last 3 months
+WITH = 6  # the words it travels with: the most often in the same stories (glossary_pages.TOGETHER_DAYS)
+SHOW_NEXT = 4  # learn-first and learn-next words in a row before a "more" button, easiest first (the pop-up fits a laptop)
+RISE = 3, 2  # rising: at least 3 stories in the last 7 days, and at least twice its weekly average in the 12 weeks before
+RISING = 6  # the rising words the start line shows, the steepest first
 
 # Learn first: for each word, the words a reader needs before it and how it builds on them, picked by hand (owner,
 # 18 Dec 2026: links by mere mention felt random, e.g. Token -> Rate limit). Read as "<word> <how> <first>", the first
@@ -275,37 +282,81 @@ def _first_sentence(text: str) -> str:
     return m.group(1) if m else text
 
 
-def cloud_order(counts: dict[str, int]) -> list[dict]:
-    """Every word, the most-used in the middle of the cloud: from the most stories down, each placed in turn after
-    and before the words so far, so the big words sit in its middle rows and the small ones at its edges."""
-    ranked = sorted(glossary.ENTRIES, key=lambda e: (-counts.get(e["id"], 0), e["term"].lower()))
-    out: deque[dict] = deque()
-    for n, e in enumerate(ranked):
-        (out.append if n % 2 == 0 else out.appendleft)(e)
-    return list(out)
+def lv(e: dict) -> int:
+    return glossary.LEVELS.index(glossary.difficulty(e))
 
 
-def size(n: int, most: int) -> int:
-    lo, hi = SIZES
-    return round(lo + (hi - lo) * math.sqrt(n / most)) if most else lo
+def boxes(counts: dict[str, int]) -> dict[str, list[dict]]:
+    """Each topic's words, in the glossary's topic order: Easy to Hard, the most-used first within a level."""
+    out: dict[str, list[dict]] = {g: [] for g in glossary.GROUPS}
+    for e in sorted(glossary.ENTRIES, key=lambda e: (lv(e), -counts.get(e["id"], 0), e["term"].lower())):
+        out[e["group"]].append(e)
+    return {g: es for g, es in out.items() if es}
 
 
-def body(arrows: list[tuple[str, str, str]], stories: dict[str, list[dict]] | None = None) -> str:
-    """The cloud's section: a search, a start line, the cloud (each word a link to its page), the pop-up a picked word
-    opens in, and the data it reads. `stories`: each word's stories in the last 3 months, newest first (its size, the
-    pop-up's list)."""
-    stories = stories or {}
+def pulse(cards: list[dict], today: date) -> list[int]:
+    """Stories a week over the last WEEKS weeks, oldest first; the last week ends today."""
+    weeks = [0] * WEEKS
+    for c in cards:
+        n = (today - date.fromisoformat(c["date"][:10])).days // 7
+        if 0 <= n < WEEKS:
+            weeks[WEEKS - 1 - n] += 1
+    return weeks
+
+
+def rise(weeks: list[int]) -> float:
+    """How steeply a word is rising: its last 7 days against its weekly average before (at least 1); 0 if not rising."""
+    now, before = weeks[-1], max(1.0, sum(weeks[:-1]) / max(1, len(weeks) - 1))
+    return now / before if now >= RISE[0] and now >= RISE[1] * before else 0.0
+
+
+def slug(group: str) -> str:
+    return "t-" + re.sub(r"[^a-z0-9]+", "-", group.lower()).strip("-")
+
+
+def spark(weeks: list[int]) -> str:
+    """A rising word's last 6 weeks as a tiny line, for its chip."""
+    w, top = weeks[-6:], max(weeks[-6:]) or 1
+    pts = " ".join(f"{1 + n * 5.2:.1f},{11 - v / top * 10:.1f}" for n, v in enumerate(w))
+    return f'<svg class="gm-tiny" viewBox="0 0 28 12" aria-hidden="true"><polyline points="{pts}"/></svg>'
+
+
+def body(arrows: list[tuple[str, str, str]], stories: dict[str, list[dict]] | None = None, today: date | None = None,
+         together: dict[str, list[str]] | None = None) -> str:
+    """The page's section: a search, a start line, a box per topic (each word a link to its page), the pop-up a picked
+    word opens in, and the data it reads. `stories`: each word's stories in the last 3 months, newest first (its place
+    in its box, the pop-up's list, its pulse and where it shows up). `together`: the words most often in the same
+    stories, for each word."""
+    stories, together = stories or {}, together or {}
+    today = today or max((c["date"][:10] for cs in stories.values() for c in cs), default=None)
+    today = date.fromisoformat(today) if isinstance(today, str) else today
     counts = {k: len(cs) for k, cs in stories.items()}
-    most = max(counts.values(), default=0)
+    weeks = {k: pulse(cs, today) for k, cs in stories.items() if cs and today}
+    up = {k: r for k, r in ((k, rise(w)) for k, w in weeks.items()) if r}
+
+    def why(k: str) -> str:  # a rising word's numbers, in its chip's tooltip
+        before = sum(weeks[k][:-1]) / (WEEKS - 1)
+        return f' title="Rising: {weeks[k][-1]} stories in the last 7 days, about {before:.0f} a week before"'
     words = "\n".join(
-        f'<a class="gw" href="/glossary/{e["id"]}/" data-w="{e["id"]}" style="font-size:{size(counts.get(e["id"], 0), most)}px">'
-        f'<i class="dot l{glossary.LEVELS.index(glossary.difficulty(e))}"></i>{escape(e["term"])}</a>'
-        for e in cloud_order(counts))
+        f'<section class="gm-box" id="{slug(g)}" data-n="{len(es)}"><h3>{escape(g)} <span class="gm-prog">{len(es)} '
+        f'words</span></h3><i class="gm-bar" aria-hidden="true"><b></b></i><div class="gm-words">'
+        + "".join(f'<a class="gw{" extra" if n >= SHOW else ""}{" up" if e["id"] in up else ""}" href="/glossary/{e["id"]}/" '
+                  f'data-w="{e["id"]}"{why(e["id"]) if e["id"] in up else ""}>'
+                  f'<i class="dot l{lv(e)}"></i>{escape(e["term"])}{"<em>↑</em>" if e["id"] in up else ""}</a>'
+                  for n, e in enumerate(es))
+        + (f'<button type="button" class="gm-more gm-unfold">{len(es) - SHOW} more</button>' if len(es) > SHOW else '')
+        + '</div></section>'
+        for g, es in boxes(counts).items())
     data = {"words": [{"id": e["id"], "t": e["term"], "g": e["group"], "l": glossary.LEVELS.index(glossary.difficulty(e)),
                        "d": _first_sentence(e["def"])} for e in glossary.ENTRIES],
             "links": arrows,
             "news": {k: [{"t": c["title"].strip(), "u": c["url"], "s": c.get("source") or "", "d": c["date"]}
-                         for c in cs[:STORIES]] for k, cs in stories.items() if cs}}
+                         for c in cs[:STORIES]] for k, cs in stories.items() if cs},
+            "pulse": weeks, "up": sorted(up, key=lambda k: -up[k]),
+            "where": {k: dict(Counter(c.get("category") for c in cs if c.get("category") in WHERE).most_common())
+                      for k, cs in stories.items() if cs},
+            "with": {k: v[:WITH] for k, v in together.items() if v},
+            "end": today.isoformat() if today else "", "streams": WHERE}
     raw = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     options = "".join(f'<option value="{escape(e["term"])}"></option>'
                       for e in sorted(glossary.ENTRIES, key=lambda e: e["term"].lower()))
@@ -313,24 +364,34 @@ def body(arrows: list[tuple[str, str, str]], stories: dict[str, list[dict]] | No
     by_term = {e["term"]: e for e in glossary.ENTRIES}
     start = "".join(f'<button type="button" class="gm-chip" data-w="{by_term[t]["id"]}"><i class="dot '
                     f'l{glossary.LEVELS.index(glossary.difficulty(by_term[t]))}"></i>{escape(t)}</button>' for t in STARTER)
+    by_id = {e["id"]: e for e in glossary.ENTRIES}
+    rising = "".join(f'<button type="button" class="gm-chip gm-rising" data-w="{k}"{why(k)}><i class="dot l{lv(by_id[k])}">'
+                     f'</i>{escape(by_id[k]["term"])}{spark(weeks[k])}</button>'
+                     for k in sorted(up, key=lambda k: -up[k])[:RISING])
     return (
+        '<section class="gm-stage">\n'
         '<form class="gm-find" role="search" id="gm-find"><label for="gm-q">Which AI word do you want to understand?'
         '</label><div><input id="gm-q" list="gm-words" autocomplete="off" placeholder="Type a word, such as Token">'
         f'<button type="submit">Show me</button></div><datalist id="gm-words">{options}</datalist>'
         '<p class="gm-note" id="gm-note" hidden></p></form>\n'
-        f'<p class="gm-key">{key}<span>The bigger the word, the more stories used it in the last 3 months.</span></p>\n'
         f'<div class="gm-start" id="gm-start"><span>New to AI? Start with</span>{start}'
         '<button type="button" class="gm-chip gm-luck" id="gm-luck">Surprise me</button>'
         '<span class="gm-seen" id="gm-seen" hidden></span></div>\n'
-        f'<div class="gm-cloud" id="gm-map">\n{words}\n</div>\n'
+        + (f'<div class="gm-start gm-rise"><span>Rising this week</span>{rising}</div>\n' if rising else '')
+        +
+        f'<div class="gm-boxes" id="gm-map">\n{words}\n</div>\n'
+        f'<div class="gm-foot"><p class="gm-key">{key}<span>Each topic starts with its easiest words.</span>'
+        + ('<span><em class="gm-upk">↑</em>Rising: twice its usual stories in the last 7 days</span>' if up else '')
+        + '</p></div>\n'
+        '</section>\n'
         '<dialog class="gm-pop" id="gm-pop" aria-labelledby="gm-pop-t"></dialog>\n'
         f'<script type="application/json" id="map-data">{raw}</script>\n{SCRIPT}')
 
 
-# The cloud at work: pick a word (click, search, Surprise me, ?w= in the address) and it opens in a pop-up: the words to
+# The boxes at work: pick a word (click, search, Surprise me, ?w= in the address) and it opens in a pop-up: the words to
 # learn first point in to it and it points on to the words to learn next, each arrow saying how; those words glide out
-# of the cloud into place, and a click moves along. A trail keeps the words visited this time; the cloud marks every word
-# explored (kept in this browser) and counts them. Esc, Close or a click outside shuts the pop-up.
+# of the boxes into place, and a click moves along. A trail keeps the words visited this time; the boxes mark every word
+# explored (kept in this browser) and count them. Esc, Close or a click outside shuts the pop-up.
 SCRIPT = r"""<script>
 (() => {
   const D = JSON.parse(document.getElementById("map-data").textContent), LV = ["Easy", "Medium", "Hard"], MORE = %d;
@@ -344,10 +405,16 @@ SCRIPT = r"""<script>
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches, KEEP = "gm-explored";
   let seen = new Set(), trail = [];
   try { seen = new Set(JSON.parse(localStorage.getItem(KEEP) || "[]").filter(k => W[k])); } catch (e) {}
-  function mark() {  // the words explored so far, marked in the cloud and counted
+  function mark() {  // the words explored so far, marked in the boxes and counted
     Object.entries(pill).forEach(([k, a]) => a.classList.toggle("seen", seen.has(k)));
     seenNote.hidden = !seen.size;
     seenNote.textContent = `You have explored ${seen.size} of ${D.words.length} words`;
+    map.querySelectorAll(".gm-box").forEach(box => {  // each topic's progress: a count, a bar that fills, a stamp when done
+      const n = +box.dataset.n, k = [...box.querySelectorAll("a[data-w]")].filter(a => seen.has(a.dataset.w)).length;
+      box.querySelector(".gm-prog").textContent = k ? `${k} of ${n} explored` : `${n} words`;
+      box.querySelector(".gm-bar b").style.width = (100 * k / n).toFixed(1) + "%%";
+      box.classList.toggle("gm-done", k === n);
+    });
   }
   // learn next: ideas before product names, easiest first
   const order = (a, b) => (W[a.id].g === "Names") - (W[b.id].g === "Names") || W[a.id].l - W[b.id].l || W[a.id].t.localeCompare(W[b.id].t);
@@ -375,7 +442,7 @@ SCRIPT = r"""<script>
     }
     return g;
   }
-  function glide(from) {  // each word starts where it was (cloud or pop-up) and moves to its place
+  function glide(from) {  // each word starts where it was (its box or the pop-up) and moves to its place
     if (still) return;
     pop.querySelectorAll(".gm-chip[data-w]").forEach(c => {
       const a = from[c.dataset.w]; if (!a) return;
@@ -390,13 +457,55 @@ SCRIPT = r"""<script>
     const d = new Date(c.d + "T12:00:00Z").toLocaleDateString("en-GB", {day: "numeric", month: "short", timeZone: "UTC"});
     li.append(a, make("p", "", [c.s, d].filter(Boolean).join(" · "))); return li;
   }
+  // what the site has on the word, drawn small: its story pulse, where it shows up, the words it travels with
+  const NS = "http://www.w3.org/2000/svg", svgEl = (tag, at) => { const x = document.createElementNS(NS, tag); Object.entries(at).forEach(([k, v]) => x.setAttribute(k, v)); return x; };
+  const day = d => d.toLocaleDateString("en-GB", {day: "numeric", month: "short", timeZone: "UTC"});
+  function panel(head, note) { const b = make("div", "gm-panel"); b.append(make("h3", "", head)); if (note) b.append(make("p", "gm-none", note)); return b; }
+  function pulseBox(id) {  // stories a week over 3 months, a thin line; the busiest week marked and named
+    const p = D.pulse[id], total = p ? p.reduce((a, b) => a + b, 0) : 0;
+    if (!total) return panel("Story pulse", "No story has used it in the last 3 months.");
+    const b = panel("Story pulse"), w = 280, h = 70, top = Math.max(...p), k = p.indexOf(top);
+    const x = n => 5 + n * (w - 10) / (p.length - 1), y = v => h - 5 - v / top * (h - 16);
+    const end = new Date(D.end + "T12:00:00Z"), start = new Date(end - ((p.length - 1 - k) * 7 + 6) * 864e5);
+    const svg = svgEl("svg", {viewBox: `0 0 ${w} ${h}`, class: "gm-spark", role: "img",
+      "aria-label": `Stories a week over the last 3 months: ${p.join(", ")}`});
+    svg.append(svgEl("line", {x1: 0, x2: w, y1: h - 5, y2: h - 5, class: "base"}),
+               svgEl("polyline", {points: p.map((v, n) => `${x(n)},${y(v)}`).join(" "), class: "ln"}),
+               svgEl("circle", {cx: x(k), cy: y(top), r: 3.5, class: "pk"}));
+    const ax = make("p", "gm-axis"); ax.append(make("span", "", "13 weeks ago"), make("span", "", "This week"));
+    const busiest = k === p.length - 1 ? `This week is its busiest yet, with ${top}.` : `Busiest: the week of ${day(start)}, with ${top}.`;
+    b.append(svg, ax, make("p", "gm-cap", `${total} ${total === 1 ? "story" : "stories"} in 3 months. ${busiest}`));
+    return b;
+  }
+  function whereBox(id) {  // the site's streams that used it: one thin split bar, each part a link to that stream
+    const m = D.where[id] || {}, ks = Object.keys(m), total = ks.reduce((a, k) => a + m[k], 0);
+    if (!total) return panel("Where it shows up", "Not in any stream in the last 3 months.");
+    const b = panel("Where it shows up"), bar = make("div", "gm-split"), ul = make("ul", "gm-legend");
+    ks.forEach(k => {
+      const s = make("span", `s-${k}`); s.style.flexGrow = m[k]; s.title = `${D.streams[k][0]}: ${m[k]}`; bar.append(s);
+      const li = make("li"), a = make("a", ""); a.href = D.streams[k][1];
+      a.append(make("i", `s-${k}`), `${D.streams[k][0]} `, make("b", "", String(m[k]))); li.append(a); ul.append(li);
+    });
+    b.append(bar, ul, make("p", "gm-cap", "Stories in each part of the site in the last 3 months."));
+    return b;
+  }
+  function withBox(id) {  // the words most often in the same stories, round it: half above, half below; a click moves to one
+    const ks = (D.with[id] || []).filter(k => W[k]);
+    if (!ks.length) return panel("Words it travels with", "No other word in its stories this month.");
+    const b = panel("Words it travels with"), ring = make("div", "gm-ring"), half = Math.ceil(ks.length / 2);
+    const row = list => { const r = make("div", "gm-orb"); list.forEach(k => r.append(chip(k))); return r; };
+    ring.append(row(ks.slice(0, half)), make("span", "gm-core", W[id].t), row(ks.slice(half)));
+    b.append(ring, make("p", "gm-cap", "Most often in the same stories, last 30 days."));
+    return b;
+  }
   function pick(id) {
     const w = W[id]; if (!w) return;
     note.hidden = true;
     const first = uses[id].slice().sort(order), next = usedBy[id].slice().sort(order);
-    const from = {};  // where each word is now: in the pop-up already, or in the cloud
-    [id, ...first.map(x => x.id), ...next.map(x => x.id)].forEach(k => {
-      const old = pop.open && pop.querySelector(`.gm-chip[data-w="${k}"]`); from[k] = (old || pill[k]).getBoundingClientRect();
+    const from = {};  // where each word is now: in the pop-up already, or in its box
+    [id, ...first.map(x => x.id), ...next.map(x => x.id), ...(D.with[id] || [])].forEach(k => {
+      const old = pop.open && pop.querySelector(`.gm-chip[data-w="${k}"]`), r = (old || pill[k]).getBoundingClientRect();
+      if (r.width) from[k] = r;  // a word folded away has no place to glide from
     });
     if (!pop.open) trail = [];
     trail = trail.filter(k => k !== id).concat(id).slice(-8);
@@ -411,7 +520,8 @@ SCRIPT = r"""<script>
     const flow = make("div", "gm-flow");
     flow.append(side("gm-first", "Learn first", first, "Nothing first: a good place to start."), mid,
                 side("gm-next", "Then learn", next, "No word builds on it yet."));
-    const parts = [head, make("p", "gm-def", w.d), flow];
+    const viz = make("div", "gm-viz"); viz.append(pulseBox(id), whereBox(id), withBox(id));
+    const parts = [head, make("p", "gm-def", w.d), viz, flow];
     if (trail.length > 1) {
       const t = make("p", "gm-trail"); t.append(make("span", "", "Your trail"));
       trail.forEach((k, n) => { if (n) t.append(make("span", "gm-sep", "→")); t.append(k === id ? make("span", "gm-now", W[k].t) : chip(k)); });
@@ -431,22 +541,63 @@ SCRIPT = r"""<script>
   pop.addEventListener("close", () => history.replaceState(null, "", location.pathname));
   pop.addEventListener("click", ev => { if (ev.target === pop) pop.close(); });  // a click outside the box shuts it
   document.addEventListener("click", ev => {
-    const a = ev.target.closest("#gm-map a[data-w], #gm-start button[data-w]"); if (!a) return;
+    const a = ev.target.closest("#gm-map a[data-w], .gm-start button[data-w]"); if (!a) return;
     ev.preventDefault(); pick(a.dataset.w);
   });
+  // The boxes in motion: they rise in one after another when first seen; pointing at a word lights up the words it
+  // connects to, in any box, and fades the rest; "N more" unfolds a box's harder words; Surprise me runs a quick spin
+  // over the words before it lands. None of it with reduced motion.
+  const near = {}; Object.keys(W).forEach(k => near[k] = new Set([...uses[k], ...usedBy[k]].map(x => x.id)));
+  function light(id) {
+    map.classList.toggle("focus", !!id);
+    Object.entries(pill).forEach(([k, a]) => { a.classList.toggle("near", !!id && near[id].has(k)); a.classList.toggle("on", k === id); });
+  }
+  map.addEventListener("pointerover", ev => { const a = ev.target.closest("a[data-w]"); light(a ? a.dataset.w : null); });
+  map.addEventListener("pointerleave", () => light(null));
+  map.addEventListener("focusin", ev => { const a = ev.target.closest("a[data-w]"); if (a) light(a.dataset.w); });
+  map.addEventListener("focusout", () => light(null));
+  const shown = () => Object.values(pill).filter(a => a.offsetParent);
+  map.querySelectorAll(".gm-unfold").forEach(b => b.addEventListener("click", () => {
+    const box = b.closest(".gm-box"); box.classList.add("open"); b.remove();
+    if (!still) box.querySelectorAll("a.extra").forEach((a, n) =>
+      a.animate([{transform: "translateY(8px)", opacity: 0}, {transform: "none", opacity: 1}],
+                {duration: 420, delay: n * 18, easing: "ease-out", fill: "backwards"}));
+  }));
+  if (!still) {
+    const io = new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; io.disconnect();
+      map.querySelectorAll(".gm-box").forEach((b, n) => b.animate([{transform: "translateY(14px)", opacity: 0}, {transform: "none", opacity: 1}],
+        {duration: 520, delay: n * 70, easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards"})); }, {threshold: .05});
+    io.observe(map);
+  }
+  let spinning = false;
   document.getElementById("gm-luck").addEventListener("click", () => {  // a word not explored yet, if any is left
+    if (spinning) return;
     const left = D.words.filter(w => !seen.has(w.id)), pool = left.length ? left : D.words;
-    pick(pool[Math.floor(Math.random() * pool.length)].id);
+    const id = pool[Math.floor(Math.random() * pool.length)].id, keys = shown().map(a => a.dataset.w);
+    if (still) return pick(id);
+    spinning = true;
+    let n = 0, lit = null;
+    const tick = () => {
+      if (lit) lit.classList.remove("spin");
+      if (n++ < 14) { lit = pill[keys[Math.floor(Math.random() * keys.length)]]; lit.classList.add("spin"); setTimeout(tick, 45 + n * 9); }
+      else { lit = pill[id]; if (lit.offsetParent) lit.classList.add("spin"); setTimeout(() => { lit.classList.remove("spin"); spinning = false; pick(id); }, 420); }
+    };
+    tick();
   });
   document.getElementById("gm-find").addEventListener("submit", ev => {
     ev.preventDefault();
     const v = q.value.trim().toLowerCase(); if (!v) return;
     const id = byTerm[v] || D.words.find(w => w.t.toLowerCase().includes(v))?.id;
     if (id) pick(id);
-    else { note.textContent = "That word isn't in the glossary yet. Try another, or pick one in the cloud."; note.hidden = false; }
+    else { note.textContent = "That word isn't in the glossary yet. Try another, or pick one below."; note.hidden = false; }
   });
   q.addEventListener("change", () => { const id = byTerm[q.value.trim().toLowerCase()]; if (id) pick(id); });
   mark();
   const w0 = new URLSearchParams(location.search).get("w"); if (W[w0]) pick(w0);
+  const t0 = location.hash && document.getElementById(location.hash.slice(1));  // a topic asked for (#t-models): open it, flash it
+  if (t0 && t0.classList.contains("gm-box")) {
+    t0.classList.add("open"); t0.querySelector(".gm-unfold")?.remove();
+    t0.scrollIntoView({block: "start"}); if (!still) t0.animate([{boxShadow: "0 0 0 4px #F0E442"}, {boxShadow: "0 0 0 0 transparent"}], {duration: 1600, delay: 400});
+  }
 })();
 </script>""" % SHOW_NEXT
