@@ -7,3 +7,4 @@ sentencepiece==0.2.3   # the translator's tokenizer
 certifi==2026.10.23    # up-to-date certificates for fetching feeds (aipulse/feeds.py)
 pillow==13.0.0         # writes the meme's captions onto its template
 cryptography==50.0.2   # seals the Pulse Compass pages (aipulse/access.py)
+matplotlib==3.9.2      # draws the world maps on maps/ (aipulse/mapdraw.py)
