@@ -234,6 +234,8 @@ DEALS = [
      "Not disclosed", None, "bought", "https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics", "", ""),
     ("2026-12-16", "Cognition", "Zellic and V12", "Security research firm and its AI vulnerability-hunting agent",
      "Not disclosed", None, "agreed", "https://cognition.ai/blog/zellic-joining-cognition", "", ""),
+    ("2026-12-18", "Bondy", "Botnicks", "Employee onboarding through AI; paid for in shares", "Not disclosed", None,
+     "bought", "https://latamlist.com/bondy-acquires-botnicks/", "", ""),
 ]
 
 # stories checked by hand and left out, with why, so they aren't checked again
@@ -411,6 +413,8 @@ LEFT_OUT = {
         "no new deal, only past ones mentioned",
     "https://www.xataka.com/robotica-e-ia/meta-lanza-espana-muse-su-agente-ia-gratuito-capaz-realizar-compras-gestionar-correos-reservar-viajes":
         "no company being bought",
+    "https://yourstory.com/2026/12/truecaller-acquire-taskgenie-developer-ai-call-agent-hirobin":
+        "can't read to check",
 }
 
 # the newest day every story was read for the list above; the candidates start after it
