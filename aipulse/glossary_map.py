@@ -134,8 +134,10 @@ SCRIPT = r"""<script>
     stage.style.width = map.offsetWidth * scale + "px"; stage.style.height = map.offsetHeight * scale + "px";
     box.scrollLeft = mx * scale - cx; box.scrollTop = my * scale - cy;
   }
-  // opening size: the map's width fills the box (not below 0.6 on a phone: drag to move); Whole map shows all of it
-  const fit = () => zoom(Math.min(1, Math.max(0.6, box.clientWidth / map.offsetWidth)), 0, 0);
+  // the map spreads over the whole box (at least 760px, its words then wrap less); a phone opens it at 0.6 (drag to
+  // move); Whole map shows all of it
+  const spread = () => { map.style.width = Math.max(760, box.clientWidth) + "px"; };
+  const fit = () => { spread(); zoom(Math.min(1, Math.max(0.6, box.clientWidth / map.offsetWidth)), 0, 0); draw(); };
   const whole = () => zoom(Math.min(box.clientWidth / map.offsetWidth, box.clientHeight / map.offsetHeight), 0, 0);
   document.querySelectorAll(".gm-zoom button").forEach(b => b.addEventListener("click", () =>
     b.dataset.z === "fit" ? whole() : zoom(scale * (b.dataset.z === "in" ? 1.25 : 0.8))));
@@ -224,6 +226,8 @@ SCRIPT = r"""<script>
     else { note.textContent = "That word isn't in the glossary yet. Try another, or pick one on the map."; note.hidden = false; }
   });
   q.addEventListener("change", () => { const id = byTerm[q.value.trim().toLowerCase()]; if (id) pick(id, true); });
+  let wide = box.clientWidth;
+  addEventListener("resize", () => { if (box.clientWidth !== wide) { wide = box.clientWidth; fit(); } });
   fit(); empty();
   const w0 = new URLSearchParams(location.search).get("w"); if (W[w0]) pick(w0, true);
 })();

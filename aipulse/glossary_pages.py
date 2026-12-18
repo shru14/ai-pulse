@@ -283,5 +283,6 @@ def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:
                                       "before it and after it.")
         + glossary_map.body(glossary_map.links(spans), {k: seo.newest(cs, glossary_map.STORIES) for k, cs in latest.items()}),
         {"@context": "https://schema.org", "@type": "WebPage", "name": "Learn AI words", "url": f"{home}learn/"},
-        parts, ("/glossary/", "Back to the AI glossary (all words)"), note), encoding="utf-8")
+        parts, ("/glossary/", "Back to the AI glossary (all words)"), note)
+        .replace('<main class="cp gloss-page">', '<main class="cp gloss-page gloss-learn">', 1), encoding="utf-8")
     return ["glossary/", *paths, "glossary/learn/"]

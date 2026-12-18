@@ -3059,15 +3059,16 @@ a.subscribe-btn{text-decoration:none}
 .cp .gm-find input:focus{outline:2px solid var(--accent);outline-offset:1px}
 .cp .gm-find button{font:500 15px var(--body);color:#000;background:#F0E442;padding:0 18px;border:1px solid #000;border-radius:10px;cursor:pointer}
 .cp .gm-note{margin:10px 0 0;color:var(--muted)}.cp .gm-note[hidden]{display:none}
-.cp .gm{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:12px;margin:12px 0 0;align-items:start;width:min(1132px,calc(100vw - 32px));margin-left:calc(50% - min(566px,50vw - 16px))}
+.cp.gloss-learn{max-width:1132px}  /* the map's page spans the masthead's width; all its blocks share one left edge */
+.cp .gm{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:12px;margin:12px 0 0;align-items:start}
 .cp .gm-box-wrap{min-width:0}
 .cp .gm-zoom{display:flex;justify-content:flex-end;gap:4px;margin:0 0 6px}
 .cp .gm-zoom button{font:400 14px/1 var(--body);color:var(--ink);background:var(--bg);min-width:32px;padding:8px 10px;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:8px;cursor:pointer}
 .cp .gm-zoom button:hover,.cp .gm-zoom button:focus-visible{background:#F0E442;color:#000;border-color:#000}
-.cp .gm-box{height:min(640px,75vh);overflow:auto;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:12px;cursor:grab;touch-action:pan-x pan-y;overscroll-behavior:contain}
+.cp .gm-box{height:min(900px,calc(100vh - 120px));overflow:auto;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:12px;cursor:grab;touch-action:pan-x pan-y;overscroll-behavior:contain}
 .cp .gm-box.dragging{cursor:grabbing;user-select:none}
 .cp .gm-stage{position:relative;overflow:hidden}
-.cp .gm-map{position:absolute;top:0;left:0;width:900px;padding:6px 14px 14px;transform-origin:0 0}
+.cp .gm-map{position:absolute;top:0;left:0;width:900px;padding:6px 14px 14px;box-sizing:border-box;transform-origin:0 0}
 .cp .gm-lines{position:absolute;top:0;left:0;pointer-events:none;overflow:visible}
 .cp .gm-lines path{fill:none;stroke:var(--ink);stroke-width:1.2}
 .cp .gm-lines .next{stroke-dasharray:5 4}
