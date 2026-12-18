@@ -1,9 +1,9 @@
 """Maps (maps/): each feature that records a country, drawn on a world map, one picture a feature. Readers pick a
-feature on the page (grouped by section, in each section's colour) and see its map; each section's Features panel on
-the front page has a Maps button that opens its maps.
+feature and see its map. Each section has its own maps page (maps/regulation/, maps/releases/, maps/policy/,
+maps/infrastructure/), opened by the Maps button on that section's Features panel; it shows only that section's maps.
 
 The list of maps is MAPS below: add a map by adding its row and its function. Only features whose rows carry a place
-are here (Industry's and Research's features name companies, not countries, so they have none yet).
+are here, and maps of the stories we read that name a country (a story counts for each country its tags name).
 
 The maps change once a week (owner, 18 Dec 2026): the first build of each ISO week works out every map's numbers
 and keeps them in the database (meta "maps"); later builds that week draw from that copy, so a map shows the week's
@@ -23,7 +23,8 @@ PATH = "maps/"
 KEY = "maps"  # meta: this week's numbers for every map
 
 # section key (the stream), its name on the page, its band colour, the hash a front-page button opens
-SECTIONS = {"reg": ("Regulation", "#F85C48", "regulation"), "tool": ("Releases", "#009E73", "releases"),
+SECTIONS = {"tool": ("Releases", "#009E73", "releases"), "news": ("Industry", "#56B4E9", "industry"),
+            "research": ("Research", "#C85BC3", "research"), "reg": ("Regulation", "#F85C48", "regulation"),
             "policy": ("Policy", "#E69F00", "policy"), "infra": ("Infrastructure", "#8BEC8B", "infrastructure")}
 
 # --- colours: each map in its section's colour, see-through fills, the smallest step an outline only ----------------
@@ -31,6 +32,8 @@ RED = {"light": ("#C23A2B", "#F28C28"), "dark": ("#FF6A55", "#F28C28")}
 TOOLS = {"light": "#009E73", "dark": "#2FC79A"}
 INFRA = {"light": ("#487B48", "#8BEC8B"), "dark": ("#8BEC8B", "#487B48")}
 AMBER = {"light": ("#916400", "#E69F00"), "dark": ("#E69F00", "#916400")}
+NEWS = {"light": ("#0072B2", "#56B4E9"), "dark": ("#56B4E9", "#0072B2")}
+RESEARCH = {"light": ("#8E3A8A", "#C85BC3"), "dark": ("#D98AD5", "#8E3A8A")}
 
 
 def _rgba(hex_: str, a: float) -> tuple[float, float, float, float]:
@@ -55,9 +58,10 @@ def palette(name: str, theme: str) -> dict[str, dict]:
     elif name in ("infra", "permits"):
         dark, light = INFRA[theme]
         hi, mid, edge = _rgba(dark, .95), light, INFRA[theme][0]
-    elif name == "amber":
-        dark, light = AMBER[theme]
-        hi, mid, edge = _rgba(dark, .9), _rgba(AMBER["light"][1], .5), AMBER["light"][1]
+    elif name in ("amber", "news", "research"):
+        own = {"amber": AMBER, "news": NEWS, "research": RESEARCH}[name]
+        dark, light = own[theme]
+        hi, mid, edge = _rgba(dark, .9), _rgba(own["light"][1], .5), own["light"][1]
     else:
         raise KeyError(name)
     out: dict[str, dict] = {"low": dict(face="none", edge=edge, lw=1.1), "mid": dict(face=mid, edge=edge, lw=.45),
@@ -71,7 +75,7 @@ def palette(name: str, theme: str) -> dict[str, dict]:
     return out
 
 
-def _steps(n: int, lo: int, hi: int) -> str:
+def _steps(n: float, lo: int, hi: int) -> str:
     return "low" if n <= lo else "mid" if n <= hi else "high"
 
 
@@ -86,6 +90,12 @@ def _the(c: str) -> str:
     from .countries import place
     said = place(mapdraw.name(c)) or c
     return said[:1].upper() + said[1:]
+
+
+def _in_text(c: str) -> str:
+    """A place mid-sentence: "the United Kingdom", "Italy"."""
+    from .countries import place
+    return place(mapdraw.name(c)) or c
 
 
 def _codes(places) -> list[str]:
@@ -329,6 +339,276 @@ def permits(conn, cards, today) -> dict:
             "note": "Decisions by governments, councils and grid operators, as our Pushback and permits page records them."}
 
 
+# --- maps built from the stories we read: a story counts once for each country its tags name -------------------------
+
+def _year(cards: list[dict], today: date) -> list[dict]:
+    """The past year's stories, to `today` (the week's Monday)."""
+    since = (today - timedelta(days=365)).isoformat()
+    return [c for c in cards if since <= (c.get("date") or "")[:10] < today.isoformat()]
+
+
+def _then(n: dict, top: list[str], fmt=str) -> str:
+    """", then France (29) and Germany (20)." after the first place."""
+    more = [f"{_in_text(c)} ({fmt(n[c])})" for c in top[1:3]]
+    return f", then {' and '.join(more)}." if more else "."
+
+
+# label spots for crowded places on the maps below: (dx, dy, alignment) from the country's centre
+AT = {"KR": (34, -14, "left"), "JP": (30, 4, "left"), "SG": (22, 10, "left"), "HK": (24, 4, "left"),
+      "TW": (24, 0, "left"), "GB": (-16, -6, "right"), "IE": (-14, 10, "right"), "DE": (24, -18, "left"),
+      "FR": (-10, 22, "right"), "NL": (-12, -24, "right"), "BE": (-14, 14, "right"), "CH": (-6, 26, "right"),
+      "IL": (-14, 12, "right"), "AE": (40, 12, "left"), "BH": (-16, -12, "right"), "SA": (0, 30, "center"),
+      "IN": (0, 34, "center"), "US": (0, -26, "center"), "AU": (0, 40, "center"), "MY": (40, 4, "left"),
+      "XK": (20, -20, "left"), "UA": (24, -10, "left"), "IR": (10, 26, "center"), "KE": (30, 0, "left"),
+      "CA": (0, 0, "center")}
+
+
+def _lab(c: str, text: str, **at) -> list:
+    return _label(c, text, {**AT, **at})
+
+
+def _num(k: float) -> str:
+    return f"{k:,}"
+
+
+def _story_counts(cards: list[dict], keep) -> collections.Counter:
+    n: collections.Counter = collections.Counter()
+    for c in cards:
+        if keep(c):
+            n.update({x for x in map(mapdraw.code, c.get("tags") or []) if x and x not in ("EU", "INTL")})
+    return n
+
+
+def _ranked(n: collections.Counter) -> list[str]:
+    return sorted(n, key=lambda c: (-n[c], c))
+
+
+def _stories(keep, pal: str, lo: int, hi: int, noun: str, legend: str, about: str, verb: str = "named",
+             news: bool = True):
+    """A map of how many stories of one kind name each country. `noun` is plural ("AI incidents"), `about` how a
+    story gets in, for the note."""
+    def fn(conn, cards, today) -> dict:
+        n = _story_counts(_year(cards, today), keep)
+        top = _ranked(n)
+        said = (f"In the past year, {noun} {verb} {_say(len(n), 'country', 'countries')}. {_the(top[0])} came up "
+                f"most ({n[top[0]]:,}){_then(n, top, '{:,}'.format)}" if n else f"No {noun} named a country this past year.")
+        return {"summary": said,
+                "panels": [{"palette": pal, "fill": {c: _steps(k, lo, hi) for c, k in n.items()},
+                            "labels": [_lab(c, f"{mapdraw.name(c)} {_num(n[c])}") for c in top[:5]]}],
+                "keys": [["steps", legend, [["low", f"1 to {lo}" if lo > 1 else "1"],
+                                            ["mid", f"{lo + 1} to {hi}"], ["high", f"{hi + 1} or more"]]]],
+                "note": f"{about} The past year's {'stories' if news else 'incidents'}; each counts once for each "
+                        "country it names."
+                        + (" The count follows what the news covers, so places that English-language outlets write "
+                           "about weigh more." if news else "")}
+    return fn
+
+
+def _tagged(tag: str, *cats: str):
+    return lambda c: tag in (c.get("tags") or []) and (not cats or c["category"] in cats)
+
+
+incidents = _stories(lambda c: c.get("action") == "incident", "news", 4, 29, "AI incidents", "Incidents recorded there",
+                     "Incidents from the AI Incident Database, as our AI incidents page lists them, by the country the "
+                     "database gives.", "were recorded in", news=False)
+funding = _stories(_tagged("Funding", "news"), "news", 2, 14, "funding stories", "Funding stories naming the country",
+                   "Industry stories tagged Funding.")
+elections = _stories(_tagged("Elections"), "amber", 2, 9, "stories on AI and elections",
+                     "Election stories naming the country", "Stories in every section tagged Elections.")
+
+
+# a place as release notes and rules write it; "EU" and "EEA" are the members, US states the US
+_ZONES: dict[str, tuple[str, ...]] = {"EU": (), "EEA": ("NO", "IS", "LI"), "Illinois": ("US",), "Texas": ("US",)}
+
+
+def _named(text: str) -> list[str]:
+    """Every country a line of text names, in order: "Not licensed in the EU, UK or South Korea" is the EU's
+    members, GB and KR. "US$" is money, not a place."""
+    import re
+    from .server import EU_MEMBERS
+    words = sorted({*mapdraw._by_name(), *mapdraw.ALIAS, *_ZONES}, key=len, reverse=True)
+    out: list[str] = []
+    for m in re.finditer(r"\b(" + "|".join(map(re.escape, words)) + r")\b(?!\$)", text):
+        w = m.group(1)
+        got = (list(EU_MEMBERS) + list(_ZONES[w]) if w in ("EU", "EEA") else
+               list(_ZONES[w]) if w in _ZONES else [mapdraw.code(w)])
+        out += [c for c in got if c and c not in out]
+    return out
+
+
+def held_back(conn, cards, today) -> dict:
+    from . import release_cards
+    from .server import EU_MEMBERS
+    rows = [r for r in release_cards.RELEASES if r[8] and r[7] and " only" not in r[7]]  # "US only" says what's in
+    n = collections.Counter(c for r in rows for c in _named(r[7]))
+    eu = min((n[c] for c in EU_MEMBERS), default=0)
+    out = [c for c in _ranked(n) if c not in EU_MEMBERS]
+    labels = ([_label("DE", f"EU members {eu}", {"DE": (30, -30, "left")})] if eu else []) + \
+             [_lab(c, f"{mapdraw.name(c)} {n[c]}") for c in out[:6]]
+    said = (f"{_say(len(rows), 'release', 'releases')} on our Release cards left some places out at launch. "
+            + (f"EU members missed {eu} of them" if eu else "")
+            + (f"{', and' if eu else ''} {_in_text(out[0]) if eu else _the(out[0])} missed {n[out[0]]}." if out else "."))
+    return {"summary": said,
+            "panels": [{"palette": "tools", "fill": {c: _steps(k, 1, 2) for c, k in n.items()}, "labels": labels}],
+            "keys": [["steps", "Releases not offered there at launch", [["low", "1"], ["mid", "2"], ["high", "3 or more"]]]],
+            "note": "Each release card's own note on where it was not offered at launch. A US state left out (Illinois, "
+                    "Texas) is shown on the whole US. Releases offered in one place only are not counted."}
+
+
+def papers(conn, cards, today) -> dict:
+    return _paper_map(_year(cards, today), lambda c: True, "AI papers", 99, 999, "papers")
+
+
+def _paper_map(cards: list[dict], keep, noun: str, lo: int, hi: int, word: str) -> dict:
+    from .classify import paper_homes
+    homes = paper_homes()
+    n: collections.Counter = collections.Counter()
+    for c in cards:
+        if c["category"] == "research" and keep(c):
+            n.update({x for x in (mapdraw.code(homes[t]) for t in c.get("tags") or [] if t in homes) if x})
+    top = _ranked(n)
+    said = (f"In the past year, {noun} came from labs and scholars in {_say(len(n), 'country', 'countries')}. "
+            f"{_the(top[0])} had the most ({n[top[0]]:,}){_then(n, top, '{:,}'.format)}" if n else
+            f"No {noun} from a lab or scholar we follow this past year.")
+    return {"summary": said,
+            "panels": [{"palette": "research", "fill": {c: _steps(k, lo, hi) for c, k in n.items()},
+                        "labels": [_lab(c, f"{mapdraw.name(c)} {_num(n[c])}") for c in top[:5]]}],
+            "keys": [["steps", f"{word.capitalize()} by a lab or scholar there", [["low", f"1 to {lo}"],
+                     ["mid", f"{lo + 1:,} to {hi:,}"], ["high", f"{hi + 1:,} or more"]]]],
+            "note": f"The past year's {word}. A {word[:-1]} counts for the country of each company lab or scholar it names. Only the companies "
+                    "and scholars we follow have a country, and more of them are in the US and UK than in China, so "
+                    "this shows where the people we follow work, not all AI research."}
+
+
+def _place(p: str) -> str | None:
+    """A tracker place ("BR", "US-CA", "OECD") as a country with an outline; None for the EU, groups and the rest."""
+    c = p.split("-")[0]
+    return c if c in mapdraw.shapes() or c in mapdraw.DOTS else None
+
+
+def sectors(conn, cards, today) -> dict:
+    from . import sector_rules
+    rs = [r for r in sector_rules.rules(cards) if _place(r["place"])]
+    n = collections.Counter(_place(r["place"]) for r in rs)
+    kinds: dict[str, set] = collections.defaultdict(set)
+    for r in rs:
+        kinds[_place(r["place"]) or ""].add(r["sector"])
+    top = _ranked(n)
+    eu = sum(1 for r in sector_rules.rules(cards) if r["place"] == "EU")
+    said = (f"{len(rs)} rules for one sector of the economy, from {_say(len(n), 'country', 'countries')}. "
+            f"{_the(top[0])} has the most ({n[top[0]]}, in {_say(len(kinds[top[0]]), 'sector', 'sectors')}). "
+            f"The EU has {eu} more for all its members." if n else "No sector rule on our list yet.")
+    return {"summary": said,
+            "panels": [{"palette": "red", "fill": {c: _steps(k, 2, 9) for c, k in n.items()},
+                        "labels": [_lab(c, f"{mapdraw.name(c)} {n[c]}") for c in top[:5]]}],
+            "keys": [["steps", "Rules for one sector", [["low", "1 to 2"], ["mid", "3 to 9"], ["high", "10 or more"]]]],
+            "note": "Rules written for one sector (finance, health, schools, work, elections and more), as our Sector "
+                    "rules page lists them. EU rules are on the EU, not on each member."}
+
+
+def govs_and_companies(conn, cards, today) -> dict:
+    from . import pacts
+    deals = collections.Counter(_codes(r[1] for r in pacts.DEALS))
+    acts = collections.Counter(_codes(r[1] for r in list(pacts.ORDERS) + list(pacts.BANS)))
+    acts.pop("EU", None)
+    deals.pop("EU", None)
+    places = set(deals) | set(acts)
+    def said(c: str) -> str:
+        parts = [_say(k, one, many) for k, one, many in ((deals.get(c, 0), "deal", "deals"),
+                                                       (acts.get(c, 0), "action", "actions")) if k]
+        return f"{mapdraw.name(c)}: {', '.join(parts)}"
+    labels = [_lab(c, said(c))
+              for c in sorted(places, key=lambda c: (-(deals.get(c, 0) + acts.get(c, 0)), c))[:10]]
+    return {"summary": f"{len(pacts.DEALS)} deals between governments and AI companies, and "
+                       f"{len(pacts.ORDERS) + len(pacts.BANS)} investigations, orders and bans, in "
+                       f"{_say(len(places), 'country', 'countries')}.",
+            "panels": [{"palette": "amber", "fill": {c: _steps(k, 1, 3) for c, k in deals.items()}, "labels": labels,
+                        "hatch": sorted(acts)}],
+            "keys": [["steps", "Deals with AI companies", [["low", "1"], ["mid", "2 to 3"], ["high", "4 or more"]]],
+                     ["swatches", [["stop", "The government investigated, ordered or banned an AI company"]]]],
+            "note": "Deals, orders and bans as our AI pacts and orders page records them. A US state's counts are on the "
+                    "US; the EU's order is not drawn on its members."}
+
+
+def _mw(size: str) -> float:
+    import re
+    m = re.search(r"([\d.]+)\s*(GW|MW)", size or "")
+    return float(m.group(1)) * (1000 if m.group(2) == "GW" else 1) if m else 0.0
+
+
+def _power_words(mw: float) -> str:
+    return f"{mw / 1000:.1f} GW" if mw >= 1000 else f"{mw:.0f} MW"
+
+
+def gigawatts(conn, cards, today) -> dict:
+    from . import infra_watch as iw
+    mw: dict[str, float] = collections.defaultdict(float)
+    for b in iw.BUILDS:
+        if (c := mapdraw.code(b[2])) and _mw(b[4]):
+            mw[c] += _mw(b[4])
+    top = sorted(mw, key=lambda c: (-mw[c], c))
+    return {"summary": f"The data-centre builds we track that give a size add up to {_power_words(sum(mw.values()))} in "
+                       f"{_say(len(mw), 'country', 'countries')}. {_the(top[0])} plans the most "
+                       f"({_power_words(mw[top[0]])}){_then(mw, top, _power_words)}",
+            "panels": [{"palette": "infra", "fill": {c: _steps(k, 499, 1999) for c, k in mw.items()},
+                        "labels": [_lab(c, f"{mapdraw.name(c)} {_power_words(mw[c])}") for c in top[:5]]}],
+            "keys": [["steps", "Power planned for data centres", [["low", "Under 500 MW"], ["mid", "500 MW to 2 GW"],
+                                                                 ["high", "Over 2 GW"]]]],
+            "note": "Each build's size as its announcement gives it, the first figure where there are two. A build with no "
+                    "size is left out, so these are floors."}
+
+
+SOURCE_WORDS = {"gas": "gas", "renewable": "renewables", "nuclear": "nuclear", "hydrogen": "hydrogen",
+                "utility": "the grid"}
+
+
+def power(conn, cards, today) -> dict:
+    from . import infra_watch as iw
+    by: dict[str, collections.Counter] = collections.defaultdict(collections.Counter)
+    for r in iw.POWER:
+        named = _named(r[3].split(";")[0])
+        if named and r[5] != "dropped":
+            by[named[-1]][r[2]] += 1
+    n = {c: sum(v.values()) for c, v in by.items()}
+    top = sorted(n, key=lambda c: (-n[c], c))
+    def main(c: str) -> str:
+        """", mostly gas"; ", nuclear" for one deal or one kind; "" where the deals don't say."""
+        src = [(SOURCE_WORDS[k], v) for k, v in by[c].most_common() if k in SOURCE_WORDS]
+        if not src:
+            return ""
+        return f", {src[0][0]}" if len(src) == 1 and src[0][1] == n[c] else f", mostly {src[0][0]}"
+    kinds = collections.Counter(r[2] for r in iw.POWER if r[5] != "dropped")
+    return {"summary": f"{sum(n.values())} power deals for data centres in {_say(len(n), 'country', 'countries')}: "
+                       f"{kinds['gas']} gas, {kinds['nuclear']} nuclear, {kinds['renewable']} renewables. "
+                       + (f"{_the(top[0])} has the most ({n[top[0]]}{main(top[0])})." if top else ""),
+            "panels": [{"palette": "infra", "fill": {c: _steps(k, 1, 4) for c, k in n.items()},
+                        "labels": [_lab(c, f"{mapdraw.name(c)} {n[c]}{main(c)}".replace(", the grid", ", grid"),
+                                        MY=(0, 36, "center")) for c in top[:5]]}],
+            "keys": [["steps", "Power deals for data centres", [["low", "1"], ["mid", "2 to 4"], ["high", "5 or more"]]]],
+            "note": "Deals as our Who powers AI page records them, on the country the deal names. Deals that name no "
+                    "country, or only a region, are left off; dropped deals are not counted."}
+
+
+def chips(conn, cards, today) -> dict:
+    from . import chip_rules as cr
+    rows = list(cr.TOOLS) + list(cr.BUYERS) + list(cr.CHINA)
+    makers = collections.Counter(_codes(r[1] for r in rows))
+    named = {c for r in rows for c in _named(f"{r[2]} {r[3]}") if c != mapdraw.code(r[1])}
+    if any(r[1] == "US" for r in cr.TOOLS):
+        named.add("CN")  # the US and its allies' tool rules are all about chip plants in China
+    named -= {"EU"}
+    labels = [_lab(c, f"{mapdraw.name(c)}: {_say(makers[c], 'rule', 'rules')}") for c in _ranked(makers)[:6]]
+    return {"summary": f"{len(rows)} chip export rules from {_say(len(makers), 'country', 'countries')}. "
+                       f"{_the(_ranked(makers)[0])} has made the most ({makers[_ranked(makers)[0]]}). The rules name "
+                       f"{_say(len(named), 'other country', 'other countries')}.",
+            "panels": [{"palette": "infra", "fill": {c: _steps(k, 1, 4) for c, k in makers.items()}, "labels": labels,
+                        "hatch": sorted(named)}],
+            "keys": [["steps", "Chip export rules made", [["low", "1"], ["mid", "2 to 4"], ["high", "5 or more"]]],
+                     ["swatches", [["stop", "Named in another country's chip rule"]]]],
+            "note": "Rules on chips, chipmaking tools and the minerals they need, as our Chip export rules page lists "
+                    "them. The US tool rules count China as named: they are about chip plants there."}
+
+
 # key, section, feature page, its name, title, question, function. The page lists them in this order.
 MAPS = [
     ("ai-rules", "reg", "tracker/", "Regulation tracker", "AI rules around the world",
@@ -341,18 +621,39 @@ MAPS = [
      "Which countries take up the same AI subjects as others?", rule_echoes),
     ("harm-to-rule", "reg", "harm-to-rule/", "Harm → rule", "Rules on AI harms around the world",
      "Which countries have written rules on the harms AI is causing?", harm_to_rule),
+    ("sector-rules", "reg", "tracker/sector-specific/", "Sector rules", "AI rules for each sector",
+     "Which countries write AI rules for finance, health, schools and work?", sectors),
     ("who-builds-who-rules", "tool", "release-cards/", "Release cards", "Who builds and who rules",
      "Do the countries releasing AI models also write the laws?", builds_and_rules),
+    ("held-back-at-launch", "tool", "release-cards/", "Release cards", "Where new models are held back",
+     "Which places miss out on new AI models at launch?", held_back),
+    ("ai-incidents", "news", "industry/ai-incidents/", "AI incidents", "AI incidents around the world",
+     "In which countries have AI harms been recorded?", incidents),
+    ("ai-funding", "news", "industry/", "Industry", "AI funding around the world",
+     "Which countries' AI companies make funding news?", funding),
+    ("ai-papers", "research", "who-publishes-ai-research/", "Who publishes AI research", "Where AI papers come from",
+     "Which countries' labs and scholars publish the most AI research?", papers),
     ("ai-pledges", "policy", "ai-pacts-and-orders/", "AI pacts and orders", "AI pledges around the world",
      "Which countries signed the AI summit pledges and the AI treaty?", pledges),
     ("ai-consultations", "policy", "ai-consultations/", "AI consultations", "AI consultations around the world",
      "Which governments are asking the public about AI?", consultations_map),
     ("government-ai-use", "policy", "government-ai-use/", "Government AI use", "Government AI use around the world",
      "Which governments publish how they use AI themselves?", government_ai),
+    ("governments-and-ai-companies", "policy", "ai-pacts-and-orders/", "AI pacts and orders",
+     "Governments and AI companies", "Which governments strike deals with AI companies, and which act against them?",
+     govs_and_companies),
+    ("ai-and-elections", "policy", "policy/news/", "Policy news", "AI and elections around the world",
+     "Where is AI turning up in elections?", elections),
     ("data-centres", "infra", "data-centre-builds/", "Data-centre builds", "Data centres around the world",
      "Where are AI data centres being built, and where are they being stopped?", data_centres),
     ("pushback-and-permits", "infra", "pushback-and-permits/", "Pushback and permits", "Data-centre decisions around the world",
      "Where are governments approving data centres, and where are they stopping them?", permits),
+    ("planned-power", "infra", "data-centre-builds/", "Data-centre builds", "Where the gigawatts are going",
+     "How much power are AI data centres planned to draw in each country?", gigawatts),
+    ("what-powers-ai", "infra", "who-powers-ai/", "Who powers AI", "What powers AI around the world",
+     "Where are power deals for AI data centres being signed?", power),
+    ("chip-rules", "infra", "chip-export-rules/", "Chip export rules", "Who controls the chips",
+     "Which countries set chip export rules, and which do the rules name?", chips),
 ]
 
 
@@ -421,45 +722,76 @@ def picture(key: str, nums: dict, theme: str, path: Path, monday_iso: str) -> No
 
 GLOBE = "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"
 _JS = """<script>(()=>{const figs=[...document.querySelectorAll('.mp')],btns=[...document.querySelectorAll('.mp-pick a')];
-const first={%s};
-function show(){let k=location.hash.slice(1);k=first[k]||k;if(!figs.some(f=>f.id==='m-'+k))k=figs[0].id.slice(2);
+function show(){let k=location.hash.slice(1);if(!figs.some(f=>f.id==='m-'+k))k=figs[0].id.slice(2);
 figs.forEach(f=>f.hidden=f.id!=='m-'+k);btns.forEach(b=>b.setAttribute('aria-pressed',b.hash==='#'+k))}
 addEventListener('hashchange',show);show()})()</script>"""
 
+# each section's maps page: its question on the header band
+QUESTIONS = {"reg": "Where in the world are AI rules being written, enforced and tested in court?",
+             "tool": "Where in the world are AI models built, and where are they held back?",
+             "news": "Where in the world is AI money going, and where is AI going wrong?",
+             "research": "Where in the world does AI research come from?",
+             "policy": "Where in the world are governments signing, consulting on, using and fighting over AI?",
+             "infra": "Where in the world are AI data centres, their power and their chips?"}
 
-def body(week: dict) -> str:
-    groups, figs = [], []
-    for sec, (name, colour, _) in SECTIONS.items():
-        own = [m for m in MAPS if m[1] == sec]
-        if not own:
-            continue
-        groups.append(f'<div class="mp-pick" style="--f:{colour}"><span class="mp-sec">{escape(name)}</span><div>'
-                      + "".join(f'<a href="#{k}">{escape(feat)}</a>' for k, _, _, feat, *_ in own) + "</div></div>")
-        for k, _, path, feat, title, _, _ in own:
-            alt = escape(f'{title}. {week["maps"][k]["summary"]}', quote=True)
-            pics = "".join(f'<a class="mp-{t[0]}" href="/{PATH}{k}-{t}.png"><img src="/{PATH}{k}-{t}.png" alt="{alt}" '
-                           'loading="lazy" width="1590"></a>' for t in ("light", "dark"))  # opens full size
-            figs.append(f'<figure class="mp" id="m-{k}">{pics}<figcaption>'
-                        f'<a class="mp-go" href="/{path}">Open {escape(feat)}</a></figcaption></figure>')
-    first = ",".join(f'"{h}":"{next(m[0] for m in MAPS if m[1] == sec)}"' for sec, (_, _, h) in SECTIONS.items())
-    head = pages.band("all", GLOBE, "", "Maps", "Where in the world is each part of the AI story happening?",
-                      "Each feature that records a country, on a world map. Pick one to see its map.")
+
+def button(key: str) -> str:
+    """A map's button: its title without "around the world"."""
+    title = next(m[4] for m in MAPS if m[0] == key)
+    return title.removesuffix(" around the world")
+
+
+def section_path(sec: str) -> str:
+    return f"{PATH}{SECTIONS[sec][2]}/"
+
+
+def body(sec: str, week: dict) -> str:
+    """One section's maps page: a button for each of its features that has a map, the picked map below."""
+    name, colour, slug = SECTIONS[sec]
+    own = [m for m in MAPS if m[1] == sec]
+    figs = []
+    for k, _, path, feat, title, _, _ in own:
+        alt = escape(f'{title}. {week["maps"][k]["summary"]}', quote=True)
+        pics = "".join(f'<a class="mp-{t[0]}" href="/{PATH}{slug}/{k}-{t}.png"><img src="/{PATH}{slug}/{k}-{t}.png" '
+                       f'alt="{alt}" loading="lazy" width="1590"></a>' for t in ("light", "dark"))  # opens full size
+        figs.append(f'<figure class="mp" id="m-{k}">{pics}<figcaption>'
+                    f'<a class="mp-go" href="/{path}">Open {escape(feat)}</a></figcaption></figure>')
+    pick = ("" if len(own) == 1 else f'<nav class="mp-pick" style="--f:{colour}" aria-label="Pick a map">'
+            + "".join(f'<a href="#{k}">{escape(button(k))}</a>' for k, *_ in own) + "</nav>")
+    intro = ("Where it happens, on a world map." if len(own) == 1 else
+             f"{escape(name)}, where it happens, on world maps. Pick one to see its map.")
+    head = pages.band(sec, GLOBE, "", f"{name} maps", QUESTIONS[sec], intro)
     head = head.replace('<img class="fh-art" src="" alt="" aria-hidden="true">', "")
-    return ('<div class="mpg">\n' + head + '<nav class="mp-groups" aria-label="Pick a map">' + "".join(groups)
-            + "</nav>\n" + "\n".join(figs) + "\n</div>\n" + _JS % first)
+    return '<div class="mpg">\n' + head + pick + "\n" + "\n".join(figs) + "\n</div>\n" + _JS
+
+
+# maps/ itself: the old address that held every section's maps; its links (maps/#regulation) go to that section's page
+_OLD = ("<!doctype html><meta charset=\"utf-8\"><title>Maps · Pulse Central</title><meta name=\"robots\" content=\"noindex\">"
+        "<script>const s={%s};location.replace('/%s'+(s[location.hash.slice(1)]||'%s'))</script>"
+        "<p><a href=\"/%s\">See the maps</a></p>")
 
 
 def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:
     week = week_numbers(conn, cards, today)
-    (out / PATH).mkdir(parents=True, exist_ok=True)
-    for key, nums in week["maps"].items():
-        for theme in ("light", "dark"):
-            picture(key, nums, theme, out / PATH / f"{key}-{theme}.png", week["monday"])
-    what = "Each Pulse Central feature that records a country, on a world map: AI rules, fines, lawsuits, pledges, data centres and more."
-    data = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Maps", "description": what,
-            "url": f"{rss.SITE}{PATH}"}
-    (out / PATH / "index.html").write_text(
-        pages.page("Maps · Pulse Central", what, PATH, body(week), data, pages.frame(conn, len(cards)), ("/", "Back to Pulse Central"),
-                   f"Redrawn every week from our own pages' data. These maps show data as of Monday {_long(week['monday'])}."),
-        encoding="utf-8")
-    return [PATH]
+    made = []
+    for sec, (name, _, slug) in SECTIONS.items():
+        own = [m for m in MAPS if m[1] == sec]
+        where = out / section_path(sec)
+        where.mkdir(parents=True, exist_ok=True)
+        for key, *_ in own:
+            for theme in ("light", "dark"):
+                picture(key, week["maps"][key], theme, where / f"{key}-{theme}.png", week["monday"])
+        feats = ", ".join(m[3] for m in own)
+        what = f"Pulse Central's {name} features that record a country, each on a world map: {feats}."
+        data = {"@context": "https://schema.org", "@type": "CollectionPage", "name": f"{name} maps",
+                "description": what, "url": f"{rss.SITE}{section_path(sec)}"}
+        (where / "index.html").write_text(
+            pages.page(f"{name} maps · Pulse Central", what, section_path(sec), body(sec, week), data,
+                       pages.frame(conn, len(cards)), ("/", "Back to Pulse Central"),
+                       f"Redrawn every week from our own pages' data. These maps show data as of Monday "
+                       f"{_long(week['monday'])}."), encoding="utf-8")
+        made.append(section_path(sec))
+    first = SECTIONS["reg"][2] + "/"
+    slugs = ",".join(f'"{slug}":"{slug}/"' for _, _, slug in SECTIONS.values())
+    (out / PATH / "index.html").write_text(_OLD % (slugs, PATH, first, section_path("reg")), encoding="utf-8")
+    return made

@@ -44,17 +44,49 @@ def test_every_fill_has_a_style_and_every_key_a_swatch():
             assert cells and all(len(c) == 2 for c in cells), key
 
 
-def test_page_has_a_button_per_map_and_each_sections_first(tmp_path, monkeypatch):
+def test_each_section_has_its_own_maps_page(tmp_path, monkeypatch):
     from aipulse import maps
     drawn = []
-    monkeypatch.setattr(maps, "picture", lambda key, nums, theme, path, monday: drawn.append((key, theme)))
-    assert maps.build(_db(tmp_path), [], tmp_path, date(2026, 12, 18)) == ["maps/"]
+    monkeypatch.setattr(maps, "picture", lambda key, nums, theme, path, monday: drawn.append((key, theme, path)))
+    made = maps.build(_db(tmp_path), [], tmp_path, date(2026, 12, 18))
+    assert made == [maps.section_path(sec) for sec in maps.SECTIONS]
     assert len(drawn) == 2 * len(maps.MAPS)  # light and dark
-    page = (tmp_path / "maps" / "index.html").read_text(encoding="utf-8")
-    for key, *_ in maps.MAPS:
-        assert f'href="#{key}"' in page and f'id="m-{key}"' in page and f'src="/maps/{key}-dark.png"' in page
-    assert '"regulation":"ai-rules"' in page and '"infrastructure":"data-centres"' in page  # the front page's buttons
-    assert "Monday 14 December 2026" in page
+    for sec, (name, _, slug) in maps.SECTIONS.items():
+        page = (tmp_path / "maps" / slug / "index.html").read_text(encoding="utf-8")
+        assert f"<h1>{name} maps</h1>" in page and "Monday 14 December 2026" in page
+        for key, s, *_ in maps.MAPS:  # only this section's maps, drawn into its folder
+            assert (f'id="m-{key}"' in page) == (s == sec), (slug, key)
+            if s == sec:
+                assert f'src="/maps/{slug}/{key}-dark.png"' in page
+                assert (key, "dark", tmp_path / "maps" / slug / f"{key}-dark.png") in drawn
+        own = [m for m in maps.MAPS if m[1] == sec]
+        assert ('class="mp-pick"' in page) == (len(own) > 1)  # a button a feature; none when there is one map
+    old = (tmp_path / "maps" / "index.html").read_text(encoding="utf-8")  # maps/#policy still lands on policy
+    assert "noindex" in old and '"policy":"policy/"' in old
+
+
+def test_every_section_has_maps():
+    from aipulse import maps
+    assert {m[1] for m in maps.MAPS} == set(maps.SECTIONS)
+    assert len({maps.button(m[0]) for m in maps.MAPS}) == len(maps.MAPS)  # no two buttons alike
+
+
+def test_places_named_in_a_line():
+    from aipulse import maps
+    from aipulse.server import EU_MEMBERS
+    got = maps._named("Not licensed in the EU, UK or South Korea")
+    assert set(got) == set(EU_MEMBERS) | {"GB", "KR"}
+    assert maps._named("A US$ 1.25bn plan") == []  # money, not a place
+    assert maps._named("OpenAI's Project Camellia, Georgia, US")[-1] == "US"  # the last place is the country
+
+
+def test_story_maps_count_the_past_year_only():
+    from aipulse import maps
+    old = {"category": "news", "date": "2025-01-01", "tags": ["Funding", "France"], "action": ""}
+    new = {"category": "news", "date": "2026-11-01", "tags": ["Funding", "France", "United States"], "action": ""}
+    nums = maps.funding(None, [old, new], date(2026, 12, 14))
+    assert nums["panels"][0]["fill"] == {"FR": "low", "US": "low"}
+    assert "named 2 countries" in nums["summary"]
 
 
 def test_one_map_draws(tmp_path):
