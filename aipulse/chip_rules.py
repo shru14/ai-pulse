@@ -140,6 +140,11 @@ ENTITY = (47, 35, 140, "2024-12-05", "https://www.federalregister.gov/documents/
 
 # stories checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT: dict[str, str] = {
+    "https://www.fayerwayer.com/internet/2026/12/17/"
+    "nvidia-china-y-el-senado-lo-que-esta-en-juego-en-la-audiencia-de-howard-lutnick/":
+        "Senate hearing preview, no rule",
+    "https://the-decoder.com/reports-detail-a-1-2-billion-taiwan-pipeline-funneling-banned-nvidia-blackwell-ultra-chips-to-china/":
+        "smuggling report, no new rule",
     "https://w.media/us-moves-to-stop-chip-diversion-through-southeast-asia-and-brazil/": "same as US, 2026-11-16",
     "https://tecnoblog.net/noticias/eua-impoem-restricoes-ao-brasil-para-compra-de-chips-de-ia/":
         "same as US, 2026-11-16",
