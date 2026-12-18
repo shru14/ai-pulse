@@ -201,6 +201,7 @@ POWER: list[tuple[str, ...]] = [
     ("https://w.media/amazon-secures-114-mw-renewable-energy-supply-for-malaysian-data-centers/", "Solarvest, for Amazon Data Services Malaysia", "renewable", "Amazon's data centre in Negeri Sembilan, Malaysia; solar with batteries on a 20-year power purchase agreement, some conditions still to be met", "114 MW", "signed"),
     ("https://w.media/datagrid-signs-transpower-agreement-for-360mva-grid-connection/", "Transpower, for Datagrid", "notstated", "A new grid substation for Datagrid's planned 300 MW campus at Makarewa, Southland, New Zealand; a signed development agreement, substation still to be built", "360 MVA", "signed"),
     ("https://w.media/airtrunk-and-european-energy-progress-650-mw-of-proposed-renewables/", "European Energy Australia, for AirTrunk", "renewable", "AirTrunk's planned MEL3 data centre campus in Melbourne, Australia; an exclusivity agreement for renewable generation and batteries in Victoria, final negotiations and approvals still to come", "400 MW of renewables and 250 MW of batteries", "planned"),
+    ("https://w.media/tract-and-x-energy-partner-to-explore-nuclear-power-for-data-centers/", "X-energy, for Tract", "nuclear", "Tract's data-centre campuses in the western US; two potential facilities of 12 Xe-100 reactors each, to explore and jointly permit and develop, sites and costs not disclosed", "Two 960 MW facilities", "planned"),
 ]
 
 # Decisions on data centres by governments, councils, courts and grid operators; calls, protests and proposals aren't
@@ -391,6 +392,10 @@ LEFT_OUT: set[str] = {
     "https://www.foodandwaterwatch.org/press/2026/12/07/180-groups-to-congress-reject-egregious-data-center-loophole-amendment-to-baaja/",  # groups' call to Congress; no decision
     "https://www.datacenterknowledge.com/edge-data-centers/spacex-approval-boosts-the-push-for-orbital-data-centers",  # computing in orbit, not a data centre on the ground; same as the FCC story left out
     "https://www.foodandwaterwatch.org/press/2026/12/16/east-fishkill-community-leaders-call-on-the-planning-board-to-reject-massive-data-center-proposal/",  # protest and call to reject; no decision made
+    "https://www.canarymedia.com/articles/data-centers/off-grid-gas-plants-map-us",  # report on 130 proposed off-grid gas plants across the US, no single project or deal
+    "https://w.media/malaysian-think-tank-calls-for-moratorium-on-new-data-center-approvals/",  # a think tank's call for a moratorium; not adopted
+    "https://techcentral.co.za/chartwell-residents-data-centre-notice/289746/",  # residents' complaint; the September authorisation is suspended while an appeal is considered; no size or amount given
+    "https://www.businesskorea.co.kr/news/articleView.html?idxno=283852",  # bank fees on data-centre bonds, no build, power deal or decision
 }
 
 # a headline that may be a build (a size or an amount beside a data centre), a power deal, or a decision
