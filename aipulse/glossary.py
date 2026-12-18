@@ -758,13 +758,38 @@ TECHNICAL = {"VLM", "VLA", "World model", "Diffusion model", "Transformer", "Att
 
 # The words that can be the word of the week, hardest for a general reader first (chosen by hand): the first one in at
 # least WEEK_WORD_STORIES of the week's stories. Words most readers already know (LLM, GPU, data center) are left out.
-HARD = ["KL divergence", "On-policy distillation", "On-policy learning", "Speculative decoding", "BF16 and FP8", "JEPA",
-        "World action model", "VLA", "Supervised fine-tuning", "Reward model", "Recursive self-improvement", "LoRA",
+HARD = ["KL divergence", "Softmax", "Activations", "On-policy distillation", "On-policy learning",
+        "Speculative decoding", "Prefill and decode", "KV cache", "BF16 and FP8", "JEPA", "Autoregressive model",
+        "State space model", "Flow matching", "Autoencoder", "Latent", "Contrastive learning", "World action model",
+        "VLA", "Optimizer", "Hyperparameter", "Sparsity", "Attention", "Transformer", "GPU kernel",
+        "Formal verification", "Supervised fine-tuning", "Reward model", "RLHF", "Reinforcement learning",
+        "Imitation learning", "Sim-to-real", "Continual learning", "Recursive self-improvement", "LoRA", "Pruning",
         "Quantization", "Mixture of Experts", "Test-time compute", "Training-free method", "In-context learning",
-        "Self-supervised learning", "Zero-shot / few-shot", "Rack-scale system", "HBM", "ASIC", "FLOPs", "TPU", "NPU", "CUDA",
-        "Frozen model", "Dense model", "Scaling laws", "Long-horizon task", "Interpretability", "Distillation", "Embedding",
-        "Diffusion model", "World model", "Vector database", "Context window", "Prompt injection", "Acquihire", "Hyperscaler"]
+        "Self-supervised learning", "Zero-shot / few-shot", "Pre-training", "Post-training", "Fine-tuning",
+        "Tokenizer", "Checkpoint", "Generalisation", "Synthetic data", "Reranker", "LLM-as-a-judge", "Closed-loop",
+        "Rack-scale system", "HBM", "Silicon photonics", "Interconnect", "RISC-V", "Qubit",
+        "Post-quantum cryptography", "ASIC", "FLOPs", "TPU", "NPU", "CUDA", "Frozen model", "Dense model",
+        "Scaling laws", "Time-series foundation model", "VLM", "Reasoning trace", "Embodied AI", "Long-horizon task",
+        "Interpretability", "Distillation", "Embedding", "Diffusion model", "World model", "Vector database",
+        "Agent harness", "Orchestration", "Grounding", "Model routing", "Knowledge graph", "MCP", "RAG",
+        "Context window", "Prompt injection", "Red teaming", "Acquihire", "Hyperscaler"]
 WEEK_WORD_STORIES = 2
+
+
+# Everyday words a reader still needs some background for: Medium, not Easy, on their pages (owner, 18 Dec 2026).
+MEDIUM = {"Small language model", "Foundation model", "Frontier model", "Multimodal", "Reasoning model",
+          "Decision model", "Parameters", "Token", "Open-weight model", "Neural network", "Deep learning",
+          "Physical AI", "API", "Inference", "OCR", "Multi-turn", "Self-improving agent", "Full-duplex voice model",
+          "Speech-to-speech model", "Model Hardware Standard", "Human-in-the-loop", "Recommender system",
+          "Alignment", "SynthID", "Compute", "Sovereign AI", "AI accelerator", "Neocloud", "Grid connection",
+          "Behind the meter", "On-premises", "General-purpose AI", "High-risk AI", "Code of practice", "Preemption",
+          "NIST", "ISO/IEC standard", "Data sovereignty", "ARR", "PBC", "MoU", "State of the art", "arXiv",
+          "Preprint", "Chain of thought", "CSET and METR", "Protein structure prediction", "Cloud AI platforms"}
+
+
+def difficulty(e: dict) -> str:
+    """A word's tag on its own page (owner, 18 Dec 2026): Hard if on HARD, Medium if Technical or on MEDIUM, else Easy."""
+    return "Hard" if e["term"] in HARD else "Medium" if e["level"] == "Technical" or e["term"] in MEDIUM else "Easy"
 
 # "How it works" on a word's own page (glossary/<id>/), under its meaning: steps, one example a reader can picture,
 # and why it matters, in plain words; our own writing, approved by the owner (24 Nov 2026), for the words people
