@@ -1,5 +1,7 @@
 """World maps drawn with pyplot, one look for every map on maps/: the section's colour band with a centred title and
-question, a centred summary line, an Equal Earth map with a faint graticule, a key and a note. Light and dark.
+question, a centred summary line, an Equal Earth map with a faint graticule, a key and a note. Each map is one SVG
+written into its page (no file of its own): drawn light and dark, the colours that differ become CSS variables, so
+the page's theme picks them. Its text stays text, in the site's own Archivo.
 
 Country outlines: Natural Earth 1:110m admin-0 countries (public domain), kept as data/map/countries-110m.json with
 coordinates rounded to 0.01°. Fonts: Archivo and Archivo Black (SIL Open Font Licence, data/map/OFL-*.txt), the
@@ -8,7 +10,9 @@ site's own, as TTF because pyplot can't read woff2. Nothing here fetches anythin
 from __future__ import annotations
 
 import json
+import io
 import math
+import re
 import textwrap
 from functools import cache
 from pathlib import Path
@@ -120,15 +124,16 @@ def _plt():
 @cache
 def _fonts():
     from matplotlib.font_manager import FontProperties
-    return {"body": FontProperties(fname=DATA / "archivo-latin-400-normal.ttf"),
-            "semi": FontProperties(fname=DATA / "archivo-latin-600-normal.ttf"),
-            "head": FontProperties(fname=DATA / "archivo-black-latin-400-normal.ttf")}
+    # the file measures the text; family and weight are what the SVG asks the page's fonts for
+    return {"body": FontProperties(family="Archivo", weight="normal", fname=DATA / "archivo-latin-400-normal.ttf"),
+            "semi": FontProperties(family="Archivo", weight="semibold", fname=DATA / "archivo-latin-600-normal.ttf"),
+            "head": FontProperties(family="Archivo Black", weight="normal",
+                                   fname=DATA / "archivo-black-latin-400-normal.ttf")}
 
 
 def _map(ax, t: dict, style, labels, hatches) -> None:
     """style(code) -> dict(face, edge, lw, hatch) or None for plain land; labels: (code or (lon, lat), text, dx, dy,
     ha, white); hatches: {code: colour}, a second fact laid over the fill."""
-    import matplotlib.patheffects as pe
     from matplotlib.patches import Polygon
     f = _fonts()
     ax.set_xlim(0, W)
@@ -166,11 +171,11 @@ def _map(ax, t: dict, style, labels, hatches) -> None:
         tx = ax.text(x + dx, y + dy, text, fontproperties=f["semi"], fontsize=9.5, ha=ha, va="center",
                      color="#FFFFFF" if white else t["ink"], zorder=6)
         if not white:
-            tx.set_path_effects([pe.withStroke(linewidth=2.6, foreground=t["land"])])
+            tx.set_gid("halo" + t["land"][1:])  # a land-coloured outline round the text, added in the SVG (_slim)
 
 
-def draw(m: dict, theme: str, path: Path) -> None:
-    """One map's picture. m: band (colour), title, question, summary, panels [(subtitle, style, labels, hatches)],
+def draw(m: dict, theme: str) -> str:
+    """One map's picture as SVG text. m: band (colour), title, question, summary, panels [(subtitle, style, labels, hatches)],
     keys [("steps", title, [(swatch, words)]) or ("swatches", [(swatch, words)])], note. A swatch is a style dict."""
     plt = _plt()
     from matplotlib.patches import FancyBboxPatch, Rectangle
@@ -247,6 +252,90 @@ def draw(m: dict, theme: str, path: Path) -> None:
             fig.text(.5, fy(top + .06), "\n".join(note), fontproperties=f["body"], fontsize=9.5, color=t["muted"],
                      ha="center", va="top", ma="center", linespacing=1.45)
         top += h
-    path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(path, dpi=DPI, facecolor=t["bg"])
+    buf = io.StringIO()
+    with plt.rc_context({"svg.fonttype": "none", "svg.hashsalt": "map"}):
+        fig.savefig(buf, format="svg", facecolor=t["bg"], metadata={"Date": None})
     plt.close(fig)
+    return buf.getvalue()
+
+
+# --- one SVG for the page: both themes, small ------------------------------------------------------------------------
+
+_THEMED = re.compile(r"(#[0-9a-fA-F]{6}\b|(?<=opacity: )[0-9.]+)")  # what may differ between light and dark
+
+
+def _n(v: float) -> str:
+    """A number as short as it goes: 0.5 -> .5, -0.5 -> -.5, 3.0 -> 3."""
+    t = f"{v:.1f}".rstrip("0").rstrip(".")
+    return "0" if t in ("-0", "") else t.replace("0.", ".", 1) if t.startswith(("0.", "-0.")) else t
+
+
+def _round(d: re.Match) -> str:
+    """A path's points to 0.1 of a unit (about 0.15 px on the page), each line point written from the last: the
+    outlines are most of the file's weight. Rounded first, then differenced, so nothing drifts along a coastline."""
+    out, last = [], None
+    for cmd, args in re.findall(r"([A-Za-z])([^A-Za-z]*)", d.group(1)):
+        pts = [round(float(v), 1) for v in args.split()]
+        if cmd == "L" and last and len(pts) == 2:
+            dx, dy = round(pts[0] - last[0], 1), round(pts[1] - last[1], 1)
+            pair = _n(dx) + ("" if dy < 0 else " ") + _n(dy)
+            # after an l, SVG reads more numbers as more l points
+            out.append(("" if dx < 0 else " ") + pair if out and out[-1][:1] in "l -.0123456789" else "l" + pair)
+        else:
+            out.append(cmd + " ".join(_n(v) for v in pts).replace(" -", "-"))
+        if len(pts) >= 2:
+            last = pts[-2:]
+    return 'd="' + "".join(out) + '"'
+
+
+def _black(e: re.Match) -> str:
+    """pyplot leaves out a fill that is black, SVG's default: say it, so light and dark line up colour for colour."""
+    tag, attrs, end = e.groups()
+    if ' style="' not in attrs:
+        return f'<{tag}{attrs} style="fill: #000000"{end}>'
+    if "fill:" in attrs.split(' style="', 1)[1].split('"', 1)[0]:
+        return e.group()
+    attrs = attrs.replace(' style="', ' style="fill: #000000; ', 1)
+    return f"<{tag}{attrs}{end}>"
+
+
+def _slim(svg: str, key: str) -> str:
+    svg = svg[svg.index("<svg"):]
+    svg = re.sub(r"<metadata>.*?</metadata>", "", svg, flags=re.S)
+    svg = re.sub(r'(?<= )d="([^"]*)"', _round, svg)
+    svg = re.sub(r">\s+<", "><", svg).strip()
+    svg = re.sub(r' transform="rotate\(-0 [^"]*\)"', "", svg)
+    svg = re.sub(r' (x|y)="(-?\d+\.\d+)"', lambda v: f' {v.group(1)}="{round(float(v.group(2)), 1)}"', svg)
+    svg = re.sub(r"<(path|text|rect|use)\b([^>]*?)(/?)>", _black, svg)
+    # a label's outline: SVG strokes the text under its fill, so the label stays text (pyplot's own outline is shapes)
+    svg = re.sub(r'<g id="halo([0-9a-fA-F]{6})"><text([^>]*) style="',
+                 r'<g><text\2 style="paint-order: stroke; stroke: #\1; stroke-width: 2.6; stroke-linejoin: round; ', svg)
+    # ids something points at (clips, hatches, dots) are numbered in order under the map's name: pyplot names them
+    # from their colours, so light and dark would differ, and two maps on a page could clash; the rest go
+    used = set(re.findall(r'(?:url\(#|href="#)([^)"]+)', svg))
+    order: dict[str, int] = {}
+    svg = re.sub(r' id="([^"]+)"', lambda i: f' id="{key}-{order.setdefault(i.group(1), len(order))}"'
+                 if i.group(1) in used else "", svg)
+    return re.sub(r'(url\(#|href="#)([^)"]+)', lambda r: f"{r.group(1)}{key}-{order[r.group(2)]}", svg)
+
+
+def merge(light: str, dark: str, key: str, label: str) -> str:
+    """The light and dark drawings of one map as one inline SVG: what differs is a CSS variable set by the theme.
+    `key` keeps its ids apart from the other maps on the page; `label` is what a screen reader says."""
+    a, b = _THEMED.split(_slim(light, key)), _THEMED.split(_slim(dark, key))
+    if len(a) != len(b) or a[::2] != b[::2]:
+        raise ValueError(f"{key}: the light and dark drawings differ in more than colour")
+    names: dict[tuple[str, str], str] = {}
+    for i in range(1, len(a), 2):
+        if a[i] != b[i]:
+            a[i] = f"var(--{names.setdefault((a[i], b[i]), f'k{len(names)}')})"
+    pick = f'svg[data-map="{key}"]'
+    lit = ";".join(f"--{n}:{l}" for (l, _), n in names.items())
+    drk = ";".join(f"--{n}:{d}" for (_, d), n in names.items())
+    css = (f"{pick}{{{lit}}}:root[data-theme=dark] {pick}{{{drk}}}"
+           f"@media (prefers-color-scheme:dark){{:root:not([data-theme=light]) {pick}{{{drk}}}}}")
+    svg = "".join(a)
+    head = svg[:svg.index(">") + 1]
+    head = re.sub(r' (width|height)="[^"]*"', "", head).replace(
+        "<svg ", f'<svg data-map="{key}" role="img" aria-label="{label}" ', 1)
+    return head + f"<style>{css}</style>" + svg[len(svg[:svg.index('>') + 1]):]
