@@ -686,8 +686,8 @@ def week_numbers(conn, cards: list[dict], today: date) -> dict:
     return saved
 
 
-def picture(key: str, nums: dict, theme: str, path: Path, monday_iso: str) -> None:
-    """Draw one map from its week's numbers."""
+def picture(key: str, nums: dict, theme: str, monday_iso: str) -> str:
+    """Draw one map from its week's numbers: SVG text."""
     _, section, _, _, title, question, _ = next(m for m in MAPS if m[0] == key)
     pal = {}
 
@@ -712,10 +712,17 @@ def picture(key: str, nums: dict, theme: str, path: Path, monday_iso: str) -> No
         else:
             s = styles("rules" if k is not None and k[1] and k[1][0][0] == "law" else first)
             keys.append(("swatches", [(s[cls], words) for cls, words in k[1]]))
-    mapdraw.draw({"band": SECTIONS[section][1], "title": title, "question": question, "summary": nums["summary"],
+    return mapdraw.draw({"band": SECTIONS[section][1], "title": title, "question": question, "summary": nums["summary"],
                   "panels": panels, "keys": keys,
                   "note": f'{nums["note"]} Data as of Monday {_long(monday_iso)}; the maps are redrawn weekly.'},
-                 theme, path)
+                 theme)
+
+
+def figure(key: str, nums: dict, monday_iso: str) -> str:
+    """One map, light and dark in one SVG, ready to sit in its page."""
+    title = next(m[4] for m in MAPS if m[0] == key)
+    return mapdraw.merge(picture(key, nums, "light", monday_iso), picture(key, nums, "dark", monday_iso), key,
+                         escape(f'{title}. {nums["summary"]}', quote=True))
 
 
 # --- the page -----------------------------------------------------------------------------------------------------
@@ -745,16 +752,14 @@ def section_path(sec: str) -> str:
     return f"{PATH}{SECTIONS[sec][2]}/"
 
 
-def body(sec: str, week: dict) -> str:
-    """One section's maps page: a button for each of its features that has a map, the picked map below."""
+def body(sec: str, week: dict, svgs: dict[str, str]) -> str:
+    """One section's maps page: a button for each of its features that has a map, the picked map below, its SVG
+    (`svgs`, by map) in the page itself."""
     name, colour, slug = SECTIONS[sec]
     own = [m for m in MAPS if m[1] == sec]
     figs = []
-    for k, _, path, feat, title, _, _ in own:
-        alt = escape(f'{title}. {week["maps"][k]["summary"]}', quote=True)
-        pics = "".join(f'<a class="mp-{t[0]}" href="/{PATH}{slug}/{k}-{t}.png"><img src="/{PATH}{slug}/{k}-{t}.png" '
-                       f'alt="{alt}" loading="lazy" width="1590"></a>' for t in ("light", "dark"))  # opens full size
-        figs.append(f'<figure class="mp" id="m-{k}">{pics}<figcaption>'
+    for k, _, path, feat, _, _, _ in own:
+        figs.append(f'<figure class="mp" id="m-{k}">{svgs[k]}<figcaption>'
                     f'<a class="mp-go" href="/{path}">Open {escape(feat)}</a></figcaption></figure>')
     pick = ("" if len(own) == 1 else f'<nav class="mp-pick" style="--f:{colour}" aria-label="Pick a map">'
             + "".join(f'<a href="#{k}">{escape(button(k))}</a>' for k, *_ in own) + "</nav>")
@@ -778,15 +783,13 @@ def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:
         own = [m for m in MAPS if m[1] == sec]
         where = out / section_path(sec)
         where.mkdir(parents=True, exist_ok=True)
-        for key, *_ in own:
-            for theme in ("light", "dark"):
-                picture(key, week["maps"][key], theme, where / f"{key}-{theme}.png", week["monday"])
+        svgs = {key: figure(key, week["maps"][key], week["monday"]) for key, *_ in own}
         feats = ", ".join(m[3] for m in own)
         what = f"Pulse Central's {name} features that record a country, each on a world map: {feats}."
         data = {"@context": "https://schema.org", "@type": "CollectionPage", "name": f"{name} maps",
                 "description": what, "url": f"{rss.SITE}{section_path(sec)}"}
         (where / "index.html").write_text(
-            pages.page(f"{name} maps · Pulse Central", what, section_path(sec), body(sec, week), data,
+            pages.page(f"{name} maps · Pulse Central", what, section_path(sec), body(sec, week, svgs), data,
                        pages.frame(conn, len(cards)), ("/", "Back to Pulse Central"),
                        f"Redrawn every week from our own pages' data. These maps show data as of Monday "
                        f"{_long(week['monday'])}."), encoding="utf-8")

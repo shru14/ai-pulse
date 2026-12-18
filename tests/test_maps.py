@@ -47,18 +47,20 @@ def test_every_fill_has_a_style_and_every_key_a_swatch():
 def test_each_section_has_its_own_maps_page(tmp_path, monkeypatch):
     from aipulse import maps
     drawn = []
-    monkeypatch.setattr(maps, "picture", lambda key, nums, theme, path, monday: drawn.append((key, theme, path)))
+    monkeypatch.setattr(maps, "figure", lambda key, nums, monday: drawn.append(key) or f'<svg data-map="{key}"></svg>')
     made = maps.build(_db(tmp_path), [], tmp_path, date(2026, 12, 18))
     assert made == [maps.section_path(sec) for sec in maps.SECTIONS]
-    assert len(drawn) == 2 * len(maps.MAPS)  # light and dark
+    assert sorted(drawn) == sorted(m[0] for m in maps.MAPS)  # one SVG a map, light and dark in it
     for sec, (name, _, slug) in maps.SECTIONS.items():
         page = (tmp_path / "maps" / slug / "index.html").read_text(encoding="utf-8")
         assert f"<h1>{name} maps</h1>" in page and "Monday 14 December 2026" in page
         for key, s, *_ in maps.MAPS:  # only this section's maps, drawn into its folder
             assert (f'id="m-{key}"' in page) == (s == sec), (slug, key)
-            if s == sec:
-                assert f'src="/maps/{slug}/{key}-dark.png"' in page
-                assert (key, "dark", tmp_path / "maps" / slug / f"{key}-dark.png") in drawn
+            if s == sec:  # the map sits in the page: no file of its own, no link to open it alone
+                assert f'<figure class="mp" id="m-{key}"><svg data-map="{key}"></svg>' in page
+        main = page.split("<main", 1)[1].split("</main>", 1)[0]
+        assert ".png" not in main and "<img" not in main
+        assert not [f for f in (tmp_path / "maps" / slug).iterdir() if f.name != "index.html"]
         own = [m for m in maps.MAPS if m[1] == sec]
         assert ('class="mp-pick"' in page) == (len(own) > 1)  # a button a feature; none when there is one map
     old = (tmp_path / "maps" / "index.html").read_text(encoding="utf-8")  # maps/#policy still lands on policy
@@ -89,11 +91,20 @@ def test_story_maps_count_the_past_year_only():
     assert "named 2 countries" in nums["summary"]
 
 
-def test_one_map_draws(tmp_path):
+def test_one_map_draws_as_one_svg_for_both_themes():
+    import re
     from aipulse import maps
     nums = maps.government_ai(None, [], date(2026, 12, 14))
-    maps.picture("government-ai-use", nums, "dark", tmp_path / "g.png", "2026-12-14")
-    assert (tmp_path / "g.png").read_bytes()[:8] == b"\x89PNG\r\n\x1a\n"
+    svg = maps.figure("government-ai-use", nums, "2026-12-14")
+    assert svg.startswith('<svg data-map="government-ai-use" role="img" aria-label="Government AI use around the world.')
+    assert svg.count("<svg") == 1 and "<?xml" not in svg and "<metadata" not in svg
+    light, dark = re.search(r"\{(--k0:[^}]*)\}:root\[data-theme=dark\][^{]*\{([^}]*)\}", svg).groups()
+    assert "--k0:#ffffff" in light and "--k0:#0f1115" in dark  # the page's theme picks the colours
+    assert "font: 21px 'Archivo Black'" in svg and "font: 600 9.5px 'Archivo'" in svg  # text stays text
+    assert ">United States<" in svg and "paint-order: stroke" in svg  # a label is text with its outline
+    ids = re.findall(r' id="([^"]+)"', svg)
+    assert ids and all(i.startswith("government-ai-use-") for i in ids)  # apart from the other maps' on the page
+    assert len(svg) < 160_000
 
 
 def test_every_place_on_our_lists_is_on_the_map():
