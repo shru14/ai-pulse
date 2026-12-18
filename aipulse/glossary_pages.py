@@ -281,7 +281,7 @@ def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:
                                       "Where do I start, and what comes next?",
                                       "Every word in one cloud. Pick a word to see what to learn before it and after it, "
                                       "and where it came up in the news.")
-        + glossary_map.body(glossary_map.links(spans), {k: seo.newest(cs, len(cs)) for k, cs in latest.items()}),
+        + glossary_map.body(glossary_map.links(), {k: seo.newest(cs, len(cs)) for k, cs in latest.items()}),
         {"@context": "https://schema.org", "@type": "WebPage", "name": "Learn AI words", "url": f"{home}learn/"},
         parts, ("/glossary/", "Back to the AI glossary (all words)"), note)
         .replace('<main class="cp gloss-page">', '<main class="cp gloss-page gloss-learn">', 1), encoding="utf-8")
