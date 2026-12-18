@@ -16,6 +16,7 @@ QUOTE_WORDS = 4  # a link's words: up to 4 either side of the mention, inside it
 _CUT = ".;:()—,"
 # New to AI: the words the empty panel offers first (our pick: each makes the next easier to read).
 STARTER = ["Machine learning", "LLM", "Token", "Prompt", "AI agent"]
+STORIES = 3  # the panel's newest stories with the word, from its own page's list (the last 3 months)
 
 
 def quote(text: str, a: int, b: int) -> str:
@@ -66,9 +67,11 @@ def steps(group: str, uses: dict[str, list[str]], used_by: dict[str, int]) -> li
     return out
 
 
-def body(arrows: list[tuple[str, str, str]]) -> str:
+def body(arrows: list[tuple[str, str, str]], stories: dict[str, list[dict]] | None = None) -> str:
     """The map's section: a search, the map (a row per topic, a column per level, each word a link to its page) beside
-    the panel, and the data the panel and lines read."""
+    the panel, and the data the panel and lines read. `stories`: each word's newest stories (cards), which the panel
+    lists so a reader sees the word where it came up in the news."""
+    stories = stories or {}
     uses: dict[str, list[str]] = {e["id"]: [] for e in glossary.ENTRIES}
     used_by: dict[str, int] = {}
     for a, b, _ in arrows:
@@ -86,13 +89,14 @@ def body(arrows: list[tuple[str, str, str]]) -> str:
                     '</div></div>')
     data = {"words": [{"id": e["id"], "t": e["term"], "l": glossary.LEVELS.index(glossary.difficulty(e)),
                        "d": _first_sentence(e["def"])} for e in glossary.ENTRIES],
-            "links": arrows, "start": [e["id"] for t in STARTER for e in glossary.ENTRIES if e["term"] == t]}
+            "links": arrows,
+            "news": {k: [{"t": c["title"].strip(), "u": c["url"], "s": c.get("source") or "", "d": c["date"]} for c in cs[:STORIES]]
+                     for k, cs in stories.items() if cs},
+            "start": [e["id"] for t in STARTER for e in glossary.ENTRIES if e["term"] == t]}
     raw = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     options = "".join(f'<option value="{escape(e["term"])}"></option>'
                       for e in sorted(glossary.ENTRIES, key=lambda e: e["term"].lower()))
     return (
-        '<h2 id="map">Learn the words on a map</h2>\n<p class="intro">Each topic is a row, easiest words on the left. '
-        'Pick a word to see what to learn before it and after it.</p>\n'
         '<form class="gm-find" role="search" id="gm-find"><label for="gm-q">Which AI word do you want to understand?'
         '</label><div><input id="gm-q" list="gm-words" autocomplete="off" placeholder="Type a word, such as Token">'
         f'<button type="submit">Show me</button></div><datalist id="gm-words">{options}</datalist>'
@@ -169,6 +173,11 @@ SCRIPT = r"""<script>
     b.addEventListener("click", () => pick(id, true)); li.append(b, make("span", `lv l${W[id].l}`, LV[W[id].l]));
     if (why) li.append(make("p", "", `“${why}”`)); return li;
   }
+  function story(c) {  // a story that uses the word: its headline (to the story), its outlet and day
+    const li = make("li", "gm-story"), a = make("a", "", c.t); a.href = c.u; a.rel = "noopener";
+    const d = new Date(c.d + "T12:00:00Z").toLocaleDateString("en-GB", {day: "numeric", month: "short", timeZone: "UTC"});
+    li.append(a, make("p", "", [c.s, d].filter(Boolean).join(" · "))); return li;
+  }
   function list(head, items, none) {
     const part = make("div", "gm-part"); part.append(make("h4", "", head));
     if (items.length) { const ul = make("ul"); items.forEach(x => ul.append(x)); part.append(ul); } else part.append(make("p", "gm-none", none));
@@ -191,8 +200,9 @@ SCRIPT = r"""<script>
     const page = make("a", "gm-go", `Read the full ${w.t} page`); page.href = `/glossary/${id}/`;
     panel.replaceChildren(head, make("span", `lv l${w.l}`, LV[w.l]), make("p", "gm-def", w.d), page,
       list("Learn these first", uses[id].map(u => item(u.id, u.q)), "Nothing first: start with this word."),
-      list("Then learn", usedBy[id].map(u => item(u.id, u.q)), "No other word builds on it yet."));
-    history.replaceState(null, "", `${location.pathname}?w=${id}#map`);
+      list("Then learn", usedBy[id].map(u => item(u.id, u.q)), "No other word builds on it yet."),
+      list("In the news", (D.news[id] || []).map(story), "No story has used it in the last 3 months."));
+    history.replaceState(null, "", `${location.pathname}?w=${id}`);
     if (centre) {
       const p = at(id);
       box.scrollTo({left: (p.x + p.w / 2) * scale - box.clientWidth / 2, top: (p.y + p.h / 2) * scale - box.clientHeight / 2, behavior: "smooth"});
@@ -210,7 +220,7 @@ SCRIPT = r"""<script>
     ev.preventDefault();
     const v = q.value.trim().toLowerCase(); if (!v) return;
     const id = byTerm[v] || D.words.find(w => w.t.toLowerCase().includes(v))?.id;
-    if (id) { pick(id, true); document.getElementById("map").scrollIntoView({behavior: "smooth"}); }
+    if (id) { pick(id, true); document.getElementById("gm-find").scrollIntoView({behavior: "smooth"}); }
     else { note.textContent = "That word isn't in the glossary yet. Try another, or pick one on the map."; note.hidden = false; }
   });
   q.addEventListener("change", () => { const id = byTerm[q.value.trim().toLowerCase()]; if (id) pick(id, true); });

@@ -3084,8 +3084,8 @@ a.subscribe-btn{text-decoration:none}
 .cp.gloss-page .gm-map.on a.gw{background:var(--bg);color:color-mix(in srgb,var(--ink) 40%,transparent);border-color:color-mix(in srgb,var(--ink) 15%,transparent)}
 .cp.gloss-page .gm-map.on a.gw.near{color:#000;border-color:#1F5F96}
 .cp.gloss-page .gm-map.on a.gw.near.l0{background:#E4F2FC}.cp.gloss-page .gm-map.on a.gw.near.l1{background:#8CC2EA}.cp.gloss-page .gm-map.on a.gw.near.l2{background:#3A8BCF}
-.cp.gloss-page .gm-map.on a.gw.here{background:#F0E442;border:1.5px solid #000}
-.cp .gm-panel{border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.5;max-height:min(640px,75vh);overflow:auto;margin-top:40px}
+.cp.gloss-page .gm-map.on a.gw.near.here{background:#F0E442;border:1.5px solid #000}
+.cp .gm-panel{border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.5;margin-top:40px}
 .cp .gm-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 .cp.gloss-page .gm-head h3{font:400 20px/1.25 var(--body);margin:0}
 .cp .gm-x{font:400 13px var(--body);color:var(--ink);background:var(--bg);padding:6px 10px;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:8px;cursor:pointer}
@@ -3101,6 +3101,8 @@ a.subscribe-btn{text-decoration:none}
 .cp .gm-part li button{font:400 15px var(--body);color:var(--ink);background:none;border:0;padding:0;margin-right:8px;cursor:pointer;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--ink) 30%,transparent);text-underline-offset:3px}
 .cp .gm-part li p{margin:3px 0 0;font-size:13px;color:var(--muted);font-style:italic}
 .cp .gm-none{margin:0;color:var(--muted)}
+.cp.gloss-page .gm-story a{font:400 14px/1.4 var(--body);color:var(--ink);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--ink) 30%,transparent);text-underline-offset:3px}
+.cp .gm-part li.gm-story p{font-style:normal}
 .cp .lv{font-size:12px}
 @media (max-width:900px){
   .cp .gm{grid-template-columns:1fr}

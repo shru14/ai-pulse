@@ -220,7 +220,7 @@ def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:
         body = (pages.band("research", BOOK, "photos/cartoons/pages/glossary.svg", e["term"], f"What does {e['term']} mean?",
                            meaning, f'<span class="kind"><i>AI glossary</i><i>{escape(e["group"])}</i><i class="lv l{glossary.LEVELS.index(glossary.difficulty(e))}">{glossary.difficulty(e)}</i></span>')
                 + f'<p class="intro">{seen}</p>\n'
-                + f'<p class="gl-map"><a href="/glossary/?w={e["id"]}#map">What to learn before and after {escape(e["term"])}</a></p>\n'
+                + f'<p class="gl-map"><a href="/glossary/learn/?w={e["id"]}">What to learn before and after {escape(e["term"])}</a></p>\n'
                 + explainer(e)
                 + (f'<h2>Often in the same stories</h2>\n<p class="intro">The words that came up with {escape(e["term"])} '
                    f'in the last {TOGETHER_DAYS} days\' stories; the bigger, the more often.</p>\n'
@@ -258,7 +258,7 @@ def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:
     body = (pages.band("research", BOOK, "photos/cartoons/pages/glossary.svg", "AI glossary",
                        "What do the hard words in AI news mean?", f"The hard words in AI news, in plain English: "
                        f"{len(words)} words, A to Z. New words are added as new stories use them.")
-            + glossary_map.body(glossary_map.links(spans))  # learn the words on a map (glossary_map.py)
+            + '<p class="gl-map"><a href="/glossary/learn/">Learn AI words</a></p>\n'
             + ('<h2>In the news · past 7 days</h2>\n<p class="intro">The glossary words in the last 7 days\' stories; '
                'the bigger the word, the more stories used it.</p>\n'
                + cloud([(by_id[i], n) for i, n in recent.most_common(CLOUD)], "In the news · past 7 days") if recent else "")
@@ -272,4 +272,16 @@ def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:
         "AI glossary: the hard words in AI news, in plain English · Pulse Central",
         f"{len(words)} AI words explained in plain English, from LLM and tokens to compute, agents and AI law. Written by hand.",
         "glossary/", body, data, parts, ("/", "Back to Pulse Central"), note), encoding="utf-8")
-    return ["glossary/", *paths]
+    # learn the words on a map (glossary_map.py), a page of its own so the glossary stays short (owner, 18 Dec 2026)
+    (out / "glossary" / "learn").mkdir(parents=True, exist_ok=True)
+    (out / "glossary" / "learn" / "index.html").write_text(_page(
+        "Learn AI words on a map: where to start and what comes next · Pulse Central",
+        f"A map of {len(words)} AI words: which to learn first, what each builds on, and what to learn next.",
+        "glossary/learn/", pages.band("research", BOOK, "photos/cartoons/pages/glossary.svg", "Learn AI words",
+                                      "Where do I start, and what comes next?",
+                                      "Every word on one map, easiest on the left. Pick a word to see what to learn "
+                                      "before it and after it.")
+        + glossary_map.body(glossary_map.links(spans), {k: seo.newest(cs, glossary_map.STORIES) for k, cs in latest.items()}),
+        {"@context": "https://schema.org", "@type": "WebPage", "name": "Learn AI words", "url": f"{home}learn/"},
+        parts, ("/glossary/", "Back to the AI glossary (all words)"), note), encoding="utf-8")
+    return ["glossary/", *paths, "glossary/learn/"]

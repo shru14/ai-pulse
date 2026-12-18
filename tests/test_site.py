@@ -196,13 +196,13 @@ def test_tracker_csv_holds_official_records_only():
                     '2026-10-01,US,proposal,"H.R. 1: An AI bill, with a comma",congress.gov,https://e.com/congress.gov']
 
 
-def test_the_glossary_page_teaches_the_words_on_a_map(tmp_path):
-    """glossary/: a map of every word, a row per topic and Easy to Hard left to right, each word after the words its
-    meaning uses, and the links (with the words of the meaning) the panel and lines read. No separate learn page."""
+def test_the_glossary_teaches_the_words_on_a_map(tmp_path):
+    """glossary/learn/: a map of every word, a row per topic and Easy to Hard left to right, each word after the words its
+    meaning uses, and the links (with the words of the meaning) the panel and lines read. The glossary links to it."""
     import json, re
     from aipulse import glossary, glossary_map, glossary_pages
     glossary_pages.build(store.connect(":memory:"), [], tmp_path, date(2026, 10, 6))
-    page = (tmp_path / "glossary" / "index.html").read_text(encoding="utf-8")
+    page = (tmp_path / "glossary" / "learn" / "index.html").read_text(encoding="utf-8")
     data = json.loads(re.search(r'<script type="application/json" id="map-data">(.*?)</script>', page, re.S).group(1))
     assert len(data["words"]) == len(glossary.ENTRIES) and len(data["start"]) == len(glossary_map.STARTER)
     assert ["llama", "open-weight-model", "Meta's open-weight model family"] in data["links"]  # the words of the meaning
@@ -210,9 +210,14 @@ def test_the_glossary_page_teaches_the_words_on_a_map(tmp_path):
     assert page.count('class="gm-row"') == len(glossary.GROUPS) and page.count('data-w="') == len(glossary.ENTRIES)
     assert page.index('data-w="token"') < page.index('data-w="tokenizer"')  # Tokenizer's meaning uses Token: Token first
     assert '<a class="gw l0" href="/glossary/llm/" data-w="llm">LLM</a>' in page
-    assert "Which AI word do you want to understand?" in page and 'id="map">Learn the words on a map' in page
+    assert "Which AI word do you want to understand?" in page and '<h1>Learn AI words</h1>' in page
     assert glossary_map.quote("one two three four five six seven", 24, 27) == "…two three four five six seven"
-    assert not (tmp_path / "glossary" / "learn").exists()
+    story = {"title": " Tokens get cheaper ", "url": "https://e.com/a", "source": "X", "date": "2026-10-05"}
+    news = re.search(r'id="map-data">(.*?)</script>', glossary_map.body([], {"token": [story] * 5}), re.S).group(1)
+    assert json.loads(news)["news"] == {"token": [{"t": "Tokens get cheaper", "u": "https://e.com/a", "s": "X",
+                                                   "d": "2026-10-05"}] * glossary_map.STORIES}  # where the word came up
+    index = (tmp_path / "glossary" / "index.html").read_text(encoding="utf-8")
+    assert '<a href="/glossary/learn/">Learn AI words</a>' in index and 'id="map-data"' not in index
 
 
 def test_the_glossary_has_a_page_per_word_like_a_dictionary(tmp_path):
@@ -221,7 +226,7 @@ def test_the_glossary_has_a_page_per_word_like_a_dictionary(tmp_path):
     cards = [{"id": "a", "title": "A new MoE model", "summary": "35B-A3B, cheap to run", "date": "2026-10-05",
               "category": "tool", "source": "X"}]
     paths = glossary_pages.build(conn, cards, tmp_path, date(2026, 10, 6))
-    assert paths[0] == "glossary/" and len(paths) == 1 + len(glossary.ENTRIES)
+    assert paths[0] == "glossary/" and paths[-1] == "glossary/learn/" and len(paths) == 2 + len(glossary.ENTRIES)
     page = (tmp_path / "glossary" / "mixture-of-experts" / "index.html").read_text(encoding="utf-8")
     # the site's masthead and footer, the meaning with the other words in it linked, related terms, the stories
     assert '<header class="top home">' in page and '<footer class="site-foot">' in page and 'href="site.css"' in page
@@ -231,7 +236,7 @@ def test_the_glossary_has_a_page_per_word_like_a_dictionary(tmp_path):
     assert '<h1>Mixture of Experts</h1>' in page and '<a href="/glossary/parameters/">parameters</a>' in page
     assert "<h2>Related terms</h2>" in page and page.count('<li><div><a href="/glossary/') == glossary_pages.RELATED
     assert '<span class="kind"><i>AI glossary</i><i>Models</i><i class="lv l2">Hard</i></span>' in page
-    assert '<a href="/glossary/?w=mixture-of-experts#map">What to learn before and after Mixture of Experts</a>' in page and "Added to the glossary" not in page
+    assert '<a href="/glossary/learn/?w=mixture-of-experts">What to learn before and after Mixture of Experts</a>' in page and "Added to the glossary" not in page
     assert "Mentioned in 1 story in the last 7 days." in page and '/all/?' not in page
     # its latest stories, as the site's underlines find them, written into the page (no download of data.json)
     assert '<h2 id="stories">Latest stories with this word</h2>' in page and 'data-match="[&quot;MoE&quot;' in page and 'data-case=1' in page
