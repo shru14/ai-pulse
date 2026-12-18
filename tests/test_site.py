@@ -196,13 +196,34 @@ def test_tracker_csv_holds_official_records_only():
                     '2026-10-01,US,proposal,"H.R. 1: An AI bill, with a comma",congress.gov,https://e.com/congress.gov']
 
 
+def test_the_glossary_guide_teaches_the_words_step_by_step(tmp_path):
+    """glossary/learn/: a search for a word's path, a first path, each topic's words as steps, each word after the words
+    its meaning uses."""
+    import json, re
+    from aipulse import glossary, glossary_learn, glossary_pages
+    glossary_pages.build(store.connect(":memory:"), [], tmp_path, date(2026, 10, 6))
+    page = (tmp_path / "glossary" / "learn" / "index.html").read_text(encoding="utf-8")
+    data = json.loads(re.search(r'<script type="application/json" id="learn-data">(.*?)</script>', page, re.S).group(1))
+    assert len(data["words"]) == len(glossary.ENTRIES)
+    assert ["llama", "open-weight-model", "Meta's open-weight model family"] in data["links"]  # the words of the meaning
+    models = data["order"]["Models"]
+    assert models.index("token") < models.index("tokenizer")  # Tokenizer's meaning uses Token: Token first
+    assert not any(a == "llm" and b == "claude" for a, b, _ in data["links"])  # a name in a meaning is an example
+    assert sorted(sum(data["order"].values(), [])) == sorted(e["id"] for e in glossary.ENTRIES)
+    assert "Which AI word do you want to understand?" in page and "New to AI? Start here" in page
+    assert '<a href="#llm" data-word="llm">LLM</a><span class="lv l0">Easy</span>' in page
+    assert glossary_learn.quote("one two three four five six seven", 24, 27) == "…two three four five six seven"
+    index = (tmp_path / "glossary" / "index.html").read_text(encoding="utf-8")
+    assert '<a href="/glossary/learn/">Learn the words step by step</a>' in index
+
+
 def test_the_glossary_has_a_page_per_word_like_a_dictionary(tmp_path):
     from aipulse import glossary, glossary_pages
     conn = store.connect(":memory:")
     cards = [{"id": "a", "title": "A new MoE model", "summary": "35B-A3B, cheap to run", "date": "2026-10-05",
               "category": "tool", "source": "X"}]
     paths = glossary_pages.build(conn, cards, tmp_path, date(2026, 10, 6))
-    assert paths[0] == "glossary/" and len(paths) == 1 + len(glossary.ENTRIES)
+    assert paths[0] == "glossary/" and paths[-1] == "glossary/learn/" and len(paths) == 2 + len(glossary.ENTRIES)
     page = (tmp_path / "glossary" / "mixture-of-experts" / "index.html").read_text(encoding="utf-8")
     # the site's masthead and footer, the meaning with the other words in it linked, related terms, the stories
     assert '<header class="top home">' in page and '<footer class="site-foot">' in page and 'href="site.css"' in page
@@ -211,7 +232,8 @@ def test_the_glossary_has_a_page_per_word_like_a_dictionary(tmp_path):
     assert 'href="/#subscribe"' in page and "AI bills, laws, bodies and standards" in page
     assert '<h1>Mixture of Experts</h1>' in page and '<a href="/glossary/parameters/">parameters</a>' in page
     assert "<h2>Related terms</h2>" in page and page.count('<li><div><a href="/glossary/') == glossary_pages.RELATED
-    assert '<span class="kind"><i>AI glossary</i><i>Models</i><i>Hard</i></span>' in page and "Added to the glossary" not in page
+    assert '<span class="kind"><i>AI glossary</i><i>Models</i><i class="lv l2">Hard</i></span>' in page
+    assert '<a href="/glossary/learn/#mixture-of-experts">What to learn before and after Mixture of Experts</a>' in page and "Added to the glossary" not in page
     assert "Mentioned in 1 story in the last 7 days." in page and '/all/?' not in page
     # its latest stories, as the site's underlines find them, written into the page (no download of data.json)
     assert '<h2 id="stories">Latest stories with this word</h2>' in page and 'data-match="[&quot;MoE&quot;' in page and 'data-case=1' in page

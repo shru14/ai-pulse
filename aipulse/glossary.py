@@ -787,6 +787,9 @@ MEDIUM = {"Small language model", "Foundation model", "Frontier model", "Multimo
           "Preprint", "Chain of thought", "CSET and METR", "Protein structure prediction", "Cloud AI platforms"}
 
 
+LEVELS = ("Easy", "Medium", "Hard")  # each shaded on the site: pale, light and mid blue, black text (pages.css .lv)
+
+
 def difficulty(e: dict) -> str:
     """A word's tag on its own page (owner, 18 Dec 2026): Hard if on HARD, Medium if Technical or on MEDIUM, else Easy."""
     return "Hard" if e["term"] in HARD else "Medium" if e["level"] == "Technical" or e["term"] in MEDIUM else "Easy"

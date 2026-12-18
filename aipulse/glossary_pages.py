@@ -112,23 +112,29 @@ def _first_sentence(text: str) -> str:
     return m.group(1) if m else text
 
 
-def _links(entry: dict) -> tuple[str, list[str]]:
-    """The meaning as HTML, the first mention of each other glossary word linked to its page, and those words' ids."""
+def spans(entry: dict) -> list[tuple[int, int, str]]:
+    """Where a meaning names other glossary words: (start, end, id), the first mention of each, in order."""
     text = entry["def"]
-    spans: list[tuple[int, int, str]] = []
+    found_at: list[tuple[int, int, str]] = []
     for e in glossary.ENTRIES:
         if e["id"] == entry["id"]:
             continue
         found = list(glossary._PATTERNS[e["id"]].finditer(text))  # a word ("parameters") over shorthand ("35B")
         m = next((m for m in found if re.search(r"[A-Za-z]{3}", m.group())), found[0] if found else None)
-        if m and not any(m.start() < b and a < m.end() for a, b, _ in spans):
-            spans.append((m.start(), m.end(), e["id"]))
-    spans.sort()
+        if m and not any(m.start() < b and a < m.end() for a, b, _ in found_at):
+            found_at.append((m.start(), m.end(), e["id"]))
+    return sorted(found_at)
+
+
+def _links(entry: dict) -> tuple[str, list[str]]:
+    """The meaning as HTML, the first mention of each other glossary word linked to its page, and those words' ids."""
+    text = entry["def"]
+    spans_ = spans(entry)
     out, at = [], 0
-    for a, b, key in spans:
+    for a, b, key in spans_:
         out += [escape(text[at:a], quote=False), f'<a href="/glossary/{key}/">{escape(text[a:b], quote=False)}</a>']
         at = b
-    return "".join(out) + escape(text[at:], quote=False), [key for _, _, key in spans]
+    return "".join(out) + escape(text[at:], quote=False), [key for _, _, key in spans_]
 
 
 def related(entry: dict, named: list[str]) -> list[dict]:
@@ -212,8 +218,10 @@ def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:
         if e["added"] > glossary.LAUNCH.isoformat():
             seen += f" Added to the glossary on {_day(e['added'])}."
         body = (pages.band("research", BOOK, "photos/cartoons/pages/glossary.svg", e["term"], f"What does {e['term']} mean?",
-                           meaning, f'<span class="kind"><i>AI glossary</i><i>{escape(e["group"])}</i><i>{glossary.difficulty(e)}</i></span>')
-                + f'<p class="intro">{seen}</p>\n' + explainer(e)
+                           meaning, f'<span class="kind"><i>AI glossary</i><i>{escape(e["group"])}</i><i class="lv l{glossary.LEVELS.index(glossary.difficulty(e))}">{glossary.difficulty(e)}</i></span>')
+                + f'<p class="intro">{seen}</p>\n'
+                + f'<p class="gl-map"><a href="/glossary/learn/#{e["id"]}">What to learn before and after {escape(e["term"])}</a></p>\n'
+                + explainer(e)
                 + (f'<h2>Often in the same stories</h2>\n<p class="intro">The words that came up with {escape(e["term"])} '
                    f'in the last {TOGETHER_DAYS} days\' stories; the bigger, the more often.</p>\n'
                    + cloud([(by_id[i], k) for i, k in together[e["id"]].most_common(TOGETHER)], "Often in the same stories",
@@ -250,6 +258,7 @@ def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:
     body = (pages.band("research", BOOK, "photos/cartoons/pages/glossary.svg", "AI glossary",
                        "What do the hard words in AI news mean?", f"The hard words in AI news, in plain English: "
                        f"{len(words)} words, A to Z. New words are added as new stories use them.")
+            + '<p class="gl-map"><a href="/glossary/learn/">Learn the words step by step</a></p>\n'
             + ('<h2>In the news · past 7 days</h2>\n<p class="intro">The glossary words in the last 7 days\' stories; '
                'the bigger the word, the more stories used it.</p>\n'
                + cloud([(by_id[i], n) for i, n in recent.most_common(CLOUD)], "In the news · past 7 days") if recent else "")
@@ -263,4 +272,17 @@ def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:
         "AI glossary: the hard words in AI news, in plain English · Pulse Central",
         f"{len(words)} AI words explained in plain English, from LLM and tokens to compute, agents and AI law. Written by hand.",
         "glossary/", body, data, parts, ("/", "Back to Pulse Central"), note), encoding="utf-8")
-    return ["glossary/", *paths]
+    # learn the words step by step (glossary_learn.py): a word's path, a first path, each topic as steps
+    from . import glossary_learn
+    (out / "glossary" / "learn").mkdir(parents=True, exist_ok=True)
+    (out / "glossary" / "learn" / "index.html").write_text(_page(
+        "Learn AI words step by step: where to start and what comes next · Pulse Central",
+        f"A guide to {len(words)} AI words: which to learn first, what each builds on, and what to learn next.",
+        "glossary/learn/", pages.band("research", BOOK, "photos/cartoons/pages/glossary.svg", "Learn AI words",
+                                      "Where do I start, and what comes next?",
+                                      "Search any word to see what to learn before it and after it, or follow a "
+                                      "path below, easiest words first.")
+        + glossary_learn.body(glossary_learn.links(spans)),
+        {"@context": "https://schema.org", "@type": "WebPage", "name": "Learn AI words", "url": f"{home}learn/"},
+        parts, ("/glossary/", "Back to the AI glossary (all words)"), note), encoding="utf-8")
+    return ["glossary/", *paths, "glossary/learn/"]
