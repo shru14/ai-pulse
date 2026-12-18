@@ -412,7 +412,6 @@ def build(conn, out: str | Path, compass_open: bool = False) -> int:
             shutil.copy(brands.ICON_DIR / Path(src).name, out / src)
     shutil.copytree(TEMPLATE.parent / "fonts", out / "fonts")  # the page's own fonts (no Google Fonts)
     shutil.copytree(TEMPLATE.parent / "photos", out / "photos")  # our own cartoons (topics, monthly issues)
-    shutil.copy(TEMPLATE.parent / "biscuits.js", out / "biscuits.js")  # Word biscuits' toy (glossary/biscuits/, biscuits.py)
     (out / "privacy.html").write_text(privacy_page(), encoding="utf-8")
     (out / "feeds").mkdir()
     for name in rss.FEEDS:

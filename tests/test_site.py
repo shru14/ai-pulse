@@ -259,7 +259,8 @@ def test_word_biscuits_have_their_own_page(tmp_path):
     glossary_pages.build(store.connect(":memory:"), [], tmp_path, date(2026, 10, 6))
     assert json.loads((tmp_path / "glossary" / "biscuits.json").read_text(encoding="utf-8"))["jars"]
     page = (tmp_path / "glossary" / "biscuits" / "index.html").read_text(encoding="utf-8")
-    assert '<div class="biscuits" id="biscuits">' in page and '<script src="/biscuits.js" defer>' in page
+    assert '<div class="biscuits" id="biscuits">' in page and '<script src="/glossary/biscuits.js" defer>' in page
+    assert (tmp_path / "glossary" / "biscuits.js").exists()
     index = (tmp_path / "glossary" / "index.html").read_text(encoding="utf-8")
     assert '<a href="/glossary/biscuits/">Word biscuits</a>' in index
     root = Path(__file__).resolve().parent.parent

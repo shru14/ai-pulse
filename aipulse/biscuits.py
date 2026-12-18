@@ -5,6 +5,7 @@ page's hand-picked links). Writes glossary/biscuits.json; templates/biscuits.js 
 from __future__ import annotations
 
 import json
+import shutil
 from pathlib import Path
 
 from . import glossary, glossary_map
@@ -34,8 +35,9 @@ def payload(links: list[tuple[str, str, str]], counts: dict[str, int]) -> dict:
 
 # the page's toy: biscuits.js fills it (and hides it if the data can't load)
 SECTION = ('<div class="biscuits" id="biscuits"><div class="wb" id="wb"><div class="wb-wait"></div></div></div>\n'
-           '<script src="/biscuits.js" defer></script>\n')
+           '<script src="/glossary/biscuits.js" defer></script>\n')
 
 
 def write(out: Path, links: list[tuple[str, str, str]], counts: dict[str, int]) -> None:
     (out / "glossary" / "biscuits.json").write_text(json.dumps(payload(links, counts), ensure_ascii=False), encoding="utf-8")
+    shutil.copy(Path(__file__).resolve().parent.parent / "templates" / "biscuits.js", out / "glossary" / "biscuits.js")
