@@ -40,6 +40,10 @@ PLACES = [
 PULLED: list[tuple[str, str, str, str, str]] = []
 # stories checked and left out, with why
 LEFT_OUT = {
+    "https://pandaily.com/qwen4-35b-a3b-open-weights":
+        "A new model's release, not a price or place change",
+    "https://www.businesskorea.co.kr/news/articleView.html?idxno=284153":
+        "A national consumer price index basket (AI subscription fees), not a model's API price",
     "https://techcentral.co.za/honeylog-ai-licensing-first-party-data/288450/":
         "Opinion on AI content licensing, not a model price or place change",
     "https://pandaily.com/huawei-cloud-maas-openpangu-2-1-pro-api-agents-arkts-ascend-operators":
