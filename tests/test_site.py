@@ -197,8 +197,8 @@ def test_tracker_csv_holds_official_records_only():
 
 
 def test_the_glossary_teaches_the_words_on_a_map(tmp_path):
-    """glossary/learn/: a map of every word, a row per topic and Easy to Hard left to right, each word after the words its
-    meaning uses, and the links (with the words of the meaning) the panel and lines read. The glossary links to it."""
+    """glossary/learn/: every word in one cloud, sized by stories, and the links (with the words of the meaning) the
+    panel and lines read. The glossary links to it."""
     import json, re
     from aipulse import glossary, glossary_map, glossary_pages
     glossary_pages.build(store.connect(":memory:"), [], tmp_path, date(2026, 10, 6))
@@ -207,9 +207,12 @@ def test_the_glossary_teaches_the_words_on_a_map(tmp_path):
     assert len(data["words"]) == len(glossary.ENTRIES) and len(data["start"]) == len(glossary_map.STARTER)
     assert ["llama", "open-weight-model", "Meta's open-weight model family"] in data["links"]  # the words of the meaning
     assert not any(a == "llm" and b == "claude" for a, b, _ in data["links"])  # a name in a meaning is an example
-    assert page.count('class="gm-row"') == len(glossary.GROUPS) and page.count('data-w="') == len(glossary.ENTRIES)
-    assert page.index('data-w="token"') < page.index('data-w="tokenizer"')  # Tokenizer's meaning uses Token: Token first
-    assert '<a class="gw l0" href="/glossary/llm/" data-w="llm">LLM</a>' in page
+    assert page.count('data-w="') == len(glossary.ENTRIES)
+    assert '<a class="gw" href="/glossary/llm/" data-w="llm" style="font-size:14px"><i class="dot l0"></i>LLM</a>' in page
+    # the most-used words in the middle of the cloud, the least at its edges; sizes on a square-root scale
+    order = [e["id"] for e in glossary_map.cloud_order({"token": 9, "llm": 4})]
+    assert order[len(order) // 2] == "token" and abs(order.index("llm") - order.index("token")) == 1
+    assert (glossary_map.size(0, 9), glossary_map.size(9, 9), glossary_map.size(1, 4)) == (14, 34, 24)
     assert "Which AI word do you want to understand?" in page and '<h1>Learn AI words</h1>' in page
     assert glossary_map.quote("one two three four five six seven", 24, 27) == "…two three four five six seven"
     story = {"title": " Tokens get cheaper ", "url": "https://e.com/a", "source": "X", "date": "2026-10-05"}

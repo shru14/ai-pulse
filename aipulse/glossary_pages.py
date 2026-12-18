@@ -272,16 +272,16 @@ def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:
         "AI glossary: the hard words in AI news, in plain English · Pulse Central",
         f"{len(words)} AI words explained in plain English, from LLM and tokens to compute, agents and AI law. Written by hand.",
         "glossary/", body, data, parts, ("/", "Back to Pulse Central"), note), encoding="utf-8")
-    # learn the words on a map (glossary_map.py), a page of its own so the glossary stays short (owner, 18 Dec 2026)
+    # learn the words on a cloud of them (glossary_map.py), a page of its own so the glossary stays short (owner, 18 Dec 2026)
     (out / "glossary" / "learn").mkdir(parents=True, exist_ok=True)
     (out / "glossary" / "learn" / "index.html").write_text(_page(
-        "Learn AI words on a map: where to start and what comes next · Pulse Central",
-        f"A map of {len(words)} AI words: which to learn first, what each builds on, and what to learn next.",
+        "Learn AI words: where to start and what comes next · Pulse Central",
+        f"A cloud of {len(words)} AI words: which to learn first, what each builds on, and what to learn next.",
         "glossary/learn/", pages.band("research", BOOK, "photos/cartoons/pages/glossary.svg", "Learn AI words",
                                       "Where do I start, and what comes next?",
-                                      "Every word on one map, easiest on the left. Pick a word to see what to learn "
-                                      "before it and after it.")
-        + glossary_map.body(glossary_map.links(spans), {k: seo.newest(cs, glossary_map.STORIES) for k, cs in latest.items()}),
+                                      "Every word in one cloud. Pick a word to see what to learn before it and after it, "
+                                      "and where it came up in the news.")
+        + glossary_map.body(glossary_map.links(spans), {k: seo.newest(cs, len(cs)) for k, cs in latest.items()}),
         {"@context": "https://schema.org", "@type": "WebPage", "name": "Learn AI words", "url": f"{home}learn/"},
         parts, ("/glossary/", "Back to the AI glossary (all words)"), note)
         .replace('<main class="cp gloss-page">', '<main class="cp gloss-page gloss-learn">', 1), encoding="utf-8")

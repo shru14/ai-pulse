@@ -1,13 +1,15 @@
-"""The glossary's word map, at the top of glossary/ (owner, 18 Dec 2026): learn the words by moving around a map of them.
-Each topic is a row and Easy, Medium and Hard are its columns, so the map reads easiest to hardest, left to right.
+"""glossary/learn/: learn the glossary's words on a cloud of them (owner, 18 Dec 2026). Every word in one cloud, sized by
+how many stories used it in the last 3 months (the most-used in the middle), a dot before each in its level's shade.
 A word's meaning names the words it builds on: pick a word and lines join it to those (learn first) and to the words
-whose meanings use it (learn next), and a panel beside the map shows its meaning, each link with the words of the
-meaning that make it. The map zooms and drags; the search finds a word on it.
+whose meanings use it (learn next), the rest fade, and a panel beside the cloud shows its meaning, each link with the
+words of the meaning that make it, and its newest stories.
 """
 from __future__ import annotations
 
 import json
+import math
 import re
+from collections import deque
 from html import escape
 
 from . import glossary
@@ -17,6 +19,7 @@ _CUT = ".;:()—,"
 # New to AI: the words the empty panel offers first (our pick: each makes the next easier to read).
 STARTER = ["Machine learning", "LLM", "Token", "Prompt", "AI agent"]
 STORIES = 3  # the panel's newest stories with the word, from its own page's list (the last 3 months)
+SIZES = (14, 34)  # a word's size in px: no story, the most stories (square-root scale between)
 
 
 def quote(text: str, a: int, b: int) -> str:
@@ -43,128 +46,84 @@ def _first_sentence(text: str) -> str:
     return m.group(1) if m else text
 
 
-def steps(group: str, uses: dict[str, list[str]], used_by: dict[str, int]) -> list[dict]:
-    """A topic's words in learning order: Easy, then Medium, then Hard; within a level, each after the words of its
-    topic and level it builds on, then the words most others build on first. A loop is broken at its most used word."""
-    rank = {lv: n for n, lv in enumerate(glossary.LEVELS)}
-    left = [e for e in glossary.ENTRIES if e["group"] == group]
-    inside = {e["id"] for e in left}
-    done: set[str] = set()
-    out = []
+def cloud_order(counts: dict[str, int]) -> list[dict]:
+    """Every word, the most-used in the middle of the cloud: from the most stories down, each placed in turn after
+    and before the words so far, so the big words sit in its middle rows and the small ones at its edges."""
+    ranked = sorted(glossary.ENTRIES, key=lambda e: (-counts.get(e["id"], 0), e["term"].lower()))
+    out: deque[dict] = deque()
+    for n, e in enumerate(ranked):
+        (out.append if n % 2 == 0 else out.appendleft)(e)
+    return list(out)
 
-    def key(e: dict) -> tuple:
-        return -used_by.get(e["id"], 0), e["term"].lower()
 
-    while left:
-        lowest = min(rank[glossary.difficulty(e)] for e in left)
-        level = [e for e in left if rank[glossary.difficulty(e)] == lowest]
-        same = {e["id"] for e in level}
-        ready = [e for e in level if all(u in done or u not in inside or u not in same for u in uses[e["id"]])]
-        e = min(ready or level, key=key)
-        out.append(e)
-        done.add(e["id"])
-        left.remove(e)
-    return out
+def size(n: int, most: int) -> int:
+    lo, hi = SIZES
+    return round(lo + (hi - lo) * math.sqrt(n / most)) if most else lo
 
 
 def body(arrows: list[tuple[str, str, str]], stories: dict[str, list[dict]] | None = None) -> str:
-    """The map's section: a search, the map (a row per topic, a column per level, each word a link to its page) beside
-    the panel, and the data the panel and lines read. `stories`: each word's newest stories (cards), which the panel
-    lists so a reader sees the word where it came up in the news."""
+    """The cloud's section: a search, the cloud (each word a link to its page) beside the panel, and the data the panel
+    and lines read. `stories`: each word's stories in the last 3 months, newest first (its size, the panel's list)."""
     stories = stories or {}
-    uses: dict[str, list[str]] = {e["id"]: [] for e in glossary.ENTRIES}
-    used_by: dict[str, int] = {}
-    for a, b, _ in arrows:
-        uses[a].append(b)
-        used_by[b] = used_by.get(b, 0) + 1
-    rows = []
-    for group in glossary.GROUPS:
-        order = steps(group, uses, used_by)
-        cells = []
-        for k, lv in enumerate(glossary.LEVELS):
-            words = "".join(f'<a class="gw l{k}" href="/glossary/{e["id"]}/" data-w="{e["id"]}">{escape(e["term"])}</a>'
-                            for e in order if glossary.difficulty(e) == lv)
-            cells.append(f'<div class="gm-cell"><span class="gm-lv">{lv}</span>{words}</div>')
-        rows.append(f'<div class="gm-row"><h3 class="gm-topic">{escape(group)}</h3><div class="gm-cells">{"".join(cells)}'
-                    '</div></div>')
-    data = {"words": [{"id": e["id"], "t": e["term"], "l": glossary.LEVELS.index(glossary.difficulty(e)),
+    counts = {k: len(cs) for k, cs in stories.items()}
+    most = max(counts.values(), default=0)
+    words = "\n".join(
+        f'<a class="gw" href="/glossary/{e["id"]}/" data-w="{e["id"]}" style="font-size:{size(counts.get(e["id"], 0), most)}px">'
+        f'<i class="dot l{glossary.LEVELS.index(glossary.difficulty(e))}"></i>{escape(e["term"])}</a>'
+        for e in cloud_order(counts))
+    data = {"words": [{"id": e["id"], "t": e["term"], "g": e["group"], "l": glossary.LEVELS.index(glossary.difficulty(e)),
                        "d": _first_sentence(e["def"])} for e in glossary.ENTRIES],
             "links": arrows,
-            "news": {k: [{"t": c["title"].strip(), "u": c["url"], "s": c.get("source") or "", "d": c["date"]} for c in cs[:STORIES]]
-                     for k, cs in stories.items() if cs},
+            "news": {k: [{"t": c["title"].strip(), "u": c["url"], "s": c.get("source") or "", "d": c["date"]}
+                         for c in cs[:STORIES]] for k, cs in stories.items() if cs},
             "start": [e["id"] for t in STARTER for e in glossary.ENTRIES if e["term"] == t]}
     raw = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     options = "".join(f'<option value="{escape(e["term"])}"></option>'
                       for e in sorted(glossary.ENTRIES, key=lambda e: e["term"].lower()))
+    key = "".join(f'<span><i class="dot l{k}"></i>{lv}</span>' for k, lv in enumerate(glossary.LEVELS))
     return (
         '<form class="gm-find" role="search" id="gm-find"><label for="gm-q">Which AI word do you want to understand?'
         '</label><div><input id="gm-q" list="gm-words" autocomplete="off" placeholder="Type a word, such as Token">'
         f'<button type="submit">Show me</button></div><datalist id="gm-words">{options}</datalist>'
         '<p class="gm-note" id="gm-note" hidden></p></form>\n'
-        '<div class="gm">\n<div class="gm-box-wrap"><div class="gm-zoom" role="group" aria-label="Zoom the map">'
-        '<button type="button" data-z="out" aria-label="Zoom out">−</button>'
-        '<button type="button" data-z="in" aria-label="Zoom in">+</button>'
-        '<button type="button" data-z="fit">Whole map</button></div>\n'
-        '<div class="gm-box" id="gm-box"><div class="gm-stage" id="gm-stage"><div class="gm-map" id="gm-map">'
-        '<svg class="gm-lines" id="gm-lines" aria-hidden="true"></svg>\n' + "\n".join(rows) + '</div></div></div></div>\n'
-        '<aside class="gm-panel" id="gm-panel" aria-live="polite"></aside>\n</div>\n'
+        f'<p class="gm-key">{key}<span>The bigger the word, the more stories used it in the last 3 months.</span></p>\n'
+        '<div class="gm">\n<div class="gm-cloud" id="gm-map"><svg class="gm-lines" id="gm-lines" aria-hidden="true"></svg>\n'
+        f'{words}\n</div>\n<aside class="gm-panel" id="gm-panel" aria-live="polite"></aside>\n</div>\n'
         f'<script type="application/json" id="map-data">{raw}</script>\n{SCRIPT}')
 
 
-# The map at work: pick a word (click, search, ?w= in the address) and it lights up with lines to the words its meaning
-# uses (learn first) and the words whose meanings use it (learn next); the rest fade. The panel says why each is linked.
+# The cloud at work: pick a word (click, search, ?w= in the address) and lines join it to the words its meaning uses
+# (learn first, solid) and the words whose meanings use it (learn next, dashed); the rest fade. The panel says why.
 SCRIPT = r"""<script>
 (() => {
   const D = JSON.parse(document.getElementById("map-data").textContent), LV = ["Easy", "Medium", "Hard"];
   const W = {}, byTerm = {}, uses = {}, usedBy = {};
   D.words.forEach(w => { W[w.id] = w; byTerm[w.t.toLowerCase()] = w.id; uses[w.id] = []; usedBy[w.id] = []; });
   D.links.forEach(([a, b, q]) => { uses[a].push({id: b, q}); usedBy[b].push({id: a, q}); });
-  const box = document.getElementById("gm-box"), stage = document.getElementById("gm-stage"), map = document.getElementById("gm-map");
-  const svg = document.getElementById("gm-lines"), panel = document.getElementById("gm-panel");
+  const map = document.getElementById("gm-map"), svg = document.getElementById("gm-lines"), panel = document.getElementById("gm-panel");
   const q = document.getElementById("gm-q"), note = document.getElementById("gm-note"), NS = "http://www.w3.org/2000/svg";
   const pill = {}; map.querySelectorAll("a[data-w]").forEach(a => pill[a.dataset.w] = a);
   const make = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; return x; };
-  let scale = 1, picked = null;
-  // zoom: the map keeps its own size and is scaled; the stage takes the scaled size so the box scrolls over it
-  function zoom(s, cx, cy) {
-    const old = scale; scale = Math.min(1.6, Math.max(0.15, s));
-    cx = cx ?? box.clientWidth / 2; cy = cy ?? box.clientHeight / 2;
-    const mx = (box.scrollLeft + cx) / old, my = (box.scrollTop + cy) / old;
-    map.style.transform = `scale(${scale})`;
-    stage.style.width = map.offsetWidth * scale + "px"; stage.style.height = map.offsetHeight * scale + "px";
-    box.scrollLeft = mx * scale - cx; box.scrollTop = my * scale - cy;
-  }
-  // the map spreads over the whole box (at least 760px, its words then wrap less); a phone opens it at 0.6 (drag to
-  // move); Whole map shows all of it
-  const spread = () => { map.style.width = Math.max(760, box.clientWidth) + "px"; };
-  const fit = () => { spread(); zoom(Math.min(1, Math.max(0.6, box.clientWidth / map.offsetWidth)), 0, 0); draw(); };
-  const whole = () => zoom(Math.min(box.clientWidth / map.offsetWidth, box.clientHeight / map.offsetHeight), 0, 0);
-  document.querySelectorAll(".gm-zoom button").forEach(b => b.addEventListener("click", () =>
-    b.dataset.z === "fit" ? whole() : zoom(scale * (b.dataset.z === "in" ? 1.25 : 0.8))));
-  // drag the map to move around it (a click on a word still picks it)
-  let drag = null, moved = false;
-  box.addEventListener("pointerdown", ev => { if (ev.button) return; drag = {x: ev.clientX, y: ev.clientY, l: box.scrollLeft, t: box.scrollTop}; moved = false; });
-  addEventListener("pointermove", ev => {
-    if (!drag) return; const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
-    if (Math.abs(dx) + Math.abs(dy) > 4) { moved = true; box.classList.add("dragging"); }
-    if (moved) { box.scrollLeft = drag.l - dx; box.scrollTop = drag.t - dy; }
-  });
-  addEventListener("pointerup", () => { drag = null; box.classList.remove("dragging"); });
-  // a word's place on the unscaled map
-  function at(id) {
+  let picked = null;
+  function at(id) {  // a word's box inside the cloud
     const r = pill[id].getBoundingClientRect(), m = map.getBoundingClientRect();
-    return {x: (r.left - m.left) / scale, y: (r.top - m.top) / scale, w: r.width / scale, h: r.height / scale};
+    return {x: r.left - m.left, y: r.top - m.top, w: r.width, h: r.height};
+  }
+  function edge(b, fx, fy) {  // where the line from (fx, fy) to b's middle meets b's edge
+    const cx = b.x + b.w / 2, cy = b.y + b.h / 2, dx = fx - cx, dy = fy - cy;
+    const t = Math.min(Math.abs(b.w / 2 / (dx || 1e-9)), Math.abs(b.h / 2 / (dy || 1e-9)));
+    return [cx + dx * Math.min(t, 1), cy + dy * Math.min(t, 1)];
   }
   function line(from, to, cls) {  // from the word learned first to the word after it, an arrow at its end
-    const a = at(from), b = at(to), ac = a.x + a.w / 2, bc = b.x + b.w / 2;
-    let x1, x2; const y1 = a.y + a.h / 2, y2 = b.y + b.h / 2;
-    if (Math.abs(ac - bc) < (a.w + b.w) / 2) { x1 = ac; x2 = bc; } else if (ac < bc) { x1 = a.x + a.w; x2 = b.x; } else { x1 = a.x; x2 = b.x + b.w; }
-    const p = document.createElementNS(NS, "path"), bend = Math.max(30, Math.abs(x2 - x1) / 2) * (x2 >= x1 ? 1 : -1);
-    p.setAttribute("d", `M${x1},${y1} C${x1 + bend},${y1} ${x2 - bend},${y2} ${x2},${y2}`);
+    const a = at(from), b = at(to);
+    const [x1, y1] = edge(a, b.x + b.w / 2, b.y + b.h / 2), [x2, y2] = edge(b, a.x + a.w / 2, a.y + a.h / 2);
+    const mx = (x1 + x2) / 2 - (y2 - y1) * 0.15, my = (y1 + y2) / 2 + (x2 - x1) * 0.15;  // a slight bend
+    const p = document.createElementNS(NS, "path");
+    p.setAttribute("d", `M${x1},${y1} Q${mx},${my} ${x2},${y2}`);
     p.setAttribute("class", cls); p.setAttribute("marker-end", "url(#gm-arrow)"); svg.append(p);
   }
   function draw() {
-    svg.setAttribute("width", map.offsetWidth); svg.setAttribute("height", map.offsetHeight);
+    svg.setAttribute("width", map.clientWidth); svg.setAttribute("height", map.clientHeight);
     svg.innerHTML = '<defs><marker id="gm-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z"/></marker></defs>';
     if (!picked) return;
     uses[picked].forEach(u => line(u.id, picked, "first"));
@@ -186,10 +145,10 @@ SCRIPT = r"""<script>
     return part;
   }
   function empty() {
-    const intro = make("p", "gm-hint", "Pick any word on the map to see its meaning and how it connects to the others.");
+    const intro = make("p", "gm-hint", "Pick any word in the cloud to see its meaning and how it connects to the others.");
     panel.replaceChildren(intro, list("New to AI? Start with", D.start.map(id => item(id, "")), ""));
   }
-  function pick(id, centre) {
+  function pick(id, scroll) {
     const w = W[id]; if (!w) return;
     picked = id; note.hidden = true; q.value = w.t;
     const near = new Set([id, ...uses[id].map(u => u.id), ...usedBy[id].map(u => u.id)]);
@@ -199,16 +158,14 @@ SCRIPT = r"""<script>
     const head = make("div", "gm-head"), close = make("button", "gm-x", "Close"); close.type = "button";
     close.addEventListener("click", clear);
     head.append(make("h3", "", w.t), close);
+    const tags = make("p", "gm-tags"); tags.append(make("span", `lv l${w.l}`, LV[w.l]), make("span", "gm-grp", w.g));
     const page = make("a", "gm-go", `Read the full ${w.t} page`); page.href = `/glossary/${id}/`;
-    panel.replaceChildren(head, make("span", `lv l${w.l}`, LV[w.l]), make("p", "gm-def", w.d), page,
+    panel.replaceChildren(head, tags, make("p", "gm-def", w.d), page,
       list("Learn these first", uses[id].map(u => item(u.id, u.q)), "Nothing first: start with this word."),
       list("Then learn", usedBy[id].map(u => item(u.id, u.q)), "No other word builds on it yet."),
       list("In the news", (D.news[id] || []).map(story), "No story has used it in the last 3 months."));
     history.replaceState(null, "", `${location.pathname}?w=${id}`);
-    if (centre) {
-      const p = at(id);
-      box.scrollTo({left: (p.x + p.w / 2) * scale - box.clientWidth / 2, top: (p.y + p.h / 2) * scale - box.clientHeight / 2, behavior: "smooth"});
-    }
+    if (scroll) pill[id].scrollIntoView({behavior: "smooth", block: "center"});
   }
   function clear() {
     picked = null; map.classList.remove("on"); Object.values(pill).forEach(a => a.classList.remove("near", "here"));
@@ -216,19 +173,20 @@ SCRIPT = r"""<script>
   }
   map.addEventListener("click", ev => {
     const a = ev.target.closest("a[data-w]"); if (!a) return;
-    ev.preventDefault(); if (!moved) pick(a.dataset.w, false);
+    ev.preventDefault(); pick(a.dataset.w, false);
+    if (matchMedia("(max-width:900px)").matches) panel.scrollIntoView({behavior: "smooth"});  // a phone: the panel is below
   });
   document.getElementById("gm-find").addEventListener("submit", ev => {
     ev.preventDefault();
     const v = q.value.trim().toLowerCase(); if (!v) return;
     const id = byTerm[v] || D.words.find(w => w.t.toLowerCase().includes(v))?.id;
-    if (id) { pick(id, true); document.getElementById("gm-find").scrollIntoView({behavior: "smooth"}); }
-    else { note.textContent = "That word isn't in the glossary yet. Try another, or pick one on the map."; note.hidden = false; }
+    if (id) pick(id, true);
+    else { note.textContent = "That word isn't in the glossary yet. Try another, or pick one in the cloud."; note.hidden = false; }
   });
   q.addEventListener("change", () => { const id = byTerm[q.value.trim().toLowerCase()]; if (id) pick(id, true); });
-  let wide = box.clientWidth;
-  addEventListener("resize", () => { if (box.clientWidth !== wide) { wide = box.clientWidth; fit(); } });
-  fit(); empty();
-  const w0 = new URLSearchParams(location.search).get("w"); if (W[w0]) pick(w0, true);
+  let wide = map.clientWidth;
+  addEventListener("resize", () => { if (map.clientWidth !== wide) { wide = map.clientWidth; draw(); } });
+  empty();
+  const w0 = new URLSearchParams(location.search).get("w"); if (W[w0]) pick(w0, false);
 })();
 </script>"""
