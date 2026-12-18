@@ -27,10 +27,13 @@ _ALIASES = {"UK": "GB"}  # the consultations' place names that aren't the tracke
 # Georgia SB 540 (sites refuse robots), California SB 1119 and SB 942's later dates, Utah HB 276 (signature).
 # The daily job (python -m aipulse dates, a scheduled Claude routine) keeps KEY_DATES right, and the owner approves each
 # branch: stories after CHECKED_TO that may report a new or moved date, and on Mondays every row read again on its page.
-CHECKED_TO = "2026-12-06"
+CHECKED_TO = "2026-12-18"
 RECHECKED = "2026-12-06"  # the day every row was last read again on its official page
 # stories and pages checked by hand and left out, with why, so they aren't checked again
-LEFT_OUT: dict[str, str] = {}
+LEFT_OUT: dict[str, str] = {
+    "https://olhardigital.com.br/2026/12/17/pro/eua-questionam-nvidia-apos-chips-de-ia-chegarem-a-china-apesar-de-restricoes/":
+        "no date yet",
+}
 _EUR = "https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng"
 _CT ="https://prdext3.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00015-R00SB-00005-PA.PDF"
 _CPPA = "https://www.cppa.ca.gov/announcements/2025/20250923.html"
