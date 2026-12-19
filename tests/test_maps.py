@@ -103,7 +103,7 @@ def test_one_map_draws_as_one_svg_for_both_themes():
     assert svg.count("<svg") == 1 and "<?xml" not in svg and "<metadata" not in svg
     light, dark = re.search(r"\{(--k0:[^}]*)\}:root\[data-theme=dark\][^{]*\{([^}]*)\}", svg).groups()
     assert "--k0:#ffffff" in light and "--k0:#0f1115" in dark  # the page's theme picks the colours
-    assert "font: 21px 'Archivo Black'" in svg and "font: 600 9.5px 'Archivo'" in svg  # text stays text
+    assert "font: 21px 'Archivo'" in svg and "font: 9.5px 'Archivo'" in svg and "Black" not in svg and " 600 " not in svg  # text stays text
     assert ">United States: 9 rules<" in svg and "paint-order: stroke" in svg  # a label is text with its outline
     ids = re.findall(r' id="([^"]+)"', svg)
     assert ids and all(i.startswith("chip-rules-") for i in ids)  # apart from the other maps' on the page
