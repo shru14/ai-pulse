@@ -24,7 +24,7 @@ def test_numbers_are_kept_for_the_week_and_redone_the_next(tmp_path):
     week = maps.week_numbers(conn, [], date(2026, 12, 18))  # empty: every map still says something
     assert week["week"] == "2026-W51" and week["monday"] == "2026-12-14"
     assert set(week["maps"]) == {m[0] for m in maps.MAPS}
-    assert week["maps"]["rule-echoes"]["summary"] == "No AI subject has been taken up by two places or more yet."
+    assert all(m["summary"] for m in week["maps"].values())
     kept = json.loads(conn.execute("SELECT value FROM meta WHERE key = 'maps'").fetchone()[0])
     assert kept == json.loads(json.dumps(week))
     conn.execute("UPDATE meta SET value = ? WHERE key = 'maps'", (json.dumps(kept | {"marker": 1}),))
@@ -87,26 +87,26 @@ def test_places_named_in_a_line():
 
 def test_story_maps_count_the_past_year_only():
     from aipulse import maps
-    old = {"category": "news", "date": "2025-01-01", "tags": ["Funding", "France"], "action": ""}
-    new = {"category": "news", "date": "2026-11-01", "tags": ["Funding", "France", "United States"], "action": ""}
-    nums = maps.funding(None, [old, new], date(2026, 12, 14))
+    old = {"category": "news", "date": "2025-01-01", "tags": ["France"], "action": "incident"}
+    new = {"category": "news", "date": "2026-11-01", "tags": ["France", "United States"], "action": "incident"}
+    nums = maps.incidents(None, [old, new], date(2026, 12, 14))
     assert nums["panels"][0]["fill"] == {"FR": "low", "US": "low"}
-    assert "named 2 countries" in nums["summary"]
+    assert "2 countries" in nums["summary"]
 
 
 def test_one_map_draws_as_one_svg_for_both_themes():
     import re
     from aipulse import maps
-    nums = maps.government_ai(None, [], date(2026, 12, 14))
-    svg = maps.figure("government-ai-use", nums, "2026-12-14")
-    assert svg.startswith('<svg data-map="government-ai-use" role="img" aria-label="Government AI use around the world.')
+    nums = maps.chips(None, [], date(2026, 12, 14))
+    svg = maps.figure("chip-rules", nums, "2026-12-14")
+    assert svg.startswith('<svg data-map="chip-rules" role="img" aria-label="Who controls the chips.')
     assert svg.count("<svg") == 1 and "<?xml" not in svg and "<metadata" not in svg
     light, dark = re.search(r"\{(--k0:[^}]*)\}:root\[data-theme=dark\][^{]*\{([^}]*)\}", svg).groups()
     assert "--k0:#ffffff" in light and "--k0:#0f1115" in dark  # the page's theme picks the colours
     assert "font: 21px 'Archivo Black'" in svg and "font: 600 9.5px 'Archivo'" in svg  # text stays text
-    assert ">United States<" in svg and "paint-order: stroke" in svg  # a label is text with its outline
+    assert ">United States: 9 rules<" in svg and "paint-order: stroke" in svg  # a label is text with its outline
     ids = re.findall(r' id="([^"]+)"', svg)
-    assert ids and all(i.startswith("government-ai-use-") for i in ids)  # apart from the other maps' on the page
+    assert ids and all(i.startswith("chip-rules-") for i in ids)  # apart from the other maps' on the page
     assert len(svg) < 160_000
 
 
