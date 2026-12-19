@@ -369,6 +369,8 @@ LEFT_OUT = {
     "https://the-decoder.com/openais-upcoming-chat-and-work-merger-in-chatgpt-signals-the-end-of-all-you-can-prompt-pricing/":
         "no company being bought",
     "https://openai.com/index/openai-to-acquire-pierre": "can't read to check",
+    ("https://yourstory.com/2026/12/truecaller-to-acquire-taskgenie-blume-ventures-closes-fund-v-at-rs-2400-cr"):
+        "can't read to check",
     "https://siliconangle.com/2026/11/04/vibe-coding-meets-governance-apexlang-abstraction-oracleaiworld/":
         "no company being bought",
     "https://www.itweb.co.za/article/netapp-completes-acquisition-of-peakaio-to-accelerate-zettabyte-scale-ai-deployments/DZQ587V8gRLqzXy2":
