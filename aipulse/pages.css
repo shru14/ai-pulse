@@ -3051,6 +3051,7 @@ a.subscribe-btn{text-decoration:none}
 /* Maps (maps/<section>/): one page a section, wide like a topic page; a box of buttons, one a feature, the picked one
    in the section's colour; the picked map below in its own box, an SVG in the page whose colours follow the theme */
 .cp .mpg{width:min(1120px,calc(100vw - 32px));margin-left:calc(50% - min(560px,50vw - 16px))}
+.cp:has(> .mpg) > .back,.cp:has(> .mpg) > .note{margin-left:calc(50% - min(560px,50vw - 16px))}  /* back button and note line up with the maps */
 .cp .mp-pick{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;padding:16px 18px;border:2px solid var(--line);border-radius:8px}
 .cp .mp-pick a{padding:7px 13px;border:1px solid var(--line);border-radius:6px;color:var(--ink);font:400 15px var(--body);text-decoration:none}
 .cp .mp-pick a:hover{background:color-mix(in srgb,var(--f) 22%,var(--bg))}
