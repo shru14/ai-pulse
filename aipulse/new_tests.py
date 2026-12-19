@@ -28,7 +28,7 @@ from . import code_links, kind_pages, pages, rss
 
 PATH = "new-tests-for-ai/"
 SINCE = "2026-07-17"
-CHECKED_TO = "2026-12-14"
+CHECKED_TO = "2026-12-17"
 QUESTION = "What are researchers testing AI on, and how far short do the best models fall?"
 # the Research stream's subjects (kind_pages.SUBJECTS), without "Benchmarks and evaluation": every row is one
 SUBJECTS = {k: label for k, (label, _, _) in kind_pages.SUBJECTS.items() if k != "benchmarks"}
@@ -649,6 +649,11 @@ TESTS: dict[str, tuple[str, str, str, str, str, float | None]] = {
         "Whether AI models make the many small decisions an agent relies on, such as picking skills, grading answers "
         "and judging if a task is finished.",
         "Accuracy runs from 44.3% to 76.2% across 18 decision models", "", 76.2),
+    "https://arxiv.org/abs/2612.29393": (
+        "Flint", "robotics",
+        "Whether AI agents can work out the goal of an unfamiliar 3D environment from a first-person view and then "
+        "solve it by moving its mechanisms, across 283 physical puzzles.",
+        "98.1% success, against 92.9% for human testers", "Gemini 4 Neon", 98.1),
 }
 # papers checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT: dict[str, str] = {
