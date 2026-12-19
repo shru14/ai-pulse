@@ -531,6 +531,7 @@ ADDED: dict[str, dict[str, str]] = {
     },
     "chatbots-teens": {
         "https://techcrunch.com/2026/11/25/state-ags-fight-character-ais-plan-to-auction-off-users-private-chats/": "State attorneys general fight Character.ai's plan to auction chats, including data from 2.1 million minors' accounts",
+        "https://epic.org/press-release-epic-and-fairplay-applaud-federal-trade-commissions-historic-settlement-with-google-over-coppa-violations-during-gemini-rollout-2/": "The FTC settles with Google over children's privacy violations in the Gemini AI companion rollout",
     },
     "openai-device": {
         "https://www.engadget.com/2331910/apple-claims-in-court-filing-that-openai-stole-481-trade-secrets/": "Apple claims in a court filing that OpenAI stole 481 trade secrets",
@@ -763,6 +764,17 @@ NEW_STORYLINES: dict[str, dict[str, str]] = {
 }
 # Stories a topic's net caught that don't belong, checked by hand
 LEFT_OUT: set[str] = {
+    # Opinion or explainer on data centres, nothing new in a followed case
+    "https://globalvoices.org/2026/12/18/resisting-data-centers-a-shared-narrative-among-community-organizers/",
+    "https://datacenterpost.com/why-community-investment-is-part-of-the-data-center-playbook/?utm_source=rss&utm_medium=rss&utm_campaign=why-community-investment-is-part-of-the-data-center-playbook",
+    "https://www.channelnewsasia.com/asia/asia-data-centres-ai-water-concerns-shortage-6725676",
+    # Product or open-source launch sharing only a tag or company with the topic
+    "https://www.engadget.com/2350205/chatgpt-apple-watch-openai-dots-personal-agents/",
+    "https://pandaily.com/infinigence-ai-evoinf-open-source-community-ascend-metax-hygon-moore-threads",
+    "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/",
+    # Different case from the topic's storyline, or can't tell from the summary
+    "https://blog.character.ai/character-ai-receives-court-approval-for-sales-to-smirks-and-pangs-and-disney/",
+    "https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says/",
     # Today's checks: other storylines or only a shared company or subject, opinion, or can't tell from the summary
     "https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/",
     "https://www.techerati.com/news-hub/wales-introduces-planning-notification-rule-for-data-centres-above-50mw/",
