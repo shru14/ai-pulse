@@ -63,6 +63,8 @@ def test_each_section_has_its_own_maps_page(tmp_path, monkeypatch):
         assert not [f for f in (tmp_path / "maps" / slug).iterdir() if f.name != "index.html"]
         own = [m for m in maps.MAPS if m[1] == sec]
         assert ('class="mp-pick"' in page) == (len(own) > 1)  # a button a feature; none when there is one map
+        if len(own) > 1:  # buttons name the page itself: <base href="/"> sends a bare #key to the front page
+            assert f'href="/maps/{slug}/#{own[1][0]}"' in page and 'href="#' not in main
     old = (tmp_path / "maps" / "index.html").read_text(encoding="utf-8")  # maps/#policy still lands on policy
     assert "noindex" in old and '"policy":"policy/"' in old
 

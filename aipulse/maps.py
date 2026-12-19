@@ -761,8 +761,9 @@ def body(sec: str, week: dict, svgs: dict[str, str]) -> str:
     for k, _, path, feat, _, _, _ in own:
         figs.append(f'<figure class="mp" id="m-{k}">{svgs[k]}<figcaption>'
                     f'<a class="mp-go" href="/{path}">Open {escape(feat)}</a></figcaption></figure>')
+    # each button names the page itself: the pages' <base href="/"> would send a bare #key to the front page
     pick = ("" if len(own) == 1 else f'<nav class="mp-pick" style="--f:{colour}" aria-label="Pick a map">'
-            + "".join(f'<a href="#{k}">{escape(button(k))}</a>' for k, *_ in own) + "</nav>")
+            + "".join(f'<a href="/{section_path(sec)}#{k}">{escape(button(k))}</a>' for k, *_ in own) + "</nav>")
     intro = ("Where it happens, on a world map." if len(own) == 1 else
              f"{escape(name)}, where it happens, on world maps. Pick one to see its map.")
     head = pages.band(sec, GLOBE, "", f"{name} maps", QUESTIONS[sec], intro)
