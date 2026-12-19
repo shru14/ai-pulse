@@ -11,6 +11,7 @@ records keep their original language and everything else works as before.
 
 from __future__ import annotations
 
+import html
 import logging
 import hashlib
 import json
@@ -148,6 +149,16 @@ def tidy(text: str) -> str:
     return text[:1].upper() + text[1:]
 
 
+def plain(text: str) -> str:
+    """`text` with HTML codes the model sometimes writes ("Government &apos; s", "R &amp; D") turned back into
+    characters, and the apostrophe the tokenizer spaced out put back ("Government's", "years' imprisonment")."""
+    if "&" not in text:
+        return text
+    text = html.unescape(text)
+    text = re.sub(r"(\w) ' ?s\b", r"\1's", text)
+    return re.sub(r"(\ws) '(?= )", r"\1'", text)
+
+
 def _before(lang: str, text: str) -> str:
     for old, new in BEFORE.get(lang, []):
         text = text.replace(old, new)
@@ -172,7 +183,7 @@ def english(conn, lang: str, texts: list[str]) -> dict[str, str]:
     for t in dict.fromkeys(t for t in texts if t):
         row = conn.execute("SELECT text FROM translations WHERE key = ?", (_key(lang, t),)).fetchone()
         if row:
-            out[t] = row[0]
+            out[t] = plain(row[0])
         else:
             todo.append(t)
     model = _model(lang) if todo else None
@@ -184,7 +195,7 @@ def english(conn, lang: str, texts: list[str]) -> dict[str, str]:
             results = translator.translate_batch([sp.encode(_before(lang, t), out_type=str) for t in batch],
                                                  beam_size=2, max_decoding_length=400, disable_unk=True)
             for src, r in zip(batch, results):
-                out[src] = _after(lang, tidy("".join(r.hypotheses[0])))
+                out[src] = _after(lang, plain(tidy("".join(r.hypotheses[0]))))
                 conn.execute("INSERT OR REPLACE INTO translations VALUES (?, ?, ?)", (_key(lang, src), lang, out[src]))
             conn.commit()
     return out
@@ -237,4 +248,4 @@ def cached(conn, lang: str, text: str) -> str | None:
     """The stored English version of `text`, if there is one (no translating)."""
     connect(conn)
     row = conn.execute("SELECT text FROM translations WHERE key = ?", (_key(lang, text),)).fetchone()
-    return row[0] if row else None
+    return plain(row[0]) if row else None
