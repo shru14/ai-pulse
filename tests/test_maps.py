@@ -107,7 +107,7 @@ def test_one_map_draws_as_one_svg_for_both_themes():
     assert ">United States: 9 rules<" in svg and "paint-order: stroke" in svg  # a label is text with its outline
     ids = re.findall(r' id="([^"]+)"', svg)
     assert ids and all(i.startswith("chip-rules-") for i in ids)  # apart from the other maps' on the page
-    assert len(svg) < 160_000
+    assert len(svg) < 300_000  # the 1:50m outlines (19 Dec 2026); about a fifth of that once gzipped
 
 
 def test_every_place_on_our_lists_is_on_the_map():

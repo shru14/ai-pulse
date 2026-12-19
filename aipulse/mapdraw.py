@@ -3,8 +3,11 @@ question, a centred summary line, an Equal Earth map with a faint graticule, a k
 written into its page (no file of its own): drawn light and dark, the colours that differ become CSS variables, so
 the page's theme picks them. Its text stays text, in the site's own Archivo.
 
-Country outlines: Natural Earth 1:110m admin-0 countries (public domain), kept as data/map/countries-110m.json with
-coordinates rounded to 0.01°. Font: Archivo, regular only (SIL Open Font Licence, data/map/OFL-archivo.txt), the
+Country outlines: Natural Earth 1:50m admin-0 countries (public domain; owner chose it over 1:110m on 19 Dec 2026 for
+sharper coasts), read once from Natural Earth's GeoJSON and kept as data/map/countries-50m.json: each country by its
+ISO_A2_EH code ("-" + its NAME without one), outer rings only, simplified (Douglas-Peucker, 0.08°, under a quarter of
+a pixel), islands under 0.05 square degrees left out, coordinates rounded to 0.01°, biggest country first so one
+inside another (Lesotho, San Marino) is drawn on top. Font: Archivo, regular only (SIL Open Font Licence, data/map/OFL-archivo.txt), the
 site's own, as TTF because pyplot can't read woff2. Nothing here fetches anything.
 """
 from __future__ import annotations
@@ -48,10 +51,10 @@ def proj(lon: float, lat: float) -> tuple[float, float]:
 @cache
 def shapes() -> dict:
     """{ISO 3166 alpha-2 code: {"name", "names", "rings": [[[lon, lat], ...], ...]}}."""
-    return json.loads((DATA / "countries-110m.json").read_text(encoding="utf-8"))
+    return json.loads((DATA / "countries-50m.json").read_text(encoding="utf-8"))
 
 
-# places too small for the 1:110m outlines: drawn as a dot
+# places too small to see as an outline: drawn as a dot
 DOTS = {"SG": (103.8, 1.35), "MU": (57.55, -20.2), "BH": (50.55, 26.07), "MT": (14.4, 35.9), "LU": (6.13, 49.8),
         "HK": (114.17, 22.3), "MV": (73.5, 4.2), "SC": (55.45, -4.68), "LI": (9.55, 47.15), "SM": (12.45, 43.94),
         "MC": (7.42, 43.74), "AD": (1.52, 42.5)}
