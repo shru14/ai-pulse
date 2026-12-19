@@ -193,6 +193,8 @@ LEFT_OUT: dict[str, str] = {
     "https://w.media/malaysia-to-enforce-us-rules-on-advanced-chips-used-in-data-centers/":
         "ministers' statements that operators must follow US BIS rules; no Malaysian rule or notice published, "
         "no start date, legislation only being considered",
+    "https://cset.georgetown.edu/article/chinas-military-sought-banned-nvidia-chips-for-shadowy-air-base-records-show/":
+        "summary of a news article on China's military seeking banned chips; no government rule or notice",
 }
 
 # the newest day every story was read for the lists above; the candidates start after it
