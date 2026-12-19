@@ -3048,11 +3048,12 @@ a.subscribe-btn{text-decoration:none}
 .cp #issue #news .fd-fold > summary{font:500 19px/1.3 var(--body)}
 :root[data-theme="dark"] .cp #issue .brief mark{background:linear-gradient(transparent 82%,color-mix(in srgb,#F0E442 70%,transparent) 82%)}
 
-/* Maps (maps/<section>/): one page a section, wide like a topic page; a box of buttons, one a feature, the picked one
+/* Maps (maps/<section>/): one page a section, wide like a topic page; a row of buttons, one a feature, the picked one
    in the section's colour; the picked map below in its own box, an SVG in the page whose colours follow the theme */
 .cp .mpg{width:min(1120px,calc(100vw - 32px));margin-left:calc(50% - min(560px,50vw - 16px))}
 .cp:has(> .mpg) > .back,.cp:has(> .mpg) > .note{margin-left:calc(50% - min(560px,50vw - 16px))}  /* back button and note line up with the maps */
-.cp .mp-pick{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;padding:16px 18px;border:2px solid var(--line);border-radius:8px}
+.cp .mpg .fh{grid-template-columns:minmax(0,1fr);margin-bottom:14px}  /* title and question only: no intro column */
+.cp .mp-pick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}  /* the buttons right under the band, no box of their own */
 .cp .mp-pick a{padding:7px 13px;border:1px solid var(--line);border-radius:6px;color:var(--ink);font:400 15px var(--body);text-decoration:none}
 .cp .mp-pick a:hover{background:color-mix(in srgb,var(--f) 22%,var(--bg))}
 .cp .mp-pick a[aria-pressed="true"]{background:var(--f);color:#000;border-color:var(--line)}
@@ -3062,4 +3063,4 @@ a.subscribe-btn{text-decoration:none}
 .cp .mp figcaption{text-align:center;margin:10px 0 4px}
 .cp .mp-go{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:6px;color:var(--ink);font:400 15px var(--body);text-decoration:none}
 .cp .mp-go:hover{background:color-mix(in srgb,var(--ink) 8%,var(--bg))}
-@media (max-width:640px){.cp .mp-pick{padding:12px}.cp .mp{padding:4px}}
+@media (max-width:640px){.cp .mp{padding:4px}}

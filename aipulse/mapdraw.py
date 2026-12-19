@@ -4,7 +4,7 @@ written into its page (no file of its own): drawn light and dark, the colours th
 the page's theme picks them. Its text stays text, in the site's own Archivo.
 
 Country outlines: Natural Earth 1:110m admin-0 countries (public domain), kept as data/map/countries-110m.json with
-coordinates rounded to 0.01°. Fonts: Archivo and Archivo Black (SIL Open Font Licence, data/map/OFL-*.txt), the
+coordinates rounded to 0.01°. Font: Archivo, regular only (SIL Open Font Licence, data/map/OFL-archivo.txt), the
 site's own, as TTF because pyplot can't read woff2. Nothing here fetches anything.
 """
 from __future__ import annotations
@@ -125,10 +125,8 @@ def _plt():
 def _fonts():
     from matplotlib.font_manager import FontProperties
     # the file measures the text; family and weight are what the SVG asks the page's fonts for
-    return {"body": FontProperties(family="Archivo", weight="normal", fname=DATA / "archivo-latin-400-normal.ttf"),
-            "semi": FontProperties(family="Archivo", weight="semibold", fname=DATA / "archivo-latin-600-normal.ttf"),
-            "head": FontProperties(family="Archivo Black", weight="normal",
-                                   fname=DATA / "archivo-black-latin-400-normal.ttf")}
+    # one weight throughout, regular (owner, 19 Dec 2026: decent, not bold)
+    return {"body": FontProperties(family="Archivo", weight="normal", fname=DATA / "archivo-latin-400-normal.ttf")}
 
 
 def _map(ax, t: dict, style, labels, hatches) -> None:
@@ -168,7 +166,7 @@ def _map(ax, t: dict, style, labels, hatches) -> None:
                        edgecolor=t["bg"], linewidth=1, zorder=5)
     for spot, text, dx, dy, ha, white in labels:
         x, y = proj(*(spot if isinstance(spot, (tuple, list)) else centre(spot)))
-        tx = ax.text(x + dx, y + dy, text, fontproperties=f["semi"], fontsize=9.5, ha=ha, va="center",
+        tx = ax.text(x + dx, y + dy, text, fontproperties=f["body"], fontsize=9.5, ha=ha, va="center",
                      color="#FFFFFF" if white else t["ink"], zorder=6)
         if not white:
             tx.set_gid("halo" + t["land"][1:])  # a land-coloured outline round the text, added in the SVG (_slim)
@@ -197,7 +195,7 @@ def draw(m: dict, theme: str) -> str:
     fig.patches.append(FancyBboxPatch((fx(m_in), fy(.25 + band_h)), 1 - 2 * m_in / WIDTH, band_h / height,
                                       boxstyle="round,pad=0,rounding_size=0.006", transform=fig.transFigure,
                                       facecolor=m["band"], edgecolor=t["line"], lw=1.6))
-    fig.text(.5, fy(.58), m["title"], fontproperties=f["head"], fontsize=21, color="#000000", ha="center", va="center")
+    fig.text(.5, fy(.58), m["title"], fontproperties=f["body"], fontsize=21, color="#000000", ha="center", va="center")
     fig.text(.5, fy(.95), m["question"], fontproperties=f["body"], fontsize=11.5, color="#000000", ha="center",
              va="center")
     top = .25 + band_h + gap
@@ -211,7 +209,7 @@ def draw(m: dict, theme: str) -> str:
             for i, (subtitle, style, labels, hatches) in enumerate(m["panels"]):
                 left = m_in + i * (pw + gap)
                 if subtitle:
-                    fig.text(fx(left + pw / 2), fy(top + .12), subtitle, fontproperties=f["semi"], fontsize=11,
+                    fig.text(fx(left + pw / 2), fy(top + .12), subtitle, fontproperties=f["body"], fontsize=11,
                              color=t["ink"], ha="center", va="top")
                 ax = fig.add_axes([fx(left), fy(top + h), fx(pw), (h - sub) / height])
                 ax.set_facecolor("none")
