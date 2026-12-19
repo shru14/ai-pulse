@@ -97,7 +97,7 @@ FUTURE = ("UPDATE items SET date = substr(added_at, 1, 10) WHERE category != 're
 # 20 Nov 2026: the schema's version, kept in SQLite's own PRAGMA user_version. The one-time upgrades below run only
 # while the file is older than this, so opening an up-to-date database never checks columns or drops tables. A new
 # schema change = a new numbered step in _upgrade() and this number + 1.
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 
 def connect(path: str | Path) -> sqlite3.Connection:
@@ -163,6 +163,16 @@ def _upgrade(conn: sqlite3.Connection) -> bool:
     if "alerted" not in {r["name"] for r in conn.execute("PRAGMA table_info(sources)")}:
         conn.execute("ALTER TABLE sources ADD COLUMN alerted INTEGER NOT NULL DEFAULT 0")
     conn.execute("DROP TABLE IF EXISTS models")
+    # step 2 (19 Dec 2026): HTML codes the offline translator wrote ("Government &apos; s") turned back into
+    # characters, in the stored translations and in the machine-translated stories made from them
+    from .translate import plain
+    if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='translations'").fetchone():
+        for key, text in conn.execute("SELECT key, text FROM translations WHERE text LIKE '%&%;%'").fetchall():
+            conn.execute("UPDATE translations SET text = ? WHERE key = ?", (plain(text), key))
+    for id_, title, summary in conn.execute(
+            "SELECT id, title, summary FROM items WHERE summary LIKE '%Machine-translated from %'"
+            " AND (title LIKE '%&%;%' OR summary LIKE '%&%;%')").fetchall():
+        conn.execute("UPDATE items SET title = ?, summary = ? WHERE id = ?", (plain(title), plain(summary), id_))
     conn.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
     conn.commit()
     return rebuilt
