@@ -420,6 +420,12 @@ RELEASES = [
     ("2026-12-15", "Nvidia", "Nemotron 3.5 Decision", "Open", "", "OpenMDW-1.1", "", "", False, "",
      "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
      "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16"),
+    ("2026-12-16", "Google", "Gemini Titanium", "Closed", "Gated access", "", "", "", False, "$6 / $30",
+     "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/", ""),
+    ("2026-12-16", "Google", "EmbeddingGemma for Biomedicine", "Open", "Gated access",
+     "Health AI Developer Foundations Terms of Use", "No use that would make Google a medical device maker", "", False, "",
+     "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+     "https://huggingface.co/google/embeddinggemma-biomed"),
 ]
 # what each release is for, from its story: "General" reads and writes text (images or audio too, for some);
 # the rest do one job. The adoption planner lists a model only for the jobs its kind can do
@@ -529,6 +535,8 @@ KIND = {
     "GPT-6.3 Astra": "General",
     "Lyria 4": "Music",
     "Nemotron 3.5 Decision": "Classification",
+    "Gemini Titanium": "Cyber",
+    "EmbeddingGemma for Biomedicine": "Search and embeddings",
 }
 # the lab's first document with safety test results for a release (a system card, a safety report, a launch post that
 # gives results, or a model card or technical report with a safety section that gives them): model -> (its day, its link, a note). A model missing
@@ -536,7 +544,7 @@ KIND = {
 # The daily job looks again for each release still without one until RECHECK days after its launch, and moves
 # SAFETY_CHECKED on; every release was first checked on FIRST_CHECKED
 FIRST_CHECKED = "2026-10-20"
-SAFETY_CHECKED = "2026-12-18"
+SAFETY_CHECKED = "2026-12-19"
 RECHECK = 30
 SAFETY = {
     "GPT-Live": ("2026-07-08", "https://deploymentsafety.openai.com/gpt-live", ""),
@@ -604,6 +612,8 @@ SAFETY = {
     "Lyria 4": ("", "https://deepmind.google/models/model-cards/lyria-4/", "Model card gives no test results for it"),
     "Nemotron 3.5 Decision": ("", "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/blob/main/safety.md",
                               "Safety page gives no test results for it"),
+    "Gemini Titanium": ("2026-12-16", "https://storage.googleapis.com/deepmind-media/gemini/gemini_titanium_safety_report.pdf",
+                        "In its safety and security report"),
 }
 # release stories checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT = {
@@ -1123,10 +1133,24 @@ LEFT_OUT = {
     "https://sakana.ai/sakana-code-release/": "Sakana Code and Fugu Max v2: lab not on the watchlist",
     "https://pandaily.com/striding-ai-lento-1-ruainfer-real-time-robot-use-agent":
         "Lento 1.0: lab not on the watchlist",
+    "https://cohere.com/blog/parse-5-1": "Parse 5.1: lab not on the watchlist",
+    "https://docs.perplexity.ai/changelog?entry=perplexity-hydra-1-flash-on-the-agent-api-and-orchestrator-api#perplexity-hydra-1-flash-on-the-agent-api-and-orchestrator-api":
+        "Hydra 1 Flash: lab not on the watchlist",
+    "https://elevenlabs.io/blog/voice-design-v4": "Voice Design v4: lab not on the watchlist",
+    "https://pandaily.com/fingpt-v3-flash-preview-financial-foundation-model-quantitative-research":
+        "FinGPT v3 Flash: lab not on the watchlist",
+    "https://www.marktechpost.com/2026/12/15/base-labs-nibbling-inkling-2-small-post-trained-model/":
+        "Nibbling: lab not on the watchlist, and built on another lab's model",
+    "https://siliconangle.com/2026/12/16/british-ai-firm-macrocosmos-trains-30b-parameter-model-using-only-off-peak-gpu-capacity/":
+        "Macrocosmos 30B: lab not on the watchlist",
+    "https://olhardigital.com.br/2026/12/16/inteligencia-artificial/nvidia-lanca-modelo-de-ia-que-toma-decisoes-sem-precisar-escrever-textos/":
+        "same as Nemotron 3.5 Decision",
+    "https://pandaily.com/alibaba-open-sources-qwenpaw-data-2-0-enterprise-analytics-agent":
+        "QwenPaw-Data 2.0 is an agent system, not a model",
 }
 # the newest day every story was read for RELEASES and LEFT_OUT; the candidates start after it. The daily job moves
 # it on to the last day it checked, so stories that aren't model releases need no entry
-CHECKED_TO = "2026-12-15"
+CHECKED_TO = "2026-12-16"
 WINDOW = 3  # days a release has to be reported by a second outlet; a story is checked once they are over
 # a headline from another stream that may be a model release: a release word and a model (the word, weights, or a
 # name with a version number: "Grok 4.7", "Kimi K3", "GLM-5.3"), and not hardware, a product plan or a platform
