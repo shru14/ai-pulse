@@ -372,6 +372,80 @@ LEFT_OUT = {
         "A company's IPO, not a model price change",
     "https://siliconangle.com/2026/11/18/googles-latest-midtier-model-gemini-4-neon-is-three-times-faster-than-carbon-and-wins-on-some-metrics/":
         "A new model's launch, not a change to an existing model's price",
+    "https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone/":
+        "An agent app reaching India, no model named",
+    "https://www.engadget.com/2348587/muse-is-starting-to-roll-out-to-meta-smart-glasses/":
+        "An agent app on glasses (US beta), not a model reaching regions",
+    "https://the-decoder.com/deepseeks-newest-model-beat-rivals-on-hacking-performance-and-price/":
+        "A benchmark report; the price shown is a test cost, not an API price change",
+    "https://siliconangle.com/2026/12/08/meta-launches-muse-ember-1-1-with-major-efficiency-improvements/":
+        "A new model's launch price, not a change",
+    "https://www.together.ai/blog/kimi-k3-1-pro-api":
+        "A new model's launch price, not a change to an existing model's price",
+    "https://www.together.ai/blog/step-5-api":
+        "A new model's launch on a host, not a price or place change",
+    "https://www.databricks.com/blog/databricks-decisions-api-now-generally-available-28x-faster-and-10x-cheaper-frontier-llms":
+        "A product going generally available, regions not named, not a model price or place change",
+    "https://www.xataka.com/robotica-e-ia/meta-lanza-espana-muse-su-agente-ia-gratuito-capaz-realizar-compras-gestionar-correos-reservar-viajes":
+        "An agent app reaching Spain, no model named",
+    "https://www.businesskorea.co.kr/news/articleView.html?idxno=283555":
+        "An agent app reaching South Korea, no model named",
+    "https://techcrunch.com/2026/12/09/as-google-launches-its-ai-agent-minis-metas-muse-comes-to-messenger/":
+        "Agent apps and a Messenger feature, not a model price or place change",
+    "https://www.businesskorea.co.kr/news/articleView.html?idxno=284153":
+        "Consumer price statistics, not an AI model price change",
+    "https://www.xataka.com/ordenadores/llega-a-espana-asus-proart-gr1x-rtx-spark-1-petaflop-ia-agentica-15-centimetros":
+        "Hardware reaching Spain, not an AI model",
+    "https://the-decoder.com/google-opens-background-computer-use-to-free-gemini-mac-users/":
+        "An app feature for free users, not a model price or place change",
+    "https://olhardigital.com.br/2026/12/15/pro/nvidia-suspende-envio-de-chips-de-ia-autorizados-pelos-eua-a-china/":
+        "Chip shipments, not an AI model pulled",
+    "https://openai.com/business/customer-stories/meesho-code-review-codex":
+        "A customer story, not a model price, place or pulled change",
+    "https://www.itweb.co.za/article/xiaomi-18-pro-max-launches-in-sa-new-era-of-smartphone-innovation-with-dual-200mp-leica-cameras-ai-powered-back-display/xnklOvz1Xaoq4Ymz":
+        "A phone launch, not an AI model",
+    "https://huggingface.co/Qwen/Qwen4-35B-A3B":
+        "A new model's release, not a price or place change",
+    "https://www.engadget.com/2334587/characterai-reaches-a-deal-to-sell-whats-left-of-its-brand-and-business/":
+        "A company sale, not an AI model pulled",
+    "https://olhardigital.com.br/2026/12/10/inteligencia-artificial/chatgpt-podera-bloquear-conversas-e-suspender-contas-por-violencia/":
+        "An app moderation policy, not a model price, place or pulled change",
+    "https://www.dawn.com/news/2050290/nvidia-slashes-huang-salary-to-1-as-chipmaker-details-mounting-legal-woes":
+        "A salary cut at Nvidia, not a model price change",
+    "https://www.dawn.com/news/2050290/nvidia-slashes-huangs-salary-to-1-as-chipmaker-details-mounting-legal-woes":
+        "A salary cut at Nvidia, not a model price change",
+    "https://arxiv.org/abs/2612.21769":
+        "Not a model price, place or pulled change",
+    "https://www.engadget.com/2345900/court-docs-detail-meta-plan-to-buy-millions-of-dollars-worth-of-books-for-ai-training/":
+        "Not a model price, place or pulled change",
+    "https://datacenterpost.com/tee-up-for-a-purpose-the-first-annual-nomad-ho%ca%bbohui-invitational-comes-to-o%ca%bbahu/?utm_source=rss&utm_medium=rss&utm_campaign=tee-up-for-a-purpose-the-first-annual-nomad-ho%25ca%25bbohui-invitational-comes-to-o%25ca%25bbahu":
+        "Not a model price, place or pulled change",
+    "https://www.microsoft.com/en-us/research/blog/small-model-edits-can-remove-ai-refusal-behavior-but-a-training-based-defense-persists/":
+        "Not a model price, place or pulled change",
+    "https://theconversation.com/ai-is-making-cyber-crime-cheaper-can-australian-businesses-catch-up-298720":
+        "Not a model price, place or pulled change",
+    "https://the-decoder.com/openai-details-codexs-persistent-mode-for-keeping-gpt-6-3-astra-working-without-repeated-prompts/":
+        "Not a model price, place or pulled change",
+    "https://the-decoder.com/google-releases-gemini-transcribe-1-and-gemini-transcribe-live-1-with-lower-prices-and-fewer-errors/":
+        "New models' launch prices, not a change to an existing model's price",
+    "https://www.dawn.com/news/2050290/nvidia-slashes-ceo-huangs-salary-to-1-as-chipmaker-details-mounting-legal-woes":
+        "A salary cut at Nvidia, not a model price change",
+    "https://w.media/nextdc-pushes-back-against-goodman-and-digital-realty-as-stake-reaches-19-9/":
+        "Not a model price, place or pulled change",
+    "https://www.channelnewsasia.com/business/apollo-ceo-warns-some-risks-ai-ecosystem-if-dominant-player-pulls-back-6659081":
+        "Not a model price, place or pulled change",
+    "https://www.businesskorea.co.kr/news/articleView.html?idxno=283242":
+        "Not a model price, place or pulled change",
+    "https://the-decoder.com/ai-is-turning-the-search-for-anti-aging-pills-into-a-faster-cheaper-race-though-proof-remains-elusive/":
+        "Not a model price, place or pulled change",
+    "https://www.microsoft.com/en-us/research/publication/the-price-of-local-stopping-in-distributed-mean-estimation/":
+        "Not a model price, place or pulled change",
+    "https://datacenterpost.com/before-residents-come-to-the-hearing-they-ask-ai/?utm_source=rss&utm_medium=rss&utm_campaign=before-residents-come-to-the-hearing-they-ask-ai":
+        "Not a model price, place or pulled change",
+    "https://siliconangle.com/2026/12/03/three-holes-and-a-truck-what-the-pga-tours-ai-playbook-can-teach-enterprise-it/":
+        "Not a model price, place or pulled change",
+    "https://elevenlabs.io/blog/nerdwallet":
+        "Not a model price, place or pulled change",
 }
 # the newest day every story was read for PRICES, PLACES and LEFT_OUT; the daily job moves it on
 CHECKED_TO = "2026-10-18"
