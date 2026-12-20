@@ -420,6 +420,14 @@ RELEASES = [
     ("2026-12-15", "Nvidia", "Nemotron 3.5 Decision", "Open", "", "OpenMDW-1.1", "", "", False, "",
      "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
      "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16"),
+    ("2026-12-16", "Google", "Gemini Live 1 and Gemini Live Duplex 1", "Closed", "", "", "", "", False, "",
+     "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/", ""),
+    ("2026-12-17", "Meta", "Muse Realtime Voice", "Closed", "", "", "", "", False, "",
+     "https://research.meta.ai/blog/muse-realtime-voice", ""),
+    ("2026-12-17", "Mistral", "Mistral 5 Nano and Flash", "Open", "Preview", "Mistral 5 Ecosystem Open-Weight License",
+     "Model-as-a-Service businesses, and organizations with over $1B revenue in 12 months, need a separate commercial licence from Mistral",
+     "", False, "Flash $0.21 / $0.60; Nano $0.105 / $0.30",
+     "https://mistral.ai/news/mistral-5/", "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"),
 ]
 # what each release is for, from its story: "General" reads and writes text (images or audio too, for some);
 # the rest do one job. The adoption planner lists a model only for the jobs its kind can do
@@ -529,6 +537,9 @@ KIND = {
     "GPT-6.3 Astra": "General",
     "Lyria 4": "Music",
     "Nemotron 3.5 Decision": "Classification",
+    "Gemini Live 1 and Gemini Live Duplex 1": "Voice",
+    "Muse Realtime Voice": "Voice",
+    "Mistral 5 Nano and Flash": "General",
 }
 # the lab's first document with safety test results for a release (a system card, a safety report, a launch post that
 # gives results, or a model card or technical report with a safety section that gives them): model -> (its day, its link, a note). A model missing
@@ -536,7 +547,7 @@ KIND = {
 # The daily job looks again for each release still without one until RECHECK days after its launch, and moves
 # SAFETY_CHECKED on; every release was first checked on FIRST_CHECKED
 FIRST_CHECKED = "2026-10-20"
-SAFETY_CHECKED = "2026-12-18"
+SAFETY_CHECKED = "2026-12-20"
 RECHECK = 30
 SAFETY = {
     "GPT-Live": ("2026-07-08", "https://deploymentsafety.openai.com/gpt-live", ""),
@@ -604,6 +615,9 @@ SAFETY = {
     "Lyria 4": ("", "https://deepmind.google/models/model-cards/lyria-4/", "Model card gives no test results for it"),
     "Nemotron 3.5 Decision": ("", "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/blob/main/safety.md",
                               "Safety page gives no test results for it"),
+    "Gemini Live 1 and Gemini Live Duplex 1": ("", "https://deepmind.google/models/model-cards/gemini-live-1",
+                                               "Model cards give no test results for them"),
+    "Mistral 5 Nano and Flash": ("2026-12-17", "https://mistral.ai/news/mistral-5/", "In the launch post"),
 }
 # release stories checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT = {
@@ -1123,10 +1137,28 @@ LEFT_OUT = {
     "https://sakana.ai/sakana-code-release/": "Sakana Code and Fugu Max v2: lab not on the watchlist",
     "https://pandaily.com/striding-ai-lento-1-ruainfer-real-time-robot-use-agent":
         "Lento 1.0: lab not on the watchlist",
+    "https://elevenlabs.io/blog/eleven-lipsync": "Eleven Lipsync: lab not on the watchlist",
+    "https://stability.ai/news-updates/introducing-stable-audio-signature-models":
+        "Stable Audio Signature Models: lab not on the watchlist",
+    "https://www.marktechpost.com/2026/12/17/typesafe-ai-jev-1-16-decision-model-long-term-support/":
+        "Jev 1.16: lab not on the watchlist",
+    "https://www.marktechpost.com/2026/12/16/perplexity-guardian-1-decider-security-detection-model/":
+        "Guardian 1 Decider: lab not on the watchlist",
+    "https://huggingface.co/blog/allenai/molmo3-vllm": "Molmo 3: lab not on the watchlist",
+    "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2":
+        "Granite Switch 4.1.2: a revision of the existing Granite Switch 4.1 checkpoints, not a new model",
+    "https://pandaily.com/alibaba-happywan-4k-hdr-video-generation-modes":
+        "HappyWan 4K modes: new modes of HappyWan, which is left out (weights, licence not confirmed)",
+    "https://pandaily.com/tencent-hunyuan-hy-image-3-5-agentic-image-generation":
+        "Hy Image3.5: no page read says whether its weights can be downloaded, and no licence is named",
+    "https://www.marktechpost.com/2026/12/15/alibaba-openguardrail-ai-agent-guardrails/":
+        "OpenGuardrail: a guardrail tool on GitHub with no model weights",
+    "https://siliconangle.com/2026/12/16/british-ai-firm-macrocosmos-trains-30b-parameter-model-using-only-off-peak-gpu-capacity/":
+        "Macrocosmos 30B model: lab not on the watchlist",
 }
 # the newest day every story was read for RELEASES and LEFT_OUT; the candidates start after it. The daily job moves
 # it on to the last day it checked, so stories that aren't model releases need no entry
-CHECKED_TO = "2026-12-15"
+CHECKED_TO = "2026-12-17"
 WINDOW = 3  # days a release has to be reported by a second outlet; a story is checked once they are over
 # a headline from another stream that may be a model release: a release word and a model (the word, weights, or a
 # name with a version number: "Grok 4.7", "Kimi K3", "GLM-5.3"), and not hardware, a product plan or a platform
