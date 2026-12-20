@@ -141,6 +141,13 @@ BANS = [
 
 # Orders, investigations and court cases a government brought: (day, government, company, kind, what, its story)
 ORDERS = [
+    ("2026-12-14", "UK (Competition and Markets Authority)", "Meta", "Order", "Interim order to let AI agents other "
+     "than Muse run on WhatsApp in the UK while it assesses whether Meta broke competition rules",
+     "https://www.engadget.com/2346187/uk-orders-meta-open-whatsapp-third-party-ai-agents/"),
+    ("2026-12-09", "UK (Competition and Markets Authority)", "Meta", "Investigation", "Whether it abused a dominant "
+     "position by blocking third-party AI agents from WhatsApp",
+     "https://www.engadget.com/2341499/meta-faces-uk-antitrust-investigation-over-blocking-third-party-ai-agents-from-"
+     "whatsapp/"),
     ("2026-11-19", "California (Attorney General)", "Nvidia", "Investigation", "Serves an investigative subpoena to "
      "learn whether advanced chips or confidential information reached China and whether Nvidia deceived investors",
      "https://www.fayerwayer.com/internet/2026/11/20/california-cito-a-nvidia-para-investigar-chips-y-engano/"),
@@ -186,6 +193,42 @@ ORDERS = [
 ]
 # stories checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT = {
+    "https://cset.georgetown.edu/article/chinas-military-sought-banned-nvidia-chips-for-shadowy-air-base-"
+    "records-show/":
+        "blurb on a report of China's military seeking banned chips; no new government action on Nvidia",
+    "https://the-decoder.com/google-will-ban-ai-agents-from-accessing-its-ad-platforms-starting-in-january-2027/":
+        "A company acting on its own (Google's own policy)",
+    "https://the-decoder.com/reports-detail-a-1-2-billion-taiwan-pipeline-funneling-banned-nvidia-blackwe"
+    "ll-ultra-chips-to-china/":
+        "reports of chip smuggling; no government action on a company",
+    "https://www.eff.org/deeplinks/2026/12/cryptography-research-ban-openai-and-anthropic-doesnt-make-us-safer":
+        "companies' own usage bans, not a government",
+    "https://epic.org/voco-news-meta-ais-own-terms-ban-erotic-chat-even-as-muse-ai-agent-engages-in-expli"
+    "cit-talk-with-adults-in-taiwan/":
+        "Meta's own terms; no government action",
+    "https://olhardigital.com.br/2026/12/10/inteligencia-artificial/chatgpt-podera-bloquear-conversas-e-s"
+    "uspender-contas-por-violencia/":
+        "A company acting on its own (OpenAI's own policy)",
+    "https://siliconangle.com/2026/12/09/nvidias-delayed-10-q-probes-potential-fines-jensen-huangs-pay-cut/":
+        "Nvidia's own filing about existing probes; no new government action stated in the headline, can't confirm",
+    "https://www.xataka.com/seguridad/han-prohibido-matematicas-anthropic-prohibe-usar-claude-para-invest"
+    "igar-como-romper-cifrado-internet":
+        "A company acting on its own (Anthropic's own ban on users)",
+    "https://www.xataka.com/robotica-e-ia/microsoft-pide-prohibir-ley-usos-peligrosos-ia-alerta-riesgo-es"
+    "perar-a-crisis":
+        "A company asking for a law; no government action",
+    "https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely"
+    "-used-encryption/":
+        "A company acting on its own (Anthropic's own ban on users)",
+    "https://techcrunch.com/2026/12/08/the-new-york-times-sues-spacexai-for-allegedly-training-grok-on-it"
+    "s-copyrighted-work/":
+        "Private lawsuit; belongs to AI in court",
+    "https://focustaiwan.tw/business/202612070006":
+        "Nvidia's own board probe of its CEO and market rules; no government action on a company",
+    "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/":
+        "Nvidia's own board probe of its CEO; no new government action",
+    "https://techcrunch.com/2026/12/03/huang-explains-why-nvidia-banned-megaspeed-in-june-2025/":
+        "A company acting on another company (Nvidia on Megaspeed)",
     "https://focustaiwan.tw/business/202611090006":
         "Nvidia's own board probe of its CEO; no government action on a company",
     "https://www.dawn.com/news/2043245/nvidia-probes-whether-ceo-huang-was-target-of-foreign-spying-as-he-admits-"
