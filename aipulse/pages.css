@@ -3047,6 +3047,159 @@ a.subscribe-btn{text-decoration:none}
 .cp #issue #news .fd-h{font:500 22px/1.2 var(--body)}
 .cp #issue #news .fd-fold > summary{font:500 19px/1.3 var(--body)}
 :root[data-theme="dark"] .cp #issue .brief mark{background:linear-gradient(transparent 82%,color-mix(in srgb,#F0E442 70%,transparent) 82%)}
+/* the glossary's word cloud (glossary/learn/, glossary_map.py; owner, 18 Dec 2026): every word in one cloud, sized by
+   stories, a level dot before each; a picked word opens in a pop-up with arrows in from what to learn first and out to
+   what to learn next, each saying how; thin lines, black text, no bold */
+.cp.gloss-learn{max-width:1132px}  /* the page spans the masthead's width; all its blocks share one left edge */
+.cp .gl-map{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.cp .biscuits{margin-top:18px}.cp .biscuits[hidden]{display:none}
+.cp .wb-wait{height:620px;border-radius:18px;background:#FFF7EA;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent)}
+@media (max-width:639px){.cp .wb-wait{height:1080px}}
+.cp .gl-map a{display:inline-block;font:500 15px/1 var(--body);color:var(--ink);padding:10px 15px;border-radius:8px;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);text-decoration:none}
+.cp .gl-map a:hover,.cp .gl-map a:focus-visible{background:#F0E442;color:#000;border-color:#000}
+/* one boxed stage: the search and Start with on top, the cloud of the most-used words, the key and Show all under it */
+.cp .gm-stage{margin:14px 0 0;padding:20px 22px 16px;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:12px}
+.cp .gm-find{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.cp .gm-find label{font:400 18px var(--body)}
+.cp .gm-find div{display:flex;gap:10px;flex:1;min-width:280px}
+.cp .gm-find .gm-note{flex-basis:100%}
+.cp .gm-find input{flex:1;min-width:0;font:400 16px var(--body);color:var(--ink);background:var(--bg);padding:11px 14px;border:1px solid color-mix(in srgb,var(--ink) 40%,transparent);border-radius:10px}
+.cp .gm-find input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.cp .gm-find button{font:500 15px var(--body);color:#000;background:#F0E442;padding:0 18px;border:1px solid #000;border-radius:10px;cursor:pointer}
+.cp .gm-note{margin:10px 0 0;color:var(--muted)}.cp .gm-note[hidden]{display:none}
+.cp .gm-key{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin:0;font-size:13px;color:var(--muted)}
+.cp .gm-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px;margin:6px 0 0;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.cp .gm-key span{display:inline-flex;align-items:center;gap:6px}
+.cp .dot.l0,.cp .dot.l1,.cp .dot.l2{display:inline-block;flex:none;width:9px;height:9px;border-radius:50%;border:1.5px solid #3A8BCF;margin-right:.4em;box-sizing:border-box}
+.cp .gm-key .dot{width:9px;height:9px;margin:0}
+/* the level fills up as the word gets harder: Easy an empty ring, Medium half full, Hard full (shape, not only shade) */
+.cp .dot.l0{background:transparent}.cp .dot.l1{background:linear-gradient(90deg,#3A8BCF 50%,transparent 50%)}.cp .dot.l2{background:#3A8BCF}
+.cp .gm-start{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 0;font-size:14px;color:var(--muted)}
+.cp .gm-start > span:first-child{margin-right:4px}
+.cp .gm-luck{border-style:dashed}
+.cp .gm-seen{margin-left:auto;font-size:13px}.cp .gm-seen[hidden]{display:none}
+/* a box per topic (glossary_map.body): its easiest words first, the rest under "N more"; pointing at a word lights the
+   words it connects to, in any box, and fades the rest; Surprise me spins a highlight over the words */
+.cp .gm-boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:14px;margin:18px 0 14px}
+.cp .gm-box{border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);border-radius:12px;padding:14px 14px 16px}
+.cp.gloss-page .gm-box h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:400 17px/1.2 var(--body);margin:0 0 12px;padding:0;border:0}
+.cp.gloss-page .gm-box h3 span{font-size:12.5px;color:var(--muted)}
+.cp .gm-words{display:flex;flex-wrap:wrap;gap:6px}
+.cp .gm-box{position:relative}
+.cp .gm-bar{display:block;height:3px;margin:-4px 0 12px;border-radius:2px;background:color-mix(in srgb,var(--ink) 8%,transparent);overflow:hidden}
+.cp .gm-bar b{display:block;height:100%;width:0;background:#3A8BCF;border-radius:2px;transition:width .6s ease}
+.cp.gloss-page .gm-box.gm-done{border-color:#3A8BCF}
+.cp.gloss-page .gm-box.gm-done h3::after{content:"All explored \2713";position:absolute;right:12px;top:-11px;font-size:12px;padding:2px 9px;border-radius:999px;background:#F0E442;color:#000;border:1px solid #000;rotate:3deg}
+.cp.gloss-page .gm-box.gm-done .gm-prog{visibility:hidden}
+.cp .gm-words a.gw em,.cp .gm-upk{font-style:normal;font-size:.85em;margin-left:.3em;color:#D55E00}
+.cp .gm-upk{margin:0 .35em 0 0}
+.cp .gm-rise{margin-top:8px}
+.cp .gm-rising .gm-tiny{width:28px;height:12px;margin-left:8px;overflow:visible}
+.cp .gm-tiny polyline{fill:none;stroke:#D55E00;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.cp .gm-rising:hover .gm-tiny polyline,.cp .gm-rising:focus-visible .gm-tiny polyline{stroke:#000}
+@media (prefers-reduced-motion:no-preference){.cp .gm-tiny polyline{stroke-dasharray:60;stroke-dashoffset:60;animation:gm-draw 1.2s .4s ease-out forwards}}
+@keyframes gm-draw{to{stroke-dashoffset:0}}
+.cp.gloss-page .gm-box:not(.open) a.extra{display:none}
+.cp.gloss-page .gm-words a.gw{display:inline-flex;align-items:center;font:400 14px/1.2 var(--body);color:var(--ink);background:var(--bg);padding:6px 10px;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:8px;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s,opacity .3s,border-color .2s}
+.cp.gloss-page .gm-words a.gw:hover,.cp.gloss-page .gm-words a.gw:focus-visible{background:#F0E442;color:#000;border-color:#000}
+.cp.gloss-page .gm-words a.gw.seen::after{content:"\2713";margin-left:.35em;font-size:.8em;color:var(--muted)}  /* explored: a small tick */
+.cp .gm-boxes.focus a.gw{opacity:.3}
+.cp .gm-boxes.focus a.gw.near,.cp .gm-boxes.focus a.gw.on{opacity:1}
+.cp.gloss-page .gm-words a.gw.near{background:#FBF5BE;color:#000;border-color:#000}
+.cp.gloss-page .gm-words a.gw.on,.cp.gloss-page .gm-words a.gw.spin{background:#F0E442;color:#000;border-color:#000}
+.cp .gm-words .gm-more{align-self:center}
+@media (max-width:1000px){.cp .gm-boxes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cp .gm-chip{display:inline-flex;align-items:center;font:400 14px/1.2 var(--body);color:var(--ink);background:var(--bg);padding:7px 11px;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:8px;cursor:pointer;text-align:left}
+.cp .gm-chip:hover,.cp .gm-chip:focus-visible{background:#F0E442;color:#000;border-color:#000}
+.cp .gm-chip.here{font-size:20px;padding:10px 16px;background:#F0E442;color:#000;border:1.5px solid #000;cursor:default}
+.cp .gm-more{font:400 13px var(--body);color:var(--muted);background:none;border:1px dashed color-mix(in srgb,var(--ink) 30%,transparent);border-radius:8px;padding:6px 10px;cursor:pointer;align-self:flex-start}
+/* the pop-up */
+.gm-pop{width:min(980px,calc(100vw - 24px));max-height:calc(100vh - 40px);padding:22px 24px;border:1.5px solid var(--ink);border-radius:14px;background:var(--bg);color:var(--ink);font-family:var(--body)}
+.gm-pop::backdrop{background:rgba(15,20,30,.45)}
+.gm-pop .gm-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.cp.gloss-page .gm-pop h2{font:400 28px/1.15 var(--body);margin:0;padding:0;border:0}
+.gm-pop .gm-tags{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.gm-pop .gm-grp{font-size:13px;color:var(--muted)}
+.gm-pop .gm-x{font:400 14px var(--body);color:var(--ink);background:var(--bg);padding:8px 12px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:8px;cursor:pointer}
+.gm-pop .gm-x:hover,.gm-pop .gm-x:focus-visible{background:#F0E442;color:#000;border-color:#000}
+.gm-pop .gm-def{font-size:16px;line-height:1.55;margin:12px 0 0}
+.gm-pop .gm-flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:0 6px;margin:14px 0 0;padding:14px 0;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent);border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+.gm-pop .gm-side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.gm-pop .gm-first{align-items:stretch}
+.gm-pop .gm-gh{margin:0;font-size:12.5px;color:var(--muted)}
+.gm-pop .gm-next .gm-gh{text-align:right}
+.gm-pop .gm-link{display:flex;align-items:center;gap:0;min-width:0}
+.gm-pop .gm-first .gm-link .gm-chip{flex:none}
+.gm-pop .gm-next .gm-link{justify-content:flex-end}
+.gm-pop .gm-next .gm-link .gm-chip{flex:none}
+.gm-pop .gm-arr{position:relative;flex:1 1 auto;min-width:90px;display:flex;align-items:flex-end;justify-content:center;padding:0 12px 8px;margin:0 2px;border-bottom:1px solid var(--ink)}
+.gm-pop .gm-arr::after{content:"";position:absolute;right:-1px;bottom:-4.5px;border:4.5px solid transparent;border-left:7px solid var(--ink);border-right:0}
+.gm-pop .gm-arr em{font-size:12.5px;line-height:1.3;color:var(--muted);text-align:center}
+.gm-pop .gm-mid{display:flex;justify-content:center;padding:0 2px}
+.gm-pop .gm-none{margin:0;font-size:13.5px;color:var(--muted)}
+.gm-pop .gm-trail{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:14px 0 0;font-size:13px;color:var(--muted)}
+.gm-pop .gm-trail > span:first-child{margin-right:4px}
+.gm-pop .gm-trail .gm-chip{font-size:13px;padding:4px 8px}
+.gm-pop .gm-now{color:var(--ink)}
+.gm-pop .gm-go{display:inline-block;margin-top:16px;font:400 14px/1 var(--body);color:var(--ink);padding:9px 12px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:8px;text-decoration:none}
+.gm-pop .gm-go:hover,.gm-pop .gm-go:focus-visible{background:#F0E442;color:#000;border-color:#000}
+.gm-pop .gm-part{margin-top:18px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+.gm-pop .gm-part h3{font:400 13px var(--body);color:var(--muted);margin:0 0 8px}
+.gm-pop .gm-part ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cp.gloss-page .gm-pop li{border:0}
+.cp.gloss-page .gm-pop .gm-story a{display:block;font:400 14px/1.4 var(--body);color:var(--ink);text-decoration:none;padding:8px 10px;margin:-8px -10px 0;border-radius:8px}
+.cp.gloss-page .gm-pop .gm-story a:hover,.cp.gloss-page .gm-pop .gm-story a:focus-visible{background:#F0E442;color:#000}  /* black on yellow in dark mode too */
+.gm-pop .gm-story p{padding:0}
+.gm-pop .gm-story p{margin:3px 0 0;font-size:12.5px;color:var(--muted)}
+.gm-pop .lv{font-size:12px}
+/* the pop-up's small pictures of what the site has on the word (glossary_map.SCRIPT) */
+.gm-pop .gm-viz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 0}
+.gm-pop .gm-panel{border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);border-radius:12px;padding:12px 14px;min-width:0}
+.cp.gloss-page .gm-pop .gm-panel h3{font:400 13px var(--body);color:var(--muted);margin:0 0 10px;padding:0;border:0}
+.gm-pop .gm-cap{margin:8px 0 0;font-size:12.5px;line-height:1.4;color:var(--muted)}
+.gm-pop .gm-spark{display:block;width:100%;height:auto;overflow:visible}
+.gm-pop .gm-spark .base{stroke:color-mix(in srgb,var(--ink) 25%,transparent);stroke-width:1}
+.gm-pop .gm-spark .ln{fill:none;stroke:#3A8BCF;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.gm-pop .gm-spark .pk{fill:#F0E442;stroke:var(--ink);stroke-width:1.2}
+.gm-pop .gm-axis{display:flex;justify-content:space-between;margin:4px 0 0;font-size:11px;color:var(--muted)}
+.gm-pop .gm-split{display:flex;gap:2px;height:10px;border-radius:5px;overflow:hidden}
+.gm-pop .gm-split span{min-width:3px}
+.gm-pop .s-news{background:#56B4E9}.gm-pop .s-tool{background:#009E73}.gm-pop .s-research{background:#C85BC3}
+.gm-pop .s-policy{background:#E69F00}.gm-pop .s-regulation{background:#F85C48}.gm-pop .s-infra{background:#6BBF6B}
+.gm-pop .gm-legend{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.cp.gloss-page .gm-pop .gm-legend li{border:0;padding:0}
+.cp.gloss-page .gm-pop .gm-legend a{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink);text-decoration:none;padding:3px 6px;margin:0 -6px;border-radius:6px}
+.cp.gloss-page .gm-pop .gm-legend a:hover,.cp.gloss-page .gm-pop .gm-legend a:focus-visible{background:#F0E442;color:#000}
+.gm-pop .gm-legend i{width:9px;height:9px;border-radius:50%;flex:none}
+.gm-pop .gm-legend b{font-weight:400;margin-left:auto;color:var(--muted)}
+.gm-pop .gm-ring{display:flex;flex-direction:column;align-items:center;gap:10px}
+.gm-pop .gm-orb{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.gm-pop .gm-ring .gm-core{font-size:13px;padding:5px 12px;border-radius:999px;background:#F0E442;color:#000;border:1px solid #000;text-align:center}
+.gm-pop .gm-ring .gm-chip{font-size:12.5px;padding:4px 8px}
+@media (max-width:760px){
+  .cp .gm-stage{padding:14px 12px}
+  .cp .gm-boxes{grid-template-columns:1fr}
+  .cp .gm-find div{flex-direction:column;flex-basis:100%;min-width:0}
+  .cp .gm-find button{padding:11px}
+  .cp .gm-seen{margin-left:0;flex-basis:100%}
+  .gm-pop{padding:16px}
+  .cp.gloss-page .gm-pop h2{font-size:23px}
+  .gm-pop .gm-flow{grid-template-columns:1fr;gap:12px}
+  .gm-pop .gm-viz{grid-template-columns:1fr}
+  .gm-pop .gm-next .gm-gh{text-align:left}
+  .gm-pop .gm-link,.gm-pop .gm-next .gm-link{flex-direction:column;align-items:flex-start;justify-content:flex-start}
+  .gm-pop .gm-arr{flex:none;min-width:0;border-bottom:0;border-left:1px solid var(--ink);margin:2px 0 2px 16px;padding:6px 0 10px 10px;justify-content:flex-start}
+  .gm-pop .gm-arr::after{right:auto;left:-5px;bottom:-1px;border:4.5px solid transparent;border-top:7px solid var(--ink);border-bottom:0}
+  .gm-pop .gm-arr em{text-align:left}
+  .gm-pop .gm-mid{justify-content:flex-start}
+  .gm-pop .gm-part ul{grid-template-columns:1fr}
+}
+/* a word's level as a tag shaded pale, light and mid blue, black text (owner, 18 Dec 2026): on its page, the map's key and panel */
+.cp .lv{display:inline-block;padding:2px 8px;border-radius:6px;font-style:normal;line-height:1.45}
+.cp .lv.l0{background:#E4F2FC;color:#000}.cp .lv.l1{background:#8CC2EA;color:#000}.cp .lv.l2{background:#3A8BCF;color:#000}
+.cp .lv{border:1px solid #1F5F96}
+.cp .fh .kind i.lv{margin-left:8px}.cp .fh .kind i.lv::before{content:none}
+@media (max-width:640px){.cp .fh .kind i.lv{margin-left:0}}
 
 /* Maps (maps/<section>/): one page a section, wide like a topic page; a row of buttons, one a feature, the picked one
    in the section's colour; the picked map below in its own box, an SVG in the page whose colours follow the theme */
