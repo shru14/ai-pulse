@@ -605,6 +605,7 @@ ADDED: dict[str, dict[str, str]] = {
         "https://cset.georgetown.edu/article/dutch-resist-unacceptable-us-bid-to-tighten-semiconductor-export-controls/": "The Netherlands opposes proposed US restrictions on semiconductor exports to China",
     },
     "nvidia-huang-scandal": {
+        "https://techcrunch.com/2026/12/17/lutnick-stands-by-embattled-nvidia-ceo-jensen-huang/": "Commerce Secretary Lutnick stands by Huang before senators, saying he knows of no way Huang put national security at risk",
         "https://www.engadget.com/2334274/nvidia-ceo-jensen-huang-senate-testimony-live-blog/": "Live updates from Huang's Senate hearing",
         "https://yourstory.com/2026/12/jensen-huang-more-affairs-nvidia-comeback-reports": "Huang discloses more affairs, forfeits $189 million in stock awards and lawmakers question his reinstatement",
         "https://olhardigital.com.br/2026/12/15/pro/nvidia-jensen-huang-admite-outros-relacionamentos-com-estrangeiras-em-depoimento/": "Huang admits other relationships in testimony and lawmakers ask if they exposed him to pressure",
@@ -682,6 +683,7 @@ ADDED: dict[str, dict[str, str]] = {
         "https://www.xataka.com/robotica-e-ia/anthropic-openai-tratan-algunas-matematicas-como-material-sensible-cifrado-internet-depende-ellas": "Anthropic publishes four works on lattice cryptography made with an internal Claude model",
     },
     "ai-hacking-tools": {
+        "https://japantoday.com/category/world/australia-says-cyber-threats-%27accelerated%27-by-ai-after-major-hacks": "Australia warns AI is speeding up cyber threats after high-profile hacks of companies and government departments",
         "https://incidentdatabase.ai/cite/1834": "UK domain registrar 123 Reg saw the ARTEX tool during an intrusion that exposed customer data",
         "https://incidentdatabase.ai/cite/1766": "An attacker used Cairn, an AI agent framework, to break into more than 100 company websites",
         "https://incidentdatabase.ai/cite/1782": "ARTEX used with language models to steal data from South Korean financial institutions",
@@ -763,6 +765,12 @@ NEW_STORYLINES: dict[str, dict[str, str]] = {
 }
 # Stories a topic's net caught that don't belong, checked by hand
 LEFT_OUT: set[str] = {
+    # Checked 20 Dec: an explainer, a recognition, opinion, advice, or a bill about the Copyright Office rather than a case
+    "https://japantoday.com/category/business/why-does-nvidia-matter-it%27s-a-pillar-of-the-ai-industry-wall-street-and-the-us-economy",
+    "https://tecnoblog.net/noticias/ia-na-matematica-e-eleita-descoberta-cientifica-do-ano/",
+    "https://techpolicy.press/state-lawmakers-are-regulating-chatbots-family-law-can-help-them-do-more",
+    "https://datacenterpost.com/five-questions-to-ask-before-you-put-gas-turbines-behind-the-meter/?utm_source=rss&utm_medium=rss&utm_campaign=five-questions-to-ask-before-you-put-gas-turbines-behind-the-meter",
+    "https://www.channelnewsasia.com/business/in-potential-boon-ai-firms-funding-bill-would-give-trump-control-over-us-copyright-office-6711391",
     # Today's checks: other storylines or only a shared company or subject, opinion, or can't tell from the summary
     "https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/",
     "https://www.techerati.com/news-hub/wales-introduces-planning-notification-rule-for-data-centres-above-50mw/",
