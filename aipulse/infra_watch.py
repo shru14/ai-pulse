@@ -249,10 +249,12 @@ DECISIONS: list[tuple[str, ...]] = [
     ("https://www.xataka.com/empresas-y-economia/belgica-dice-no-a-google-segunda-vez-dos-semanas-centro-datos-que-paso-60-a-160-mw", "Belgium", "Écaussinnes, Hainaut", "Walloon Region", "Refused the building permit for Google's data centre, changed from 60 MW to 162 MW", "blocked"),
     ("https://www.404media.co/arizona-county-approved-elon-musks-50-billion-data-center-after-9-hour-meeting/", "US", "Cochise County, Arizona", "Cochise County Planning and Zoning board", "Approved, 7-2, a land-use permit for SpaceX's US$ 50bn data centre; a building permit is still needed", "approved"),
     ("https://www.techerati.com/news-hub/wales-introduces-planning-notification-rule-for-data-centres-above-50mw/", "UK", "Wales", "Welsh Government", "Issued a rule that councils must notify Welsh Ministers before granting permission to data centres above 50 MW of electricity demand, giving ministers 28 days to step in", "review"),
+    ("https://www.404media.co/south-carolina-county-bypasses-moratorium-approves-3-new-data-centers/", "US", "Spartanburg County, South Carolina", "Spartanburg County Council", "Approved, unanimously, three new data centres, each promised just under 65 MW, the size the county's moratorium exempts", "approved"),
 ]
 
 # Infra stories from after CHECKED_TO checked and left out of all three tables
 LEFT_OUT: set[str] = {
+    "https://www.channelnewsasia.com/business/brazils-data-centers-face-15-billion-in-lost-investments-over-tax-incentive-delays-6726071",  # can't read to check
     "https://www.powermag.com/congress-approves-bipartisan-energy-permitting-bill-sends-measure-to-trump/",  # Congress passed it but it is not yet law; its data-centre cost rules are for FERC to write later
     "https://www.xataka.com/energia/taiwan-vota-volver-a-energia-nuclear-justo-cuando-ia-dispara-consumo-electrico-sus-fabricas-chips",  # Taiwan nuclear referendum, not about data centres or a decision on them
     "https://dplnews.com/brasil-agu-inaugura-data-center-apos-investir-r-176-milhoes-em-modernizacao/",  # modernisation of an existing government data centre; can't read to check
