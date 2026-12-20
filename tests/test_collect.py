@@ -427,6 +427,29 @@ def test_machine_translation_is_tidied_and_used_for_the_card_title(tmp_path):
     assert translate.english(conn, "pt", ["Texto novo sem tradução."]) == {}  # no model in tests: left as is
 
 
+def test_html_codes_in_translations_become_characters(tmp_path):
+    from aipulse import translate
+    assert translate.plain("The Government &apos; s plan for R &amp; D") == "The Government's plan for R & D"
+    assert translate.plain("three and a half years &apos; imprisonment") == "three and a half years' imprisonment"
+    conn = store.connect(tmp_path / "t.db")
+    translate.connect(conn)
+    es = "El plan del Gobierno."
+    conn.execute("INSERT INTO translations VALUES (?, 'es', ?)", (translate._key("es", es), "The Government &apos; s plan."))
+    assert translate.english(conn, "es", [es]) == {es: "The Government's plan."}
+    assert translate.cached(conn, "es", es) == "The Government's plan."
+    # stored rows from before the fix are cleaned once, with the machine-translated stories made from them
+    conn.execute("INSERT INTO items (id, title, summary, url, source, category, date, added_at) VALUES ('a', 'Plan', "
+                 "'The Government &apos; s plan. Machine-translated from Spanish; the original is linked.', "
+                 "'https://e.es/1', 'DPL News', 'news', '2026-12-18', '2026-12-18')")
+    conn.execute("INSERT INTO items (id, title, summary, url, source, category, date, added_at) VALUES ('b', 'Bill', "
+                 "'Foundation&nbsp;grants', 'https://e.gov/1', 'congress.gov', 'policy', '2026-12-18', '2026-12-18')")
+    conn.execute("PRAGMA user_version = 1"); conn.commit(); conn.close()
+    conn = store.connect(tmp_path / "t.db")
+    assert conn.execute("SELECT text FROM translations").fetchone()[0] == "The Government's plan."
+    assert conn.execute("SELECT summary FROM items WHERE id = 'a'").fetchone()[0].startswith("The Government's plan.")
+    assert conn.execute("SELECT summary FROM items WHERE id = 'b'").fetchone()[0] == "Foundation&nbsp;grants"  # not ours
+
+
 def test_bills_with_similar_titles_keep_their_own_cards(tmp_path):
     from aipulse import bills, cluster
     conn = store.connect(tmp_path / "t.db")

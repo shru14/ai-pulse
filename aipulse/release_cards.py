@@ -415,6 +415,11 @@ RELEASES = [
      "https://the-decoder.com/google-releases-gemini-transcribe-1-and-gemini-transcribe-live-1-with-lower-prices-and-fewer-errors/", ""),
     ("2026-12-11", "OpenAI", "GPT-6.3 Astra", "Closed", "", "", "", "", False, "$8 / $40",
      "https://openai.com/index/introducing-gpt-6-3-astra", ""),
+    ("2026-12-15", "Google", "Lyria 4", "Closed", "", "", "", "", False, "$0.10|per song",
+     "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/", ""),
+    ("2026-12-15", "Nvidia", "Nemotron 3.5 Decision", "Open", "", "OpenMDW-1.1", "", "", False, "",
+     "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+     "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16"),
 ]
 # what each release is for, from its story: "General" reads and writes text (images or audio too, for some);
 # the rest do one job. The adoption planner lists a model only for the jobs its kind can do
@@ -522,6 +527,8 @@ KIND = {
     "FLUX 3.1 Video": "Video",
     "Gemini Transcribe 1 and Gemini Transcribe Live 1": "Voice",
     "GPT-6.3 Astra": "General",
+    "Lyria 4": "Music",
+    "Nemotron 3.5 Decision": "Classification",
 }
 # the lab's first document with safety test results for a release (a system card, a safety report, a launch post that
 # gives results, or a model card or technical report with a safety section that gives them): model -> (its day, its link, a note). A model missing
@@ -529,7 +536,7 @@ KIND = {
 # The daily job looks again for each release still without one until RECHECK days after its launch, and moves
 # SAFETY_CHECKED on; every release was first checked on FIRST_CHECKED
 FIRST_CHECKED = "2026-10-20"
-SAFETY_CHECKED = "2026-12-14"
+SAFETY_CHECKED = "2026-12-18"
 RECHECK = 30
 SAFETY = {
     "GPT-Live": ("2026-07-08", "https://deploymentsafety.openai.com/gpt-live", ""),
@@ -590,11 +597,13 @@ SAFETY = {
     "GPT-Image-2.6 Flare and Sunburst": ("2026-11-04", "https://deploymentsafety.openai.com/chatgpt-images-2-6", ""),
     "Muse Ember 1.1": ("", "https://research.meta.ai/static/muse-ember-1-1-evaluation-methodology",
                        "Evaluation report gives no safety test results for it"),
-    "Nano Banana 3": ("", "https://deepmind.google/models/model-cards/nano-banana-3/",
-                      "Model card gives no test results for it"),
+    "Nano Banana 3": ("2026-12-08", "https://deepmind.google/models/model-cards/nano-banana-3/", "In its model card"),
     "Gemini Transcribe 1 and Gemini Transcribe Live 1": ("", "https://deepmind.google/models/model-cards/gemini-transcribe-1/",
                                                          "Model card gives no test results for it"),
     "GPT-6.3 Astra": ("2026-12-11", "https://deploymentsafety.openai.com/gpt-6-3-astra", ""),
+    "Lyria 4": ("", "https://deepmind.google/models/model-cards/lyria-4/", "Model card gives no test results for it"),
+    "Nemotron 3.5 Decision": ("", "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/blob/main/safety.md",
+                              "Safety page gives no test results for it"),
 }
 # release stories checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT = {
@@ -1095,10 +1104,29 @@ LEFT_OUT = {
         "ZAYA1.5-8B-Diffusion: lab not on the watchlist",
     "https://pandaily.com/qwen-svg-pure-code-unified-image-video-text-audio-generation":
         "Qwen-SVG: a research system with a technical report and no model weights, kind unclear",
+    "https://the-decoder.com/deepseeks-newest-model-beat-rivals-on-hacking-performance-and-price/":
+        "same as DeepSeek V4.1 Flash 1214",
+    "https://siliconangle.com/2026/12/15/google-launches-lyria-4-an-ai-music-model-that-plans-a-song-before-producing-any-audio/":
+        "same as Lyria 4",
+    "https://techcrunch.com/2026/12/15/nvidia-is-latest-to-challenge-jev-with-its-first-open-weight-decision-model/":
+        "same as Nemotron 3.5 Decision",
+    "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model":
+        "Kumo-Labs Tabular Language Predictor: licence unclear (the language model part is under the separate NVIDIA Nemotron Open Model License, not read) and no release date on its card",
+    "https://www.marktechpost.com/2026/12/15/genmo-mochi-2-world-model-robot-control/":
+        "Mochi 2: lab not on the watchlist",
+    "https://the-decoder.com/kling-ai-launches-kling-4-5-preview-generating-45-second-ai-video-clips-in-one-pass/":
+        "Kling 4.5 Preview: lab not on the watchlist",
+    "https://huggingface.co/blog/phonon-small": "Phonon text-to-speech models: lab not on the watchlist",
+    "https://pandaily.com/sensetime-sensenova-6-9-flash-3d-creation-code2video":
+        "SenseNova 6.9 Flash: lab not on the watchlist",
+    "https://huggingface.co/Maincode/Matilda-Quokka-1-40B": "Matilda-Quokka-1-40B: lab not on the watchlist",
+    "https://sakana.ai/sakana-code-release/": "Sakana Code and Fugu Max v2: lab not on the watchlist",
+    "https://pandaily.com/striding-ai-lento-1-ruainfer-real-time-robot-use-agent":
+        "Lento 1.0: lab not on the watchlist",
 }
 # the newest day every story was read for RELEASES and LEFT_OUT; the candidates start after it. The daily job moves
 # it on to the last day it checked, so stories that aren't model releases need no entry
-CHECKED_TO = "2026-12-11"
+CHECKED_TO = "2026-12-15"
 WINDOW = 3  # days a release has to be reported by a second outlet; a story is checked once they are over
 # a headline from another stream that may be a model release: a release word and a model (the word, weights, or a
 # name with a version number: "Grok 4.7", "Kimi K3", "GLM-5.3"), and not hardware, a product plan or a platform

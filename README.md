@@ -26,6 +26,7 @@ six streams and links every card to the original.
 - **[AI laws by country](https://projectaipulse.com/tracker/):** laws, bills, AI bodies, [standards](https://projectaipulse.com/standards/) and [sector-specific rules](https://projectaipulse.com/tracker/sector-specific/), each with its stage, and the dates ahead for AI rules from their official pages, checked daily by hand.
 - **[Topics](https://projectaipulse.com/topics/):** storylines followed over time, news and laws on one timeline, each opening with The story so far.
 - **[The month in AI](https://projectaipulse.com/monthly/):** a booklet and a page of insights for every month since January 2026.
+- **[Maps](https://projectaipulse.com/maps/):** eleven features on world maps, from AI laws to data centres, redrawn weekly.
 - **[Glossary](https://projectaipulse.com/glossary/):** AI words in plain English, each with its newest story.
 - **Saved stories** (kept in your browser only), **dark mode** and **RSS**: one feed per stream, or [all at once](https://projectaipulse.com/feeds/all.opml).
 
