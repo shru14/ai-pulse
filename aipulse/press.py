@@ -263,6 +263,12 @@ CHECKED: dict[str, dict] = {
              link="https://arxiv.org/abs/2612.15301", subject="people",
              about="Finds that OpenAI, Google and Anthropic share more of their data and labour suppliers than expected, "
                    "in a map of 1,950 supply relationships among 1,386 companies that splits along US and Chinese lines."),
+    "https://www.sciencedaily.com/releases/2026/12/261213035442.htm":
+        dict(paper="Speech clocks decode dementia phenotypes, social exposome, and biological aging",
+             link="https://doi.org/10.1126/sciadv.aef9864", subject="science",
+             about="Finds that a model estimating age from speech, built on 2,928 people in five Latin American countries, "
+                   "gives older-sounding ages for people with dementia than for healthy people, and the gap is linked to "
+                   "markers of brain and biological ageing."),
 }
 
 # Stories from SINCE checked and left out, so `python -m aipulse press` doesn't list them again: not about one paper,
@@ -558,6 +564,12 @@ LEFT_OUT = {
     "https://www.apple.com/newsroom/2026/11/apple-launches-research-study-to-explore-the-use-of-ai-for-health/",  # a company announcement (Apple) of a study launch, no paper
     "https://www.sciencedaily.com/releases/2026/11/261112230456.htm",  # paper found (Nature) but its abstract can't be read to check: nature.com refuses us
     "https://www.itweb.co.za/article/financial-sector-ai-sprints-ahead-of-rules/VgZey7JlDZyqdjX9",  # a regulators' discussion paper (South African financial regulators) drawing on a survey, not a research paper
+    "https://the-decoder.com/multi-agent-ai-systems-fall-prey-to-bureaucracy-and-herd-mentality-study-shows/",  # can't read to check (paywalled); the visible text names no paper title or link, only a study by Anthropic
+    "https://pandaily.com/deepseek-open-sources-3fs-vnext-storage-architecture-system-paper",  # a company system paper (DeepSeek) published as a PDF in its own GitHub repository, not on a preprint server or in a journal
+    "https://openai.com/business/customer-stories/abundance-wealth-counselors",  # a company page (OpenAI customer story), not a paper
+    "https://www.xataka.com/espacio/crearon-gemelo-digital-james-webb-para-restar-brillo-estrellas-tecnicas-ia-ia",  # paper found (Nature, "Imaging exoplanets below the telescope stability limit") but it is a physics-based image method, which the story itself says is not AI
+    "https://www.businesskorea.co.kr/news/articleView.html?idxno=284192",  # paper not found (a company-sponsored JACC study; the story gives no title, authors or link)
+    "https://www.sciencedaily.com/releases/2026/12/261215225746.htm",  # more than one paper (the story lists two papers in two journals)
 }
 
 # a headline (or the start of its summary) that may report on a paper
