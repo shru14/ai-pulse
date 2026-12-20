@@ -82,6 +82,62 @@ def maker(model: str) -> tuple[str, str]:
 
 # Every document the page shows, read by hand on the publisher's own pages. Checked 15 Oct 2026.
 DOCS: list[dict] = [
+    dict(date='2026-12-18', by='OpenAI', kind='card',
+         title='GPT-Live-1.2 system card',
+         url='https://deploymentsafety.openai.com/gpt-live-1-2',
+         original='https://deploymentsafety.openai.com/gpt-live-1-2/gpt-live-1-2.pdf',
+         models=('GPT-Live-1.2', 'GPT-Live-1.2 Quip'),
+         risks=('cbrn', 'cyber', 'harm', 'misalign', 'rnd'),
+         abstract=('GPT-Live-1.2 and GPT-Live-1.2 Quip are our latest voice models for real-time conversations. Like '
+                   'their predecessors, GPT-Live-1.1 and GPT-Live-1.1 Quip, both can listen and speak at the same time. '
+                   'GPT-Live-1.2 is the first model in the GPT-Live family with native support for full-duplex video. '
+                   'When users turn on live video or share their phone screen in ChatGPT, the model continues to process'
+                   ' what it sees and hears while it speaks. This allows it to adjust its response as the scene changes.'
+                   ' GPT-Live-1.2 Quip supports audio only. Both models improve on their predecessors in intelligence, '
+                   'multilingual capabilities, and instruction following. GPT-Live-1.2 is our most capable voice model '
+                   'yet and sounds more natural in conversation. For Plus, Pro, Business, and Enterprise users, GPT-'
+                   'Live-1.2 is the default voice model in ChatGPT and Codex. It also powers voice calls with a Dot. '
+                   'Live video and screen sharing are available to these users in the ChatGPT app for iOS and Android. '
+                   'GPT-Live-1.2 Quip is the default voice model for Free and Go users in ChatGPT. Developers can access'
+                   ' GPT-Live-1.2, including its full-duplex video capabilities, through the OpenAI API. GPT-Live-1.2 '
+                   'Quip is not available through the API. …')),
+    dict(date='2026-12-18', by='Google DeepMind', kind='card',
+         title='Gemini Helium Safety & Security Report',
+         url='https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_safety_report.pdf',
+         original="",
+         models=('Gemini Helium',),
+         risks=('cbrn', 'control', 'cyber', 'harm', 'injection', 'jailbreak', 'misalign', 'persuasion', 'physical'),
+         abstract=('This report describes the results of safety, security, and alignment testing conducted on Gemini '
+                   'Helium. Gemini Helium builds on the strong baseline of our Gemini safety and security stack. '
+                   'Compared with Gemini Hydrogen, Gemini Helium improves indirect prompt injection robustness and '
+                   'several key agentic behavior and alignment benchmarks while performing comparably or better across '
+                   'most content safety and severe misuse evaluations, alongside trade-offs such as a higher closed-book'
+                   ' hallucination rate and slightly lower refusal tone. Aligned with our Frontier Safety Framework and '
+                   'Google’s AI Principles, we run rigorous safety and security evaluations designed to ensure the model'
+                   ' is safe, helpful, and resilient against misuse. For basic model information, see the Gemini Helium '
+                   'Model Card. Unless otherwise noted, evaluations in this report benchmark the Helium model without '
+                   'out-of-model production safeguards and without search grounding to measure intrinsic model behavior,'
+                   ' comparing performance primarily against recently released Gemini models (Gemini Hydrogen and Gemini'
+                   ' Neon). In production deployments, additional safeguards are applied at inference time to provide '
+                   'multiple layers of protection, as described in Section 2. …')),
+    dict(date='2026-12-16', by='Google DeepMind', kind='card',
+         title='Gemini Titanium Safety & Security Report',
+         url='https://storage.googleapis.com/deepmind-media/gemini/gemini_titanium_safety_report.pdf',
+         original="",
+         models=('Gemini Titanium',),
+         risks=('control', 'cyber', 'injection', 'misalign', 'tamper'),
+         abstract=('This report describes the results of safety, security, and alignment testing conducted on Gemini '
+                   'Titanium, our dedicated model purpose-built for advanced cyber defense and authorized security '
+                   'testing. As threat actors increasingly use AI to accelerate attacks, safeguarding critical '
+                   'infrastructure, essential services, and enterprise software ecosystems requires specialized security'
+                   ' capabilities—such as deep binary reverse engineering, complex vulnerability discovery, and '
+                   'authorized penetration testing—that go beyond what general-purpose models can safely offer. Rather '
+                   'than exposing high-uplift security testing capabilities broadly to the public, we restrict access to'
+                   ' Gemini Titanium to vetted defenders through Fairwind Beacon, a new tier within our Fairwind '
+                   'Program. Gemini Titanium builds on the strong foundation of our Gemini safety and security stack, '
+                   'pairing specialized cybersecurity utility with layered runtime safeguards, reasoning transparency, '
+                   'anti-distillation protections, and elevated governance requirements relative to the core Fairwind '
+                   'Program, in alignment with our Frontier Safety Framework and Google’s AI Principles. …')),
     dict(date='2026-12-11', by='OpenAI', kind='card',
          title='GPT-6.3 Astra System Card',
          url='https://deploymentsafety.openai.com/gpt-6-3-astra',
@@ -1887,6 +1943,7 @@ LEFT_OUT: set[str] = {
     'https://www.anthropic.com/research/honeytokens',  # defensive security technique for containing agents, not a test of models or a safety framework
     'https://www.anthropic.com/research/claude-electronics-design',  # capability showcase (Claude designing electronics), not a safety evaluation
     'https://www.anthropic.com/research/claude-black-hole-physics',  # science results (Claude on black-hole physics), not a safety document
+    'https://the-decoder.com/anthropic-rejects-uk-parliaments-second-request-for-unredacted-ai-safety-report/',  # news about METR's 5 November report on Anthropic's AI R&D acceleration, already in DOCS
 }
 
 # a story that may be a safety document: from a publisher the hub reads, or a headline naming one
