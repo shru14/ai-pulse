@@ -272,15 +272,15 @@ def build(conn, cards: list[dict], out: Path, today: date) -> list[str]:
         "AI glossary: the hard words in AI news, in plain English · Pulse Central",
         f"{len(words)} AI words explained in plain English, from LLM and tokens to compute, agents and AI law. Written by hand.",
         "glossary/", body, data, parts, ("/", "Back to Pulse Central"), note), encoding="utf-8")
-    # learn the words by topic (glossary_map.py), a page of its own so the glossary stays short (owner, 18 Dec 2026)
+    # learn the words along routes (glossary_map.py), a page of its own so the glossary stays short (owner, 18 Dec 2026)
     (out / "glossary" / "learn").mkdir(parents=True, exist_ok=True)
     (out / "glossary" / "learn" / "index.html").write_text(_page(
         "Learn AI words: where to start and what comes next · Pulse Central",
         f"All {len(words)} AI words by topic: which to learn first, what each builds on, and what to learn next.",
         "glossary/learn/", pages.band("research", BOOK, "photos/cartoons/pages/glossary.svg", "Learn AI words",
                                       "Where do I start, and what comes next?",
-                                      "Every word, by topic. Pick a word to see what to learn before it and after it, "
-                                      "and where it came up in the news.")
+                                      "Short routes through the words, in the order to learn them. Pick a word to see "
+                                      "what to learn before it and after it, and where it came up in the news.")
         + glossary_map.body(glossary_map.links(), {k: seo.newest(cs, len(cs)) for k, cs in latest.items()}, today,
                             {k: [i for i, _ in v.most_common(glossary_map.WITH)] for k, v in together.items() if v}),
         {"@context": "https://schema.org", "@type": "WebPage", "name": "Learn AI words", "url": f"{home}learn/"},

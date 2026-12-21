@@ -198,7 +198,7 @@ def test_tracker_csv_holds_official_records_only():
 
 
 def test_the_glossary_teaches_the_words_on_a_map(tmp_path):
-    """glossary/learn/: every word in a box for its topic, easiest first; a picked word's pop-up reads the hand-picked links
+    """glossary/learn/: short routes in the order to learn the words, then every word in a box for its topic, easiest first; a picked word's pop-up reads the hand-picked links
     (learn first, and how) and its newest stories. The glossary links to it."""
     import json, re
     from aipulse import glossary, glossary_map, glossary_pages
@@ -219,7 +219,14 @@ def test_the_glossary_teaches_the_words_on_a_map(tmp_path):
         return k in path or any(loops(f, path + (k,)) for f in first.get(k, []))
     assert not any(loops(k) for k in first)
     assert page.count('<a class="gw') == len(glossary.ENTRIES) and 'id="gm-pop"' in page and "Surprise me" in page
-    # a box per topic, Easy to Hard, the most-used first within a level; the rest of a long box under "N more"
+    # learning routes: each word after the first builds on a word before it in its route, and says how
+    assert page.count('<section class="gr-route" id="r-') == len(glossary_map.ROUTES)
+    for _, route in glossary_map.ROUTES:
+        assert set(route) <= ids and 4 <= len(route) <= 7 and len(set(route)) == len(route)
+        assert all(h for _, h in glossary_map.route_steps(route)[1:])
+    assert '<p class="gr-how">Context window is counted in tokens</p>' in page
+    assert page.index('class="gr-routes"') < page.index('<details class="gm-all"') < page.index('class="gm-box"')
+    # every word, by topic, in a fold under the routes: a box per topic, Easy to Hard, the most-used first within a level; the rest of a long box under "N more"
     assert page.count('<section class="gm-box" id="t-') == len({e["group"] for e in glossary.ENTRIES})
     assert 'id="t-agents-products" data-n="' in page  # the front page's biscuits link to a topic's box
     # rising: at least 3 stories in the last 7 days and twice its weekly average before; the steepest first

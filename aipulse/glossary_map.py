@@ -1,5 +1,7 @@
-"""glossary/learn/: learn the glossary's words by topic (owner, 18 Dec 2026; boxes replaced the cloud the same day). One
-box per topic, its words Easy to Hard (the most-used first within a level), a dot before each in its level's shade.
+"""glossary/learn/: learn the glossary's words along short routes (owner, 21 Dec 2026: routes replaced the topic boxes,
+which replaced the cloud on 18 Dec). Each route is a row of words in the order to learn them, each word saying how it
+builds on one before it (LEARN_FIRST). Every word, by topic, sits in a fold under the routes: one box per topic, its
+words Easy to Hard (the most-used first within a level), a dot before each in its level's shade.
 Pick a word and it opens in a pop-up: its meaning, the words to learn before it (picked by hand, LEARN_FIRST) and after
 it (the words that list it) gathered round it in a row you can click along, its page and its newest stories.
 """
@@ -13,8 +15,6 @@ from html import escape
 
 from . import glossary
 
-# New to AI: the words the empty panel offers first (our pick: each makes the next easier to read).
-STARTER = ["Machine learning", "LLM", "Token", "Prompt", "AI agent"]
 STORIES = 3  # the panel's newest stories with the word, from its own page's list (the last 3 months)
 # where a word shows up: the site's streams, as their tabs name them, and their pages
 WHERE = {"news": ("Industry", "/industry/"), "tool": ("Releases", "/releases/"), "research": ("Research", "/research/"),
@@ -38,7 +38,7 @@ LEARN_FIRST = {
     "checkpoint": [("parameters", "is a saved copy of a model's")],
     "closed-model": [("open-weight-model", "is the opposite of an"), ("api", "is used only through an")],
     "computer-vision": [("machine-learning", "uses")],
-    "context-window": [("token", "is counted in")],
+    "context-window": [("token", "is counted in {}s")],
     "decision-model": [("llm", "is a faster, cheaper stand-in for an")],
     "deep-learning": [("machine-learning", "is a kind of"), ("neural-network", "uses many-layered")],
     "dense-model": [("parameters", "uses all its"), ("mixture-of-experts", "is the opposite of a")],
@@ -258,6 +258,31 @@ LEARN_FIRST = {
     "seedance": [("text-to-image-model", "is ByteDance's video version of a")],
 }
 
+# Learning routes: a few short rows of words in the order to learn them, picked by hand (owner, 21 Dec 2026). Each word
+# after the first has a LEARN_FIRST link to a word earlier in its route, and that link's line is shown under it.
+ROUTES = [
+    ("How a chatbot works", ["machine-learning", "llm", "token", "context-window", "chatbot", "prompt", "reasoning-model"]),
+    ("Inside the model", ["machine-learning", "neural-network", "parameters", "transformer", "attention", "mixture-of-experts"]),
+    ("How a model is trained", ["machine-learning", "llm", "pre-training", "fine-tuning", "reinforcement-learning", "rlhf"]),
+    ("From chatbot to agent", ["chatbot", "ai-agent", "tool-use", "mcp", "coding-agent", "multi-agent-system"]),
+    ("Tricking AI, and the guards", ["chatbot", "prompt", "guardrails", "jailbreak", "prompt-injection"]),
+    ("Fakes and labels", ["machine-learning", "generative-ai", "deepfake", "voice-cloning", "watermarking", "synthid"]),
+    ("The chips that run AI", ["semiconductor", "gpu", "cuda", "ai-accelerator", "hbm", "gpu-cluster", "export-controls"]),
+    ("AI and money", ["funding-rounds", "valuation", "arr", "ipo", "ai-bubble"]),
+    ("Rules for AI in Europe", ["eu-ai-act", "high-risk-ai", "general-purpose-ai", "code-of-practice"]),
+]
+
+
+def route_steps(ids: list[str]) -> list[tuple[str, str]]:
+    """A route's words, each with how it builds on a word before it in the route ("" for the first): the latest such
+    word wins, so the line points back to the step just read where it can."""
+    steps = []
+    for n, k in enumerate(ids):
+        before = [(f, ph) for f, ph in LEARN_FIRST.get(k, ()) if f in ids[:n]]
+        f, ph = max(before, key=lambda x: ids.index(x[0])) if before else ("", "")
+        steps.append((k, how(k, f, ph) if f else ""))
+    return steps
+
 
 def _in_sentence(e: dict) -> str:
     """A word as it reads inside a sentence: "machine learning", but "LLM", "AI agent", "EU AI Act" and names as they are."""
@@ -337,6 +362,16 @@ def body(arrows: list[tuple[str, str, str]], stories: dict[str, list[dict]] | No
     def why(k: str) -> str:  # a rising word's numbers, in its chip's tooltip
         before = sum(weeks[k][:-1]) / (WEEKS - 1)
         return f' title="Rising: {weeks[k][-1]} stories in the last 7 days, about {before:.0f} a week before"'
+    by_id = {e["id"]: e for e in glossary.ENTRIES}
+    routes = "\n".join(
+        f'<section class="gr-route" id="r-{re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")}" data-n="{len(ids)}">'
+        f'<h3>{escape(t)} <span class="gm-prog">{len(ids)} words</span></h3><i class="gm-bar" aria-hidden="true"><b></b></i>'
+        f'<ol class="gr-steps">'
+        + "".join(f'<li><a class="gr-w" href="/glossary/{k}/" data-w="{k}"><i class="dot l{lv(by_id[k])}"></i>'
+                  f'{escape(by_id[k]["term"])}</a>' + (f'<p class="gr-how">{escape(h)}</p>' if h else '') + '</li>'
+                  for k, h in route_steps(ids))
+        + '</ol></section>'
+        for t, ids in ROUTES)
     words = "\n".join(
         f'<section class="gm-box" id="{slug(g)}" data-n="{len(es)}"><h3>{escape(g)} <span class="gm-prog">{len(es)} '
         f'words</span></h3><i class="gm-bar" aria-hidden="true"><b></b></i><div class="gm-words">'
@@ -361,10 +396,6 @@ def body(arrows: list[tuple[str, str, str]], stories: dict[str, list[dict]] | No
     options = "".join(f'<option value="{escape(e["term"])}"></option>'
                       for e in sorted(glossary.ENTRIES, key=lambda e: e["term"].lower()))
     key = "".join(f'<span><i class="dot l{k}"></i>{lv}</span>' for k, lv in enumerate(glossary.LEVELS))
-    by_term = {e["term"]: e for e in glossary.ENTRIES}
-    start = "".join(f'<button type="button" class="gm-chip" data-w="{by_term[t]["id"]}"><i class="dot '
-                    f'l{glossary.LEVELS.index(glossary.difficulty(by_term[t]))}"></i>{escape(t)}</button>' for t in STARTER)
-    by_id = {e["id"]: e for e in glossary.ENTRIES}
     rising = "".join(f'<button type="button" class="gm-chip gm-rising" data-w="{k}"{why(k)}><i class="dot l{lv(by_id[k])}">'
                      f'</i>{escape(by_id[k]["term"])}{spark(weeks[k])}</button>'
                      for k in sorted(up, key=lambda k: -up[k])[:RISING])
@@ -374,16 +405,17 @@ def body(arrows: list[tuple[str, str, str]], stories: dict[str, list[dict]] | No
         '</label><div><input id="gm-q" list="gm-words" autocomplete="off" placeholder="Type a word, such as Token">'
         f'<button type="submit">Show me</button></div><datalist id="gm-words">{options}</datalist>'
         '<p class="gm-note" id="gm-note" hidden></p></form>\n'
-        f'<div class="gm-start" id="gm-start"><span>New to AI? Start with</span>{start}'
+        '<div class="gm-start" id="gm-start"><span>New to AI? Start with the first route, or</span>'
         '<button type="button" class="gm-chip gm-luck" id="gm-luck">Surprise me</button>'
         '<span class="gm-seen" id="gm-seen" hidden></span></div>\n'
         + (f'<div class="gm-start gm-rise"><span>Rising this week</span>{rising}</div>\n' if rising else '')
-        +
-        f'<div class="gm-boxes" id="gm-map">\n{words}\n</div>\n'
-        f'<div class="gm-foot"><p class="gm-key">{key}<span>Each topic starts with its easiest words.</span>'
+        + '</section>\n'
+        f'<div id="gm-map">\n<div class="gr-routes">\n{routes}\n</div>\n'
+        f'<details class="gm-all" id="gm-all"><summary>All {len(glossary.ENTRIES)} words, by topic</summary>\n'
+        f'<div class="gm-boxes">\n{words}\n</div>\n</details>\n</div>\n'
+        f'<div class="gm-foot"><p class="gm-key">{key}<span>Each route goes from the first word to learn to the last.</span>'
         + ('<span><em class="gm-upk">↑</em>Rising: twice its usual stories in the last 7 days</span>' if up else '')
         + '</p></div>\n'
-        '</section>\n'
         '<dialog class="gm-pop" id="gm-pop" aria-labelledby="gm-pop-t"></dialog>\n'
         f'<script type="application/json" id="map-data">{raw}</script>\n{SCRIPT}')
 
@@ -400,16 +432,17 @@ SCRIPT = r"""<script>
   D.links.forEach(([a, b, how]) => { uses[a].push({id: b, how}); usedBy[b].push({id: a, how}); });
   const map = document.getElementById("gm-map"), pop = document.getElementById("gm-pop"), seenNote = document.getElementById("gm-seen");
   const q = document.getElementById("gm-q"), note = document.getElementById("gm-note");
-  const pill = {}; map.querySelectorAll("a[data-w]").forEach(a => pill[a.dataset.w] = a);
+  const pills = {}; map.querySelectorAll("a[data-w]").forEach(a => (pills[a.dataset.w] ||= []).push(a));  // a word sits in routes and in its topic
+  const all = [...map.querySelectorAll("a[data-w]")], spot = k => (pills[k] || []).find(a => a.offsetParent) || (pills[k] || [])[0];
   const make = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; return x; };
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches, KEEP = "gm-explored";
   let seen = new Set(), trail = [];
   try { seen = new Set(JSON.parse(localStorage.getItem(KEEP) || "[]").filter(k => W[k])); } catch (e) {}
   function mark() {  // the words explored so far, marked in the boxes and counted
-    Object.entries(pill).forEach(([k, a]) => a.classList.toggle("seen", seen.has(k)));
+    all.forEach(a => a.classList.toggle("seen", seen.has(a.dataset.w)));
     seenNote.hidden = !seen.size;
     seenNote.textContent = `You have explored ${seen.size} of ${D.words.length} words`;
-    map.querySelectorAll(".gm-box").forEach(box => {  // each topic's progress: a count, a bar that fills, a stamp when done
+    map.querySelectorAll(".gm-box, .gr-route").forEach(box => {  // each route's and topic's progress: a count, a bar that fills, a stamp when done
       const n = +box.dataset.n, k = [...box.querySelectorAll("a[data-w]")].filter(a => seen.has(a.dataset.w)).length;
       box.querySelector(".gm-prog").textContent = k ? `${k} of ${n} explored` : `${n} words`;
       box.querySelector(".gm-bar b").style.width = (100 * k / n).toFixed(1) + "%%";
@@ -504,7 +537,7 @@ SCRIPT = r"""<script>
     const first = uses[id].slice().sort(order), next = usedBy[id].slice().sort(order);
     const from = {};  // where each word is now: in the pop-up already, or in its box
     [id, ...first.map(x => x.id), ...next.map(x => x.id), ...(D.with[id] || [])].forEach(k => {
-      const old = pop.open && pop.querySelector(`.gm-chip[data-w="${k}"]`), r = (old || pill[k]).getBoundingClientRect();
+      const old = pop.open && pop.querySelector(`.gm-chip[data-w="${k}"]`), r = (old || spot(k)).getBoundingClientRect();
       if (r.width) from[k] = r;  // a word folded away has no place to glide from
     });
     if (!pop.open) trail = [];
@@ -544,19 +577,19 @@ SCRIPT = r"""<script>
     const a = ev.target.closest("#gm-map a[data-w], .gm-start button[data-w]"); if (!a) return;
     ev.preventDefault(); pick(a.dataset.w);
   });
-  // The boxes in motion: they rise in one after another when first seen; pointing at a word lights up the words it
+  // The routes in motion: they rise in one after another when first seen; pointing at a word lights up the words it
   // connects to, in any box, and fades the rest; "N more" unfolds a box's harder words; Surprise me runs a quick spin
   // over the words before it lands. None of it with reduced motion.
   const near = {}; Object.keys(W).forEach(k => near[k] = new Set([...uses[k], ...usedBy[k]].map(x => x.id)));
   function light(id) {
     map.classList.toggle("focus", !!id);
-    Object.entries(pill).forEach(([k, a]) => { a.classList.toggle("near", !!id && near[id].has(k)); a.classList.toggle("on", k === id); });
+    all.forEach(a => { const k = a.dataset.w; a.classList.toggle("near", !!id && near[id].has(k)); a.classList.toggle("on", k === id); });
   }
   map.addEventListener("pointerover", ev => { const a = ev.target.closest("a[data-w]"); light(a ? a.dataset.w : null); });
   map.addEventListener("pointerleave", () => light(null));
   map.addEventListener("focusin", ev => { const a = ev.target.closest("a[data-w]"); if (a) light(a.dataset.w); });
   map.addEventListener("focusout", () => light(null));
-  const shown = () => Object.values(pill).filter(a => a.offsetParent);
+  const shown = () => all.filter(a => a.offsetParent);
   map.querySelectorAll(".gm-unfold").forEach(b => b.addEventListener("click", () => {
     const box = b.closest(".gm-box"); box.classList.add("open"); b.remove();
     if (!still) box.querySelectorAll("a.extra").forEach((a, n) =>
@@ -565,7 +598,7 @@ SCRIPT = r"""<script>
   }));
   if (!still) {
     const io = new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; io.disconnect();
-      map.querySelectorAll(".gm-box").forEach((b, n) => b.animate([{transform: "translateY(14px)", opacity: 0}, {transform: "none", opacity: 1}],
+      map.querySelectorAll(".gr-route").forEach((b, n) => b.animate([{transform: "translateY(14px)", opacity: 0}, {transform: "none", opacity: 1}],
         {duration: 520, delay: n * 70, easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards"})); }, {threshold: .05});
     io.observe(map);
   }
@@ -573,14 +606,14 @@ SCRIPT = r"""<script>
   document.getElementById("gm-luck").addEventListener("click", () => {  // a word not explored yet, if any is left
     if (spinning) return;
     const left = D.words.filter(w => !seen.has(w.id)), pool = left.length ? left : D.words;
-    const id = pool[Math.floor(Math.random() * pool.length)].id, keys = shown().map(a => a.dataset.w);
+    const id = pool[Math.floor(Math.random() * pool.length)].id, keys = shown();
     if (still) return pick(id);
     spinning = true;
     let n = 0, lit = null;
     const tick = () => {
       if (lit) lit.classList.remove("spin");
-      if (n++ < 14) { lit = pill[keys[Math.floor(Math.random() * keys.length)]]; lit.classList.add("spin"); setTimeout(tick, 45 + n * 9); }
-      else { lit = pill[id]; if (lit.offsetParent) lit.classList.add("spin"); setTimeout(() => { lit.classList.remove("spin"); spinning = false; pick(id); }, 420); }
+      if (n++ < 14) { lit = keys[Math.floor(Math.random() * keys.length)]; lit.classList.add("spin"); setTimeout(tick, 45 + n * 9); }
+      else { lit = spot(id); if (lit.offsetParent) lit.classList.add("spin"); setTimeout(() => { lit.classList.remove("spin"); spinning = false; pick(id); }, 420); }
     };
     tick();
   });
@@ -589,14 +622,14 @@ SCRIPT = r"""<script>
     const v = q.value.trim().toLowerCase(); if (!v) return;
     const id = byTerm[v] || D.words.find(w => w.t.toLowerCase().includes(v))?.id;
     if (id) pick(id);
-    else { note.textContent = "That word isn't in the glossary yet. Try another, or pick one below."; note.hidden = false; }
+    else { note.textContent = "That word isn't in the glossary yet. Try another, or pick one from a route."; note.hidden = false; }
   });
   q.addEventListener("change", () => { const id = byTerm[q.value.trim().toLowerCase()]; if (id) pick(id); });
   mark();
   const w0 = new URLSearchParams(location.search).get("w"); if (W[w0]) pick(w0);
   const t0 = location.hash && document.getElementById(location.hash.slice(1));  // a topic asked for (#t-models): open it, flash it
   if (t0 && t0.classList.contains("gm-box")) {
-    t0.classList.add("open"); t0.querySelector(".gm-unfold")?.remove();
+    document.getElementById("gm-all").open = true; t0.classList.add("open"); t0.querySelector(".gm-unfold")?.remove();
     t0.scrollIntoView({block: "start"}); if (!still) t0.animate([{boxShadow: "0 0 0 4px #F0E442"}, {boxShadow: "0 0 0 0 transparent"}], {duration: 1600, delay: 400});
   }
 })();
