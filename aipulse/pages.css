@@ -3103,8 +3103,41 @@ a.subscribe-btn{text-decoration:none}
 .cp.gloss-page .gm-words a.gw{display:inline-flex;align-items:center;font:400 14px/1.2 var(--body);color:var(--ink);background:var(--bg);padding:6px 10px;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:8px;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s,opacity .3s,border-color .2s}
 .cp.gloss-page .gm-words a.gw:hover,.cp.gloss-page .gm-words a.gw:focus-visible{background:#F0E442;color:#000;border-color:#000}
 .cp.gloss-page .gm-words a.gw.seen::after{content:"\2713";margin-left:.35em;font-size:.8em;color:var(--muted)}  /* explored: a small tick */
-.cp .gm-boxes.focus a.gw{opacity:.3}
-.cp .gm-boxes.focus a.gw.near,.cp .gm-boxes.focus a.gw.on{opacity:1}
+.cp #gm-map.focus a.gw,.cp #gm-map.focus a.gr-w{opacity:.3}
+.cp #gm-map.focus a.near,.cp #gm-map.focus a.on{opacity:1}
+/* learning routes (owner, 21 Dec 2026): one box per route, its words in a row in the order to learn them, an arrow
+   between each, and under each word how it builds on one before it; seven columns so every route lines up */
+.cp .gr-routes{display:grid;gap:14px;margin:18px 0 14px}
+.cp .gr-route{position:relative;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);border-radius:12px;padding:14px 16px 16px}
+.cp.gloss-page .gr-route h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:400 17px/1.2 var(--body);margin:0 0 12px;padding:0;border:0}
+.cp.gloss-page .gr-route h3 span{font-size:12.5px;color:var(--muted)}
+.cp.gloss-page .gr-route.gm-done{border-color:#3A8BCF}
+.cp.gloss-page .gr-route.gm-done h3::after{content:"All explored \2713";position:absolute;right:12px;top:-11px;font-size:12px;padding:2px 9px;border-radius:999px;background:#F0E442;color:#000;border:1px solid #000;rotate:3deg}
+.cp.gloss-page .gr-route.gm-done .gm-prog{visibility:hidden}
+.cp .gr-steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 28px;list-style:none;margin:0;padding:0}
+.cp.gloss-page .gr-steps li{position:relative;min-width:0;margin:0;padding:0;border:0}
+.cp .gr-steps li+li::before{content:"\2192";position:absolute;left:-21px;top:6px;font-size:15px;color:var(--muted)}
+.cp.gloss-page a.gr-w{display:inline-flex;align-items:center;max-width:100%;font:400 14px/1.2 var(--body);color:var(--ink);background:var(--bg);padding:6px 10px;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:8px;text-decoration:none;transition:background .2s,color .2s,opacity .3s,border-color .2s}
+.cp.gloss-page a.gr-w:hover,.cp.gloss-page a.gr-w:focus-visible,.cp.gloss-page a.gr-w.on,.cp.gloss-page a.gr-w.spin{background:#F0E442;color:#000;border-color:#000}
+.cp.gloss-page a.gr-w.near{background:#FBF5BE;color:#000;border-color:#000}
+.cp.gloss-page a.gr-w.seen::after{content:"\2713";margin-left:.35em;font-size:.8em;color:var(--muted)}
+.cp.gloss-page a.gr-w.seen:hover::after,.cp.gloss-page a.gr-w.seen.near::after,.cp.gloss-page a.gr-w.seen.on::after{color:#000}
+.cp .gr-how{margin:7px 0 0;font-size:12.5px;line-height:1.4;color:var(--muted)}
+/* every word, by topic, folded under the routes */
+.cp .gm-all{margin:0 0 14px}
+.cp .gm-all summary{display:inline-block;font:500 15px/1 var(--body);color:var(--ink);padding:10px 15px;border-radius:8px;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);cursor:pointer;list-style:none}
+.cp .gm-all summary::-webkit-details-marker{display:none}
+.cp .gm-all summary::after{content:"\25BE";margin-left:.5em}
+.cp .gm-all[open] summary::after{content:"\25B4"}
+.cp .gm-all summary:hover,.cp .gm-all summary:focus-visible{background:#F0E442;color:#000;border-color:#000}
+.cp .gm-all .gm-boxes{margin-top:14px}
+@media (max-width:1000px){.cp .gr-steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 28px}.cp .gr-steps li:nth-child(4n+1)::before{content:none}}
+@media (max-width:640px){
+  .cp .gr-steps{grid-template-columns:1fr;gap:0}
+  .cp.gloss-page .gr-steps li+li{padding-top:22px}
+  .cp .gr-steps li:nth-child(n)::before{content:"\2193";left:12px;top:2px}
+  .cp .gr-steps li:first-child::before{content:none}
+}
 .cp.gloss-page .gm-words a.gw.near{background:#FBF5BE;color:#000;border-color:#000}
 .cp.gloss-page .gm-words a.gw.on,.cp.gloss-page .gm-words a.gw.spin{background:#F0E442;color:#000;border-color:#000}
 .cp .gm-words .gm-more{align-self:center}
