@@ -4,7 +4,7 @@
   host.dataset.on = "1";
   const st = document.createElement("style"); st.textContent = `.wb{--b0:#F5D58A;--b1:#E3A04A;--b2:#7A4524;--crumb:#4A2A12;--cr:#4A2A12}
 .wb *{box-sizing:border-box}
-.wb .toy{position:relative;height:620px;overflow:hidden;touch-action:none;user-select:none;background:#FFF7EA;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:18px}
+.wb .toy{position:relative;height:620px;overflow:hidden;touch-action:pan-y;user-select:none;background:#FFF7EA;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:18px}
 .wb .toy svg.art{position:absolute;inset:0;width:100%;height:100%;margin:0;pointer-events:none}
 .wb .toy svg,.wb .card svg{padding:0;border:0;box-sizing:content-box}
 .wb .toy svg.back{z-index:0}
@@ -27,29 +27,16 @@
 .wb .card .btn.topic{border-color:#000}
 .wb .jar.on span{background:#F0E442;color:#000}
 .wb .jar:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:12px}
-.wb .stk{position:absolute;left:0;top:0;z-index:2;display:block;cursor:grab;text-decoration:none;will-change:transform}
+.wb .stk{position:absolute;left:0;top:0;z-index:2;display:block;cursor:grab;touch-action:none;text-decoration:none;will-change:transform}
 .wb .stk:active{cursor:grabbing}
 .wb .stk,.wb .mini{--tx:#74480F}
 .wb .stk.l1,.wb .mini.l1{--tx:#4E2A05}
 .wb .stk.l2,.wb .mini.l2{--tx:#F7DBB4}
-.wb .stk span{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:.35em;white-space:nowrap;font-family:var(--head);letter-spacing:.015em;line-height:1;
+.wb .stk span{position:relative;isolation:isolate;display:inline-block;white-space:nowrap;font-family:var(--head);letter-spacing:.015em;line-height:1;
   padding:.8em 1.2em;color:var(--tx);text-shadow:0 1px 0 rgba(255,250,235,.7),0 -1px 0 rgba(90,50,10,.35);transform-origin:50% 100%}
 .wb .stk.l2 span,.wb .mini.l2{text-shadow:0 -1px 0 rgba(0,0,0,.45),0 1px 0 rgba(255,220,180,.25)}
 .wb svg.bk{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:-1;pointer-events:none}
-.wb .eyes{display:inline-flex;gap:.08em;flex:none;margin-right:.05em;position:relative;z-index:1}
-.wb .eye{position:relative;display:block;width:.5em;height:.5em;border:1.5px solid #2A1708;border-radius:50%;background:#fff;
-  animation:wb-blink var(--bl,5s) infinite var(--bd,0s);transform-origin:50% 50%}
-.wb .eye b{position:absolute;left:50%;top:50%;width:.24em;height:.24em;margin:-.12em 0 0 -.12em;border-radius:50%;background:#000;
-  transform:translate(calc(var(--ex,0) * .1em),calc(var(--ey,0) * .1em));transition:transform .12s}
-@keyframes wb-blink{0%,95%,100%{transform:scaleY(1)}97.5%{transform:scaleY(.1)}}
-.wb .stk.held .eye{width:.62em;height:.62em;animation:none}
-.wb .stk.held .eye b{width:.16em;height:.16em;margin:-.08em 0 0 -.08em}
-.wb .stk.dizzy .eye{animation:none}
-.wb .stk.dizzy .eye b{animation:wb-dizzy .45s linear infinite;transition:none}
-@keyframes wb-dizzy{from{transform:rotate(0deg) translateX(.1em)}to{transform:rotate(360deg) translateX(.1em)}}
 .wb .stk.served{cursor:pointer;z-index:3}
-.wb .stk.served .eye{height:.3em;margin-top:-.1em;border-radius:.3em .3em 0 0;border-bottom:0;background:transparent;animation:none}
-.wb .stk.served .eye b{display:none}
 .wb .crumb{position:absolute;z-index:3;width:7px;height:6px;border-radius:2px;background:var(--b1);border:1.5px solid var(--crumb);pointer-events:none}
 .wb .pow{position:absolute;z-index:6;pointer-events:none;width:96px;height:66px;margin:-33px 0 0 -48px;display:grid;place-items:center;
   font:400 15px var(--head);color:#3F2306;background:var(--cr);
@@ -65,7 +52,8 @@
 .wb .bub::after{content:"";position:absolute;left:22px;bottom:-11px;width:14px;height:14px;background:#fff;border-right:2.5px solid #000;border-bottom:2.5px solid #000;transform:skewX(-25deg) rotate(45deg)}
 .wb .bub.on{opacity:1;animation:wb-bob 1.2s ease-in-out infinite}
 @keyframes wb-bob{50%{translate:0 -5px}}
-.wb .card{position:absolute;z-index:5;text-align:center;color:#24170C}
+.wb .card{position:absolute;z-index:5;text-align:center;color:#24170C;overflow-y:auto;overscroll-behavior:contain}
+.wb .card.out{position:static;margin-top:12px;padding:18px 16px;background:#FFFDF8;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:18px}
 .wb .card .btn{color:#000;background:#fff}
 .wb .card .btn.wb-go{background:#F0E442}
 .wb .card h3{font:400 22px/1.15 var(--head);margin:0}
@@ -142,18 +130,24 @@
   // the dish: its rim, floor and how far in its walls curve at each height (the same curve draws it and holds the biscuits)
   function geometry() {
     phone = toy.clientWidth < 640;
-    toy.style.height = phone ? "1080px" : "620px";
+    // fit the screen: the window's height less a sticky page header (and, on wide screens, the buttons under the toy);
+    // on phones the card sits below the toy, so the jars, bowl and plate fit one screen and the page scrolls past them
+    const hd = document.querySelector("body > header, header.top"), sticky = hd && /sticky|fixed/.test(getComputedStyle(hd).position) ? hd.offsetHeight : 0;
+    const room = innerHeight - sticky - (phone ? 24 : 66);
+    toy.style.height = Math.round(phone ? Math.max(520, Math.min(640, room)) : Math.max(460, Math.min(620, room))) + "px";
+    if (phone !== card.classList.contains("out")) { card.classList.toggle("out", phone); (phone ? toy.parentNode.insertBefore(card, toy.nextSibling) : toy.append(card)); }
     W = toy.clientWidth; H = toy.clientHeight;
-    const x0 = phone ? 12 : 26, x1 = phone ? W - 12 : W * .64, top = phone ? 150 : 176, dishH = phone ? 520 : H - 14;
+    const x0 = phone ? 12 : 26, x1 = phone ? W - 12 : W * .64, top = phone ? 150 : 176, dishH = phone ? H - 160 : H - 14;
     const rimY = top + (dishH - top) * (phone ? .22 : .3), bottom = dishH - 40, rimW = x1 - x0, lean = rimW * .24;
     const inset = y => { if (y <= rimY) return 0; const t = Math.min(1, (y - rimY) / (bottom - rimY)); return lean * (1 - Math.sqrt(1 - t * t)); };
     R = {x0, x1, rimY, bottom, inset, cx: (x0 + x1) / 2, rx: rimW / 2, top};
     jarsBox.style.left = x0 + "px"; jarsBox.style.width = (x1 - x0) + "px"; jarsBox.style.top = (phone ? 10 : 14) + "px";
-    P = phone ? {cx: W / 2, cy: 610, rx: Math.min(150, W * .42)} : {cx: W * .825, cy: 120, rx: Math.min(160, W * .14)};
+    P = phone ? {cx: W / 2, cy: H - 72, rx: Math.min(150, W * .42)} : {cx: W * .825, cy: H < 580 ? 86 : 120, rx: Math.min(H < 580 ? 120 : 160, W * .14)};
     P.ry = P.rx * .3;
-    card.style.left = (phone ? 20 : W * .67 + 18) + "px";
-    card.style.width = (phone ? W - 40 : W * .33 - 50) + "px";
-    card.style.top = (P.cy + P.ry + 20) + "px";
+    card.style.left = phone ? "" : (W * .67 + 18) + "px";
+    card.style.width = phone ? "" : (W * .33 - 50) + "px";
+    card.style.top = phone ? "" : (P.cy + P.ry + 20) + "px";
+    card.style.maxHeight = phone ? "" : (H - (P.cy + P.ry + 20) - 22) + "px";
     draw();
   }
   function wallPath() {
@@ -170,7 +164,7 @@
     const sy = js[0].bottom - t.top - 3, sl = js[0].left - t.left - 22, sr = js[2].right - t.left + 22;
     b += `<rect x="${sl}" y="${sy}" width="${sr - sl}" height="12" rx="4" fill="#D9A066" stroke="${CR}" stroke-width="2.5"/><path d="M${sl + 6} ${sy + 4} H${sr - 6}" stroke="#F1C691" stroke-width="2" stroke-linecap="round"/>`;
     // the placemat, the plate on it
-    const mat = phone ? [10, P.cy - P.ry - 46, W - 20, H - (P.cy - P.ry - 46) - 10] : [W * .67, 16, W * .33 - 16, H - 32];
+    const mat = phone ? [10, P.cy - P.ry - 30, W - 20, H - (P.cy - P.ry - 30) - 10] : [W * .67, 16, W * .33 - 16, H - 32];
     b += `<rect x="${mat[0]}" y="${mat[1]}" width="${mat[2]}" height="${mat[3]}" rx="16" fill="#FFFDF8" stroke="${CR}" stroke-opacity=".22" stroke-width="1.5"/>`;
     // the bowl: its foot, body, a blue band, a gloss, and the rim with its inside
     b += `<ellipse cx="${R.cx}" cy="${R.bottom + 30}" rx="${R.rx * .62}" ry="9" fill="${CR}" opacity=".1"/>`;
@@ -204,13 +198,13 @@
     return d + " Z";
   }
   function bake(s, l, small) {  // draw the biscuit behind its word: its baked side, outline, raised border, pricked holes
-    const w = s.offsetWidth, h = s.offsetHeight, e = Math.min(11, h * .28), side = small ? 2.5 : 4;
+    const w = s.offsetWidth, h = s.offsetHeight, e = Math.min(11, h * .28), side = small ? 2 : 3, sw = small ? 1.1 : 1.4;
     let holes = "";
     const n = Math.max(2, Math.round((w - 2 * e - 16) / 17));
     for (let i = 0; i <= n; i++) { const x = e + 8 + (w - 2 * e - 16) * i / n; [h * .17, h * .83].forEach(y => holes += `<circle cx="${x.toFixed(1)}" cy="${(y + .6).toFixed(1)}" r="${small ? 1.4 : 2.1}" fill="#fff" opacity=".35"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${small ? 1.4 : 2.1}" fill="${EDGE[l]}"/>`); }
     s.insertAdjacentHTML("afterbegin", `<svg class="bk" viewBox="0 0 ${w} ${h}" aria-hidden="true">
-      <g class="body"><path d="${scallop(w, h)}" transform="translate(0 ${side})" fill="${EDGE[l]}" stroke="${CR}" stroke-width="2.2" stroke-linejoin="round"/>
-      <path d="${scallop(w, h)}" fill="${FILL[l]}" stroke="${CR}" stroke-width="2.2" stroke-linejoin="round"/>
+      <g class="body"><path d="${scallop(w, h)}" transform="translate(0 ${side})" fill="${EDGE[l]}" stroke="${CR}" stroke-width="${sw}" stroke-linejoin="round"/>
+      <path d="${scallop(w, h)}" fill="${FILL[l]}" stroke="${CR}" stroke-width="${sw}" stroke-linejoin="round"/>
       <rect x="6" y="6" width="${w - 12}" height="${h - 12}" rx="6" fill="none" stroke="${EDGE[l]}" stroke-opacity=".45" stroke-width="1.3"/>${holes}</g></svg>`);
   }
 
@@ -224,9 +218,7 @@
   }
   function biscuit(id) {  // a word biscuit: its element and its body
     const w = WD[id], a = make("a", `stk l${w.l}`); a.href = `/glossary/learn/?w=${id}`; a.draggable = false;
-    const s = make("span"), eyes = make("i", "eyes"); eyes.innerHTML = '<i class="eye"><b></b></i><i class="eye"><b></b></i>';
-    s.append(eyes, w.t); s.style.fontSize = Math.round(Math.max(12, Math.min(34, w.px) * (phone ? .62 : .78))) + "px";
-    a.style.setProperty("--bl", (3.5 + Math.random() * 4).toFixed(2) + "s"); a.style.setProperty("--bd", (-Math.random() * 6).toFixed(2) + "s");
+    const s = make("span", "", w.t); s.style.fontSize = Math.round(Math.max(12, Math.min(34, w.px) * (phone ? .62 : .78))) + "px";
     a.append(s); toy.append(a); bake(s, w.l);
     const r = s.getBoundingClientRect();
     return {el: a, sp: s, w: r.width, h: r.height, word: w, tilt: Math.random() * 8 - 4, x: 0, y: -200, vx: 0, vy: 0};
@@ -328,20 +320,13 @@
       setTimeout(() => { if (b.served) { bite(b); pow(P.cx + b.w / 2, P.cy - P.ry - b.h, 0, "Yum!"); crumbs(P.cx + b.w / 2 - 10, P.cy - b.h); } }, 380);
     }
   }
-  let lookX = null, lookY = null;
-  addEventListener("pointermove", ev => { const r = toy.getBoundingClientRect(); lookX = ev.clientX - r.left; lookY = ev.clientY - r.top; }, {passive: true});
-  function look(b) {
-    if (lookX === null) return;
-    const dx = lookX - (b.x + b.w / 2), dy = lookY - (b.y + b.h / 2), n = Math.hypot(dx, dy) || 1;
-    b.el.style.setProperty("--ex", (dx / n).toFixed(2)); b.el.style.setProperty("--ey", (dy / n).toFixed(2));
-  }
   function loop(t) {
     const dt = Math.min(.033, last ? (t - last) / 1000 : .016); last = t;
     step(dt / 2, t); step(dt / 2, t);
     bodies.forEach(b => {
       if (b.tw) tween(b, t);
       if (b.served) b.y = P.cy - b.h + P.ry * .25 + Math.sin(t / 380) * 3;
-      place(b); look(b);
+      place(b);
     });
     const big = bodies.filter(free).sort((a, b) => b.w * b.h - a.w * a.h)[0];
     if (big && bub.classList.contains("on")) { bub.style.left = Math.min(W - 110, big.x + big.w - 40) + "px"; bub.style.top = Math.max(4, big.y - 40) + "px"; }
@@ -429,7 +414,6 @@
     if (!start.moved || onPlate(cx, cy)) { serve(b); return; }
     b.vx = Math.max(-2600, Math.min(2600, (p1.x - p0.x) / dt)); b.vy = Math.max(-2600, Math.min(2600, (p1.y - p0.y) / dt));
     if (cx > R.x1 || cy > R.bottom) { b.fly = true; b.vy = -Math.sqrt(2 * G * (b.y + b.h + 80)); b.vx = (R.cx - cx) * .6; }
-    if (Math.hypot(b.vx, b.vy) > 1100) { b.el.classList.add("dizzy"); setTimeout(() => b.el.classList.remove("dizzy"), 1600); }
   }
   toy.addEventListener("pointerup", drop); toy.addEventListener("pointercancel", drop);
   toy.addEventListener("click", ev => { if (ev.target.closest(".stk") && !still) ev.preventDefault(); });
