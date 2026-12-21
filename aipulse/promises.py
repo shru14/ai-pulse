@@ -72,6 +72,7 @@ CHECKED: dict[str, str | None] = {
     "https://siliconangle.com/2024/04/11/report-apple-planning-bring-new-ai-focused-m4-chips-entire-line-macs/": "",  # likewise
     "https://blogs.nvidia.com/blog/twitch-multiencode-av1-livestreaming/": "",  # beta due later in Jan 2024, no headline in our data
     "https://techcrunch.com/2025/07/10/grok-is-coming-to-tesla-vehicles-next-week-says-elon-musk/": "",  # no headline in our data
+    "https://www.thelec.net/news/articleView.html?idxno=16581": "",  # due first half of 2027
     # left out
     "https://techcrunch.com/2025/05/07/apple-is-looking-to-add-ai-search-engines-to-safari/": None,  # court testimony, not a promise
     "https://techcrunch.com/2025/03/17/openai-to-start-testing-chatgpt-connectors-for-google-drive-and-slack/": None,  # a test
