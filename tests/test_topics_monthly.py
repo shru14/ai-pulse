@@ -314,6 +314,17 @@ def test_topics_rule_fixes():
     assert not hit("ai-hacking-tools", "How OpenAI’s human mistake led to the AI-powered hack on Hugging Face")
     assert not hit("ai-hacking-tools", "Startup raises $40M to fight AI-powered cyberattacks")
     assert not hit("ai-hacking-tools", "Knovation launches Secure Mobile to combat rise of AI-driven mobile attacks")
+    assert hit("ai-music", "Tidal is banning AI-generated music entirely")
+    assert hit("ai-music", "Tidal is going to erase 27 million songs made with AI. 96% hasn't sounded once in three months")
+    assert hit("ai-music", "YouTube cuts \"fully AI\" songs from music subscription payouts and adds voice-mimicry detection")
+    assert hit("ai-music", "Google launches Lyria 4, an AI music model that plans a song before producing any audio")
+    assert hit("ai-music", "Music labels seek to overturn OpenAI's landmark court win in India", "policy")
+    assert hit("ai-music", "How an AI Content Mill Put a Real Musician Through Copyright Hell", "policy")
+    assert not hit("ai-music", "Waymo riders were sent to a pickup point near a music festival")
+    assert not hit("ai-music", "Musician killed in a drone attack guided by AI")
+    assert not hit("ai-music", "Daniel Ek backs AI researcher's fusion power startup")
+    assert not hit("ai-music", "Relevance-Gated Personalization for Apple Music Search", "research")
+    assert not hit("ai-music", "ElevenMusic vs. music in ElevenCreative: which do I need?")
 
 
 def test_topics_every_topic_has_its_cartoon_and_look():

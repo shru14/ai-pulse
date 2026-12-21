@@ -214,6 +214,23 @@ TOPICS: dict[str, dict] = {
         words=r"\b(Suno|Udio)\b.{0,80}\b(labels?|Warner|Universal|Sony|UMG|lawsuits?|sues?|sued|settle\w*|licens\w*"
               r"|deals?|GEMA|court|copyright)\b|\b(labels?|Warner|Universal|Sony|UMG|GEMA)\b.{0,80}\b(Suno|Udio)\b",
         related=("copyright-court",)),
+    "ai-music": dict(
+        name="AI and the music business", kind="Culture",
+        what="AI models that make whole songs, and how streaming services, record labels and musicians respond: "
+             "bans, filters, labels, payouts and copyright claims.",
+        words=r"\bAI[- ](generated|made|created|composed)\s+(music|songs?|tracks?|albums?|artists?|bands?|singers?)\b"
+              r"|\b(music|songs?|tracks?)\s+(made|generated|created)\s+(entirely\s+|fully\s+)?(with|by)\s+AI\b"
+              r"|\b(fully )?AI['\"]? (music|songs?|tracks|singers?|bands?|musicians?|song ?writing)\b"
+              r"|\b(Lyria|ElevenMusic|Suno|Udio)\b"
+              r"|\b(music|record) labels?\b.{0,80}\b(AI|OpenAI|ChatGPT)\b|\b(AI|OpenAI)\b.{0,80}\b(music|record) labels?\b"
+              r"|\bAI\b.{0,40}\bmusicians?\b.{0,40}\bcopyright\b"
+              r"|\b(AI|artificial intelligence)\b.{0,120}\bmusic (industry|industries|authenticity)\b"
+              r"|\bmusic (industry|industries|authenticity)\b.{0,80}\b(AI|artificial intelligence)\b",
+        # vendors' guides, customer stories and voice-restoration charity posts are not developments in the story;
+        # nor are weekly round-ups, best-of lists and pieces that only name a music maker in passing
+        exclude=r"\bwhich do I need\b|\bHow [A-Z][\w. ]{0,40} (made|used)\b|\bvoices? restor\w*\b|\brestored by AI\b"
+                r"|\bBehind the Blog\b|\bDemo Day\b|\bBest AI\b|\bLarge Generative\b",
+        related=("ai-music-labels", "copyright-court")),
     "ai-summits": dict(
         name="Global AI summits", kind="Policy",
         what="The meetings where governments try to agree on AI, from Bletchley Park to Paris and New Delhi.",
@@ -494,6 +511,7 @@ LOOK = {
     "openai-safety-firings": (),
     "google-health-models": (),
     "ai-hacking-tools": (),
+    "ai-music": (),
 }
 # Topics folded into another: old slug -> the topic its page now sends readers to
 MOVED = {"riemann-proof": "ai-maths-proofs"}
