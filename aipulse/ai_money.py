@@ -242,6 +242,10 @@ SKIPPED: dict[str, str] = {
         "reported chip smuggling, not a funding round or signed compute deal",
     "https://www.businesskorea.co.kr/news/articleView.html?idxno=284008":
         "market value of a public company",
+    "https://w.media/khazna-closes-us-1-billion-financing-to-develop-ai-infrastructure-across-uae/":
+        "financing facilities, no lender named, not said to be equity",
+    "https://dcnnmagazine.com/investment-and-business/airtrunk-plans-20bn-investment-in-japan-data-centres/":
+        "a data-centre build a company announces on its own, still in planning",
 }
 # the newest day every story was read for the lists above; the daily candidates start after it
 CHECKED_TO = "2026-10-20"
