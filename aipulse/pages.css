@@ -3093,7 +3093,10 @@ a.subscribe-btn{text-decoration:none}
 .cp.gloss-page .gm-box.gm-done .gm-prog{visibility:hidden}
 .cp .gm-words a.gw em,.cp .gm-upk{font-style:normal;font-size:.85em;margin-left:.3em;color:#D55E00}
 .cp .gm-upk{margin:0 .35em 0 0}
-.cp .gm-rise{margin-top:8px}
+.cp .gm-rise{margin-top:8px;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+.cp .gm-rise > *{flex:none;white-space:nowrap}
+.cp .gm-rise .gm-chip{font-size:13px;padding:5px 7px}
+.cp .gm-rise .gm-rising .gm-tiny{width:20px;margin-left:5px}
 .cp .gm-rising .gm-tiny{width:28px;height:12px;margin-left:8px;overflow:visible}
 .cp .gm-tiny polyline{fill:none;stroke:#D55E00;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
 .cp .gm-rising:hover .gm-tiny polyline,.cp .gm-rising:focus-visible .gm-tiny polyline{stroke:#000}
