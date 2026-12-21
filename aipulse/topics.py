@@ -359,7 +359,11 @@ TOPICS: dict[str, dict] = {
               r"|\bschools? (that )?(ban|restrict|turn off|disable)\w*\b.{0,30}\bAI\b.{0,80}\bSearch\b"
               r"|\bSearch\b.{0,60}\bschools? (that )?(ban|restrict)\w* AI\b|\bschools\b.{0,40}\b(disable|turn off)\b.{0,30}"
               r"\b(Google's|its) AI\b|\bclassroom accounts\b.{0,80}\bAI\b|\bGoogle without AI\b|\bAI in Google search\w*\b"
-              r"|\bGoogle\b.{0,40}\b(forc\w*|push\w*) AI on students\b|\bDuckDuckGo\b.{0,60}\bschools\b",
+              r"|\bGoogle\b.{0,40}\b(forc\w*|push\w*) AI on students\b|\bDuckDuckGo\b.{0,60}\bschools\b"
+              # the FTC settlement and after (Dec 2026): schools may switch the AI off, districts' work-arounds, the
+              # FTC's complaint
+              r"|\bschools?\b.{0,30}\b(switch off|opt out of) AI\b|\bschool districts?\b.{0,120}\bGoogle's AI\b"
+              r"|\b(AI|Gemini)\b.{0,10}\b(forc\w*|push\w*) on (students|kids|children)\b|\btaking Gemini to children\b",
         related=("google-antitrust-ai",)),
     "korea-ai-exam-cheating": dict(
         name="AI cheating in South Korea's exams", kind="Education",
