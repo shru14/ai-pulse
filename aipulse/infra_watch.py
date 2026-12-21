@@ -386,6 +386,8 @@ LEFT_OUT: set[str] = {
     "https://www.techerati.com/news-hub/ofgem-identifies-75-8gw-of-data-centre-power-demand-in-britains-grid-connection-queue/",  # a regulator's analysis of the grid queue, not a decision
     "https://w.media/raya-buys-cairo-2-data-center-operator-gpx-egypt-in-us-145-million-deal/",  # sale of an existing data-centre operator
     "https://www.siliconrepublic.com/business/nscale-halts-data-centre-build-for-anthropic-amid-cash-troubles",  # a company pausing its own build over funding, not a new project or a government decision
+    "https://www.channelnewsasia.com/business/nscales-data-centre-anthropic-suffered-partial-collapse-days-work-halt-ft-reports-6729076",  # can't read to check
+    "https://dcnnmagazine.com/investment-and-business/airtrunk-plans-20bn-investment-in-japan-data-centres/",  # a company-wide Japan plan across Osaka, Greater Tokyo and an unnamed regional site, not a single project
     "https://www.channelnewsasia.com/singapore/sea-ai-data-centre-jurong-island-6689991",  # same as the Sea Limited row
     "https://www.engadget.com/2341643/missouri-senator-proposes-a-one-year-moratorium-on-ai-data-center-construction/",  # a proposal, not yet decided
     "https://www.foodandwaterwatch.org/press/2026/12/07/180-groups-to-congress-reject-egregious-data-center-loophole-amendment-to-baaja/",  # groups' call to Congress; no decision
