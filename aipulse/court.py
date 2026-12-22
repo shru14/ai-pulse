@@ -430,6 +430,7 @@ LEFT_OUT = {
     "https://japantoday.com/category/tech/nvidia-and-huang-face-class-action-lawsuit-over-affair",  # can't read to check
     "https://japantoday.com/category/tech/google-faces-lawsuit-from-parents-over-ai-in-schools",  # can't read to check
     "https://www.channelnewsasia.com/business/openai-asks-indian-court-rule-copyright-law-cannot-cover-overseas-ai-training-6592361",  # can't read to check
+    "https://www.channelnewsasia.com/singapore/court-disturbed-ai-enhance-photo-evidence-6731676",  # can't read to check
 }
 
 # The companies a case's "sued" names, where splitting it on commas and "and" would be wrong. An empty list: no
