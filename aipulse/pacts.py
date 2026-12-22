@@ -186,6 +186,12 @@ ORDERS = [
 ]
 # stories checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT = {
+    "https://www.channelnewsasia.com/business/italy-regulator-probes-google-and-microsoft-over-ai-and-xbox-gaming-"
+    "6730406":
+        "can't read to check; a regulator's probe, so on AI fines and bans if confirmed",
+    "https://the-decoder.com/anthropic-to-block-claude-users-from-ai-pretraining-research-while-exempting-its-own-"
+    "labs/":
+        "a company acting on its own: Anthropic's own policy, no government",
     "https://focustaiwan.tw/business/202611090006":
         "Nvidia's own board probe of its CEO; no government action on a company",
     "https://www.dawn.com/news/2043245/nvidia-probes-whether-ceo-huang-was-target-of-foreign-spying-as-he-admits-"
