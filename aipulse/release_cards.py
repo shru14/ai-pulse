@@ -428,6 +428,9 @@ RELEASES = [
     ("2026-12-18", "OpenAI", "GPT-Live-1.2", "Closed", "", "", "", "", False,
      "$0.05|per minute of audio; $0.07 with video; $0.02 on standby",
      "https://openai.com/index/introducing-gpt-live-1-2", ""),
+    ("2026-12-18", "Meta", "Muse Glimmer 1.5", "Open", "", "Apache-2.0", "", "", False, "",
+     "https://research.meta.ai/blog/muse-glimmer-1-5",
+     "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"),
 ]
 # what each release is for, from its story: "General" reads and writes text (images or audio too, for some);
 # the rest do one job. The adoption planner lists a model only for the jobs its kind can do
@@ -540,6 +543,7 @@ KIND = {
     "Inkling Interaction": "Voice",
     "Gemini Helium": "General",
     "GPT-Live-1.2": "Voice",
+    "Muse Glimmer 1.5": "General",
 }
 # the lab's first document with safety test results for a release (a system card, a safety report, a launch post that
 # gives results, or a model card or technical report with a safety section that gives them): model -> (its day, its link, a note). A model missing
@@ -547,7 +551,7 @@ KIND = {
 # The daily job looks again for each release still without one until RECHECK days after its launch, and moves
 # SAFETY_CHECKED on; every release was first checked on FIRST_CHECKED
 FIRST_CHECKED = "2026-10-20"
-SAFETY_CHECKED = "2026-12-21"
+SAFETY_CHECKED = "2026-12-22"
 RECHECK = 30
 SAFETY = {
     "GPT-Live": ("2026-07-08", "https://deploymentsafety.openai.com/gpt-live", ""),
@@ -619,6 +623,7 @@ SAFETY = {
                             "Launch post gives no test results for it"),
     "Gemini Helium": ("2026-12-18", "https://deepmind.google/models/model-cards/gemini-helium/", "In its model card"),
     "GPT-Live-1.2": ("2026-12-18", "https://deploymentsafety.openai.com/gpt-live-1-2", ""),
+    "Muse Glimmer 1.5": ("2026-12-18", "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B", "In its model card"),
 }
 # release stories checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT = {
@@ -1144,10 +1149,24 @@ LEFT_OUT = {
         "same as Inkling Interaction",
     "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/":
         "same as Inkling Interaction",
+    "https://nairametrics.com/2026/12/19/dataphyte-launches-kolabit-to-help-african-publishers-track-ai-content-scraping/":
+        "KolaBit: a tool, not a model",
+    "https://www.marktechpost.com/2026/12/19/inworld-realtime-stt-1-5-speech-to-text/":
+        "Realtime STT-1.5: lab not on the watchlist",
+    "https://the-decoder.com/anthropic-to-block-claude-users-from-ai-pretraining-research-while-exempting-its-own-labs/":
+        "Anthropic usage policy: not a model release",
+    "https://pandaily.com/x-humanoid-unveils-wheeled-humanoid-robot-embodied-ai-stack":
+        "X-Humanoid models: lab not on the watchlist",
+    "https://pandaily.com/unitree-open-sources-unifolm-wbt-dataset-v3-humanoid-manipulation":
+        "UnifoLM-WBT-Dataset V3.0: a dataset, not a model; lab not on the watchlist",
+    "https://pandaily.com/deepseek-open-sources-3fs-vnext-storage-architecture-system-paper":
+        "3FS vnext: a storage system, not a model",
+    "https://siliconangle.com/2026/12/18/foundation-friday-google-openai-and-meta-release-new-ai-models/":
+        "same as Gemini Helium, GPT-Live-1.2 and Muse Glimmer 1.5",
 }
 # the newest day every story was read for RELEASES and LEFT_OUT; the candidates start after it. The daily job moves
 # it on to the last day it checked, so stories that aren't model releases need no entry
-CHECKED_TO = "2026-12-18"
+CHECKED_TO = "2026-12-19"
 WINDOW = 3  # days a release has to be reported by a second outlet; a story is checked once they are over
 # a headline from another stream that may be a model release: a release word and a model (the word, weights, or a
 # name with a version number: "Grok 4.7", "Kimi K3", "GLM-5.3"), and not hardware, a product plan or a platform
