@@ -234,10 +234,18 @@ DEALS = [
      "Not disclosed", None, "bought", "https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics", "", ""),
     ("2026-12-16", "Cognition", "Zellic and V12", "Security research firm and its AI vulnerability-hunting agent",
      "Not disclosed", None, "agreed", "https://cognition.ai/blog/zellic-joining-cognition", "", ""),
+    ("2026-12-21", "micro1", "OpenHands", "Open-source platform for managing AI agent swarms", "Over $100M", 0.1,
+     "agreed", "https://siliconangle.com/2026/12/21/micro1-acquires-ai-agent-startup-openhands-for-100m/", "", ""),
 ]
 
 # stories checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT = {
+    "https://www.channelnewsasia.com/business/us-senator-warren-urges-doj-scrutiny-nvidias-13-billion-hugging-face-acquisition-6730741":
+        "same as Nvidia buying Hugging Face",
+    "https://olhardigital.com.br/2026/12/21/inteligencia-artificial/compra-da-hugging-face-pela-nvidia-preocupa-senadores-dos-eua/":
+        "same as Nvidia buying Hugging Face",
+    "https://www.wamda.com/2026/12/germany-partexai-acquires-jordanian-healthtech-altibbi":
+        "Altibbi doesn't make AI",
     "https://the-decoder.com/china-investigates-metas-manus-acquisition-for-export-control-violations/":
         "same as Meta buying Manus (blocked)",
     "https://the-decoder.com/beijing-brands-metas-manus-acquisition-as-conspiratorial-and-bars-founders-from-leaving-china/":
