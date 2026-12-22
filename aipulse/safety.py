@@ -82,6 +82,36 @@ def maker(model: str) -> tuple[str, str]:
 
 # Every document the page shows, read by hand on the publisher's own pages. Checked 15 Oct 2026.
 DOCS: list[dict] = [
+    dict(date='2026-12-21', by='OpenAI', kind='card',
+         title='Addendum to GPT-6.3 Astra System Card: GPT-Ada',
+         url='https://deploymentsafety.openai.com/gpt-ada',
+         original='https://deploymentsafety.openai.com/gpt-ada/gpt-ada.pdf',
+         models=('GPT-Ada',),
+         risks=('cbrn', 'control', 'cyber', 'harm', 'injection', 'jailbreak', 'misalign', 'rnd', 'tamper'),
+         abstract=('We’re offering GPT-Ada through OpenAI and our cloud partners in a limited, invitation-only preview '
+                   'for a select group of trusted enterprises. Our safety testing, detailed in this system card, gives '
+                   'us confidence in the safeguards we’ve put in place, and we expect limiting open-ended access to '
+                   'vetted enterprise partners to further reduce the risks of misuse (including jailbreaks and '
+                   'unauthorized distillation) compared with a broader release. We also expect interactions with users '
+                   'under 18 and conversations involving violence, sexual content, emotional reliance and self-harm to '
+                   'be substantially less common in an enterprise preview than in a broad consumer release.')),
+    dict(date='2026-12-21', by='OpenAI', kind='card',
+         title='GPT-6.2 Cyber System Card',
+         url='https://deploymentsafety.openai.com/gpt-6-2-cyber',
+         original='https://deploymentsafety.openai.com/gpt-6-2-cyber/gpt-6-2-cyber.pdf',
+         models=('GPT-6.2 Cyber',),
+         risks=('cbrn', 'cyber', 'harm', 'misalign', 'rnd', 'tamper'),
+         abstract=('GPT-6.2 Cyber is a cyber-specialized variant of GPT-6.2 Astra designed for authorized security '
+                   'work, including tasks such as vulnerability discovery, exploit development, and web pentesting. The '
+                   'model has specialized post-training that aims to improve cybersecurity capabilities and reduce cyber'
+                   ' refusals. The goal is to expand the security work the model can perform while keeping it within '
+                   'the user’s authorized scope and preserving refusals outside cybersecurity. In our evaluations, '
+                   'GPT-6.2 Cyber demonstrates substantially stronger cybersecurity capabilities than GPT-6 Cyber while '
+                   'maintaining strong adherence to user-defined authorization boundaries. Under our Preparedness '
+                   'Framework, we give GPT-6.2 Cyber the same capability designations as GPT-6.2 Astra: Critical in '
+                   'Cybersecurity, High in the Biological and Chemical domain, and High in AI Self-Improvement. GPT-6.2 '
+                   'Cyber is available through the OpenAI API and Codex to a limited group of vetted Daybreak Red '
+                   'members. …')),
     dict(date='2026-12-18', by='OpenAI', kind='card',
          title='GPT-Live-1.2 system card',
          url='https://deploymentsafety.openai.com/gpt-live-1-2',
@@ -1877,6 +1907,8 @@ DOCS: list[dict] = [
 # Documents read and left out, so `python -m aipulse safety` doesn't list them again: research on training methods,
 # essays, usage studies, testimony, organisation news, a product launch, and documents from before 2026.
 LEFT_OUT: set[str] = {
+    'https://www.aisi.gov.uk/research/small-fine-tuned-language-models-can-be-used-to-infer-hidden-personal-information-from-people',  # a study of how well language models infer people's hidden personal information (a privacy threat, no risk on this page), not a safety evaluation or framework
+    'https://www.apolloresearch.ai/science/rl-dynamics-trait-selection-decomposition',  # research on how training pressures change model traits (training methods), not a test of models
     'https://openai.com/business/customer-stories/godaddy',  # a customer story (how GoDaddy uses OpenAI Daybreak for security work), not a safety document
     'https://www.anthropic.com/research/finding-logic-bugs',  # software bug-finding research, not a test of models' safety or a framework
     'https://www.anthropic.com/document/aug-2026-risk-report-review',  # excerpts of an internal critique of Anthropic's August 2026 Risk Report, with notes on the review process: not a system card, evaluation or framework
