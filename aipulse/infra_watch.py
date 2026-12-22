@@ -164,6 +164,8 @@ BUILDS: list[tuple[str, ...]] = [
     ("https://w.media/edgeconnex-commits-e3-billion-to-data-center-project-in-vaasa-finland/", "EdgeConneX", "Finland", "Vaasa", "", "€3bn (US$ 3.26bn)", "building"),
     ("https://w.media/cdc-moves-to-take-over-hyperdcs-480mw-moorabool-data-centre-proposal/", "CDC Data Centres, taking over HyperDC's proposal", "Australia", "Moorabool, near Geelong, Victoria", "480 MW", "", "announced"),
     ("https://w.media/resolven-targets-1-05-gw-with-first-data-center-in-telangana/", "Resolven", "India", "Telangana", "1.05 GW", "", "announced"),
+    ("https://w.media/powergrid-opens-us-47-6-million-public-sector-data-center-in-haryana/", "POWERGRID (through its PowerTel subsidiary)", "India", "Manesar, near Gurgaon, Haryana", "14 MW", "US$ 47.6m (Rs 440 crore)", "open"),
+    ("https://w.media/phase-1-of-pdgs-us-1-billion-jc3-campus-in-greater-jakarta-ready-for-service/", "Princeton Digital Group", "Indonesia", "Greater Jakarta", "120 MW campus; phase 1 ready for service", "US$ 1bn", "open"),
 ]
 
 # Power: a deal or plan to power data centres. (story, who, power from, what it powers, size, status)
@@ -249,6 +251,7 @@ DECISIONS: list[tuple[str, ...]] = [
     ("https://www.xataka.com/empresas-y-economia/belgica-dice-no-a-google-segunda-vez-dos-semanas-centro-datos-que-paso-60-a-160-mw", "Belgium", "Écaussinnes, Hainaut", "Walloon Region", "Refused the building permit for Google's data centre, changed from 60 MW to 162 MW", "blocked"),
     ("https://www.404media.co/arizona-county-approved-elon-musks-50-billion-data-center-after-9-hour-meeting/", "US", "Cochise County, Arizona", "Cochise County Planning and Zoning board", "Approved, 7-2, a land-use permit for SpaceX's US$ 50bn data centre; a building permit is still needed", "approved"),
     ("https://www.techerati.com/news-hub/wales-introduces-planning-notification-rule-for-data-centres-above-50mw/", "UK", "Wales", "Welsh Government", "Issued a rule that councils must notify Welsh Ministers before granting permission to data centres above 50 MW of electricity demand, giving ministers 28 days to step in", "review"),
+    ("https://www.gov.uk/government/publications/sl0-9jq-amazon-data-services-uk-limited-environmental-permit-issued-eprtp3621mma001", "UK", "Iver, Buckinghamshire", "Environment Agency", "Issued Amazon's environmental permit for the emergency back-up generators at its Ridgeway data centre", "approved"),
 ]
 
 # Infra stories from after CHECKED_TO checked and left out of all three tables
@@ -391,6 +394,10 @@ LEFT_OUT: set[str] = {
     "https://www.foodandwaterwatch.org/press/2026/12/07/180-groups-to-congress-reject-egregious-data-center-loophole-amendment-to-baaja/",  # groups' call to Congress; no decision
     "https://www.datacenterknowledge.com/edge-data-centers/spacex-approval-boosts-the-push-for-orbital-data-centers",  # computing in orbit, not a data centre on the ground; same as the FCC story left out
     "https://www.foodandwaterwatch.org/press/2026/12/16/east-fishkill-community-leaders-call-on-the-planning-board-to-reject-massive-data-center-proposal/",  # protest and call to reject; no decision made
+    "https://www.powermag.com/new-data-center-load-saving-all-customers-rates-centerpoint-energy-sees-5b-possible-in-south-texas/",  # a utility's forecast of load growth; no single power deal or decision
+    "https://dcnnmagazine.com/investment-and-business/lithuania-commits-e130m-to-national-ai-factory/",  # state funding for a supercomputer at an existing data centre in Vilnius; no size, not a new data centre
+    "https://w.media/tim-group-receives-e500-million-from-eib-for-5g-and-data-center-investments-in-italy/",  # EIB financing for a telecom's 5G and upgrades; no single new data centre
+    "https://www.datacenterknowledge.com/regulations/if-the-government-orders-an-ai-stop-who-executes-it-",  # opinion piece on proposals not yet law; no decision
 }
 
 # a headline that may be a build (a size or an amount beside a data centre), a power deal, or a decision
