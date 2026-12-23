@@ -103,6 +103,7 @@ CHECKED: dict[str, str | None] = {
         None,  # launch day's
     "https://www.channelnewsasia.com/business/google-picks-bezos-blue-origin-launch-ai-computing-satellites-in-2029-6566241":
         None,  # a launch-service deal, Blue Origin to fly the satellites; no Google product named to ship
+    "https://www.thelec.net/news/articleView.html?idxno=16624": None,  # a teaser for a 4 Jan 2027 event, no product named
 }
 
 _V = (r"(launch|release|ship|roll out|unveil|debut|open[- ]source|introduce|bring|add|offer|start|begin"
