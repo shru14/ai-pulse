@@ -242,6 +242,28 @@ SKIPPED: dict[str, str] = {
         "reported chip smuggling, not a funding round or signed compute deal",
     "https://www.businesskorea.co.kr/news/articleView.html?idxno=284008":
         "market value of a public company",
+    "https://w.media/coreweave-plans-us-6-1-billion-140-mw-ai-data-center-in-mississippi/":
+        "plans; a data-centre build the company announces itself",
+    "https://www.thelec.net/news/articleView.html?idxno=16701":
+        "a company's revenue target, not a round or compute deal",
+    "https://www.powermag.com/new-data-center-load-saving-all-customers-rates-centerpoint-energy-sees-5b-possible-in-south-texas/":
+        "utility's possible investment, not a round or compute deal",
+    "https://www.channelnewsasia.com/business/brazils-data-centers-face-15-billion-in-lost-investments-over-tax-incentive-delays-6726071":
+        "lost investments from tax delays, no deal",
+    "https://w.media/title-formosa-plastics-group-plans-to-invest-us-4-5-billion-in-an-80-mw-ai-data-center/":
+        "plans to invest; data-centre build",
+    "https://www.fayerwayer.com/internet/2026/12/15/pampa-y-kaszek-preparan-un-centro-de-datos-de-ia-en-la-patagonia-por-unos-us10000-millones-segun-medios-argentinos/":
+        "prepare, according to media; data-centre build",
+    "https://www.404media.co/arizona-county-approved-elon-musks-50-billion-data-center-after-9-hour-meeting/":
+        "data-centre approval, company's own build",
+    "https://www.businesskorea.co.kr/news/articleView.html?idxno=283518":
+        "DeepSeek IPO plans, reportedly",
+    "https://w.media/reech-corporations-group-signs-heads-of-terms-for-us-2-8-billion-260-mw-ai-data-center-in-vietnam/":
+        "heads of terms only; data-centre build",
+    "https://w.media/dayone-enters-portugal-with-us-5-42-billion-pego-data-center-campus/":
+        "data-centre build the company announces itself",
+    "https://www.fayerwayer.com/internet/2026/12/15/accionistas-de-tesla-demandan-a-musk-mientras-spacex-arrienda-su-capacidad-de-computo-a-anthropic-y-google/":
+        "SpaceX leases to Anthropic and Google: monthly rates only, no total or signing, one secondary source; left out to be safe",
 }
 # the newest day every story was read for the lists above; the daily candidates start after it
 CHECKED_TO = "2026-10-20"

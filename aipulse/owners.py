@@ -287,6 +287,18 @@ LEFT_OUT = {
         "ChatGPT usage limits story; no investment or stake",
     "https://the-decoder.com/openai-struggles-to-close-20-billion-funding-round-as-investors-balk-at-its-valuation-and-13-5-billion-loss/":
         "Round not closed; reportedly struggling, no investor named",
+    "https://techpolicy.press/anthropics-pledge-raises-a-bigger-question-who-defines-the-public-good":
+        "opinion piece; OpenAI foundation's own stake, no new investor",
+    "https://www.fayerwayer.com/internet/2026/12/15/accionistas-de-tesla-demandan-a-musk-mientras-spacex-arrienda-su-capacidad-de-computo-a-anthropic-y-google/":
+        "compute leases with no share; Tesla's $2B in xAI is the same as Tesla in xAI",
+    "https://the-decoder.com/anthropic-raises-automated-ai-research-risk-to-uncertain-after-internal-model-7-crosses-warning-threshold/":
+        "safety rating, no investment",
+    "https://www.businesskorea.co.kr/news/articleView.html?idxno=283518":
+        "DeepSeek IPO plans, reportedly; rounds name no investor stake",
+    "https://www.dawn.com/news/2049638/anthropic-boss-backs-global-ai-pause-if-china-included":
+        "AI pause comments, no investment",
+    "https://www.xataka.com/robotica-e-ia/anthropic-openai-aseguran-haber-levantado-pie-acelerador-ia-china-no-quiere-seguirles":
+        "AI pause story, no investment",
 }
 
 
