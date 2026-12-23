@@ -274,6 +274,11 @@ CHECKED: dict[str, dict] = {
 # Stories from SINCE checked and left out, so `python -m aipulse press` doesn't list them again: not about one paper,
 # or about a company page, blog post, poll or report, or the paper couldn't be found or checked.
 LEFT_OUT = {
+    "https://yourstory.com/2026/12/acko-files-ipo-draft-papers-women-must-be-active-agents-of-development",  # no paper named (a business news roundup; the "papers" are an IPO filing)
+    "https://www.sciencedaily.com/releases/2026/12/261218221246.htm",  # not AI research (a bacteria-based biocomputer in a microsystems journal), and the story gives two different journal names and titles
+    "https://spectrum.ieee.org/recurrent-neural-network",  # more than one paper (a magazine feature on recurrent models that cites a dozen papers, none the story's subject)
+    "https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale",  # a company blog post (Figure), a product launch, not a paper
+    "https://mistral.ai/news/mistral-discovery/",  # a company blog post (Mistral AI), a product launch, not a paper
     "https://the-decoder.com/nearly-every-scenario-in-anthropics-new-paper-ends-in-an-ai-explosion-by-2029/",  # a company page (a working paper on Anthropic's own website, not a preprint server or journal)
     "https://research.google/blog/10-years-from-a-landmark-paper-to-one-million-ai-eye-screenings/",  # a company blog post (Google Research), not a paper
     "https://www.sciencedaily.com/releases/2026/12/261202080923.htm",  # more than one paper (the story covers two Nature studies and cites only one)
