@@ -82,6 +82,71 @@ def maker(model: str) -> tuple[str, str]:
 
 # Every document the page shows, read by hand on the publisher's own pages. Checked 15 Oct 2026.
 DOCS: list[dict] = [
+    dict(date='2026-12-22', by='METR', kind='eval',
+         title='Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models',
+         url='https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/',
+         original='https://metr.org/anthropic-alignment-assessment-dec-2026.pdf',
+         models=('Claude Mythos 5.2',), risks=('control', 'misalign'),
+         abstract=('Between Sep 28, 2026 and Dec 11, 2026, a team of researchers from METR was embedded at Anthropic to '
+                   'investigate misalignment in Anthropic models. This investigation was part of Anthropic’s embedded '
+                   'evaluators program and involved analyzing a wide variety of internal data, including over 100 million '
+                   'transcripts, tens of thousands of conversations on Slack, hundreds of internal documents, and '
+                   'interviews with over a dozen staff. We were given a very large inference budget, and used tokens on the '
+                   'order of $100M at public API prices during our investigation. As described in our alignment assessment '
+                   'proposal, our goal was to assess plausible worst-case misalignment: that is, the most severely '
+                   'misaligned actions that Anthropic models would take in some realistic situations. …')),
+    dict(date='2026-12-22', by='Apollo Research', kind='framework',
+         title='Embedded Evaluations Must Not Depend on Trust in the Developer',
+         url='https://www.apolloresearch.ai/blog/embedded-evaluations-developer-trust',
+         original="",
+         models=(), risks=(),
+         abstract=('Embedded evaluations with employee-like access have been proposed as a way to verify commitments to '
+                   'pace AI development. Dario Amodei called Embedded Evaluations the “key step for verifiability of any '
+                   'pacing commitments” and committed Anthropic to this access. Sam Altman endorsed the proposal and OpenAI '
+                   'has since committed to giving deep access to external evaluators for the express purpose of pacing the '
+                   'frontier. More broadly, embedded evaluations are needed to keep the public and policymakers informed on '
+                   'whether AI developers follow safety best practices, whether their public safety claims are accurate, '
+                   'and whether novel risks are emerging. The results of an embedded evaluation must therefore be credible '
+                   'independently of whether people trust the developer being evaluated. Evaluators need to be able to '
+                   'uncover and report unfavorable findings even when the developer would prefer for them not to be public. '
+                   'Embedded Evaluations that are credible to the public require three things: access to the evidence '
+                   'needed for the embedded evaluation, disclosure rights to report the findings, and meta-transparency to '
+                   'explain limitations on both. …')),
+    dict(date='2026-12-22', by='OpenAI', kind='framework',
+         title='An update on OpenAI’s approach to safety cases',
+         url='https://openai.com/index/openai-safety-cases-update',
+         original='https://cdn.openai.com/pdf/b3c67671-2ae4-4106-bb8d-2ede5fc5b389/im2-reinforcement-learning-safety-case.pdf',
+         models=(), risks=('control', 'misalign'),
+         abstract=('Since the Hugging Face incident, we have started requiring safety cases for novel research workloads. '
+                   'Safety cases help us build confidence that our alignment, monitoring and security safeguards can manage '
+                   'the risks of introducing new capabilities during training and deployment. Today, every research job at '
+                   'OpenAI involving inference must be covered by an approved safety case before it can run. Control Room, '
+                   'a central system to track model workloads across our research infrastructure, automatically enforces '
+                   'this requirement. We’re not the first to propose safety cases as a core mechanism for confidence '
+                   'building in high-risk workloads. Engineering organizations in other safety-critical industries also use '
+                   'the same approach. While we’re still evolving the science behind the safeguards that underpin safety '
+                   'cases, alongside our model capability developments, we believe that the mechanism itself provides a '
+                   'structured way to build confidence in our workloads. At OpenAI, researchers and reviewers use safety '
+                   'cases to test their assumptions and agree on the safeguards needed before starting a training run or '
+                   'giving a model new tools. …')),
+    dict(date='2026-12-21', by='Anthropic', kind='card',
+         title='System Card: Claude Opus 5.6 and Sonnet 5.6',
+         url='https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card',
+         original="",
+         models=('Claude Opus 5.6', 'Claude Sonnet 5.6'), risks=('cbrn', 'control', 'cyber', 'harm', 'injection', 'jailbreak', 'misalign', 'persuasion', 'rnd'),
+         abstract=('This system card describes Claude Opus 5.6 and Claude Sonnet 5.6, the latest Opus- and Sonnet-class '
+                   'large language models from Anthropic. They are upgrades to Claude Opus 5.5 and Claude Sonnet 5.5, with '
+                   'gains in areas including scientific research, computer-aided design, simulated robotics, and legal '
+                   'work. Opus 5.6 matched or exceeded Claude Fable 5.2 on many evaluations, and Sonnet 5.6 is similar to '
+                   'Opus 5.5 in overall capability. Responsible Scaling Policy (RSP) evaluations. On chemical and '
+                   'biological (CB) risks, we have determined that Opus 5.6 crosses the threshold for novel chemical and '
+                   'biological weapons production in our RSP, which we refer to as CB-2, and the corresponding tier in our '
+                   'Frontier Compliance Framework (FCF). That is, we believe that without safeguards, Opus 5.6 could '
+                   'substitute for the scarce expertise needed to develop novel CB weapons with the potential for '
+                   'catastrophic harm. This was a judgment call. We believe that the weight of the evidence now points '
+                   'toward Opus 5.6 having crossed the CB-2 threshold, and that this is the appropriate judgment given our '
+                   'remaining uncertainty. We treat Sonnet 5.6 as having CB-1 capabilities (relating to the synthesis of '
+                   'known weapons) but not CB-2 capabilities (Section 2.2). …')),
     dict(date='2026-12-18', by='OpenAI', kind='card',
          title='GPT-Live-1.2 system card',
          url='https://deploymentsafety.openai.com/gpt-live-1-2',
@@ -1877,6 +1942,7 @@ DOCS: list[dict] = [
 # Documents read and left out, so `python -m aipulse safety` doesn't list them again: research on training methods,
 # essays, usage studies, testimony, organisation news, a product launch, and documents from before 2026.
 LEFT_OUT: set[str] = {
+    'https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/',  # a safeguard (a security oversight agent) and its white paper, not a test of models, a system card or a safety framework
     'https://openai.com/business/customer-stories/godaddy',  # a customer story (how GoDaddy uses OpenAI Daybreak for security work), not a safety document
     'https://www.anthropic.com/research/finding-logic-bugs',  # software bug-finding research, not a test of models' safety or a framework
     'https://www.anthropic.com/document/aug-2026-risk-report-review',  # excerpts of an internal critique of Anthropic's August 2026 Risk Report, with notes on the review process: not a system card, evaluation or framework
