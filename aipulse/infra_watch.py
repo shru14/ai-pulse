@@ -164,6 +164,8 @@ BUILDS: list[tuple[str, ...]] = [
     ("https://w.media/edgeconnex-commits-e3-billion-to-data-center-project-in-vaasa-finland/", "EdgeConneX", "Finland", "Vaasa", "", "€3bn (US$ 3.26bn)", "building"),
     ("https://w.media/cdc-moves-to-take-over-hyperdcs-480mw-moorabool-data-centre-proposal/", "CDC Data Centres, taking over HyperDC's proposal", "Australia", "Moorabool, near Geelong, Victoria", "480 MW", "", "announced"),
     ("https://w.media/resolven-targets-1-05-gw-with-first-data-center-in-telangana/", "Resolven", "India", "Telangana", "1.05 GW", "", "announced"),
+    ("https://w.media/coreweave-plans-us-6-1-billion-140-mw-ai-data-center-in-mississippi/", "CoreWeave", "US", "Ellisville, Mississippi", "140 MW", "More than US$ 6.1bn", "announced"),
+    ("https://w.media/sovereign-green-compute-plans-up-to-1-2gw-ai-campus-in-western-australia/", "Sovereign Green Compute", "Australia", "Mid West, Western Australia", "Up to 1.2 GW, 135 MW first", "", "announced"),
 ]
 
 # Power: a deal or plan to power data centres. (story, who, power from, what it powers, size, status)
@@ -391,6 +393,8 @@ LEFT_OUT: set[str] = {
     "https://www.foodandwaterwatch.org/press/2026/12/07/180-groups-to-congress-reject-egregious-data-center-loophole-amendment-to-baaja/",  # groups' call to Congress; no decision
     "https://www.datacenterknowledge.com/edge-data-centers/spacex-approval-boosts-the-push-for-orbital-data-centers",  # computing in orbit, not a data centre on the ground; same as the FCC story left out
     "https://www.foodandwaterwatch.org/press/2026/12/16/east-fishkill-community-leaders-call-on-the-planning-board-to-reject-massive-data-center-proposal/",  # protest and call to reject; no decision made
+    "https://www.businesskorea.co.kr/news/articleView.html?idxno=284482",  # export-credit financing for a gas turbine factory upgrade, not a data centre or a power deal for one
+    "https://www.thelec.net/news/articleView.html?idxno=16701",  # Ecolab company revenue target, no single project or decision
 }
 
 # a headline that may be a build (a size or an amount beside a data centre), a power deal, or a decision
