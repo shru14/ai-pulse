@@ -52,7 +52,8 @@
 .wb .bub::after{content:"";position:absolute;left:22px;bottom:-11px;width:14px;height:14px;background:#fff;border-right:2.5px solid #000;border-bottom:2.5px solid #000;transform:skewX(-25deg) rotate(45deg)}
 .wb .bub.on{opacity:1;animation:wb-bob 1.2s ease-in-out infinite}
 @keyframes wb-bob{50%{translate:0 -5px}}
-.wb .card{position:absolute;z-index:5;text-align:center;color:#24170C;overflow-y:auto;overscroll-behavior:contain}
+.wb .card{position:absolute;z-index:5;text-align:center;color:#24170C;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(74,42,18,.35) transparent}
+.wb .card::-webkit-scrollbar{width:6px}.wb .card::-webkit-scrollbar-track{background:transparent}.wb .card::-webkit-scrollbar-thumb{background:rgba(74,42,18,.35);border-radius:6px}
 .wb .card.out{position:static;margin-top:12px;padding:18px 16px;background:#FFFDF8;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:18px}
 .wb .card .btn{color:#000;background:#fff}
 .wb .card .btn.wb-go{background:#F0E442}
