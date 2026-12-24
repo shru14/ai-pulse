@@ -428,6 +428,8 @@ RELEASES = [
     ("2026-12-18", "OpenAI", "GPT-Live-1.2", "Closed", "", "", "", "", False,
      "$0.05|per minute of audio; $0.07 with video; $0.02 on standby",
      "https://openai.com/index/introducing-gpt-live-1-2", ""),
+    ("2026-12-21", "OpenAI", "GPT-6.2 Cyber", "Closed", "Limited group of Daybreak Red customers", "", "", "", False, "",
+     "https://openai.com/index/introducing-gpt-6-2-cyber", ""),
 ]
 # what each release is for, from its story: "General" reads and writes text (images or audio too, for some);
 # the rest do one job. The adoption planner lists a model only for the jobs its kind can do
@@ -540,6 +542,7 @@ KIND = {
     "Inkling Interaction": "Voice",
     "Gemini Helium": "General",
     "GPT-Live-1.2": "Voice",
+    "GPT-6.2 Cyber": "Cyber",
 }
 # the lab's first document with safety test results for a release (a system card, a safety report, a launch post that
 # gives results, or a model card or technical report with a safety section that gives them): model -> (its day, its link, a note). A model missing
@@ -547,7 +550,7 @@ KIND = {
 # The daily job looks again for each release still without one until RECHECK days after its launch, and moves
 # SAFETY_CHECKED on; every release was first checked on FIRST_CHECKED
 FIRST_CHECKED = "2026-10-20"
-SAFETY_CHECKED = "2026-12-21"
+SAFETY_CHECKED = "2026-12-24"
 RECHECK = 30
 SAFETY = {
     "GPT-Live": ("2026-07-08", "https://deploymentsafety.openai.com/gpt-live", ""),
@@ -619,6 +622,7 @@ SAFETY = {
                             "Launch post gives no test results for it"),
     "Gemini Helium": ("2026-12-18", "https://deepmind.google/models/model-cards/gemini-helium/", "In its model card"),
     "GPT-Live-1.2": ("2026-12-18", "https://deploymentsafety.openai.com/gpt-live-1-2", ""),
+    "GPT-6.2 Cyber": ("2026-12-21", "https://deploymentsafety.openai.com/gpt-6-2-cyber", ""),
 }
 # release stories checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT = {
@@ -1144,10 +1148,24 @@ LEFT_OUT = {
         "same as Inkling Interaction",
     "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/":
         "same as Inkling Interaction",
+    "https://openai.com/index/voyager": "GPT-Ada: a limited invitation-only preview that one outlet calls unreleased; its regions are not named and its kind is unclear",
+    "https://openai.com/index/next-generation-game-development": "same as GPT-Ada",
+    "https://the-decoder.com/openai-is-restricting-its-new-gpt-ada-research-model-to-select-voyager-partners/": "same as GPT-Ada",
+    "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/": "same as GPT-Ada",
+    "https://siliconangle.com/2026/12/21/openais-latest-gpt-ada-model-makes-chip-design-physics-advances/": "same as GPT-Ada",
+    "https://aws.amazon.com/blogs/machine-learning/introducing-claude-opus-5-6-and-claude-sonnet-5-6-on-aws/":
+        "Claude Opus 5.6 and Claude Sonnet 5.6: the story's text could not be read, so release, date and price are not confirmed",
+    "https://pandaily.com/nanjing-university-mig-miniskydive-open-source-real-time-desktop-agent":
+        "MiniSkydive: lab not on the watchlist",
+    "https://pandaily.com/taichuai-zdtaichu5-1-4b-multimodal-embodied-foundation-model-open-source":
+        "ZDTaichu5.1-4B: lab not on the watchlist",
+    "https://www.marktechpost.com/2026/12/20/prime-intellect-intellect-4-release/": "INTELLECT-4: lab not on the watchlist",
+    "https://pandaily.com/deepseek-v4-1-flash-1214-openrouter-first-week-110-trillion-tokens":
+        "same as DeepSeek V4.1 Flash 1214",
 }
 # the newest day every story was read for RELEASES and LEFT_OUT; the candidates start after it. The daily job moves
 # it on to the last day it checked, so stories that aren't model releases need no entry
-CHECKED_TO = "2026-12-18"
+CHECKED_TO = "2026-12-21"
 WINDOW = 3  # days a release has to be reported by a second outlet; a story is checked once they are over
 # a headline from another stream that may be a model release: a release word and a model (the word, weights, or a
 # name with a version number: "Grok 4.7", "Kimi K3", "GLM-5.3"), and not hardware, a product plan or a platform
