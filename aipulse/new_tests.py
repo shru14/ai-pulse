@@ -28,7 +28,7 @@ from . import code_links, kind_pages, pages, rss
 
 PATH = "new-tests-for-ai/"
 SINCE = "2026-07-17"
-CHECKED_TO = "2026-12-14"
+CHECKED_TO = "2026-12-21"
 QUESTION = "What are researchers testing AI on, and how far short do the best models fall?"
 # the Research stream's subjects (kind_pages.SUBJECTS), without "Benchmarks and evaluation": every row is one
 SUBJECTS = {k: label for k, (label, _, _) in kind_pages.SUBJECTS.items() if k != "benchmarks"}
@@ -715,6 +715,9 @@ LEFT_OUT: dict[str, str] = {
         "summary of its abstract could be read",
     "https://www.amazon.science/publications/does-the-llm-earn-its-place-benchmark-validity-and-a-deployable-cascade-for-llm-based-cve-triage":
         "mainly a cheap rule-plus-model method for sorting security flaws (a cascade), not a new test",
+    "https://arxiv.org/abs/2612.34004": "EmbodiGrade's abstract names no models and gives no best result, only which kinds of change are hardest",
+    "https://www.amazon.science/publications/beyond-demographic-discrimination-benchmarking-normative-descriptive-calibration-in-llms":
+        "only a summary of its abstract could be read",
 }
 # Tests a later paper beat, by the test's address in TESTS: (the later paper's address, the day arXiv announced it, what
 # it reports in its abstract's own numbers and words, and who got it as the abstract names them). A test counts as beaten
@@ -731,7 +734,7 @@ BEATEN: dict[str, tuple[str, str, str, str]] = {
         "https://arxiv.org/abs/2611.25543", "2026-11-19", "55.9% of the same 213 tasks",
         "the authors' own auditor, a swarm of small explorers with a frontier model reviewing their reports"),
 }
-BEATS_CHECKED_TO = "2026-12-17"
+BEATS_CHECKED_TO = "2026-12-23"
 _ATOM = {"a": "http://www.w3.org/2005/Atom"}
 _MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
