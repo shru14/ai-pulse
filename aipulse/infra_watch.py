@@ -164,6 +164,7 @@ BUILDS: list[tuple[str, ...]] = [
     ("https://w.media/edgeconnex-commits-e3-billion-to-data-center-project-in-vaasa-finland/", "EdgeConneX", "Finland", "Vaasa", "", "€3bn (US$ 3.26bn)", "building"),
     ("https://w.media/cdc-moves-to-take-over-hyperdcs-480mw-moorabool-data-centre-proposal/", "CDC Data Centres, taking over HyperDC's proposal", "Australia", "Moorabool, near Geelong, Victoria", "480 MW", "", "announced"),
     ("https://w.media/resolven-targets-1-05-gw-with-first-data-center-in-telangana/", "Resolven", "India", "Telangana", "1.05 GW", "", "announced"),
+    ("https://w.media/sharon-ais-spin-off-targets-80mw-ai-data-centre-at-former-albury-paper-mill/", "Barry AI (Sharon AI)", "Australia", "Ettamogah, near Albury, New South Wales", "80 MW first stage", "", "announced"),
 ]
 
 # Power: a deal or plan to power data centres. (story, who, power from, what it powers, size, status)
