@@ -71,6 +71,10 @@ ROUNDS = [
      "https://siliconangle.com/2026/11/13/mirendil-raises-1b-in-funding-to-speed-up-ai-model-development/"),
     ("2026-11-17", "Isomorphic Labs", "$5B", 5, "Series C; valuation not disclosed",
      "https://techcrunch.com/2026/11/17/isomorphic-labs-raises-5b-as-it-looks-to-take-drug-candidates-to-clinical-trials/"),
+    ("2026-12-04", "Cognition", "$3B", 3, "At a $78B valuation",
+     "https://www.siliconrepublic.com/start-ups/ai-coding-start-up-cognition-valued-at-78bn-after-3bn-raise-devin"),
+    ("2026-12-07", "Blue Origin", "More than $10B", 10, "At over $140B; first outside round; OpenAI, Amazon and Nvidia took part",
+     "https://www.siliconrepublic.com/business/openai-nvidia-back-blue-origins-10bn-raise-at-140bn-valuation"),
     ("2026-12-16", "Cyera", "$1B", 1, "At a $20B valuation; led by Cyberstarts; security for AI agents",
      "https://techcrunch.com/2026/12/16/cyera-a-cybersecurity-startup-focused-on-agent-safety-raises-1b/"),
 ]
@@ -242,6 +246,44 @@ SKIPPED: dict[str, str] = {
         "reported chip smuggling, not a funding round or signed compute deal",
     "https://www.businesskorea.co.kr/news/articleView.html?idxno=284008":
         "market value of a public company",
+    "https://w.media/coreweave-plans-us-6-1-billion-140-mw-ai-data-center-in-mississippi/":
+        "'plans' a data-centre build",
+    "https://www.thelec.net/news/articleView.html?idxno=16701":
+        "company's revenue target, no round or compute deal",
+    "https://www.powermag.com/new-data-center-load-saving-all-customers-rates-centerpoint-energy-sees-5b-possible-in-south-texas/":
+        "utility investment, no round or compute deal",
+    "https://w.media/khazna-closes-us-1-billion-financing-to-develop-ai-infrastructure-across-uae/":
+        "financing for a data-centre build, not a funding round for shares; not clearly equity",
+    "https://www.channelnewsasia.com/business/brazils-data-centers-face-15-billion-in-lost-investments-over-tax-incentive-delays-6726071":
+        "no round or compute deal",
+    "https://w.media/title-formosa-plastics-group-plans-to-invest-us-4-5-billion-in-an-80-mw-ai-data-center/":
+        "'plans to invest' in a data-centre build",
+    "https://www.channelnewsasia.com/business/nvidia-provided-oracles-157-billion-equipment-financing-semafor-reports-6718741":
+        "equipment financing, reported; not a round or compute purchase",
+    "https://www.fayerwayer.com/internet/2026/12/15/pampa-y-kaszek-preparan-un-centro-de-datos-de-ia-en-la-patagonia-por-unos-us10000-millones-segun-medios-argentinos/":
+        "'prepare' a data-centre build, per media",
+    "https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/":
+        "round of $200M, under $1B",
+    "https://www.siliconrepublic.com/start-ups/perplexity-hits-35bn-valuation-in-latest-round-says-ceo-ai":
+        "valuation only; round amount not given",
+    "https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia/":
+        "valuation only; round amount not given",
+    "https://www.404media.co/arizona-county-approved-elon-musks-50-billion-data-center-after-9-hour-meeting/":
+        "data-centre build a company announces on its own",
+    "https://www.businesskorea.co.kr/news/articleView.html?idxno=283518":
+        "IPO plans",
+    "https://www.siliconrepublic.com/business/reuters-deepseek-china-250bn-ai-us-2027-february":
+        "IPO plans, reportedly",
+    "https://techcrunch.com/2026/12/10/palantir-alums-hit-1-35b-valuation-betting-on-what-ai-coding-tools-miss/":
+        "valuation, round under $1B",
+    "https://techcrunch.com/2026/12/09/ai-drug-discovery-startup-valkai-hits-1-5b-valuation-after-checks-from-sequoia-index-a16z/":
+        "valuation with no $1B round",
+    "https://w.media/reech-corporations-group-signs-heads-of-terms-for-us-2-8-billion-260-mw-ai-data-center-in-vietnam/":
+        "heads of terms for a data-centre build, not a signed compute deal",
+    "https://w.media/dayone-enters-portugal-with-us-5-42-billion-pego-data-center-campus/":
+        "data-centre build a company announces on its own",
+    "https://siliconangle.com/2026/12/07/datologyai-raises-100m-at-1b-valuation-to-help-enterprises-train-their-own-ai-models/":
+        "round of $100M, under $1B",
 }
 # the newest day every story was read for the lists above; the daily candidates start after it
 CHECKED_TO = "2026-10-20"

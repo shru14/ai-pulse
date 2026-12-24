@@ -287,6 +287,34 @@ LEFT_OUT = {
         "ChatGPT usage limits story; no investment or stake",
     "https://the-decoder.com/openai-struggles-to-close-20-billion-funding-round-as-investors-balk-at-its-valuation-and-13-5-billion-loss/":
         "Round not closed; reportedly struggling, no investor named",
+    "https://yourstory.com/2026/12/sarvam-ais-rs-340-cr-compute-bill-royal-enfield-maker-backs-bounce":
+        "can't read to check",
+    "https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/":
+        "venture funds; Goodfire audits models, not an AI lab",
+    "https://techpolicy.press/anthropics-pledge-raises-a-bigger-question-who-defines-the-public-good":
+        "no investment in an AI lab",
+    "https://www.fayerwayer.com/internet/2026/12/15/accionistas-de-tesla-demandan-a-musk-mientras-spacex-arrienda-su-capacidad-de-computo-a-anthropic-y-google/":
+        "same as Tesla in xAI; compute lease, no share",
+    "https://www.siliconrepublic.com/start-ups/perplexity-hits-35bn-valuation-in-latest-round-says-ceo-ai":
+        "Nvidia took part but no amount, equity or debt not said; not stated to make AI models",
+    "https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia/":
+        "Nvidia took part but no amount, equity or debt not said; not stated to make AI models",
+    "https://the-decoder.com/anthropic-raises-automated-ai-research-risk-to-uncertain-after-internal-model-7-crosses-warning-threshold/":
+        "no investment in an AI lab",
+    "https://www.businesskorea.co.kr/news/articleView.html?idxno=283518":
+        "IPO plans; no new stake",
+    "https://www.siliconrepublic.com/business/reuters-deepseek-china-250bn-ai-us-2027-february":
+        "IPO plans, reportedly; no new stake",
+    "https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics":
+        "Black Forest Labs buying a robotics company, not an AI lab",
+    "https://www.siliconrepublic.com/business/openai-nvidia-back-blue-origins-10bn-raise-at-140bn-valuation":
+        "Blue Origin is a rocket company, not an AI lab",
+    "https://www.dawn.com/news/2049638/anthropic-boss-backs-global-ai-pause-if-china-included":
+        "no investment in an AI lab",
+    "https://www.xataka.com/robotica-e-ia/anthropic-openai-aseguran-haber-levantado-pie-acelerador-ia-china-no-quiere-seguirles":
+        "no investment in an AI lab",
+    "https://www.siliconrepublic.com/start-ups/ai-coding-start-up-cognition-valued-at-78bn-after-3bn-raise-devin":
+        "venture funds only; Cognition not an AI lab",
 }
 
 
