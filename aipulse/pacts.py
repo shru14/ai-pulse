@@ -186,6 +186,9 @@ ORDERS = [
 ]
 # stories checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT = {
+    "https://www.xataka.com/robotica-e-ia/dos-investigadores-han-buscado-grietas-agentes-ia-anthropic-han-encontrado-"
+    "al-empleado-todas-llaves-oficina":
+        "METR's audit of Anthropic's internal agents; no government action",
     "https://focustaiwan.tw/business/202611090006":
         "Nvidia's own board probe of its CEO; no government action on a company",
     "https://www.dawn.com/news/2043245/nvidia-probes-whether-ceo-huang-was-target-of-foreign-spying-as-he-admits-"
