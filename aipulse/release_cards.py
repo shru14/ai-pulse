@@ -428,6 +428,10 @@ RELEASES = [
     ("2026-12-18", "OpenAI", "GPT-Live-1.2", "Closed", "", "", "", "", False,
      "$0.05|per minute of audio; $0.07 with video; $0.02 on standby",
      "https://openai.com/index/introducing-gpt-live-1-2", ""),
+    ("2026-12-22", "Moonshot", "Kimi K3.2 Flash", "Closed", "Weights and API promised in the coming weeks", "", "", "", False, "",
+     "https://www.kimi.ai/blog/kimi-k3-2-flash", ""),
+    ("2026-12-22", "Tencent", "Hy4.1 flash", "Open", "", "Tencent Hy License, Version 1.0", "API businesses over $50M a year, or products over 100M monthly users, need a separate licence", "", False, "",
+     "https://huggingface.co/tencent/Hy4.1-flash", "https://huggingface.co/tencent/Hy4.1-flash"),
 ]
 # what each release is for, from its story: "General" reads and writes text (images or audio too, for some);
 # the rest do one job. The adoption planner lists a model only for the jobs its kind can do
@@ -540,6 +544,7 @@ KIND = {
     "Inkling Interaction": "Voice",
     "Gemini Helium": "General",
     "GPT-Live-1.2": "Voice",
+    "Kimi K3.2 Flash": "General", "Hy4.1 flash": "General",
 }
 # the lab's first document with safety test results for a release (a system card, a safety report, a launch post that
 # gives results, or a model card or technical report with a safety section that gives them): model -> (its day, its link, a note). A model missing
@@ -547,7 +552,7 @@ KIND = {
 # The daily job looks again for each release still without one until RECHECK days after its launch, and moves
 # SAFETY_CHECKED on; every release was first checked on FIRST_CHECKED
 FIRST_CHECKED = "2026-10-20"
-SAFETY_CHECKED = "2026-12-21"
+SAFETY_CHECKED = "2026-12-25"
 RECHECK = 30
 SAFETY = {
     "GPT-Live": ("2026-07-08", "https://deploymentsafety.openai.com/gpt-live", ""),
@@ -622,6 +627,10 @@ SAFETY = {
 }
 # release stories checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT = {
+    "https://openai.com/index/chatgpt-financial-services-updates": "same as GPT-6.3 Astra",
+    "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra": "same as GPT-6.3 Astra",
+    "https://siliconangle.com/2026/12/22/moonshot-launches-kimi-k3-2-flash-the-companys-first-small-model-for-everyday-work/":
+        "same as Kimi K3.2 Flash",
     "https://techcrunch.com/2026/06/30/google-introduces-a-faster-cheaper-image-generator-with-nano-banana-2-lite/":
         "same as Nano Banana 2 Lite",
     "https://deepmind.google/blog/fluid-natural-voice-translation-with-gemini-35-live-translate/":
@@ -1147,7 +1156,7 @@ LEFT_OUT = {
 }
 # the newest day every story was read for RELEASES and LEFT_OUT; the candidates start after it. The daily job moves
 # it on to the last day it checked, so stories that aren't model releases need no entry
-CHECKED_TO = "2026-12-18"
+CHECKED_TO = "2026-12-22"
 WINDOW = 3  # days a release has to be reported by a second outlet; a story is checked once they are over
 # a headline from another stream that may be a model release: a release word and a model (the word, weights, or a
 # name with a version number: "Grok 4.7", "Kimi K3", "GLM-5.3"), and not hardware, a product plan or a platform
