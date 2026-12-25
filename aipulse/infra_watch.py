@@ -391,6 +391,8 @@ LEFT_OUT: set[str] = {
     "https://www.foodandwaterwatch.org/press/2026/12/07/180-groups-to-congress-reject-egregious-data-center-loophole-amendment-to-baaja/",  # groups' call to Congress; no decision
     "https://www.datacenterknowledge.com/edge-data-centers/spacex-approval-boosts-the-push-for-orbital-data-centers",  # computing in orbit, not a data centre on the ground; same as the FCC story left out
     "https://www.foodandwaterwatch.org/press/2026/12/16/east-fishkill-community-leaders-call-on-the-planning-board-to-reject-massive-data-center-proposal/",  # protest and call to reject; no decision made
+    "https://www.foodandwaterwatch.org/press/2026/12/24/gov-hochul-sells-out-new-york-for-big-tech-signing-weakened-data-center-moratorium-bill/",  # advocacy group's account of Gov. Hochul signing a bill; final text not public, moratorium length and date not stated, can't check
+    "https://www.datacenterknowledge.com/ai-data-centers/pjm-auction-falls-16-3-gw-short-of-needed-power-as-data-center-demand-grows",  # PJM capacity auction result; no decision on data centres (FERC complaint still undecided)
 }
 
 # a headline that may be a build (a size or an amount beside a data centre), a power deal, or a decision
