@@ -234,6 +234,13 @@ DEALS = [
      "Not disclosed", None, "bought", "https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics", "", ""),
     ("2026-12-16", "Cognition", "Zellic and V12", "Security research firm and its AI vulnerability-hunting agent",
      "Not disclosed", None, "agreed", "https://cognition.ai/blog/zellic-joining-cognition", "", ""),
+    ("2026-12-22", "SAP", "Pigment", "AI-native business planning software", "Not disclosed", None, "agreed",
+     "https://www.itweb.co.za/article/sap-plans-pigment-acquisition-to-strengthen-ai-capabilities/DZQ58vV8dJpMzXy2",
+     "Expected to complete in the first half of 2027", ""),
+    ("2026-12-23", "Palo Alto Networks", "Terra Security", "AI agents that stress-test networks and web apps",
+     "$550M, reported", 0.55, "agreed",
+     "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/",
+     "", ""),
 ]
 
 # stories checked by hand and left out, with why, so they aren't checked again
