@@ -518,6 +518,7 @@ MOVED = {"riemann-proof": "ai-maths-proofs"}
 # Stories the words miss, checked by hand and approved: slug: {url: why it belongs, in our own words}
 ADDED: dict[str, dict[str, str]] = {
     "ai-ipos": {
+        "https://www.channelnewsasia.com/business/anthropic-poised-fall-first-day-in-nasdaq-100-index-driven-support-put-test-6729646": "Anthropic's shares are poised to fall on their first day in the Nasdaq 100",
         "https://www.channelnewsasia.com/business/options-anthropic-shares-start-trading-in-brisk-volume-6575636": "Options on Anthropic shares start trading after the IPO",
         "https://www.thelec.net/news/articleView.html?idxno=15795": "Anthropic's shares open 34% above the IPO price on trading debut, briefly valuing it above $2 trillion",
         "https://japantoday.com/category/tech/anthropic-ceo-sells-investors-on-safety-%27no-jerks%27-culture": "Anthropic's chief executive pitches investors on safety and hiring culture days before the stock market debut",
@@ -569,6 +570,7 @@ ADDED: dict[str, dict[str, str]] = {
         "http://www.bernama.com/en/news.php?id=2635825": "Malaysia's government says its rules keep data centres' electricity supply and costs from hurting household consumers",
     },
     "data-centre-backlash": {
+        "https://www.foodandwaterwatch.org/press/2026/12/24/gov-hochul-sells-out-new-york-for-big-tech-signing-weakened-data-center-moratorium-bill/": "Governor Hochul signs a weakened data centre moratorium bill in New York, and campaigners object",
         "https://www.foodandwaterwatch.org/press/2026/12/15/120-groups-to-gov-hochul-sign-the-responsible-data-center-development-act-with-no-weakening-amendments/": "120+ groups urge Gov. Hochul to sign New York's data center bill without weakening amendments",
         "https://www.foodandwaterwatch.org/press/2026/12/10/orangetown-community-leaders-applaud-data-center-environmental-review-decision/": "Planning board denies DataBank's second phase after community uproar",
         "https://dplnews.com/costa-rica-centro-de-datos-en-bagaces-que-se-sabe-hasta-ahora-que-dicen-los-vecinos-la-empresa-impulsora-y-los-diputados/": "Costa Rica's deputies and neighbours give positions on the Bagaces data centre",
@@ -588,6 +590,10 @@ ADDED: dict[str, dict[str, str]] = {
         "https://www.foodandwaterwatch.org/press/2026/10/14/allentown-planning-commission-bucks-public-opinion-greenlights-data-center/": "Allentown planning commission approves a data centre against public opinion",
     },
     "nvidia-chips-china": {
+        "https://dplnews.com/nvidia-amplia-controle-exportacao-acesso-chips/": "Nvidia will require GPU tracking on cloud providers outside the US and create new supervisory functions as US rules harden",
+        "https://olhardigital.com.br/2026/12/23/inteligencia-artificial/restricoes-dos-eua-a-chips-avancados-da-nvidia-enfrentam-obstaculos/": "US limits on advanced chips face obstacles as Malaysia and Singapore must monitor China's access",
+        "http://www.bernama.com/en/news.php?id=2650576": "Malaysia advises data centre operators to screen customers and partners against the US Entity List",
+        "https://olhardigital.com.br/2026/12/20/pro/senado-dos-eua-aprova-projeto-que-restringe-exportacao-de-chips-de-ia/": "The US Senate approves a bill restricting AI chip exports, now going to the House",
         "https://www.businesskorea.co.kr/news/articleView.html?idxno=283951": "Trump and Xi reach a consensus on cooperation in semiconductors at the G20 meeting",
         "https://olhardigital.com.br/2026/12/16/pro/eua-e-china-acertam-cooperacao-no-setor-de-chips-usados-em-ia/": "US and China agree to cooperate on AI chips, without saying which chips can be sold",
         "https://focustaiwan.tw/business/202612100010": "Gigabyte says it followed export rules as Nvidia reviews Taiwan chip flows",
@@ -627,6 +633,10 @@ ADDED: dict[str, dict[str, str]] = {
         "https://cset.georgetown.edu/article/dutch-resist-unacceptable-us-bid-to-tighten-semiconductor-export-controls/": "The Netherlands opposes proposed US restrictions on semiconductor exports to China",
     },
     "nvidia-huang-scandal": {
+        "https://olhardigital.com.br/2026/12/21/pro/ha-muito-a-fazer-jensen-huang-promete-reforcar-seguranca-da-nvidia/": "Huang tells staff there is a lot to do, citing changes to board oversight of compliance and security",
+        "https://olhardigital.com.br/2026/12/02/pro/ceo-da-nvidia-nao-explica-quantos-chips-foram-desviados-para-a-china/": "Huang answers lawmakers for nearly 12 hours but does not recall how many chips were diverted",
+        "https://www.engadget.com/2333270/jensen-huang-admits-nvidia-ai-chips-were-shipped-to-china/": "Huang admits to legislators that Nvidia chips were diverted to China",
+        "https://techcrunch.com/2026/12/01/huang-defends-china-chip-strategy-denies-national-security-violations/": "Huang defends selling chips to China in congressional testimony and addresses his relationship with a suspected intelligence asset",
         "https://www.engadget.com/2334274/nvidia-ceo-jensen-huang-senate-testimony-live-blog/": "Live updates from Huang's Senate hearing",
         "https://yourstory.com/2026/12/jensen-huang-more-affairs-nvidia-comeback-reports": "Huang discloses more affairs, forfeits $189 million in stock awards and lawmakers question his reinstatement",
         "https://olhardigital.com.br/2026/12/15/pro/nvidia-jensen-huang-admite-outros-relacionamentos-com-estrangeiras-em-depoimento/": "Huang admits other relationships in testimony and lawmakers ask if they exposed him to pressure",
@@ -785,6 +795,37 @@ NEW_STORYLINES: dict[str, dict[str, str]] = {
 }
 # Stories a topic's net caught that don't belong, checked by hand
 LEFT_OUT: set[str] = {
+    # 2026-12-25 checks: shared tags or subject only, opinion, explainers, or can't tell from the summary
+    # MiniMax chip-design software tie-ups: no US chip rule or response
+    "https://siliconangle.com/2026/12/24/chinas-minimax-is-using-its-most-advanced-frontier-model-to-enhance-domestic-chip-design/",
+    # an SDK release, not a rogue-agent incident
+    "https://github.com/openai/openai-agents-python/releases/tag/v0.30.0",
+    # software for Huawei chips, not a US rule or response
+    "https://pandaily.com/autokernel-deepseek-v4-1-flash-inference-huawei-ascend-950dt-open-source",
+    # a product feature, not an incident
+    "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/",
+    # a risk report, not an agent incident; can't tell from the summary
+    "https://siliconangle.com/2026/12/23/ai-safety-report-reveals-new-details-about-anthropics-internal-agent-swarms/",
+    # opinion piece
+    "https://techpolicy.press/indias-data-center-boom-must-make-room-for-community-sovereignty",
+    # company promotion, nothing new
+    "https://www.aboutamazon.com/news/company-news/amazon-data-center-investment-us-economy?utm_source=rss",
+    # analysis; can't tell from the summary
+    "https://techcrunch.com/2026/12/22/are-we-in-the-middle-of-the-next-crypto-war/",
+    # Intel's China chip orders: no US rule or response clear from the summary
+    "https://www.siliconrepublic.com/business/reuters-intel-rival-nvidia-major-china-ai-chip-commitments",
+    # a local computing cluster launch
+    "https://pandaily.com/wuxi-first-huawei-ascend-950dt-computing-cluster-liangxi-science-technology-city",
+    # a safety-monitoring field trial, not a rogue-agent incident
+    "https://www.thelec.net/news/articleView.html?idxno=16647",
+    # interview on AI risk, nothing new in these laws
+    "https://ainowinstitute.org/news/press/is-ai-going-to-take-us-out",
+    # explainer; can't tell from the summary
+    "https://www.xataka.com/seguridad/que-esta-habiendo-ciberataques-espana-mundo-este-2026-ia-ha-disparado-productividad-hackers",
+    # year-in-review essay
+    "https://theconversation.com/dumping-carcasses-of-raw-meat-onto-our-table-what-happened-to-mathematics-in-2026-299094",
+    # does not say Muse is involved
+    "https://tecnoblog.net/noticias/cade-abre-processo-contra-meta-por-barrar-ias-rivais-no-whatsapp/",
     # Today's checks: other storylines or only a shared company or subject, opinion, or can't tell from the summary
     "https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/",
     "https://www.techerati.com/news-hub/wales-introduces-planning-notification-rule-for-data-centres-above-50mw/",
