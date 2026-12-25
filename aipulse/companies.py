@@ -22,7 +22,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from . import classify, money
 
-CHECKED_TO = "2026-12-17"  # stories up to this day are checked
+CHECKED_TO = "2026-12-25"  # stories up to this day are checked
 GAP = 30  # days before a company can be featured again
 REASONS = ("Concept", "Revenue", "Business model")  # why it's here
 
@@ -169,6 +169,8 @@ LEFT_OUT: list[str] = [
     "https://techcrunch.com/2026/12/16/cyera-a-cybersecurity-startup-focused-on-agent-safety-raises-1b/",
     # Story gives no amount or round status in its text (only in its title), and no prices or revenue
     "https://siliconangle.com/2026/12/16/ai-filmmaking-startup-koyal-bags-3-35m-in-seed-funding-to-turn-scripts-into-feature-length-films/",
+    # Not a startup: Ecolab, a listed company, and a revenue target rather than an AI maker
+    "https://www.thelec.net/news/articleView.html?idxno=16701",
 ]
 
 _REVENUE = re.compile(r"\b(revenue|ARR|annuali[sz]ed|run[- ]rate|profitab\w*|customers|subscribers|paying users)\b", re.I)
