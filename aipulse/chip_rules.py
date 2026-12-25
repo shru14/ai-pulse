@@ -193,6 +193,9 @@ LEFT_OUT: dict[str, str] = {
     "https://w.media/malaysia-to-enforce-us-rules-on-advanced-chips-used-in-data-centers/":
         "ministers' statements that operators must follow US BIS rules; no Malaysian rule or notice published, "
         "no start date, legislation only being considered",
+    "https://www.channelnewsasia.com/world/"
+    "trump-says-well-see-when-asked-if-he-will-sign-ai-chips-export-control-bill-6734021":
+        "can't read to check; a bill not yet signed",
 }
 
 # the newest day every story was read for the lists above; the candidates start after it
