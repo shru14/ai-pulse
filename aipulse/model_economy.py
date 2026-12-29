@@ -61,6 +61,11 @@ LEFT_OUT = {
     "Claude Fable 5.2": "Earlier model (Claude Fable 5.1) is a Release cards row; pairing held for approval",
     "Qwen4-Max": "Earlier model (Qwen3.8-Max) is a Release cards row; pairing held for approval",
     "Ergo": "No earlier model in its line",
+    "Gemini Helium": "No earlier model in its line",
+    "Gemini 3.6 Flash": "Earlier model (Gemini 3.5 Flash) is a Release cards row; pairing held for approval",
+    "GPT-6.3 Astra": "Earlier model (GPT-6.2 Astra) has no single Release cards price; pairing held for approval",
+    "Gemini 3.5 Flash-Lite": "No earlier model in its line",
+    "GPT-Image-2.6 Flare and Sunburst": "Earlier model's launch price not found",
 }
 FROM = "2026-01-01"  # How long before you must switch counts shutdowns from this day
 SHOWN = 10  # model rows shown before "Show all"
