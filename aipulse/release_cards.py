@@ -263,8 +263,9 @@ RELEASES = [
     ("2026-11-20", "Thinking Machines", "Inkling 2 Mini", "Open", "", "Apache-2.0", "", "", False, "",
      "https://the-decoder.com/new-open-model-inkling-2-mini-thinks-in-loops-to-solve-problems-with-fewer-words-and-still-runs-on-a-laptop/",
      "https://huggingface.co/thinkingmachines/Inkling-2-Mini"),
-    ("2026-11-23", "Z.ai", "GLM-5.4", "Closed", "Only in GLM Coding Plan; weights promised later", "", "", "", False, "",
-     "https://www.xataka.com/robotica-e-ia/china-se-hizo-hueco-regalando-sus-modelos-ia-para-competir-openai-anthropic-z-ai-lanza-glm-5-4-primero-pago", ""),
+    ("2026-11-23", "Z.ai", "GLM-5.4", "Open", "Weights from 23 Dec", "GLM-5.4 License",
+     "Model as a Service businesses with over $1B revenue in 12 months must pass Z.AI's security review", "", False, "",
+     "https://pandaily.com/zhipu-ai-glm-5-4-open-weights-754b-loop-transformer", "https://huggingface.co/zai-org/GLM-5.4"),
     ("2026-12-01", "Amazon", "Ergo", "Open", "", "Amazon Ergo Open-Weights License",
      "Businesses selling access to the model (Model as a Service) with over $20M a year need a separate agreement with Amazon",
      "Not on Amazon Bedrock in Hong Kong, UAE, Saudi Arabia or Bahrain", True,
@@ -428,6 +429,9 @@ RELEASES = [
     ("2026-12-18", "OpenAI", "GPT-Live-1.2", "Closed", "", "", "", "", False,
      "$0.05|per minute of audio; $0.07 with video; $0.02 on standby",
      "https://openai.com/index/introducing-gpt-live-1-2", ""),
+    ("2026-12-22", "Nvidia", "Nemotron-Labs-Dory2.0-4B", "Open", "", "OpenMDW-1.1", "", "", False, "",
+     "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+     "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16"),
 ]
 # what each release is for, from its story: "General" reads and writes text (images or audio too, for some);
 # the rest do one job. The adoption planner lists a model only for the jobs its kind can do
@@ -540,6 +544,7 @@ KIND = {
     "Inkling Interaction": "Voice",
     "Gemini Helium": "General",
     "GPT-Live-1.2": "Voice",
+    "Nemotron-Labs-Dory2.0-4B": "General",
 }
 # the lab's first document with safety test results for a release (a system card, a safety report, a launch post that
 # gives results, or a model card or technical report with a safety section that gives them): model -> (its day, its link, a note). A model missing
@@ -547,7 +552,7 @@ KIND = {
 # The daily job looks again for each release still without one until RECHECK days after its launch, and moves
 # SAFETY_CHECKED on; every release was first checked on FIRST_CHECKED
 FIRST_CHECKED = "2026-10-20"
-SAFETY_CHECKED = "2026-12-21"
+SAFETY_CHECKED = "2026-12-29"
 RECHECK = 30
 SAFETY = {
     "GPT-Live": ("2026-07-08", "https://deploymentsafety.openai.com/gpt-live", ""),
@@ -606,8 +611,7 @@ SAFETY = {
     "GPT-Image-2.5 Flare and Sunburst": ("2026-09-08", "https://deploymentsafety.openai.com/chatgpt-images-2-5", ""),
     "GPT-Live-1.1": ("2026-10-15", "https://deploymentsafety.openai.com/gpt-live-1-1", ""),
     "GPT-Image-2.6 Flare and Sunburst": ("2026-11-04", "https://deploymentsafety.openai.com/chatgpt-images-2-6", ""),
-    "Muse Ember 1.1": ("", "https://research.meta.ai/static/muse-ember-1-1-evaluation-methodology",
-                       "Evaluation report gives no safety test results for it"),
+    "Muse Ember 1.1": ("2026-12-08", "https://research.meta.ai/blog/muse-ember-1-1", "In the launch post"),
     "Nano Banana 3": ("2026-12-08", "https://deepmind.google/models/model-cards/nano-banana-3/", "In its model card"),
     "Gemini Transcribe 1 and Gemini Transcribe Live 1": ("", "https://deepmind.google/models/model-cards/gemini-transcribe-1/",
                                                          "Model card gives no test results for it"),
@@ -1144,10 +1148,38 @@ LEFT_OUT = {
         "same as Inkling Interaction",
     "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/":
         "same as Inkling Interaction",
+    "https://the-decoder.com/anthropics-internal-model-7-can-solve-complex-problems-without-showing-its-work/":
+        "Model 7: an internal model, not released",
+    "https://the-decoder.com/alibaba-says-its-new-ai-music-model-happyshrimp-2-0-can-copy-a-singers-voice-accent-and-all/":
+        "HappyShrimp 2.0: no page read says whether its weights can be downloaded; its price is per track, not per token",
+    "https://the-decoder.com/tencent-claims-hy4-1-flash-nearly-matches-deepseek-on-office-work-for-far-less/":
+        "same as Hy4.1 flash",
+    "https://the-decoder.com/gemini-helium-for-cyber-is-googles-latest-ai-model-for-cyber-defense/":
+        "Gemini Helium for cyber: added to the Gemini Helium launch post on 23 Dec; whether it is a separate model is unclear",
+    "https://the-decoder.com/nvidias-open-source-nano-code2video-agent-turns-code-into-editable-3d-scenes/":
+        "nano-code2video: an agent harness, not a model",
+    "https://pandaily.com/zhipu-ai-glm-5-4-open-weights-754b-loop-transformer": "same as GLM-5.4",
+    "https://openai.com/index/animating-worlds": "same as GPT-Ada",
+    "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/":
+        "NMR structure system: an agent system built on existing models, not a new model",
+    "https://pandaily.com/ant-group-inclusionai-agent-venus-multimodal-moe-agent-models-open-source":
+        "Agent-Venus: lab not on the watchlist",
+    "https://pandaily.com/modelbest-minicpm-o-5-5-native-full-duplex-omnimodal-agent":
+        "MiniCPM-o 5.5: lab not on the watchlist",
+    "https://pandaily.com/apus-reflex-4-decision-model-open-source-10-million-token-context":
+        "Reflex 4: lab not on the watchlist",
+    "https://pandaily.com/tensorworld-tensoraxiom-physics-foundation-model-industrial-simulation":
+        "TensorAxiom: lab not on the watchlist",
+    "https://pandaily.com/baai-braintoken-cross-species-multimodal-neuroscience-encoder-open-source":
+        "BrainToken: lab not on the watchlist",
+    "https://pandaily.com/phancy-phai-e1-4b-on-device-robot-planner-open-source":
+        "Phai-E1: lab not on the watchlist",
+    "https://pandaily.com/deepseek-search-api-image-search-text-image-region-queries":
+        "DeepSeek image search: a search API feature, not a model",
 }
 # the newest day every story was read for RELEASES and LEFT_OUT; the candidates start after it. The daily job moves
 # it on to the last day it checked, so stories that aren't model releases need no entry
-CHECKED_TO = "2026-12-18"
+CHECKED_TO = "2026-12-26"
 WINDOW = 3  # days a release has to be reported by a second outlet; a story is checked once they are over
 # a headline from another stream that may be a model release: a release word and a model (the word, weights, or a
 # name with a version number: "Grok 4.7", "Kimi K3", "GLM-5.3"), and not hardware, a product plan or a platform
