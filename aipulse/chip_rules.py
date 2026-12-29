@@ -140,6 +140,8 @@ ENTITY = (47, 35, 140, "2024-12-05", "https://www.federalregister.gov/documents/
 
 # stories checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT: dict[str, str] = {
+    "https://www.channelnewsasia.com/singapore/nvidia-megaspeed-charged-alleged-criminal-proceeds-6738441":
+        "can't read to check; headline is a criminal charge, not a rule",
     "https://w.media/us-moves-to-stop-chip-diversion-through-southeast-asia-and-brazil/": "same as US, 2026-11-16",
     "https://tecnoblog.net/noticias/eua-impoem-restricoes-ao-brasil-para-compra-de-chips-de-ia/":
         "same as US, 2026-11-16",
