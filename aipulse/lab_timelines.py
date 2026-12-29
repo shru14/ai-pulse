@@ -372,6 +372,32 @@ LEFT_OUT = {
         "A company's IPO, not a model price change",
     "https://siliconangle.com/2026/11/18/googles-latest-midtier-model-gemini-4-neon-is-three-times-faster-than-carbon-and-wins-on-some-metrics/":
         "A new model's launch, not a change to an existing model's price",
+    "https://the-decoder.com/ai-coding-agents-work-better-and-cheaper-when-you-fire-their-boss-microsoft-tests-suggest/":
+        "Research on agent set-ups, not a model price or place change",
+    "https://www.xataka.com/robotica-e-ia/programador-quiso-averiguar-que-claude-le-cerro-dos-cuentas-termino-descubriendo-como-anthropic-espiaba-a-sus-usuarios":
+        "Account closures and privacy, not a model price, place or pulled model",
+    "https://pandaily.com/baidu-tencent-alibaba-bytedance-pull-back-standalone-ai-agent-platforms":
+        "Agent apps and platforms scaled back, not a model taken away",
+    "https://www.databricks.com/blog/databricks-decisions-api-now-generally-available-28x-faster-and-10x-cheaper-frontier-llms":
+        "A product launch compared with other models, not a change to a model's price",
+    "https://www.engadget.com/2348587/muse-is-starting-to-roll-out-to-meta-smart-glasses/":
+        "An app on smart glasses, not a model reaching places",
+    "https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone/":
+        "An agent app reaching India, not a model",
+    "https://the-decoder.com/deepseeks-newest-model-beat-rivals-on-hacking-performance-and-price/":
+        "A new model's launch price, not a change",
+    "https://www.businesskorea.co.kr/news/articleView.html?idxno=283555":
+        "An agent app reaching South Korea, not a model",
+    "https://techcrunch.com/2026/12/09/as-google-launches-its-ai-agent-minis-metas-muse-comes-to-messenger/":
+        "An agent app coming to Messenger, not a model reaching places",
+    "https://www.xataka.com/robotica-e-ia/meta-lanza-espana-muse-su-agente-ia-gratuito-capaz-realizar-compras-gestionar-correos-reservar-viajes":
+        "An agent app launching in Spain, not a model",
+    "https://siliconangle.com/2026/12/08/meta-launches-muse-ember-1-1-with-major-efficiency-improvements/":
+        "A new model's launch, not a change to an existing model's price",
+    "https://www.together.ai/blog/kimi-k3-1-pro-api":
+        "A third-party host's pricing page, not the lab's own API price change",
+    "https://www.together.ai/blog/step-5-api":
+        "A third-party host's pricing page, not the lab's own API price change",
 }
 # the newest day every story was read for PRICES, PLACES and LEFT_OUT; the daily job moves it on
 CHECKED_TO = "2026-10-18"
