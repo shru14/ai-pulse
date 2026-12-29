@@ -411,6 +411,16 @@ LEFT_OUT = {
         "no new deal, only past ones mentioned",
     "https://www.xataka.com/robotica-e-ia/meta-lanza-espana-muse-su-agente-ia-gratuito-capaz-realizar-compras-gestionar-correos-reservar-viajes":
         "no company being bought",
+    "https://datacenterpost.com/salute-ceo-erich-sanchack-on-workforce-ai-ready-operations-and-the-t5-operations-acquisition/?utm_source=rss&utm_medium=rss&utm_campaign=salute-ceo-erich-sanchack-on-workforce-ai-ready-operations-and-the-t5-operations-acquisition":
+        "T5 Operations doesn't make AI",
+    "https://www.channelnewsasia.com/business/us-senator-warren-urges-doj-scrutiny-nvidias-13-billion-hugging-face-acquisition-6730741":
+        "can't read to check",
+    "https://olhardigital.com.br/2026/12/21/inteligencia-artificial/compra-da-hugging-face-pela-nvidia-preocupa-senadores-dos-eua/":
+        "same as Nvidia buying Hugging Face",
+    "https://www.404media.co/this-is-how-meta-planned-to-buy-and-destroy-millions-of-books-to-train-ai/":
+        "Buying books, not a company",
+    "https://datacenterpost.com/the-changing-b2b-buying-journey-is-forcing-companies-to-rethink-lead-generation/?utm_source=rss&utm_medium=rss&utm_campaign=the-changing-b2b-buying-journey-is-forcing-companies-to-rethink-lead-generation":
+        "No company bought",
 }
 
 # the newest day every story was read for the list above; the candidates start after it
