@@ -269,6 +269,12 @@ CHECKED: dict[str, dict] = {
              about="Finds that a model estimating age from speech, built on 2,928 people in five Latin American countries, "
                    "gives older-sounding ages for people with dementia than for healthy people, and the gap is linked to "
                    "markers of brain and biological ageing."),
+    "https://the-decoder.com/ai-agents-and-ai-assisted-peer-reviews-are-standardizing-statistical-methods-across-science/":
+        dict(paper="Converging Evidence for AI's Role in Reshaping Empirical Research Practices",
+             link="https://arxiv.org/abs/2612.31175", subject="people",
+             about="Finds that mentions of preregistration and of statistical methods such as Holm's correction surged in "
+                   "2026 preprints and peer reviews, most in those showing signs of AI use, and that AI agents in "
+                   "experiments favoured the same practices."),
 }
 
 # Stories from SINCE checked and left out, so `python -m aipulse press` doesn't list them again: not about one paper,
@@ -570,6 +576,14 @@ LEFT_OUT = {
     "https://www.xataka.com/espacio/crearon-gemelo-digital-james-webb-para-restar-brillo-estrellas-tecnicas-ia-ia",  # paper found (Nature, "Imaging exoplanets below the telescope stability limit") but it is a physics-based image method, which the story itself says is not AI
     "https://www.businesskorea.co.kr/news/articleView.html?idxno=284192",  # paper not found (a company-sponsored JACC study; the story gives no title, authors or link)
     "https://www.sciencedaily.com/releases/2026/12/261215225746.htm",  # more than one paper (the story lists two papers in two journals)
+    "https://incidentdatabase.ai/cite/1914",  # an incident report, no paper
+    "https://olhardigital.com.br/2026/12/26/medicina-e-saude/chatbots-podem-abandonar-conselhos-medicos-seguros-para-agradar-usuarios-entenda/",  # can't read to check: the paper (Science, DOI 10.1126/science.ael6556) refuses us (403), so its abstract can't be read
+    "https://the-decoder.com/ai-agents-still-struggle-to-turn-meeting-videos-into-finished-file-edits-study-shows/",  # paper not found (the story's paid part isn't readable and names no title or link)
+    "https://the-decoder.com/ai-generated-more-than-100000-fake-citations-in-scientific-papers-last-year-and-peer-review-missed-nearly-half/",  # can't read to check: the paper (Nature, s41586-026-11457-9) is behind a login, so its abstract can't be read
+    "https://the-decoder.com/ai-models-think-gpt-6-2-astra-is-hilarious-humans-dont/",  # a company blog post (Mercor) is the only source linked, no paper
+    "https://the-decoder.com/dont-push-chatgpt-and-other-chatbots-too-hard-on-medical-advice-study-warns/",  # can't read to check: the paper (Science, DOI 10.1126/science.ael6556) refuses us (403), so its abstract can't be read
+    "https://the-decoder.com/your-job-is-safe-for-now-only-because-ai-is-still-terrible-at-working-together-deepmind-researchers-say/",  # paper not found (the story names no title or link in the part we can read)
+    "https://www.xataka.com/seguridad/madrid-tiene-plan-878-millones-euros-para-digitalizar-su-administracion-ia-papeleo-escudo-ciberataques",  # a news story on a government plan, no paper
 }
 
 # a headline (or the start of its summary) that may report on a paper
