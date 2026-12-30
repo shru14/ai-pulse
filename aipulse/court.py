@@ -291,6 +291,11 @@ CASES: list[dict] = [
          about="Footage from the glasses reviewed by contract workers",
          steps=[("https://techcrunch.com/2026/03/05/meta-sued-over-ai-smartglasses-privacy-concerns-after-workers-reviewed-nudity-sex-and-other-footage/",
                  "filed", "Sued")]),
+    dict(kind="privacy", by="Dutch foundations Offlimits and Firewall, and the consumer group Consumentenbond",
+         sued="Meta", where="Netherlands", filed="", about="Recordings of people made by Meta's AI glasses",
+         steps=[("https://the-decoder.com/dutch-court-orders-meta-to-stop-selling-its-ai-smart-glasses-immediately/",
+                 "early", "An Amsterdam court ordered Meta to stop selling the glasses in the Netherlands and to stop "
+                 "processing recordings of people there, but rejected two other requests")]),
     dict(kind="privacy", by="Perplexity users", sued="Perplexity", where="US", filed="2026-04",
          about="Personal data from chats shared with Meta and Google",
          steps=[("https://the-decoder.com/perplexity-ai-sued-over-alleged-data-sharing-with-meta-and-google/", "filed",
