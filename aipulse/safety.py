@@ -82,6 +82,40 @@ def maker(model: str) -> tuple[str, str]:
 
 # Every document the page shows, read by hand on the publisher's own pages. Checked 15 Oct 2026.
 DOCS: list[dict] = [
+    dict(date='2026-12-23', by='Frontier Model Forum', kind='framework',
+         title='Assurance for Frontier AI: An Overview of Key Concepts and Functions',
+         url='https://www.frontiermodelforum.org/assurance-for-frontier-ai-an-overview-of-key-concepts-and-functions/',
+         original='https://www.frontiermodelforum.org/uploads/2026/12/PDF-FMF-Issue-Brief-Assurance-for-Frontier-AI_-An-Overview-of-Key-Concepts-and-Functions-2.pdf',
+         models=(), risks=(),
+         abstract=('As frontier AI capabilities advance, industry, government and the broader '
+                   'public need a principled way of understanding the confidence levels ascribed '
+                   'to the safety and security of frontier models and systems. AI assurance helps '
+                   'meet that need by enabling well-founded confidence in conclusions about safety'
+                   ' and security. To be most effective, these conclusions should be grounded in '
+                   'evidence and be clear about their limits. From testing and evaluation to '
+                   'assessment and auditing, the activities underlying assurance play '
+                   'complementary roles in supporting well-founded confidence. Several recent AI '
+                   'safety initiatives aim to foster a more robust AI assurance ecosystem. The '
+                   'White House Accord on Super Intelligence, for instance, includes commitments '
+                   'on evaluations or auditing, while a number of efforts at the state and '
+                   'international level encourage, and in some cases require, specific assurance '
+                   'activities. Many of these efforts draw on experiences from related fields such'
+                   ' as aviation safety and financial auditing. However, developing a comparable '
+                   'ecosystem for frontier AI requires not only drawing on established assurance '
+                   'practices, but addressing technical challenges specific to AI. …')),
+    dict(date='2026-12-23', by='OpenAI', kind='card',
+         title='Sound System Card',
+         url='https://deploymentsafety.openai.com/sound',
+         original='https://deploymentsafety.openai.com/sound/sound.pdf',
+         models=(), risks=('harm',),
+         abstract=('We’re bringing high-fidelity sound generation to ChatGPT and Codex so people '
+                   'can create sound effects, ambience, instrumental music and speech for their '
+                   'games, videos and animations. These capabilities are powered by a new model '
+                   'trained specifically to generate audio from text. People can describe what '
+                   'they want to hear, including how something should sound and when individual '
+                   'sounds should occur. The model generates new audio from text and does not '
+                   'support editing existing audio recordings. Sound generation is available in '
+                   'ChatGPT and Codex on paid plans, starting with Go and above.')),
     dict(date='2026-12-18', by='OpenAI', kind='card',
          title='GPT-Live-1.2 system card',
          url='https://deploymentsafety.openai.com/gpt-live-1-2',
@@ -1944,6 +1978,7 @@ LEFT_OUT: set[str] = {
     'https://www.anthropic.com/research/claude-electronics-design',  # capability showcase (Claude designing electronics), not a safety evaluation
     'https://www.anthropic.com/research/claude-black-hole-physics',  # science results (Claude on black-hole physics), not a safety document
     'https://the-decoder.com/anthropic-rejects-uk-parliaments-second-request-for-unredacted-ai-safety-report/',  # news about METR's 5 November report on Anthropic's AI R&D acceleration, already in DOCS
+    'https://siliconangle.com/2026/12/23/ai-safety-report-reveals-new-details-about-anthropics-internal-agent-swarms/',  # news about METR's 22 December independent assessment of misalignment in Anthropic models
 }
 
 # a story that may be a safety document: from a publisher the hub reads, or a headline naming one
