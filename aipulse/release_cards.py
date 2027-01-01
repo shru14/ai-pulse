@@ -1321,10 +1321,22 @@ LEFT_OUT = {
         "same as GPT-Ada",
     "https://aws.amazon.com/blogs/machine-learning/introducing-claude-opus-5-6-and-claude-sonnet-5-6-on-aws/":
         "same as Claude Opus 5.6 and Claude Sonnet 5.6",
+    "http://www.bernama.com/en/news.php?id=2653106": "same as GPT-6.3 Astra",
+    "https://pandaily.com/tencent-hunyuan-hypa-physical-agent-hy4-hypa-robot-control":
+        "Hypa: an agent framework; its Hy4-Hypa model has no published weights or page",
+    "https://www.marktechpost.com/2026/12/29/telegram-tinyasr-apache-2-on-device-speech-recognition/":
+        "TinyASR: lab not on the watchlist",
+    "https://pandaily.com/ant-digital-technologies-dt-ocr-1-0-document-parsing-model":
+        "DT-OCR-1.0: lab not on the watchlist",
+    "https://huggingface.co/openbmb/MiniCPM-o-5_5": "MiniCPM-o-5_5: lab not on the watchlist",
+    "https://pandaily.com/dexmal-open-sources-dm1-flash-5b-embodied-foundation-model":
+        "DM1-Flash: lab not on the watchlist",
+    "https://www.marktechpost.com/2026/12/27/cybertofue-superintelligence-1-release/":
+        "Superintelligence 1: lab not on the watchlist",
 }
 # the newest day every story was read for RELEASES and LEFT_OUT; the candidates start after it. The daily job moves
 # it on to the last day it checked, so stories that aren't model releases need no entry
-CHECKED_TO = "2026-12-26"
+CHECKED_TO = "2026-12-29"
 WINDOW = 3  # days a release has to be reported by a second outlet; a story is checked once they are over
 # a headline from another stream that may be a model release: a release word and a model (the word, weights, or a
 # name with a version number: "Grok 4.7", "Kimi K3", "GLM-5.3"), and not hardware, a product plan or a platform
