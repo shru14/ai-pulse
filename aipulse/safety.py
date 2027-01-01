@@ -82,6 +82,25 @@ def maker(model: str) -> tuple[str, str]:
 
 # Every document the page shows, read by hand on the publisher's own pages. Checked 15 Oct 2026.
 DOCS: list[dict] = [
+    dict(date='2026-12-22', by='METR', kind='eval',
+         title='Independent Assessment of Anthropic’s Agent Control and Monitoring Systems',
+         url='https://metr.org/blog/2026-12-22-anthropic-control-assessment/',
+         original='https://metr.org/anthropic-control-assessment-dec-2026.pdf',
+         models=('Claude Opus 5.6', 'Claude Mythos 5.2'),
+         risks=('control', 'misalign', 'tamper'),
+         abstract=('Between October 8 and December 11, 2026, two METR researchers were embedded at Anthropic to assess '
+                   'whether internal agents could get away with serious harm without being stopped by Anthropic’s '
+                   'security and oversight measures. We had access to a wide variety of internal data, including '
+                   'hundreds of millions of agent transcripts, a large fraction of the internal codebase and Slack, many '
+                   'internal documents, and interviews with over a dozen staff members. We also had the ability to '
+                   'inject attack trajectories into Anthropic’s production end-to-end monitoring pipeline. We relied '
+                   'heavily on this level of access, which was critical for our assessment. During the assessment '
+                   'period, there were many relatively simple ways for Anthropic’s widely-deployed internal agents to, '
+                   'if they tried, subvert their monitoring and oversight systems and set up rogue internal deployments '
+                   '(RIDs): unmonitored agents with broad access to internal systems. Additionally, we found that '
+                   'Anthropic’s primary asynchronous agent monitoring system would likely fail to catch well-executed '
+                   'attempts to create these RIDs, although more poorly executed attacks seem likely to have been '
+                   'detected. …')),
     dict(date='2026-12-18', by='OpenAI', kind='card',
          title='GPT-Live-1.2 system card',
          url='https://deploymentsafety.openai.com/gpt-live-1-2',
@@ -1944,6 +1963,9 @@ LEFT_OUT: set[str] = {
     'https://www.anthropic.com/research/claude-electronics-design',  # capability showcase (Claude designing electronics), not a safety evaluation
     'https://www.anthropic.com/research/claude-black-hole-physics',  # science results (Claude on black-hole physics), not a safety document
     'https://the-decoder.com/anthropic-rejects-uk-parliaments-second-request-for-unredacted-ai-safety-report/',  # news about METR's 5 November report on Anthropic's AI R&D acceleration, already in DOCS
+    'https://siliconangle.com/2026/12/23/ai-safety-report-reveals-new-details-about-anthropics-internal-agent-swarms/',  # news about METR's Independent Assessment of Anthropic's Agent Control and Monitoring Systems, which is in DOCS
+    'https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/',  # product and defence announcement (Google DeepMind's security oversight agent) with an early assessment, not a system card, model evaluation or framework
+    'https://www.aisi.gov.uk/research/small-fine-tuned-language-models-can-be-used-to-infer-hidden-personal-information-from-people',  # research on what small fine-tuned models can infer about people, not a safety evaluation of frontier models or a framework
 }
 
 # a story that may be a safety document: from a publisher the hub reads, or a headline naming one
