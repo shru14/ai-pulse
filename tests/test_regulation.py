@@ -160,7 +160,11 @@ def test_bill_card_moves_up_when_it_advances_and_collects_news(tmp_path):
 def test_congress_sync_carries_on_where_it_stopped(tmp_path, monkeypatch):
     monkeypatch.setenv("CONGRESS_API_KEY", "test-key")
     import json
+    from datetime import date
     from aipulse import bills
+    from aipulse.bills import us
+    assert [us._current_congress(date(*d)) for d in ((2026, 12, 31), (2027, 1, 2), (2027, 1, 3), (2028, 1, 1))] == [119, 119, 120, 120]
+    monkeypatch.setattr(us, "_current_congress", lambda today: 119)
     monkeypatch.setattr(bills.time, "sleep", lambda s: None)
     seen = []
     def fetch(url):
