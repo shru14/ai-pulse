@@ -411,6 +411,10 @@ LEFT_OUT = {
         "no new deal, only past ones mentioned",
     "https://www.xataka.com/robotica-e-ia/meta-lanza-espana-muse-su-agente-ia-gratuito-capaz-realizar-compras-gestionar-correos-reservar-viajes":
         "no company being bought",
+    "https://siliconangle.com/2026/12/31/the-faa-secures-the-option-to-buy-potential-10-stake-in-ai-startup-air-space-intelligence/":
+        "an option to buy a stake, not a buyout",
+    "https://www.thelec.net/news/articleView.html?idxno=16262":
+        "Robotec.ai doesn't make AI (story doesn't say so) and AMD isn't an AI lab",
 }
 
 # the newest day every story was read for the list above; the candidates start after it
