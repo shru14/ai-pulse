@@ -37,7 +37,7 @@ def _no_day(text: str) -> str:
 
 def no_history(case: dict) -> list[dict]:
     """Lifecycle from a case's steps: put forward (FREMSATT), then the Storting's decision once it's dealt with, as
-    its short decision says: "Stortinget vedtok …" (adopted) or "Forslaget ble ikke vedtatt" (not adopted)."""
+    its short decision says: "Stortinget vedtok …" (adopted) or "Forslaget ble ikke vedtatt" (not adopted, dated by its vote)."""
     events = [(h.get("id") or "", _no_day(h.get("dato")))
               for step in (case.get("saksgang") or {}).get("saksgang_steg_liste") or []
               for h in step.get("saksgang_hendelse_liste") or []]
@@ -48,10 +48,12 @@ def no_history(case: dict) -> list[dict]:
     reached = {"introduced": {"date": start, "stage": "introduced", "text": "Put forward in the Storting"}}
     if case.get("ferdigbehandlet"):
         said = f"{case.get('kortvedtak') or ''} {case.get('vedtakstekst') or ''}"
-        adopted = not re.search(r"ikke vedtatt|bifalles ikke|vedlegges protokollen", said) and (
+        # a members' proposal dealt with alongside a law: the law passed, "men ingen av forslagene ble vedtatt"
+        adopted = not re.search(r"ikke vedtatt|ingen av forslagene (?:ble|er) vedtatt|bifalles ikke|vedlegges protokollen", said) and (
             re.search(r"\bvedtok\b|\bhar vedtatt\b", said) or "Lovvedtak" in (case.get("henvisning") or ""))  # a law decision
         stage = "passed_legislature" if adopted else "vetoed"
-        reached[stage] = {"date": days[-1], "stage": stage,
+        voted = sorted(d for e, d in events if e == "VOT" and d)  # a law's second reading comes after the vote
+        reached[stage] = {"date": days[-1] if adopted or not voted else voted[-1], "stage": stage,
                           "text": "Adopted by the Storting" if adopted else "Not adopted by the Storting"}
     return sorted(reached.values(), key=lambda h: (h["date"], (STAGES + ENDED).index(h["stage"])))
 

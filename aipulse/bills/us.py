@@ -110,8 +110,9 @@ def _us_remember_context(conn, bill_key: str, congress, kind, number, key, fetch
 
 
 def _current_congress(today: date) -> int:
-    """The 119th Congress runs 2025-2026; a new one starts every odd year."""
-    return (today.year - 1789) // 2 + 1
+    """The 119th Congress runs 2025-2026; a new one starts on 3 January of every odd year."""
+    year = today.year - 1 if (today.month, today.day) < (1, 3) else today.year
+    return (year - 1789) // 2 + 1
 
 
 def sync_congress(conn, fetcher=feeds.fetch, since: datetime | None = None, max_pages: int = 40,

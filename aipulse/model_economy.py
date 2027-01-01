@@ -66,6 +66,7 @@ LEFT_OUT = {
     "GPT-6.3 Astra": "Earlier model (GPT-6.2 Astra) has no single Release cards price; pairing held for approval",
     "Gemini 3.5 Flash-Lite": "No earlier model in its line",
     "GPT-Image-2.6 Flare and Sunburst": "Earlier model's launch price not found",
+    "Gemini Titanium": "No earlier model in its line",
 }
 FROM = "2026-01-01"  # How long before you must switch counts shutdowns from this day
 SHOWN = 10  # model rows shown before "Show all"

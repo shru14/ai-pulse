@@ -160,7 +160,11 @@ def test_bill_card_moves_up_when_it_advances_and_collects_news(tmp_path):
 def test_congress_sync_carries_on_where_it_stopped(tmp_path, monkeypatch):
     monkeypatch.setenv("CONGRESS_API_KEY", "test-key")
     import json
+    from datetime import date
     from aipulse import bills
+    from aipulse.bills import us
+    assert [us._current_congress(date(*d)) for d in ((2026, 12, 31), (2027, 1, 2), (2027, 1, 3), (2028, 1, 1))] == [119, 119, 120, 120]
+    monkeypatch.setattr(us, "_current_congress", lambda today: 119)
     monkeypatch.setattr(bills.time, "sleep", lambda s: None)
     seen = []
     def fetch(url):
@@ -569,6 +573,13 @@ def test_each_place_keeps_its_data_protection_law_not_every_privacy_bill(tmp_pat
             "saksgang": {"saksgang_steg_liste": [{"saksgang_hendelse_liste": [{"id": "FREMSATT", "dato": "07.09.2018"},
                                                                                {"id": "X", "dato": "20.12.2018"}]}]}}
     assert bills.no_history(case)[-1]["stage"] == "passed_legislature"
+    # a members' proposal dealt with alongside a law that passed: not adopted, on the day of the vote (December 2026)
+    beside = {"ferdigbehandlet": True, "henvisning": "Dokument 8:249 S (2025-2026), Innst. 31 L (2026-2027), Lovvedtak 2 (2026-2027)",
+              "kortvedtak": "Stortinget har vedtatt endringer i åndsverkloven. I samme innstilling ble et representantforslag "
+                            "behandlet, men ingen av forslagene ble vedtatt.",
+              "saksgang": {"saksgang_steg_liste": [{"saksgang_hendelse_liste": [
+                  {"id": "FREMSATT", "dato": "26.03.2026"}, {"id": "BEHS", "dato": "01.12.2026"}, {"id": "VOT", "dato": "24.11.2026"}]}]}}
+    assert [(h["stage"], h["date"]) for h in bills.no_history(beside)] == [("introduced", "2026-03-26"), ("vetoed", "2026-11-24")]
     swiss = {"BusinessTypeName": "Geschäft des Bundesrates", "BusinessStatusText": "Erledigt",
              "SubmissionDate": "/Date(1505433600000)/", "BusinessStatusDate": "/Date(1600992000000)/"}
     assert [h["stage"] for h in bills.ch_history(swiss)] == ["introduced", "passed_legislature"]
