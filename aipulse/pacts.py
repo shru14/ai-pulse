@@ -186,6 +186,13 @@ ORDERS = [
 ]
 # stories checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT = {
+    "https://olhardigital.com.br/2026/12/30/seguranca/fbi-investiga-roubo-de-codigo-de-dois-modelos-de-ia-do-google-"
+    "diz-site/":
+        "FBI inquiry into the theft of Google's AI model code only reported by a site; the FBI neither confirmed nor "
+        "denied it",
+    "https://aws.amazon.com/blogs/machine-learning/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-"
+    "aws-transform/":
+        "An AWS product blog; no government action (can't read to check the body)",
     "https://focustaiwan.tw/business/202611090006":
         "Nvidia's own board probe of its CEO; no government action on a company",
     "https://www.dawn.com/news/2043245/nvidia-probes-whether-ceo-huang-was-target-of-foreign-spying-as-he-admits-"
