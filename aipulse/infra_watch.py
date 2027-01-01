@@ -164,6 +164,7 @@ BUILDS: list[tuple[str, ...]] = [
     ("https://w.media/edgeconnex-commits-e3-billion-to-data-center-project-in-vaasa-finland/", "EdgeConneX", "Finland", "Vaasa", "", "€3bn (US$ 3.26bn)", "building"),
     ("https://w.media/cdc-moves-to-take-over-hyperdcs-480mw-moorabool-data-centre-proposal/", "CDC Data Centres, taking over HyperDC's proposal", "Australia", "Moorabool, near Geelong, Victoria", "480 MW", "", "announced"),
     ("https://w.media/resolven-targets-1-05-gw-with-first-data-center-in-telangana/", "Resolven", "India", "Telangana", "1.05 GW", "", "announced"),
+    ("https://www.businesskorea.co.kr/news/articleView.html?idxno=285017", "Sirius Geumseong PFV, with Daewoo E&C as builder", "South Korea", "North Cheonan, Cheonan", "80 MW", "650 billion won (approx. $486.2 million) contract", "announced"),
 ]
 
 # Power: a deal or plan to power data centres. (story, who, power from, what it powers, size, status)
@@ -201,6 +202,7 @@ POWER: list[tuple[str, ...]] = [
     ("https://w.media/amazon-secures-114-mw-renewable-energy-supply-for-malaysian-data-centers/", "Solarvest, for Amazon Data Services Malaysia", "renewable", "Amazon's data centre in Negeri Sembilan, Malaysia; solar with batteries on a 20-year power purchase agreement, some conditions still to be met", "114 MW", "signed"),
     ("https://w.media/datagrid-signs-transpower-agreement-for-360mva-grid-connection/", "Transpower, for Datagrid", "notstated", "A new grid substation for Datagrid's planned 300 MW campus at Makarewa, Southland, New Zealand; a signed development agreement, substation still to be built", "360 MVA", "signed"),
     ("https://w.media/airtrunk-and-european-energy-progress-650-mw-of-proposed-renewables/", "European Energy Australia, for AirTrunk", "renewable", "AirTrunk's planned MEL3 data centre campus in Melbourne, Australia; an exclusivity agreement for renewable generation and batteries in Victoria, final negotiations and approvals still to come", "400 MW of renewables and 250 MW of batteries", "planned"),
+    ("https://www.powermag.com/nrg-energys-first-bring-your-own-power-gas-fired-plant-to-supply-ai-hyperscaler-in-texas/", "NRG Energy, for an unnamed hyperscaler", "gas", "A gas-fired power plant near Donie, Freestone County, Texas, US, under a long-term power purchase agreement", "1.2 GW", "signed"),
 ]
 
 # Decisions on data centres by governments, councils, courts and grid operators; calls, protests and proposals aren't
@@ -391,6 +393,7 @@ LEFT_OUT: set[str] = {
     "https://www.foodandwaterwatch.org/press/2026/12/07/180-groups-to-congress-reject-egregious-data-center-loophole-amendment-to-baaja/",  # groups' call to Congress; no decision
     "https://www.datacenterknowledge.com/edge-data-centers/spacex-approval-boosts-the-push-for-orbital-data-centers",  # computing in orbit, not a data centre on the ground; same as the FCC story left out
     "https://www.foodandwaterwatch.org/press/2026/12/16/east-fishkill-community-leaders-call-on-the-planning-board-to-reject-massive-data-center-proposal/",  # protest and call to reject; no decision made
+    "https://www.engadget.com/2361524/fcc-grants-second-approval-orbital-ai-data-center/",  # satellites in orbit (Starcloud), not a data centre on the ground; same kind as the FCC story above
 }
 
 # a headline that may be a build (a size or an amount beside a data centre), a power deal, or a decision
