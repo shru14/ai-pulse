@@ -432,6 +432,39 @@ RELEASES = [
     ("2026-12-22", "Nvidia", "Nemotron-Labs-Dory2.0-4B", "Open", "", "OpenMDW-1.1", "", "", False, "",
      "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
      "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16"),
+    ("2026-12-12", "DeepSeek", "DeepSeek V4.1 Flash 1214", "Open", "", "MIT", "", "", False, "",
+     "https://api-docs.deepseek.com/news/news261214", "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"),
+    ("2026-12-16", "Google", "Gemini Titanium", "Closed", "Gated access", "", "", "", False, "$6 / $30",
+     "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/", ""),
+    ("2026-12-16", "Google", "EmbeddingGemma for Biomedicine", "Open", "Gated access",
+     "Health AI Developer Foundations Terms of Use", "No use that would make Google a medical device maker", "", False, "",
+     "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+     "https://huggingface.co/google/embeddinggemma-biomed"),
+    ("2026-12-16", "Google", "Gemini Live 1 and Gemini Live Duplex 1", "Closed", "", "", "", "", False, "",
+     "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/", ""),
+    ("2026-12-17", "Meta", "Muse Realtime Voice", "Closed", "", "", "", "", False, "",
+     "https://research.meta.ai/blog/muse-realtime-voice", ""),
+    ("2026-12-17", "Mistral", "Mistral 5 Nano and Flash", "Open", "Preview", "Mistral 5 Ecosystem Open-Weight License",
+     "Model-as-a-Service businesses, and organizations with over $1B revenue in 12 months, need a separate commercial licence from Mistral",
+     "", False, "Flash $0.21 / $0.60; Nano $0.105 / $0.30",
+     "https://mistral.ai/news/mistral-5/", "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"),
+    ("2026-12-18", "Meta", "Muse Glimmer 1.5", "Open", "", "Apache-2.0", "", "", False, "",
+     "https://research.meta.ai/blog/muse-glimmer-1-5",
+     "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"),
+    ("2026-12-21", "OpenAI", "GPT-6.2 Cyber", "Closed", "Limited group of Daybreak Red customers", "", "", "", False, "",
+     "https://openai.com/index/introducing-gpt-6-2-cyber", ""),
+    ("2026-12-21", "Anthropic", "Claude Opus 5.6", "Closed", "", "", "", "", False, "$4 / $20",
+     "https://www.anthropic.com/claude-opus-5-6", ""),
+    ("2026-12-21", "Anthropic", "Claude Sonnet 5.6", "Closed", "", "", "", "", False, "$2 / $10",
+     "https://www.anthropic.com/claude-sonnet-5-6", ""),
+    ("2026-12-21", "OpenAI", "GPT-Ada", "Closed", "Invitation-only preview for selected organizations", "", "", "", False, "",
+     "https://openai.com/index/voyager/", ""),
+    ("2026-12-22", "Moonshot", "Kimi K3.2 Flash", "Closed", "Weights and API promised in the coming weeks", "", "", "", False, "",
+     "https://www.kimi.ai/blog/kimi-k3-2-flash", ""),
+    ("2026-12-22", "Tencent", "Hy4.1 flash", "Open", "", "Tencent Hy License, Version 1.0", "API businesses over $50M a year, or products over 100M monthly users, need a separate licence", "", False, "",
+     "https://huggingface.co/tencent/Hy4.1-flash", "https://huggingface.co/tencent/Hy4.1-flash"),
+    ("2026-12-24", "Meta", "Stem Fission", "Open", "", "MIT", "", "", False, "",
+     "https://huggingface.co/facebook/stem-fission", "https://huggingface.co/facebook/stem-fission"),
 ]
 # what each release is for, from its story: "General" reads and writes text (images or audio too, for some);
 # the rest do one job. The adoption planner lists a model only for the jobs its kind can do
@@ -545,6 +578,20 @@ KIND = {
     "Gemini Helium": "General",
     "GPT-Live-1.2": "Voice",
     "Nemotron-Labs-Dory2.0-4B": "General",
+    "DeepSeek V4.1 Flash 1214": "General",
+    "Gemini Titanium": "Cyber",
+    "EmbeddingGemma for Biomedicine": "Search and embeddings",
+    "Gemini Live 1 and Gemini Live Duplex 1": "Voice",
+    "Muse Realtime Voice": "Voice",
+    "Mistral 5 Nano and Flash": "General",
+    "Muse Glimmer 1.5": "General",
+    "GPT-6.2 Cyber": "Cyber",
+    "Kimi K3.2 Flash": "General",
+    "Hy4.1 flash": "General",
+    "Claude Opus 5.6": "General",
+    "Claude Sonnet 5.6": "General",
+    "GPT-Ada": "General",
+    "Stem Fission": "Music",
 }
 # the lab's first document with safety test results for a release (a system card, a safety report, a launch post that
 # gives results, or a model card or technical report with a safety section that gives them): model -> (its day, its link, a note). A model missing
@@ -623,6 +670,16 @@ SAFETY = {
                             "Launch post gives no test results for it"),
     "Gemini Helium": ("2026-12-18", "https://deepmind.google/models/model-cards/gemini-helium/", "In its model card"),
     "GPT-Live-1.2": ("2026-12-18", "https://deploymentsafety.openai.com/gpt-live-1-2", ""),
+    "Gemini Titanium": ("2026-12-16", "https://storage.googleapis.com/deepmind-media/gemini/gemini_titanium_safety_report.pdf",
+                        "In its safety and security report"),
+    "Gemini Live 1 and Gemini Live Duplex 1": ("", "https://deepmind.google/models/model-cards/gemini-live-1",
+                                               "Model cards give no test results for them"),
+    "Mistral 5 Nano and Flash": ("2026-12-17", "https://mistral.ai/news/mistral-5/", "In the launch post"),
+    "Muse Glimmer 1.5": ("2026-12-18", "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B", "In its model card"),
+    "GPT-6.2 Cyber": ("2026-12-21", "https://deploymentsafety.openai.com/gpt-6-2-cyber", ""),
+    "Claude Opus 5.6": ("2026-12-21", "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card", ""),
+    "Claude Sonnet 5.6": ("2026-12-21", "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card", ""),
+    "GPT-Ada": ("2026-12-21", "https://deploymentsafety.openai.com/gpt-ada", "An addendum to the GPT-6.3 Astra card"),
 }
 # release stories checked by hand and left out, with why, so they aren't checked again
 LEFT_OUT = {
@@ -1176,6 +1233,94 @@ LEFT_OUT = {
         "Phai-E1: lab not on the watchlist",
     "https://pandaily.com/deepseek-search-api-image-search-text-image-region-queries":
         "DeepSeek image search: a search API feature, not a model",
+    "https://huggingface.co/blog/qwen4": "same as Qwen4-35B-A3B",
+    "https://www.together.ai/blog/step-5-api": "Step 5: weights, licence and StepFun's own launch price not confirmed",
+    "https://the-decoder.com/minimax-m4-ties-kimi-k3-1-pro-as-the-top-open-chinese-ai-model-while-cutting-task-costs-by-more-than-half/": 
+        "same as MiniMax M4",
+    "https://pandaily.com/modelbest-openbmb-minicpm5-15b-a2-5b-on-device": 
+        "MiniCPM5-15B-A2.5B: lab not on the watchlist",
+    "https://huggingface.co/CohereLabs/cohere-transcribe-2.0": "cohere-transcribe-2.0: lab not on the watchlist",
+    "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy": "Ideogram-4.6-dev-Comfy: lab not on the watchlist",
+    "https://cohere.com/blog/transcribe-2": "Cohere Transcribe 2: lab not on the watchlist",
+    "https://the-decoder.com/molmo-3-brings-open-source-3d-spatial-understanding-to-compact-vision-models/": 
+        "Molmo 3: lab not on the watchlist",
+    "https://pandaily.com/aixcoder-aixdecision-4b-open-source-software-engineering-decision-model": 
+        "aiXdecision-4B: lab not on the watchlist",
+    "https://pandaily.com/unitree-robotskills-open-source-robot-skill-library": 
+        "RobotSkills: lab not on the watchlist, and a skill library, not a model",
+    "https://pandaily.com/shanghai-innovation-institute-openeta-eta0-27b-embodied-agent-model": 
+        "ETA0-27B: lab not on the watchlist",
+    "https://pandaily.com/peking-university-dagroup-pyrua-coder-1-0-robot-use-agent": 
+        "PyRUA-Coder 1.0: lab not on the watchlist",
+    "https://www.marktechpost.com/2026/12/13/aleph-alpha-bienenelfe-mini-moe-model/": 
+        "Bienenelfe-Mini: story could not be read (HTTP 403), facts unchecked; look again if Aleph Alpha's own page appears",
+    "https://www.marktechpost.com/2026/12/12/cloudflare-clef-2-decision-model-workers-ai/": 
+        "Clef 2: story could not be read (HTTP 403), facts unchecked; earlier Clef was built on another lab's model",
+    "https://cohere.com/blog/parse-5-1": "Parse 5.1: lab not on the watchlist",
+    "https://docs.perplexity.ai/changelog?entry=perplexity-hydra-1-flash-on-the-agent-api-and-orchestrator-api#perplexity-hydra-1-flash-on-the-agent-api-and-orchestrator-api": 
+        "Hydra 1 Flash: lab not on the watchlist",
+    "https://elevenlabs.io/blog/voice-design-v4": "Voice Design v4: lab not on the watchlist",
+    "https://pandaily.com/fingpt-v3-flash-preview-financial-foundation-model-quantitative-research": 
+        "FinGPT v3 Flash: lab not on the watchlist",
+    "https://www.marktechpost.com/2026/12/15/base-labs-nibbling-inkling-2-small-post-trained-model/": 
+        "Nibbling: lab not on the watchlist, and built on another lab's model",
+    "https://siliconangle.com/2026/12/16/british-ai-firm-macrocosmos-trains-30b-parameter-model-using-only-off-peak-gpu-capacity/": 
+        "Macrocosmos 30B: lab not on the watchlist",
+    "https://olhardigital.com.br/2026/12/16/inteligencia-artificial/nvidia-lanca-modelo-de-ia-que-toma-decisoes-sem-precisar-escrever-textos/": 
+        "same as Nemotron 3.5 Decision",
+    "https://pandaily.com/alibaba-open-sources-qwenpaw-data-2-0-enterprise-analytics-agent": 
+        "QwenPaw-Data 2.0 is an agent system, not a model",
+    "https://elevenlabs.io/blog/eleven-lipsync": "Eleven Lipsync: lab not on the watchlist",
+    "https://stability.ai/news-updates/introducing-stable-audio-signature-models": 
+        "Stable Audio Signature Models: lab not on the watchlist",
+    "https://www.marktechpost.com/2026/12/17/typesafe-ai-jev-1-16-decision-model-long-term-support/": 
+        "Jev 1.16: lab not on the watchlist",
+    "https://www.marktechpost.com/2026/12/16/perplexity-guardian-1-decider-security-detection-model/": 
+        "Guardian 1 Decider: lab not on the watchlist",
+    "https://huggingface.co/blog/allenai/molmo3-vllm": "Molmo 3: lab not on the watchlist",
+    "https://pandaily.com/alibaba-happywan-4k-hdr-video-generation-modes": 
+        "HappyWan 4K modes: new modes of HappyWan, which is left out (weights, licence not confirmed)",
+    "https://pandaily.com/tencent-hunyuan-hy-image-3-5-agentic-image-generation": 
+        "Hy Image3.5: no page read says whether its weights can be downloaded, and no licence is named",
+    "https://www.marktechpost.com/2026/12/15/alibaba-openguardrail-ai-agent-guardrails/": 
+        "OpenGuardrail: a guardrail tool on GitHub with no model weights",
+    "https://nairametrics.com/2026/12/19/dataphyte-launches-kolabit-to-help-african-publishers-track-ai-content-scraping/": 
+        "KolaBit: a tool, not a model",
+    "https://www.marktechpost.com/2026/12/19/inworld-realtime-stt-1-5-speech-to-text/": 
+        "Realtime STT-1.5: lab not on the watchlist",
+    "https://the-decoder.com/anthropic-to-block-claude-users-from-ai-pretraining-research-while-exempting-its-own-labs/": 
+        "Anthropic usage policy: not a model release",
+    "https://pandaily.com/x-humanoid-unveils-wheeled-humanoid-robot-embodied-ai-stack": 
+        "X-Humanoid models: lab not on the watchlist",
+    "https://pandaily.com/unitree-open-sources-unifolm-wbt-dataset-v3-humanoid-manipulation": 
+        "UnifoLM-WBT-Dataset V3.0: a dataset, not a model; lab not on the watchlist",
+    "https://pandaily.com/deepseek-open-sources-3fs-vnext-storage-architecture-system-paper": 
+        "3FS vnext: a storage system, not a model",
+    "https://siliconangle.com/2026/12/18/foundation-friday-google-openai-and-meta-release-new-ai-models/": 
+        "same as Gemini Helium, GPT-Live-1.2 and Muse Glimmer 1.5",
+    "https://pandaily.com/nanjing-university-mig-miniskydive-open-source-real-time-desktop-agent": 
+        "MiniSkydive: lab not on the watchlist",
+    "https://pandaily.com/taichuai-zdtaichu5-1-4b-multimodal-embodied-foundation-model-open-source": 
+        "ZDTaichu5.1-4B: lab not on the watchlist",
+    "https://www.marktechpost.com/2026/12/20/prime-intellect-intellect-4-release/": "INTELLECT-4: lab not on the watchlist",
+    "https://pandaily.com/deepseek-v4-1-flash-1214-openrouter-first-week-110-trillion-tokens": 
+        "same as DeepSeek V4.1 Flash 1214",
+    "https://openai.com/index/chatgpt-financial-services-updates": "same as GPT-6.3 Astra",
+    "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra": "same as GPT-6.3 Astra",
+    "https://siliconangle.com/2026/12/22/moonshot-launches-kimi-k3-2-flash-the-companys-first-small-model-for-everyday-work/": 
+        "same as Kimi K3.2 Flash",
+    "https://openai.com/index/voyager":
+        "same as GPT-Ada",
+    "https://openai.com/index/next-generation-game-development":
+        "same as GPT-Ada",
+    "https://the-decoder.com/openai-is-restricting-its-new-gpt-ada-research-model-to-select-voyager-partners/":
+        "same as GPT-Ada",
+    "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/":
+        "same as GPT-Ada",
+    "https://siliconangle.com/2026/12/21/openais-latest-gpt-ada-model-makes-chip-design-physics-advances/":
+        "same as GPT-Ada",
+    "https://aws.amazon.com/blogs/machine-learning/introducing-claude-opus-5-6-and-claude-sonnet-5-6-on-aws/":
+        "same as Claude Opus 5.6 and Claude Sonnet 5.6",
 }
 # the newest day every story was read for RELEASES and LEFT_OUT; the candidates start after it. The daily job moves
 # it on to the last day it checked, so stories that aren't model releases need no entry

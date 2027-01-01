@@ -47,7 +47,7 @@ WORDS = 8
 STORYLINES = 8
 FRONT = 2  # issues on the front page
 BADGES = {"in_force": "In force", "signed": "Signed", "passed_legislature": "Passed", "passed_chamber": "Passed a chamber",
-          "standard": "Standard", "vetoed": "Vetoed", "withdrawn": "Withdrawn"}  # Rules that moved, in this order
+          "standard": "Standard", "vetoed": "Rejected or vetoed", "withdrawn": "Withdrawn"}  # Rules that moved, in this order
 STREAMS = {"tool": "Releases", "news": "Industry", "research": "Research", "regulation": "Regulation",
            "policy": "Policy", "infra": "Infra"}
 LAB_PAPERS = {"Hugging Face Daily Papers", "Apple Machine Learning Research"}  # papers the labs put their name to

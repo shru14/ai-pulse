@@ -152,7 +152,7 @@ def _safety_count(month: str, t: dict) -> dict | None:
         return None
     kinds = Counter(d["kind"] for d in ds).most_common()
     k, c = kinds[0]
-    who = Counter(safety.PUBLISHERS.get(d["by"], "other") for d in ds)
+    who = Counter(safety.PUBLISHERS.get(by, "other") for by in {d["by"] for d in ds})  # publishers, not documents
     head = (f"<mark>{safety.KINDS[k][3][0].upper() + safety.KINDS[k][3][1:]}</mark> led, with {c}."
             + (" From " + _and([f"{who[w]} {name if who[w] != 1 else ONE[w]}" for w, name in PUBLISHED_BY.items() if who[w]]) + "."
                if len(who) > 1 else ""))
@@ -221,7 +221,7 @@ def month_findings(month: str, t: dict) -> list[dict]:
 # ---------- The month's record ----------
 
 STAGE_NAMES = {"in_force": "Came into force", "signed": "Signed", "passed_legislature": "Passed", "passed_chamber": "Passed a chamber",
-               "introduced": "Introduced", "vetoed": "Vetoed", "withdrawn": "Withdrawn"}
+               "introduced": "Introduced", "vetoed": "Rejected or vetoed", "withdrawn": "Withdrawn"}
 
 
 def record(month: str, t: dict) -> list[dict]:

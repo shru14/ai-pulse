@@ -407,6 +407,18 @@ def test_money_same_amount_different_companies_stay_apart():
     assert {(r["company"], r["valuation"]) for r in rows} == {("Partly", 5e8), ("Patronus", 0.0)}
 
 
+def test_money_december_corrections():
+    from aipulse import money
+    card = lambda u, t: {"url": u, "title": t, "summary": "", "date": "2026-12-15", "source": "x", "category": "news"}
+    cna = "https://www.channelnewsasia.com/business/"
+    rows = money.month([
+        card("https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/",
+             "Goodfire, one of OpenAI’s safety auditors, raises $200M at $2.1B valuation"),
+        card(cna + "oracle-borrowing-up-16-billion-buy-openais-jalapeno-chips-information-reports-6742331",
+             "Oracle borrowing up to $16 billion to buy OpenAI's Jalapeño chips, the Information reports")])
+    assert [(r["company"], r["amount"], r["valuation"]) for r in rows] == [("Goodfire", 2e8, 2.1e9)]
+
+
 def test_monthly_summary_corrections():
     from aipulse import monthly
     fixed = monthly.corrected("2026-10", "OpenAI reported finding a recording device in its offices and disabled its own safety systems.")

@@ -17,6 +17,10 @@ from .jurisdictions import JURISDICTIONS
 FIXES: dict[str, dict | None] = {
     "https://the-decoder.com/jeff-bezos-nears-10-billion-funding-round-for-ai-lab-project-prometheus/": {"company": "Prometheus"},
     # the name the headline's sentence hides
+    "https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/": {"company": "Goodfire"},
+    "https://techcrunch.com/2026/12/10/palantir-alums-hit-1-35b-valuation-betting-on-what-ai-coding-tools-miss/": {"company": "Conduct"},
+    "https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/": {"company": "Karman"},
+    "https://the-decoder.com/openai-struggles-to-close-20-billion-funding-round-as-investors-balk-at-its-valuation-and-13-5-billion-loss/": {"reported": True},
     "https://techcrunch.com/2026/02/10/former-github-ceo-raises-record-60m-dev-tool-seed-round-at-300m-valuation/": {"company": "Former GitHub CEO's startup"},
     "https://techcrunch.com/2026/03/09/sandberg-clegg-join-nscale-board-as-this-stargate-norway-startup-hits-14-6b-valuation/": {"company": "Nscale"},
     "https://siliconangle.com/2026/04/23/cognition-creator-ai-software-engineer-devin-talks-raise-hundreds-millions-25b-valuation/": {"company": "Cognition"},
@@ -51,7 +55,12 @@ FIXES: dict[str, dict | None] = {
     "https://techcrunch.com/2026/02/27/openai-raises-110b-in-one-of-the-largest-private-funding-rounds-in-history/": {"valuation": 730e9},
     "https://techcrunch.com/2026/05/28/anthropic-raises-65-billion-nears-1t-valuation-ahead-of-ipo/": {"reported": False},
     "https://dcnnmagazine.com/business/investment/meta-commits-50bn-to-5gw-louisiana-data-centre-campus/": {"partner": ""},
-    # not a round, deal or valuation of the company named: a tally, a share sale, a land purchase, another company's price, a supply contract, a sale of data centers, a round already counted, a plan
+    # not a round, deal or valuation of the company named: a tally, a share sale, a land purchase, another company's price, a supply contract, a sale of data centers, a round already counted, a plan, borrowing to buy chips or equipment
+    "https://www.channelnewsasia.com/business/oracle-borrowing-up-16-billion-buy-openais-jalapeno-chips-information-reports-6742331": None,
+    "https://www.channelnewsasia.com/business/nvidia-provided-oracles-157-billion-equipment-financing-semafor-reports-6718741": None,
+    "https://w.media/khazna-closes-us-1-billion-financing-to-develop-ai-infrastructure-across-uae/": None,
+    "https://techcrunch.com/2026/12/01/ai-rollup-startup-aries-global-lands-500m-in-non-dilutive-funding-from-general-catalyst/": None,
+    "https://w.media/black-box-secures-us-500-million-project-from-large-hyperscaler/": None,
     "https://the-decoder.com/openai-revenue-keeps-surging-as-company-seeks-30-billion-in-fresh-capital/": None,
     "https://the-decoder.com/openai-lowers-valuation-target-raises-up-to-30-billion/": None,
     "https://siliconangle.com/2026/10/22/report-openai-closing-on-30b-bridge-funding-round-to-tide-it-over-before-ipo/": None,

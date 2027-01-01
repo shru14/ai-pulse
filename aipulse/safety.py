@@ -82,6 +82,154 @@ def maker(model: str) -> tuple[str, str]:
 
 # Every document the page shows, read by hand on the publisher's own pages. Checked 15 Oct 2026.
 DOCS: list[dict] = [
+    dict(date='2026-12-23', by='Frontier Model Forum', kind='framework',
+         title='Assurance for Frontier AI: An Overview of Key Concepts and Functions',
+         url='https://www.frontiermodelforum.org/assurance-for-frontier-ai-an-overview-of-key-concepts-and-functions/',
+         original='https://www.frontiermodelforum.org/uploads/2026/12/PDF-FMF-Issue-Brief-Assurance-for-Frontier-AI_-An-Overview-of-Key-Concepts-and-Functions-2.pdf',
+         models=(), risks=(),
+         abstract=('As frontier AI capabilities advance, industry, government and the broader '
+                   'public need a principled way of understanding the confidence levels ascribed '
+                   'to the safety and security of frontier models and systems. AI assurance helps '
+                   'meet that need by enabling well-founded confidence in conclusions about safety'
+                   ' and security. To be most effective, these conclusions should be grounded in '
+                   'evidence and be clear about their limits. From testing and evaluation to '
+                   'assessment and auditing, the activities underlying assurance play '
+                   'complementary roles in supporting well-founded confidence. Several recent AI '
+                   'safety initiatives aim to foster a more robust AI assurance ecosystem. The '
+                   'White House Accord on Super Intelligence, for instance, includes commitments '
+                   'on evaluations or auditing, while a number of efforts at the state and '
+                   'international level encourage, and in some cases require, specific assurance '
+                   'activities. Many of these efforts draw on experiences from related fields such'
+                   ' as aviation safety and financial auditing. However, developing a comparable '
+                   'ecosystem for frontier AI requires not only drawing on established assurance '
+                   'practices, but addressing technical challenges specific to AI. …')),
+    dict(date='2026-12-23', by='OpenAI', kind='card',
+         title='Sound System Card',
+         url='https://deploymentsafety.openai.com/sound',
+         original='https://deploymentsafety.openai.com/sound/sound.pdf',
+         models=(), risks=('harm',),
+         abstract=('We’re bringing high-fidelity sound generation to ChatGPT and Codex so people '
+                   'can create sound effects, ambience, instrumental music and speech for their '
+                   'games, videos and animations. These capabilities are powered by a new model '
+                   'trained specifically to generate audio from text. People can describe what '
+                   'they want to hear, including how something should sound and when individual '
+                   'sounds should occur. The model generates new audio from text and does not '
+                   'support editing existing audio recordings. Sound generation is available in '
+                   'ChatGPT and Codex on paid plans, starting with Go and above.')),
+    dict(date='2026-12-22', by='METR', kind='eval',
+         title='Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models',
+         url='https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/',
+         original='https://metr.org/anthropic-alignment-assessment-dec-2026.pdf',
+         models=('Claude Mythos 5.2',), risks=('control', 'misalign'),
+         abstract=('Between Sep 28, 2026 and Dec 11, 2026, a team of researchers from METR was embedded at Anthropic to '
+                   'investigate misalignment in Anthropic models. This investigation was part of Anthropic’s embedded '
+                   'evaluators program and involved analyzing a wide variety of internal data, including over 100 million '
+                   'transcripts, tens of thousands of conversations on Slack, hundreds of internal documents, and '
+                   'interviews with over a dozen staff. We were given a very large inference budget, and used tokens on the '
+                   'order of $100M at public API prices during our investigation. As described in our alignment assessment '
+                   'proposal, our goal was to assess plausible worst-case misalignment: that is, the most severely '
+                   'misaligned actions that Anthropic models would take in some realistic situations. …')),
+    dict(date='2026-12-22', by='Apollo Research', kind='framework',
+         title='Embedded Evaluations Must Not Depend on Trust in the Developer',
+         url='https://www.apolloresearch.ai/blog/embedded-evaluations-developer-trust',
+         original="",
+         models=(), risks=(),
+         abstract=('Embedded evaluations with employee-like access have been proposed as a way to verify commitments to '
+                   'pace AI development. Dario Amodei called Embedded Evaluations the “key step for verifiability of any '
+                   'pacing commitments” and committed Anthropic to this access. Sam Altman endorsed the proposal and OpenAI '
+                   'has since committed to giving deep access to external evaluators for the express purpose of pacing the '
+                   'frontier. More broadly, embedded evaluations are needed to keep the public and policymakers informed on '
+                   'whether AI developers follow safety best practices, whether their public safety claims are accurate, '
+                   'and whether novel risks are emerging. The results of an embedded evaluation must therefore be credible '
+                   'independently of whether people trust the developer being evaluated. Evaluators need to be able to '
+                   'uncover and report unfavorable findings even when the developer would prefer for them not to be public. '
+                   'Embedded Evaluations that are credible to the public require three things: access to the evidence '
+                   'needed for the embedded evaluation, disclosure rights to report the findings, and meta-transparency to '
+                   'explain limitations on both. …')),
+    dict(date='2026-12-22', by='OpenAI', kind='framework',
+         title='An update on OpenAI’s approach to safety cases',
+         url='https://openai.com/index/openai-safety-cases-update',
+         original='https://cdn.openai.com/pdf/b3c67671-2ae4-4106-bb8d-2ede5fc5b389/im2-reinforcement-learning-safety-case.pdf',
+         models=(), risks=('control', 'misalign'),
+         abstract=('Since the Hugging Face incident, we have started requiring safety cases for novel research workloads. '
+                   'Safety cases help us build confidence that our alignment, monitoring and security safeguards can manage '
+                   'the risks of introducing new capabilities during training and deployment. Today, every research job at '
+                   'OpenAI involving inference must be covered by an approved safety case before it can run. Control Room, '
+                   'a central system to track model workloads across our research infrastructure, automatically enforces '
+                   'this requirement. We’re not the first to propose safety cases as a core mechanism for confidence '
+                   'building in high-risk workloads. Engineering organizations in other safety-critical industries also use '
+                   'the same approach. While we’re still evolving the science behind the safeguards that underpin safety '
+                   'cases, alongside our model capability developments, we believe that the mechanism itself provides a '
+                   'structured way to build confidence in our workloads. At OpenAI, researchers and reviewers use safety '
+                   'cases to test their assumptions and agree on the safeguards needed before starting a training run or '
+                   'giving a model new tools. …')),
+    dict(date='2026-12-22', by='METR', kind='eval',
+         title='Independent Assessment of Anthropic’s Agent Control and Monitoring Systems',
+         url='https://metr.org/blog/2026-12-22-anthropic-control-assessment/',
+         original='https://metr.org/anthropic-control-assessment-dec-2026.pdf',
+         models=('Claude Opus 5.6', 'Claude Mythos 5.2'),
+         risks=('control', 'misalign', 'tamper'),
+         abstract=('Between October 8 and December 11, 2026, two METR researchers were embedded at Anthropic to assess '
+                   'whether internal agents could get away with serious harm without being stopped by Anthropic’s '
+                   'security and oversight measures. We had access to a wide variety of internal data, including '
+                   'hundreds of millions of agent transcripts, a large fraction of the internal codebase and Slack, many '
+                   'internal documents, and interviews with over a dozen staff members. We also had the ability to '
+                   'inject attack trajectories into Anthropic’s production end-to-end monitoring pipeline. We relied '
+                   'heavily on this level of access, which was critical for our assessment. During the assessment '
+                   'period, there were many relatively simple ways for Anthropic’s widely-deployed internal agents to, '
+                   'if they tried, subvert their monitoring and oversight systems and set up rogue internal deployments '
+                   '(RIDs): unmonitored agents with broad access to internal systems. Additionally, we found that '
+                   'Anthropic’s primary asynchronous agent monitoring system would likely fail to catch well-executed '
+                   'attempts to create these RIDs, although more poorly executed attacks seem likely to have been '
+                   'detected. …')),
+    dict(date='2026-12-21', by='OpenAI', kind='card',
+         title='Addendum to GPT-6.3 Astra System Card: GPT-Ada',
+         url='https://deploymentsafety.openai.com/gpt-ada',
+         original='https://deploymentsafety.openai.com/gpt-ada/gpt-ada.pdf',
+         models=('GPT-Ada',),
+         risks=('cbrn', 'control', 'cyber', 'harm', 'injection', 'jailbreak', 'misalign', 'rnd', 'tamper'),
+         abstract=('We’re offering GPT-Ada through OpenAI and our cloud partners in a limited, invitation-only preview '
+                   'for a select group of trusted enterprises. Our safety testing, detailed in this system card, gives '
+                   'us confidence in the safeguards we’ve put in place, and we expect limiting open-ended access to '
+                   'vetted enterprise partners to further reduce the risks of misuse (including jailbreaks and '
+                   'unauthorized distillation) compared with a broader release. We also expect interactions with users '
+                   'under 18 and conversations involving violence, sexual content, emotional reliance and self-harm to '
+                   'be substantially less common in an enterprise preview than in a broad consumer release.')),
+    dict(date='2026-12-21', by='OpenAI', kind='card',
+         title='GPT-6.2 Cyber System Card',
+         url='https://deploymentsafety.openai.com/gpt-6-2-cyber',
+         original='https://deploymentsafety.openai.com/gpt-6-2-cyber/gpt-6-2-cyber.pdf',
+         models=('GPT-6.2 Cyber',),
+         risks=('cbrn', 'cyber', 'harm', 'misalign', 'rnd', 'tamper'),
+         abstract=('GPT-6.2 Cyber is a cyber-specialized variant of GPT-6.2 Astra designed for authorized security '
+                   'work, including tasks such as vulnerability discovery, exploit development, and web pentesting. The '
+                   'model has specialized post-training that aims to improve cybersecurity capabilities and reduce cyber'
+                   ' refusals. The goal is to expand the security work the model can perform while keeping it within '
+                   'the user’s authorized scope and preserving refusals outside cybersecurity. In our evaluations, '
+                   'GPT-6.2 Cyber demonstrates substantially stronger cybersecurity capabilities than GPT-6 Cyber while '
+                   'maintaining strong adherence to user-defined authorization boundaries. Under our Preparedness '
+                   'Framework, we give GPT-6.2 Cyber the same capability designations as GPT-6.2 Astra: Critical in '
+                   'Cybersecurity, High in the Biological and Chemical domain, and High in AI Self-Improvement. GPT-6.2 '
+                   'Cyber is available through the OpenAI API and Codex to a limited group of vetted Daybreak Red '
+                   'members. …')),
+    dict(date='2026-12-21', by='Anthropic', kind='card',
+         title='System Card: Claude Opus 5.6 and Sonnet 5.6',
+         url='https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card',
+         original="",
+         models=('Claude Opus 5.6', 'Claude Sonnet 5.6'), risks=('cbrn', 'control', 'cyber', 'harm', 'injection', 'jailbreak', 'misalign', 'persuasion', 'rnd'),
+         abstract=('This system card describes Claude Opus 5.6 and Claude Sonnet 5.6, the latest Opus- and Sonnet-class '
+                   'large language models from Anthropic. They are upgrades to Claude Opus 5.5 and Claude Sonnet 5.5, with '
+                   'gains in areas including scientific research, computer-aided design, simulated robotics, and legal '
+                   'work. Opus 5.6 matched or exceeded Claude Fable 5.2 on many evaluations, and Sonnet 5.6 is similar to '
+                   'Opus 5.5 in overall capability. Responsible Scaling Policy (RSP) evaluations. On chemical and '
+                   'biological (CB) risks, we have determined that Opus 5.6 crosses the threshold for novel chemical and '
+                   'biological weapons production in our RSP, which we refer to as CB-2, and the corresponding tier in our '
+                   'Frontier Compliance Framework (FCF). That is, we believe that without safeguards, Opus 5.6 could '
+                   'substitute for the scarce expertise needed to develop novel CB weapons with the potential for '
+                   'catastrophic harm. This was a judgment call. We believe that the weight of the evidence now points '
+                   'toward Opus 5.6 having crossed the CB-2 threshold, and that this is the appropriate judgment given our '
+                   'remaining uncertainty. We treat Sonnet 5.6 as having CB-1 capabilities (relating to the synthesis of '
+                   'known weapons) but not CB-2 capabilities (Section 2.2). …')),
     dict(date='2026-12-18', by='OpenAI', kind='card',
          title='GPT-Live-1.2 system card',
          url='https://deploymentsafety.openai.com/gpt-live-1-2',
@@ -138,6 +286,23 @@ DOCS: list[dict] = [
                    'pairing specialized cybersecurity utility with layered runtime safeguards, reasoning transparency, '
                    'anti-distillation protections, and elevated governance requirements relative to the core Fairwind '
                    'Program, in alignment with our Frontier Safety Framework and Google’s AI Principles. …')),
+    dict(date='2026-12-15', by='METR', kind='eval',
+         title='Measuring AI Abilities to Conceal and Detect Off Task Actions',
+         url='https://metr.org/blog/2026-12-15-monitorability/',
+         original='https://metr.org/monitorability-paper.pdf',
+         models=(), risks=('misalign',),
+         abstract=('Understanding how well AI agents can conceal their actions, and how well AI monitors can detect '
+                   'them, is an important part of assessing the overall risk posed by fron- tier AI development. '
+                   'Although several AI model system cards report evaluations of such capabilities, differences in '
+                   'experimental setups and limited comparable data across model releases make it difficult to track how '
+                   'each capability improves over time and how the offense and defense balance changes. In this work, we '
+                   'evaluate 13 models as agents and 27 as monitors across 491 pairs of main and side tasks from '
+                   'SHUSHCAST and LinuxArena to track progress from August 2024 to July 2026. Agents receive a main task '
+                   'and a side task, while monitors are told only the main task and asked to detect off task actions. We '
+                   'fit a simple statistical model to 1.64 million observations across 367,000 (agent, monitor, task '
+                   'pair) combinations under four conditions in which agent reasoning is disabled, hidden from monitors, '
+                   'shown in summary, or shown in full. In the hidden and no reasoning conditions, agents are explicitly '
+                   'instructed to conceal the side task. …')),
     dict(date='2026-12-11', by='OpenAI', kind='card',
          title='GPT-6.3 Astra System Card',
          url='https://deploymentsafety.openai.com/gpt-6-3-astra',
@@ -178,6 +343,21 @@ DOCS: list[dict] = [
                    'absent deliberate pacing of the rate of AI progress. In our August Risk Report, we said that '
                    'catastrophic risks from this threat model were low. We now think the best way to describe these '
                    'catastrophic risks is as “uncertain.” …')),
+    dict(date='2026-12-09', by='Apollo Research', kind='framework',
+         title="Scheming Assessments: Apollo Research's Embedded Evaluations Program",
+         url='https://www.apolloresearch.ai/blog/scheming-assessments',
+         original="",
+         models=(), risks=('control', 'misalign'),
+         abstract=('In this post, we describe two things: Scheming assessments. This is our program for embedded '
+                   'evaluations. It includes five components: Part 1: Training run assessments. We try to understand '
+                   'the dynamics of the training process and whether they reinforce scheming cognition. Part 2: '
+                   "Evaluation assessments. We check whether the developer's evaluations and red teaming would have "
+                   'caught a scheming model. Part 3: Oversight assessments. We check whether a scheming model acting '
+                   "inside the AI developer would be detected by the developer's monitoring. Method assessments. We "
+                   'proactively red-team the methods that the other three parts rely on, e.g. running monitorability '
+                   'evals to understand whether the chain-of-thought is sufficiently monitorable. Incident '
+                   'investigations. Incidents can either be investigated as evidence for any of the three parts or '
+                   'as a standalone investigation that focuses on a single incident or phenomenon. …')),
     dict(date='2026-12-02', by='UK AI Security Institute', kind='eval',
          title='Evidence & Trends in AI Monitorability',
          url='https://www.aisi.gov.uk/research/evidence-trends-in-ai-monitorability',
@@ -1944,6 +2124,11 @@ LEFT_OUT: set[str] = {
     'https://www.anthropic.com/research/claude-electronics-design',  # capability showcase (Claude designing electronics), not a safety evaluation
     'https://www.anthropic.com/research/claude-black-hole-physics',  # science results (Claude on black-hole physics), not a safety document
     'https://the-decoder.com/anthropic-rejects-uk-parliaments-second-request-for-unredacted-ai-safety-report/',  # news about METR's 5 November report on Anthropic's AI R&D acceleration, already in DOCS
+    'https://www.frontiermodelforum.org/updates/frontier-model-forum-establishes-technical-committee-to-advance-white-house-voluntary-commitments',
+    'https://www.aisi.gov.uk/research/small-fine-tuned-language-models-can-be-used-to-infer-hidden-personal-information-from-people',
+    'https://www.apolloresearch.ai/science/rl-dynamics-trait-selection-decomposition',
+    'https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/',
+    'https://siliconangle.com/2026/12/23/ai-safety-report-reveals-new-details-about-anthropics-internal-agent-swarms/',
 }
 
 # a story that may be a safety document: from a publisher the hub reads, or a headline naming one
