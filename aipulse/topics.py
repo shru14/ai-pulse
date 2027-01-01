@@ -569,6 +569,7 @@ ADDED: dict[str, dict[str, str]] = {
         "http://www.bernama.com/en/news.php?id=2635825": "Malaysia's government says its rules keep data centres' electricity supply and costs from hurting household consumers",
     },
     "data-centre-backlash": {
+        "https://dplnews.com/nueva-york-exige-a-centros-de-datos-pagar-su-energia/": "New York's new law sets renewable energy targets, ends tax benefits and requires community funding for hyperscale data centres",
         "https://www.foodandwaterwatch.org/press/2026/12/15/120-groups-to-gov-hochul-sign-the-responsible-data-center-development-act-with-no-weakening-amendments/": "120+ groups urge Gov. Hochul to sign New York's data center bill without weakening amendments",
         "https://www.foodandwaterwatch.org/press/2026/12/10/orangetown-community-leaders-applaud-data-center-environmental-review-decision/": "Planning board denies DataBank's second phase after community uproar",
         "https://dplnews.com/costa-rica-centro-de-datos-en-bagaces-que-se-sabe-hasta-ahora-que-dicen-los-vecinos-la-empresa-impulsora-y-los-diputados/": "Costa Rica's deputies and neighbours give positions on the Bagaces data centre",
@@ -588,6 +589,8 @@ ADDED: dict[str, dict[str, str]] = {
         "https://www.foodandwaterwatch.org/press/2026/10/14/allentown-planning-commission-bucks-public-opinion-greenlights-data-center/": "Allentown planning commission approves a data centre against public opinion",
     },
     "nvidia-chips-china": {
+        "https://www.dawn.com/news/2054339/trump-will-not-sign-china-ai-chip-bill-but-will-let-it-become-law": "Trump says he will let the bill curbing China's access to advanced AI chips become law without his signature",
+        "https://dplnews.com/singapur-presenta-cargos-contra-megaspeed-chips-nvidia/": "Singapore charges Megaspeed over the illegal transfer of 576 Nvidia chip servers amid a probe into chips diverted to China",
         "https://www.businesskorea.co.kr/news/articleView.html?idxno=283951": "Trump and Xi reach a consensus on cooperation in semiconductors at the G20 meeting",
         "https://olhardigital.com.br/2026/12/16/pro/eua-e-china-acertam-cooperacao-no-setor-de-chips-usados-em-ia/": "US and China agree to cooperate on AI chips, without saying which chips can be sold",
         "https://focustaiwan.tw/business/202612100010": "Gigabyte says it followed export rules as Nvidia reviews Taiwan chip flows",
@@ -786,6 +789,40 @@ NEW_STORYLINES: dict[str, dict[str, str]] = {
 # Stories a topic's net caught that don't belong, checked by hand
 LEFT_OUT: set[str] = {
     # Today's checks: other storylines or only a shared company or subject, opinion, or can't tell from the summary
+    # Anthropic's blocked hack is not about the Mythos model; can't tell it belongs
+    "https://japantoday.com/category/tech/anthropic-ceo-says-hack-prevented-days-after-google-code-stolen",
+    # newsletter roundup, not one storyline
+    "https://olhardigital.com.br/2026/12/31/seguranca/resumo-do-od-fbi-ajuda-google-anthropic-quase-invadida-grok-usa-ia-rival/",
+    # model release, not a chip-rules development
+    "https://pandaily.com/china-telecom-xing4-1-flash-285b-ascend-open-weight-release",
+    # Anthropic security pledge, not about Mythos
+    "https://the-decoder.com/anthropic-fends-off-hackers-as-ceo-dario-amodei-pledges-to-make-security-its-top-priority/",
+    # SpaceX access to Anthropic models over distillation, shares only the company with Mythos
+    "https://siliconangle.com/2026/12/30/report-spacex-suspended-employees-access-to-anthropic-models-over-ai-distillation/",
+    # conference lessons on guardrails, reports no incident
+    "https://yourstory.com/2026/12/agents-build-guardrails-lessons-hexalog-xane-ai",
+    # newsletter roundup, not one storyline
+    "https://olhardigital.com.br/2026/12/30/seguranca/resumo-do-od-gemini-hackeado-starlink-na-lua-chefoes-de-ia-depoem/",
+    # Oracle borrowing for OpenAI chips, no Stargate site development
+    "https://www.channelnewsasia.com/business/oracle-borrowing-up-16-billion-buy-openais-jalapeno-chips-information-reports-6742331",
+    # explainer on perimeter security, not a backlash development
+    "https://datacenterpost.com/securing-the-outer-line-perimeter-detection-for-greenfield-data-center-campuses/?utm_source=rss&utm_medium=rss&utm_campaign=securing-the-outer-line-perimeter-detection-for-greenfield-data-center-campuses",
+    # opinion poll on AI regulation, not a state-law development
+    "http://www.bernama.com/en/news.php?id=2653103",
+    # chip research with space firms, not about US chip rules
+    "https://pandaily.com/baidu-kunlunxin-space-computing-radiation-resistant-chip-joint-validation",
+    # Character.AI sale in bankruptcy, can't tell it is about minors from the summary
+    "https://olhardigital.com.br/2026/12/28/inteligencia-artificial/character-ai-muda-de-dono-o-que-acontece-com-quem-criou-lacos-com-chatbots/",
+    # can't tell from the summary which case the court documents belong to
+    "https://www.channelnewsasia.com/business/former-openai-anthropic-researchers-detail-effort-lower-safety-standards-court-documents-show-6740106",
+    # year-end look at public opinion, reports nothing new
+    "https://www.canarymedia.com/articles/data-centers/americans-soured-on-data-centers",
+    # malware warning, not about chip rules
+    "https://pandaily.com/cverc-warns-trojan-targets-windows-ai-development-environments",
+    # a Chinese computing centre running at full load, not about chip rules
+    "https://pandaily.com/china-mobile-beijing-computing-center-moore-threads-mtt-s5000-first-month-full-load",
+    # Oracle's dependence on OpenAI, no Stargate site development
+    "https://olhardigital.com.br/2026/12/25/inteligencia-artificial/oracle-depende-da-openai-para-recuperar-bilhoes-investidos-em-ia/",
     "https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/",
     "https://www.techerati.com/news-hub/wales-introduces-planning-notification-rule-for-data-centres-above-50mw/",
     "https://www.channelnewsasia.com/business/music-labels-seek-overturn-openais-landmark-court-win-in-india-6722726",
