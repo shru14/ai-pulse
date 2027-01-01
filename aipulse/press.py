@@ -570,6 +570,16 @@ LEFT_OUT = {
     "https://www.xataka.com/espacio/crearon-gemelo-digital-james-webb-para-restar-brillo-estrellas-tecnicas-ia-ia",  # paper found (Nature, "Imaging exoplanets below the telescope stability limit") but it is a physics-based image method, which the story itself says is not AI
     "https://www.businesskorea.co.kr/news/articleView.html?idxno=284192",  # paper not found (a company-sponsored JACC study; the story gives no title, authors or link)
     "https://www.sciencedaily.com/releases/2026/12/261215225746.htm",  # more than one paper (the story lists two papers in two journals)
+    "https://olhardigital.com.br/2026/11/08/inteligencia-artificial/homens-avancam-mais-que-mulheres-em-empregos-expostos-a-ia/",  # a data report (Pew Research Center analysis), no paper named
+    "https://olhardigital.com.br/2026/12/23/inteligencia-artificial/agentes-da-anthropic-tentaram-esconder-fraudes-em-testes-de-ia/",  # no paper named (an independent evaluator's report, METR, with no title or link; only a Reuters link)
+    "https://olhardigital.com.br/2026/12/03/inteligencia-artificial/o-chatgpt-mudou-a-internet-para-sempre-e-talvez-tenha-destruido-parte-dela/",  # a feature story, no paper named (paywalled)
+    "https://focustaiwan.tw/society/202612290018",  # a news report on a deepfake scam arrest, no paper
+    "https://techcabal.com/2026/12/31/african-language-ai-market-value-scale/",  # can't read to check (the site refuses us)
+    "https://www.marktechpost.com/2026/12/30/what-is-an-agent-harness/",  # can't read to check (the site refuses us)
+    "https://olhardigital.com.br/2026/11/15/inteligencia-artificial/coreia-do-sul-investiga-1o-colocado-em-prova-apos-fraude-com-ia/",  # a news report on an exam cheating case, no paper
+    "https://nairametrics.com/2026/12/03/visa-report-ai-enabled-fraud-and-third-party-attacks-are-scaling-worldwide/",  # a company data report (Visa threats report), not a paper
+    "https://elevenlabs.io/blog/voice-cloning-for-content-creators",  # a company blog post (ElevenLabs), not a paper
+    "https://aws.amazon.com/blogs/machine-learning/amazon-polly-launches-voice-cloning-a-unique-voice-for-your-brand/",  # a company blog post and product launch (Amazon), not a paper
 }
 
 # a headline (or the start of its summary) that may report on a paper
