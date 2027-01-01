@@ -372,6 +372,18 @@ LEFT_OUT = {
         "A company's IPO, not a model price change",
     "https://siliconangle.com/2026/11/18/googles-latest-midtier-model-gemini-4-neon-is-three-times-faster-than-carbon-and-wins-on-some-metrics/":
         "A new model's launch, not a change to an existing model's price",
+    "https://siliconangle.com/2026/12/30/report-spacex-suspended-employees-access-to-anthropic-models-over-ai-distillation/":
+        "A customer's access suspended, not a model pulled from users",
+    "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/":
+        "A cloud tooling feature, not a model price or place change",
+    "https://theconversation.com/when-it-comes-to-ai-in-health-care-some-say-the-future-looks-utopian-others-see-a-darker-world-291288":
+        "Opinion on AI in health care, not a model price or place change",
+    "https://olhardigital.com.br/2026/12/29/inteligencia-artificial/anthropic-remove-ferramenta-que-monitorava-computadores-de-usuarios-do-claude/":
+        "A desktop app module taken out, not a model pulled",
+    "https://siliconangle.com/2026/12/28/anthropic-removes-claude-desktop-module-that-collected-user-device-data/":
+        "A desktop app module taken out, not a model pulled",
+    "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/":
+        "A forecast, not a change to a named model's price",
 }
 # the newest day every story was read for PRICES, PLACES and LEFT_OUT; the daily job moves it on
 CHECKED_TO = "2026-10-18"
