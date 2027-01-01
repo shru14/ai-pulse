@@ -287,6 +287,8 @@ LEFT_OUT = {
         "ChatGPT usage limits story; no investment or stake",
     "https://the-decoder.com/openai-struggles-to-close-20-billion-funding-round-as-investors-balk-at-its-valuation-and-13-5-billion-loss/":
         "Round not closed; reportedly struggling, no investor named",
+    "https://olhardigital.com.br/2026/12/30/pro/retrospectiva-amazon-2026/":
+        "same as Amazon in OpenAI; year review, no new amount or stake; Anthropic $10B line has no date or source",
 }
 
 
